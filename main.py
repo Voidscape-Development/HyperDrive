@@ -11,8 +11,9 @@
 # Loaded by name: the Socket.IO server's async mode and uvicorn's protocols and event loops
 # nuitka-project: --include-module=engineio.async_drivers.asgi
 # nuitka-project: --include-package=uvicorn
-# The player database admin page's templates and static files
+# The player database admin page's templates, static files and Jinja extension
 # nuitka-project: --include-package-data=sqladmin
+# nuitka-project: --include-module=jinja2.ext
 
 import asyncio
 import multiprocessing
