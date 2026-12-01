@@ -151,20 +151,28 @@ jobs:
           artifact-ids: ${{ needs.build_frontend.outputs.frontend-build }}
           path: stage_strike_app/build
 
+      # Nuitka's compiled C files, so later builds only recompile what changed.
+      # Keyed per commit so every build saves a fresh cache; restores the newest one
+      - name: Cache Nuitka
+        uses: actions/cache@v4
+        with:
+          path: ~\AppData\Local\Nuitka\Nuitka\Cache
+          key: nuitka-${{ runner.os }}-${{ github.sha }}
+          restore-keys: nuitka-${{ runner.os }}-
+
+      # The build options are the nuitka-project comments in main.py
       - name: Generate HyperDrive Windows executable
         run: |
           set PYTHONUTF8=1
           chcp 65001
           set PYTHONIOENCODING=utf-8
-          uv run --no-sync pyinstaller --noconfirm .\dependencies\hyperdrive.spec
+          uv run --no-sync python -m nuitka main.py
 
       # The complete application (executable, assets, layouts, user_data and
       # the stage strike app) zipped into HyperDrive-windows.zip
       - name: Package application
         shell: pwsh
-        run: |
-          Copy-Item -Force dist\HyperDrive.exe HyperDrive.exe
-          .\scripts\gen_release.ps1
+        run: .\scripts\gen_release.ps1
 
       # HyperDrive.exe isn't committed: every build added another ~75 MB copy of it
       # to the repository history. The application zip is published as an
