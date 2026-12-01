@@ -19,9 +19,9 @@ if ! pushd "${DIR}/.." >/dev/null 2>&1; then
   exit 255
 fi
 
-# HyperDrive.exe isn't committed: build it with dependencies/hyperdrive.spec and copy it here
-if [ ! -f HyperDrive.exe ]; then
-  echo "HyperDrive.exe not found. Build it and copy it to the repository root first."
+# Built with python -m nuitka main.py: HyperDrive.exe and the files it runs with
+if [ ! -f build/main.dist/HyperDrive.exe ]; then
+  echo "build/main.dist/HyperDrive.exe not found. Build it with python -m nuitka main.py first."
   popd >/dev/null 2>&1
   exit 1
 fi
@@ -36,8 +36,8 @@ cp -R assets \
 	layout \
 	src \
 	LICENSE \
-	HyperDrive.exe \
 	HyperDrive/
+cp -R build/main.dist/. HyperDrive/
 
 # Only the files committed to user_data: running the program writes
 # settings.json and other user files there, and those mustn't ship
@@ -47,7 +47,6 @@ cp -R stage_strike_app/build \
 	HyperDrive/stage_strike_app/
 
 rm -rf \
-	HyperDrive/assets/versions.json \
 	HyperDrive/layout/game_images \
 	HyperDrive/layout/game_screenshots
 

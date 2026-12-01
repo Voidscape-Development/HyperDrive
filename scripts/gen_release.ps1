@@ -3,9 +3,10 @@ $ErrorActionPreference = "Stop"
 Push-Location (Join-Path $PSScriptRoot "..")
 
 try {
-    # HyperDrive.exe isn't committed: build it with dependencies\hyperdrive.spec and copy it here
-    if (-not (Test-Path "HyperDrive.exe")) {
-        throw "HyperDrive.exe not found. Build it and copy it to the repository root first."
+    # Built with python -m nuitka main.py: HyperDrive.exe and the files it runs with
+    $dist = "build\main.dist"
+    if (-not (Test-Path "$dist\HyperDrive.exe")) {
+        throw "$dist\HyperDrive.exe not found. Build it with python -m nuitka main.py first."
     }
 
     $zip = "HyperDrive-windows.zip"
@@ -14,9 +15,6 @@ try {
     New-Item -Path "HyperDrive" -ItemType Directory | Out-Null
 
     Copy-Item -Recurse -Force "assets" "HyperDrive\assets"
-
-    # Already embedded inside release exe
-    Remove-Item -Force -ErrorAction SilentlyContinue "HyperDrive\assets\versions.json"
 
     # Copy layout excluding game_images, game_screenshots and symlinks
     $layout = (Resolve-Path "layout").Path
@@ -34,8 +32,7 @@ try {
         }
     }
 
-    # The executable embeds the files from src it uses, but ResolvePath looks
-    # for them next to it first and they've been needed there before
+    # The files from src the executable reads (.ui, i18n, queries)
     Copy-Item -Recurse -Force "src" "HyperDrive\src"
     Get-ChildItem -Path "HyperDrive\src" -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
 
@@ -57,7 +54,7 @@ try {
     New-Item -Path "HyperDrive\docs" -ItemType Directory | Out-Null
     Copy-Item -Recurse -Force "docs\wiki" "HyperDrive\docs\wiki"
     Copy-Item -Force "LICENSE" "HyperDrive\LICENSE"
-    Copy-Item -Force "HyperDrive.exe" "HyperDrive\HyperDrive.exe"
+    Copy-Item -Recurse -Force "$dist\*" "HyperDrive"
 
     # ZipFile writes the entries with forward slashes (HyperDrive/layout/...),
     # which Compress-Archive doesn't do on every PowerShell version

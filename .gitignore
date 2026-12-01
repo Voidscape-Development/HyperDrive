@@ -55,7 +55,7 @@ layout_*/
 src/layout/ui_*.py
 src/layout/*_ui.py
 layout_*/*
-build/main/*
+/build/
 HyperDrive_old.exe
 HyperDrive_old.exe
 release.zip

@@ -1,7 +1,9 @@
-import sys
 from pathlib import Path
 
-is_in_bundle = getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS")
+# Nuitka sets __compiled__ in compiled modules; its bundled files are kept
+# next to them, under the folder that holds src
+is_in_bundle = "__compiled__" in globals()
+bundle_dir = Path(__file__).resolve().parents[2]
 current_dir = Path.cwd()
 
 
@@ -9,7 +11,7 @@ def ResolvePath(full_path):
     full_file = Path(current_dir, full_path)
     file_does_exist = full_file.exists()
     if not file_does_exist and is_in_bundle:
-        full_file = Path(sys._MEIPASS, full_path)
+        full_file = Path(bundle_dir, full_path)
 
     full_file = str(full_file.resolve())
     # UNCOMMENT LINE BELOW FOR DEV LOGGING

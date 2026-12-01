@@ -52,7 +52,8 @@ def _tr(context, text):
 
 def Restart():
     """Closes HyperDrive and starts it again once it's closed"""
-    if getattr(sys, "frozen", False):
+    # Compiled with Nuitka: sys.executable is HyperDrive.exe and argv[0] its path
+    if "__compiled__" in globals():
         command = [sys.executable] + sys.argv[1:]
     else:
         command = [sys.executable] + sys.argv

@@ -1,5 +1,19 @@
 #!/usr/bin/env python3
 
+# Build options for the Windows executable: python -m nuitka main.py
+# nuitka-project: --standalone
+# nuitka-project: --assume-yes-for-downloads
+# nuitka-project: --enable-plugin=pyqt6
+# nuitka-project: --windows-console-mode=disable
+# nuitka-project: --windows-icon-from-ico={MAIN_DIRECTORY}/assets/icons/icon.ico
+# nuitka-project: --output-dir={MAIN_DIRECTORY}/build
+# nuitka-project: --output-filename=HyperDrive
+# Loaded by name: the Socket.IO server's async mode and uvicorn's protocols and event loops
+# nuitka-project: --include-module=engineio.async_drivers.asgi
+# nuitka-project: --include-package=uvicorn
+# The player database admin page's templates and static files
+# nuitka-project: --include-package-data=sqladmin
+
 import asyncio
 import multiprocessing
 import os
@@ -11,7 +25,7 @@ os.environ["QT_API"] = "PyQt6"
 
 
 if __name__ == "__main__":
-    # Pyinstaller fix: a child process of the executable (multiprocessing
+    # Frozen executable fix: a child process of the executable (multiprocessing
     # helpers) stops here, before the whole application is loaded
     multiprocessing.freeze_support()
 
