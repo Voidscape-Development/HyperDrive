@@ -151,12 +151,13 @@ jobs:
           artifact-ids: ${{ needs.build_frontend.outputs.frontend-build }}
           path: stage_strike_app/build
 
-      # Nuitka's compiled C files, so later builds only recompile what changed
+      # Nuitka's compiled C files, so later builds only recompile what changed.
+      # Keyed per commit so every build saves a fresh cache; restores the newest one
       - name: Cache Nuitka
         uses: actions/cache@v4
         with:
           path: ~\AppData\Local\Nuitka\Nuitka\Cache
-          key: nuitka-${{ runner.os }}-${{ hashFiles('uv.lock') }}
+          key: nuitka-${{ runner.os }}-${{ github.sha }}
           restore-keys: nuitka-${{ runner.os }}-
 
       # The build options are the nuitka-project comments in main.py
