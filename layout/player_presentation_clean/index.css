@@ -6,6 +6,7 @@ body {
   height: 1080px;
   overflow: hidden;
   color: var(--text-color);
+  -webkit-text-stroke: 0;
 }
 
 main {
