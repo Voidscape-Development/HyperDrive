@@ -458,6 +458,7 @@ class BracketSet(StateModel):
     winner: int | str | None = F('`0` or `1` for the slot that won, `"draw"`, or `null`')
     nextWin: BracketNext | None = None
     nextLose: BracketNext | None = None
+    progressesTo: str | None = F("Where its winner goes on to, out of the phase")
     loserPlacement: int | None = None
     isGrandFinal: bool | None = None
     isReset: bool | None = None

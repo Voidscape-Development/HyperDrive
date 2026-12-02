@@ -499,6 +499,8 @@ declare namespace HDState {
     winner?: number | string | null;
     nextWin?: BracketNext | null;
     nextLose?: BracketNext | null;
+    /** Where its winner goes on to, out of the phase */
+    progressesTo?: string | null;
     loserPlacement?: number | null;
     isGrandFinal?: boolean | null;
     isReset?: boolean | null;
