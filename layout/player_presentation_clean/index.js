@@ -18,9 +18,10 @@ const section = (title, rows) => [HD.html`<div class="title">${title}</div>`, ro
 
 const resultRow = (_r, i) => HD.html`
   <div class="row result${i + 1}">
+    <div class="placement"></div>
     <div class="tournament_logo"></div>
     <div class="tournament_info"><div class="tournament_name"></div><div class="event_name"></div></div>
-    <div class="placement"></div>
+    <div class="entrants"></div>
   </div>`;
 
 const setRow = ([, set], i) => {
@@ -28,11 +29,10 @@ const setRow = ([, set], i) => {
   return HD.html`
     <div class="row set${i + 1}">
       <div class="result_tag ${won && "winner"}">${won ? "W" : "L"}</div>
-      <div class="phase_match"></div>
+      <div class="set_info"><div class="opponent"></div><div class="phase_match"></div></div>
       <div class="player_char"></div>
-      <div class="set_score"></div>
       <div class="oponent_char"></div>
-      <div class="opponent"></div>
+      <div class="set_score"></div>
     </div>`;
 };
 
@@ -83,8 +83,9 @@ HD.layout({
       HD.set(`${row} .tournament_logo`, r.tournament_picture && HD.html`<span style="background-image: url('${r.tournament_picture}')"></span>`);
       HD.set(
         `${row} .placement`,
-        HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span><span class="entrants">/${r.entrants}</span>`,
+        HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span>`,
       );
+      HD.set(`${row} .entrants`, r.entrants && `of ${r.entrants}`);
     });
 
     // Their run in this bracket, oldest set first
@@ -99,9 +100,9 @@ HD.layout({
       HD.set(`${row} .phase_match`, `${HD.text([set.phase_name, set.phase_id])} - ${set.round_name}`);
       HD.set(
         `${row} .opponent`,
-        HD.html`<span class="vs">VS</span>${set.oponent_team && HD.html`<span class="sponsor">${set.oponent_team}</span>`} ${set.oponent_name}`,
+        HD.html`<span class="vs">vs</span>${set.oponent_team && HD.html`<span class="sponsor">${set.oponent_team}</span>`} ${set.oponent_name}`,
       );
-      HD.set(`${row} .set_score`, `${set.player_score} - ${set.oponent_score}`);
+      HD.set(`${row} .set_score`, `${set.player_score}–${set.oponent_score}`);
       for (const side of ["player_char", "oponent_char"]) {
         s.characters(`${row} .${side}`, { source: ["score", s.n, "last_sets", player, key, side] });
       }
