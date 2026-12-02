@@ -43,10 +43,11 @@ changed) on each change. To get only some top-level keys, connect with
 
 Clients can emit the same actions as the links, with JSON: e.g. `team_scoreup` with
 `{"scoreboardNumber": 1, "team": 1}`, `swap_teams`, `load_set`, `display`,
-`bracket_focus_set`, `stage_strike_undo`. Each is answered with an event of the same name,
-and through the event's acknowledgement if you ask for one. The parameters have the same
-names as in the links' addresses, plus `scoreboardNumber` (1 without it). When it can't be
-done, the answer is `{"error": <why>, "status": <the HTTP status above>}`.
+`bracket_focus_set`, `stage_strike_undo`. Each is answered with an event of the same name
+(`bracket_focus_set` with `bracket_focus`), and through the event's acknowledgement if you
+ask for one. The parameters have the same names as in the links' addresses, plus
+`scoreboardNumber` (1 without it). When it can't be done, the answer is
+`{"error": <why>, "status": <the HTTP status above>}`.
 
 ## Layout data
 

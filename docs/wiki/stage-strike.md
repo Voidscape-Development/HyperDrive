@@ -22,7 +22,8 @@ left to play. If the strikes don't match the neutral stages, it says how many to
 away, and the badge at the top of the tab says the ruleset has an issue to fix.
 
 Click **Save new** (or **Update**) to keep it. **Unsaved changes** shows when you changed
-the ruleset since; **Revert** goes back to the selected ruleset.
+the ruleset since; **Revert** goes back to the selected ruleset, and **Delete** removes a
+saved one.
 
 ### Rulesets for several scoreboards
 
@@ -41,13 +42,13 @@ http://<HyperDrive's address>:5500/stage-strike-app?scoreboard=1
 
 The players play rock-paper-scissors, strike and pick stages on it. After each game they
 pick the winner, and the next game's strike starts. The page has **Undo**, **Redo**,
-**Restart** and **Gentleman's** (agree on a stage).
+**Restart All** and **Gentleman's pick** (agree on a stage).
 
 Add `&team=1` or `&team=2` to the link to give each team its own device: a team can only
 strike on its turn, and the other team confirms a game's winner.
 
-The link **for character selection only** (`/character-select`) lets players pick their
-characters without striking stages.
+The **Characters only** link (`/character-select`) lets players pick their characters
+without striking stages.
 
 After each game, the page asks for the next game's characters. Turn this off in
 [Settings › Scoreboard](hyperdrive://open/settings/scoreboard) (*Ask for the next game's
@@ -74,4 +75,5 @@ Turn this off in [Settings › Scoreboard](hyperdrive://open/settings/scoreboard
 (*Players can change the score*, under *Stage striking app*).
 
 **Restart stage strike**, in the Stage tab, starts the strike over for the scoreboard
-you're editing. You can also do it from a [Stream Deck](stream-deck.md).
+you're editing (every scoreboard with **All scoreboards**). You can also do it from a
+[Stream Deck](stream-deck.md).

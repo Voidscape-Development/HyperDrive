@@ -61,8 +61,8 @@ commentary dashboard, the player database editor (`/admin`) and the links a [Str
 
 ## Finding HyperDrive's address
 
-The Scoreboard, Stage and Commentary tabs show the full links with the address filled in, e.g.
-`http://192.168.1.20:5500/scoreboard`. Click one to open it, or type it on the other
+The Scoreboard, Stage and Commentary tabs show the full links with the address filled in,
+e.g. `http://192.168.1.20:5500/scoreboard`. Click one to open it, or type it on the other
 device.
 
 The device must be on the same network as HyperDrive's computer. If the page doesn't load,

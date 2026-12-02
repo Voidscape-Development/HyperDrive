@@ -159,19 +159,22 @@ Each channel's focus:
 | `scoreboard` | `follow`: the scoreboard followed. Its set is the one with its start.gg set id, or between its two teams. |
 | `interval`, `step`, `steps` | `tour`: seconds per step, the step shown and how many there are |
 | `phase` | Id of the phase the channel shows, in `bracket.phases` |
+| `projected` | The channel shows projected winners |
 
 The same can be set from the web server, on the channel in `?channel=<name>`
 (`main` without it; 404 `NO_CHANNEL` for one that doesn't exist): `GET
 /bracket-focus` answers what's in focus, the channels and the rounds, sets
 and players there are to pick from, `POST /bracket-focus` takes `{mode, sets,
 rounds, side, player, scoreboard, interval}`, `{"move": 1}` (`-1`) for the next
-(previous) round, or `{"phase": <id>}` for the phase it shows (the `GET`
+(previous) round, `{"projected": true}` (`false`, or `"toggle"`) for projected
+winners, or `{"phase": <id>}` for the phase it shows (the `GET`
 answer's `phases` lists them, `[{value, label, section}]`, section `local`
 or `startgg`; 404 `NO_PHASE` for one that isn't there). As links, e.g. for a Stream Deck: `/bracket-focus/all`,
 `/bracket-focus/next-round`, `/bracket-focus/previous-round`,
 `/bracket-focus/winners`, `/bracket-focus/losers`,
-`/bracket-focus/follow?scoreboard=<n>`, `/bracket-focus/tour?interval=<seconds>`
-`/bracket-focus/player?id=<slot>` and `/bracket-focus/phase?phase=<id>`, with `&channel=<name>` for a channel
+`/bracket-focus/follow?scoreboard=<n>`, `/bracket-focus/tour?interval=<seconds>`,
+`/bracket-focus/player?id=<slot>`, `/bracket-focus/phase?phase=<id>` and
+`/bracket-focus/projected?on=<1|0>` (toggled without `on`), with `&channel=<name>` for a channel
 other than `main`.
 
 The layout draws the bracket once at full size and moves and scales it to
@@ -201,7 +204,7 @@ The main channel's player list, and its phase and phase group names (as in
 | `average_set_minutes` | How long the event's last sets took (the median), or `null` before it's known |
 
 Each set has start.gg's set data (`id`, `match`, `phase`, `best_of`,
-`best_of_text`, `state`, `station`, `team: {"1": {teamName, losers, seed,
+`best_of_text`, `state`, `station`, `event` (its event's slug), `isCurrentEvent`, `team: {"1": {teamName, losers, seed,
 player: {"1": {...}}}, "2": {...}}`), plus:
 
 | Key | |
@@ -396,7 +399,7 @@ HyperDrive checks the folders every second, so changes to the files reach the
 layouts while the person is on stream; so do a player's `avatar`, `sponsor_logo`
 and `sponsor_logos`. A file replaced by another with the same name keeps the
 same path, so a layout showing it doesn't load it again. Turn custom data off
-with *Export custom player data* in Settings > General.
+with *Send custom player data to the layouts* in Settings > Data & file export.
 
 A player's `avatar` is `user_data/player_avatar/<sponsor> <tag>.png`, or
 `<tag>.png` when there's none with their sponsor, so it stays when their
@@ -444,7 +447,10 @@ each `update()`:
   `--p1/p2-sponsor-color` with custom sponsor colors), plus `--chip-color`,
   `--chip-bg`, `--bracket-score-bg`, `--bracket-sponsor-bg`,
   `--bracket-winner-color`, `--bracket-line-color`, `--strike-striked-color`
-  and `--strike-selected-color`, and adds `hd-theme-colors` to `<body>`.
+  and `--strike-selected-color`, and `--on-accent-color` (white or dark
+  text, whichever reads better on the primary color), and adds
+  `hd-theme-colors` to `<body>`. `--on-bracket-winner-color` (the same for
+  the winner highlight) is set either way.
   These go in a stylesheet, so a color a layout sets on `:root` itself
   (e.g. a scoreboard's team colors) wins.
 - Display options add classes to `<body>`, only for values that change what
