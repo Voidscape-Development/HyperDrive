@@ -242,6 +242,7 @@ main.p2 {
 
 .event_name,
 .phase_match {
+  margin-top: 4px;
   font-size: 16px;
   text-transform: uppercase;
   letter-spacing: 2px;
