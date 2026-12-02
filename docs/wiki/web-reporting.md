@@ -24,13 +24,13 @@ or set code (e.g. `A1 C`, the pool and the set's letter). **Stations** shows a c
 start.gg station with the set it's playing and the next ones, and the sets ready to play
 that don't have a station.
 
-Each set has a button for its next step: **Call**, **Start** (mark it in progress), or
-**Report**. Its **⋯** menu has everything else:
+Each set has a button for its next step: **Call**, **Start** (mark it in progress),
+**Report**, or **Edit** once it's completed. Its **⋯** menu has everything else:
 
 | Action | What it does on start.gg |
 | - | - |
 | Mark as called / Mark as in progress | Changes the set's state |
-| Report or update score… | Opens the set's games (as start.gg has them) to change: who won each game, and the characters and stages if you want. **Report** ends the set, **Send as update** only sends the games so far |
+| Report or update score… (Change the result… once completed) | Opens the set's games (as start.gg has them) to change: who won each game, and the characters and stages if you want. **Report** ends the set, **Send as update** only sends the games so far |
 | Report a DQ… | The other player wins, without games |
 | Assign to a station… / Assign to a stream… | Moves the set there |
 | Reset on start.gg… | Clears the set's result and games. Sets that depend on it are reset too |
@@ -38,7 +38,7 @@ Each set has a button for its next step: **Call**, **Start** (mark it in progres
 Changes are sent right away, without asking first. Only resetting asks, and so does
 reporting a set that's already completed, since that resets it first.
 
-The sets are fetched from start.gg every 30 seconds while a page is open (all of them every
+The sets are fetched from start.gg every 30 seconds (see [Settings](#settings)) while a page is open (all of them every
 10 minutes, and in between only the ones that changed), or now with **Update from
 start.gg**.
 
@@ -57,6 +57,8 @@ A result is marked when something changed since it was sent:
 - **Another result was sent for this set**: approving one drops the others.
 - **Already completed on start.gg**: approving it resets the set first, after asking.
 - **The set's players changed on start.gg**: it can only be rejected.
+- **The set changed on start.gg since this was sent**: check it before approving.
+- **This set isn't in the loaded event anymore**: it can only be rejected.
 
 **Done** lists the results approved or rejected, and **Log** lists everything reported from
 the web pages, by whom (with the device's address) and whether start.gg accepted it.

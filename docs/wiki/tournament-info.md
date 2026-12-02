@@ -19,11 +19,11 @@ about the event itself:
 | **Logo** | The tile next to the names. Its buttons load an image of yours, download the tournament's from start.gg, or go back to the default. You can also drop an image on it |
 | **Banner** | The tournament's banner from start.gg, for layouts that show one. The button next to it removes it, **Restore** brings it back |
 
-The top of the tab says where the info comes from. **Load from start.gg** (or parry.gg) fills
+The top of the tab says where the info comes from. **Load from start.gg** fills
 it all in from the loaded [tournament](tournaments.md). It's filled in when an event is loaded,
 and you can change anything afterwards: a field you changed says **Edited**, and its
 **Revert** button gives it the tournament's value back. **Clear all** empties it, the tagline
-too.
+and images too.
 
 On the side, **On stream** gives a rough idea of how layouts use these fields, and
 **Sent to layouts** lists what they get (`tournamentInfo.*`), changed fields marked with a dot.

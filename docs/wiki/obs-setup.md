@@ -36,8 +36,8 @@ OBS runs on another computer, use HyperDrive's computer's address instead of `12
 | - | - |
 | `scoreboard`, `scoreboard_*` | In-game scoreboards. `scoreboard/` has one per game (`sf6_offline.html`, `ssbultimate.html`…) |
 | `scoreboard_4by3`, `scoreboard_4by3_oneside` | Scoreboards for 4:3 games such as Melee and Smash 64 |
-| `scoreboard_team_versus`, `team_battle` | Doubles and crew battles (see [Crew/team battle](team-battle.md)) |
-| `versus_screen*` | A versus screen between games |
+| `scoreboard_team_versus`, `team_battle`, `Nexus - Battle`, `Nexus - Teams Overview` | Doubles and crew battles (see [Crew/team battle](team-battle.md)) |
+| `versus_screen*`, `Versus Screen - Tokkon` | A versus screen between games |
 | `player_presentation`, `character_gallery`, `character_line` | Player intros and characters |
 | `commentators` | Commentator names and socials (see [Commentary](commentary.md)) |
 | `socials` | Lower thirds with a player's or the commentators' social media accounts, taking turns |
@@ -54,8 +54,8 @@ OBS runs on another computer, use HyperDrive's computer's address instead of `12
 | `starting_soon` | Starting soon and be right back screens: a countdown, the next sets on stream and the latest results |
 | `map`, `map_world_fighters` | Where the players come from |
 
-Each layout folder has a `_preview.png` next to every page, so you can see what it looks
-like before adding it.
+Most pages have a `<page>_preview.png` next to them, so you can see what they look like
+before adding them.
 
 ## Hiding and showing layouts
 

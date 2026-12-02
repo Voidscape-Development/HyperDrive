@@ -30,20 +30,24 @@ still missing after updating, they may not be in the asset database yet (see
 ## The tournament doesn't load
 
 - Check the link: it should be a start.gg tournament or event link, a short link, or a slug.
-- parry.gg needs an API key in [Settings › API keys](hyperdrive://open/settings/api-keys).
 - start.gg may be down or limiting requests: wait a minute and try again.
 
 ## Reporting to start.gg fails
 
-In the Games window, click **Check token**. The token must belong to an account that's an
-admin of the tournament, and the set's bracket must have started. See
+In the Games window, click ☰ › **Check start.gg token**. The token must belong to an
+account that's an admin of the tournament, and the set's bracket must have started. See
 [Games and reporting](games-and-reporting.md).
 
 ## "Invalid JSON file" at startup
 
 `user_data/settings.json` or `out/program_state.json` was damaged, e.g. by a crash while
-saving. HyperDrive says which one. Fix the file in a text editor, or delete it to start over
-(deleting `settings.json` resets your settings and API keys).
+saving. HyperDrive says which one and starts without it:
+
+- A damaged `settings.json` is kept as `settings.json.broken` and HyperDrive starts with
+  its default settings. To get yours back, close HyperDrive, fix that file in a text editor
+  and rename it to `settings.json`.
+- A damaged `program_state.json` is replaced: the scoreboards and the layouts' data start
+  over empty.
 
 ## Updating HyperDrive
 

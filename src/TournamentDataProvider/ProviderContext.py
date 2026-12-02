@@ -13,8 +13,7 @@ class ProviderContext:
     @property
     def games(self):
         """The loaded game: selectedGame, GetCharacterFromStartGGId,
-        GetStageFromStartGGId, GetCharacterFromParryGGSlug,
-        GetCharacterAssets (see GameAssetManager)"""
+        GetStageFromStartGGId, GetCharacterAssets (see GameAssetManager)"""
         raise NotImplementedError
 
     def UseLocalPlayerData(self) -> bool:

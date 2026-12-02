@@ -155,7 +155,6 @@ declare namespace HDState {
     /** Names by language */
     locale?: Record<string, string> | null;
     smashgg_id?: number | string | null;
-    parrygg_slug?: string | null;
     [key: string]: any;
   }
 
@@ -429,7 +428,6 @@ declare namespace HDState {
     smashgg_id?: number | string | null;
     igdb_id?: number | string | null;
     challonge_game_id?: number | string | null;
-    parrygg_slug?: string | null;
     has_stages?: boolean | null;
     has_variants?: boolean | null;
     has_colors?: boolean | null;
@@ -501,6 +499,8 @@ declare namespace HDState {
     winner?: number | string | null;
     nextWin?: BracketNext | null;
     nextLose?: BracketNext | null;
+    /** Where its winner goes on to, out of the phase */
+    progressesTo?: string | null;
     loserPlacement?: number | null;
     isGrandFinal?: boolean | null;
     isReset?: boolean | null;

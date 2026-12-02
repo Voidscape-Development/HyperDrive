@@ -449,9 +449,7 @@ class TournamentDataManager(QObject):
             SettingsManager.Set("TOURNAMENT_URL", url)
             TournamentDataManager.instance.SetTournament(SettingsManager.Get("TOURNAMENT_URL"))
 
-        SelectEventWindow(mainWindow, self.threadPool, loadEvent).Load(
-            parsed, SettingsManager.Get("api_keys.parrygg")
-        )
+        SelectEventWindow(mainWindow, self.threadPool, loadEvent).Load(parsed)
 
     def SetTwitchUsername(self, window):
         input_dialog = QInputDialog(window)
@@ -765,9 +763,7 @@ class TournamentDataManager(QObject):
         stationSet = None
 
         if station.get("type") == "stream":
-            # Pass the full station dict so providers that need extra context
-            # (e.g. parry's per-capacity slot index) can read it. Providers that
-            # only care about the identifier string accept either form.
+            # Providers accept the full station dict or its identifier
             stationSet = provider.GetStreamMatchId(station)
 
         # Populate the upcoming-matches queue for both stream and station

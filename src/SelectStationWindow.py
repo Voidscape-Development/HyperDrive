@@ -45,7 +45,6 @@ QUEUE_PREVIEW = 5
 # STREAMS, STATIONS AND THEIR SETS
 # =====================================================
 def EntryKey(entry):
-    # parry.gg lists a stream once per slot, with the same id
     return (entry.get("type"), str(entry.get("id")), str(entry.get("identifier")))
 
 
@@ -61,16 +60,9 @@ def QueueSets(queue):
 
 
 def QueueFor(entry, queues):
-    """The queue of a stream. parry.gg names its slots "<stream> (Slot 1/2)",
-    their queue "<stream>"."""
+    """The queue of a stream"""
     name = str(entry.get("identifier") or "").lower()
-    byName = {str(key).lower(): queue for key, queue in (queues or {}).items()}
-    if name in byName:
-        return byName[name]
-    for key, queue in byName.items():
-        if key and name.startswith(key + " ("):
-            return queue
-    return None
+    return {str(key).lower(): queue for key, queue in (queues or {}).items()}.get(name)
 
 
 def SetTitle(s):

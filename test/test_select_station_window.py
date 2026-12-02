@@ -124,8 +124,6 @@ def TestQueues():
     assert QueueSets(None) == []
 
     assert QueueFor({"identifier": "MainStage"}, QUEUES) is QUEUES["mainstage"]
-    # parry.gg's slots share their stream's queue
-    assert QueueFor({"identifier": "mainstage (Slot 2/2)"}, QUEUES) is QUEUES["mainstage"]
     assert QueueFor({"identifier": "main"}, QUEUES) is None
 
     now, following = StreamNowNext(QUEUES["mainstage"])
@@ -242,7 +240,7 @@ def TestOtherScoreboards():
 
 
 def TestNoStations():
-    # parry.gg: streams only, so the set list isn't fetched
+    # Streams only, so the set list isn't fetched
     manager = TournamentDataManager.instance
     manager.stations = [e for e in STATIONS if e["type"] == "stream"]
     manager.provider.matchCalls = 0

@@ -14,7 +14,7 @@ Controls. The layout says what to show.
   <head>
     <meta charset="UTF-8" />
     <script src="../include/globals.js"></script>
-    <link rel="stylesheet" href="../include/main.css" />
+    <link rel="stylesheet" href="../main.css" />
     <link rel="stylesheet" href="./index.css" />
   </head>
   <body>
@@ -93,6 +93,8 @@ From lowest to highest: the layout's `settings`, `layout/settings.json`, the
 folder's `settings.json`, the layout theme (through `theme`), then page
 options: `HD.page({...})` and the page's URL parameters (`?size=mini`;
 `true`, `false` and numbers are converted). `s.settings` has the result.
+With `"automatic_theme": true` in `settings.json`, the main colors are taken
+from `layout/logo.png`.
 
 ### The scope: `s`
 
@@ -150,7 +152,7 @@ HD.set(".logo", HD.img(HD.asset(player.sponsor_logo))); // An image, or nothing
 | `HD.text(parts, separator)` | Joins the non-empty parts |
 | `HD.stage(data, score)` | The stage picked |
 | `HD.custom(p, key)`, `HD.customFile(p, key)` | A player's custom fields |
-| `HD.ordinal(n)` | `1st`, `2nd`... |
+| `HD.ordinal(n)` | A number's ordinal suffix: `st` for 1, `nd` for 2... |
 | `HD.ui.name(player, team)` | Sponsor, name and the losers badge |
 | `HD.ui.flag(place, codeClass)` | A country or state flag with its code |
 | `HD.ui.chip(kind, text)` | An icon and text, e.g. `HD.ui.chip("twitter", handle)` |
@@ -205,7 +207,9 @@ HD.layout({ ...HD.layouts.scoreboard, intro(tl) { ... } });
   `layout-diff` artifact. To do the same locally:
 
   ```sh
-  python scripts/previews/render_previews.py layout/scoreboard --out /tmp/after --strict
+  uv run --group previews playwright install chromium
+  uv run --group previews scripts/previews/download_assets.py   # game assets
+  uv run --group previews scripts/previews/render_previews.py layout/scoreboard --out /tmp/after --strict
   # ...same with the base branch checked out, into /tmp/before, then:
-  python scripts/previews/compare_previews.py /tmp/before /tmp/after --diff /tmp/diff
+  uv run --group previews scripts/previews/compare_previews.py /tmp/before /tmp/after --diff /tmp/diff
   ```

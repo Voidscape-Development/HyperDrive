@@ -1,8 +1,8 @@
 # Player list
 
 The [Player List](hyperdrive://open/player-list) tab holds a list of players for the
-`top_8`, `top_8_single_elim`, `top_8 - StationSquare` and `top_n_list` layouts: final
-standings, a top 8 graphic, or any list of players.
+`top_8`, `top_8_single_elim`, `top_8 - MTF`, `top_8 - StationSquare` and `top_n_list`
+layouts: final standings, a top 8 graphic, or any list of players.
 
 `top_8 - StationSquare` shows the winner's character art in a circle and the next seven
 in rows with their flags, characters and record (`index.html` for double elimination,
@@ -34,8 +34,9 @@ are folded for next time.
 ## Results text
 
 **Generate Descriptive Text for Results** writes the results as text, e.g. to post on
-social media. The **Simple** template is ready to use; you can also edit the **Header**,
-**Each placement**, **Each player** and **Footer** templates.
+social media. The **Simple** tab picks what's included (date, game, bracket link, seeds,
+characters, Twitter…) and adds text at the top and bottom; the **Template** tab lets you
+edit the **Header**, **Each placement**, **Each player** and **Footer** templates.
 
 In a template, `{name}` is replaced by the value. A part in `[[ ]]` is only shown when every
 value in it is filled in, e.g. `[[ ({twitter})]]`. **Copy text** copies the result, and

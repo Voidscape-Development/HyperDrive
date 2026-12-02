@@ -43,7 +43,7 @@ def Hashtag(text):
 
 
 class TournamentDataProvider(QObject):
-    """What every tournament data provider (start.gg, parry.gg) can be asked.
+    """What every tournament data provider (start.gg) can be asked.
     The results' shapes are in ResultTypes.py. Methods taking
     progress_callback and cancel_event run in a Worker thread, which passes
     them. Methods taking a callback emit their result to it (callback.emit)
@@ -332,7 +332,7 @@ class TournamentDataProvider(QObject):
     def EnrichPlayerData(self, playerData, blocking=True):
         # Hook for providers to lazily fill in fields when a player is
         # loaded into a slot (called through TournamentDataManager.EnrichPlayer
-        # from ScoreboardPlayerWidget.SetData, post-DB-merge). Default no-op; ParryGG overrides to fetch mains
+        # from ScoreboardPlayerWidget.SetData, post-DB-merge). Default no-op
         # from a linked start.gg account. With blocking=False, providers
         # must not do network requests here (it runs on the UI thread);
         # they should only use what they already have cached.

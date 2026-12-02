@@ -73,7 +73,7 @@ def StatusNames():
 
 def StreamName(url):
     # "https://twitch.tv/name" is shown as "name", and
-    # "https://youtube.com/@name/live" (parry.gg's) as "@name"
+    # "https://youtube.com/@name/live" as "@name"
     if not url:
         return ""
     path = urlparse(url if "://" in url else "https://" + url).path.strip("/")

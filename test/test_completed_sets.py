@@ -1,4 +1,4 @@
-# Checks how the completed sets pulled from start.gg / parry.gg are finished
+# Checks how the completed sets pulled from start.gg are finished
 # for the completed_sets layouts: upset factors, flags and characters.
 # Run from the repository root: python test/test_completed_sets.py
 import os

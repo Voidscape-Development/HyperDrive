@@ -42,7 +42,6 @@ from src.PlayerDB import PlayerDB
 from src.SettingsManager import SettingsManager
 from src.TournamentDataManager import TournamentDataManager
 from src.TournamentDataProvider import Providers
-from src.TournamentDataProvider.ParryGGDataProvider import ParryGGDataProvider
 from src.TournamentDataProvider.ProviderErrors import (
     KIND_AUTH,
     KIND_NOT_FOUND,
@@ -495,29 +494,19 @@ def TestDataErrors():
 
 
 def TestProvidersAskNothingWhenMade():
-    """Making a provider (on the GUI thread) sends nothing: no request, no
-    gRPC call"""
-    import grpc
-
+    """Making a provider (on the GUI thread) sends nothing"""
     from src.TournamentDataProvider import StartGGClient
 
     def NoNetwork(*args, **kwargs):
         raise AssertionError("the network was used to make a provider")
 
-    realChannel, realRequest = grpc.secure_channel, StartGGClient._session.request
-    grpc.secure_channel = NoNetwork
+    realRequest = StartGGClient._session.request
     StartGGClient._session.request = NoNetwork
     try:
-        parry = ParryGGDataProvider(
-            "https://parry.gg/my-tournament/_manage/my-event", None, None, "k"
-        )
-        assert (parry.tournament_slug, parry.event_slug) == ("my-tournament", "my-event")
-        assert parry.event_id is None and parry.metadata == [("x-api-key", "k")]
         StartGGDataProvider("https://www.start.gg/tournament/t/event/e", None, None)
         StartGGDataProvider("https://www.start.gg/admin/tournament/t/brackets/123", None, None)
     finally:
-        grpc.secure_channel, StartGGClient._session.request = realChannel, realRequest
-        parry.channel = None
+        StartGGClient._session.request = realRequest
 
 
 if __name__ == "__main__":
@@ -533,5 +522,5 @@ if __name__ == "__main__":
         test()
         print(f"{test.__name__}: OK")
     Reset()
-    Providers.PROVIDERS[:] = [StartGGDataProvider, ParryGGDataProvider]
+    Providers.PROVIDERS[:] = [StartGGDataProvider]
     print("All data manager checks passed")

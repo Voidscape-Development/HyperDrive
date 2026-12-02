@@ -43,9 +43,12 @@ state's root):
 | `values_changed`, `type_changes`, `dictionary_item_added` | The value at `path` is `value` |
 | `dictionary_item_removed` | The key at `path` is removed |
 
-`StateManager.DiffStates` makes them, from the values set and unset since
-the last update. A removal has no `value`. A list that changed is sent
-whole, as one `values_changed` of the list, so paths never go into a list.
+`DiffStates()` in `src/StateManager.py` makes them, from the values set and
+unset since the last update. A removal has no `value`. A list that changed
+is sent whole, as one `values_changed` of the list, so paths never go into a
+list. So is an object with more than `StateManager.MAX_DELTA` (100) changes
+in it, and an update with more changes than that is sent as a whole state
+instead.
 The server sends `values_changed`, `dictionary_item_added` and
 `dictionary_item_removed`; `type_changes` is what older versions sent for a
 value whose type changed, and clients still take it.
@@ -68,7 +71,7 @@ value whose type changed, and clients still take it.
 
 An update can't be applied when it isn't `{delta_index: <integer>, delta:
 [...]}`, or one of its deltas has an action other than the four above, no
-path, no value to set (or `"unknown___"`, which older versions sent in place of one), or changes
+path (or a key in it that isn't text or a number, or is `__proto__`), no value to set (or `"unknown___"`, which older versions sent in place of one), or changes
 a list other than by setting an item it has or the one after its last.
 
 Applying leaves the previous state object as it was: the objects and lists
@@ -89,6 +92,9 @@ becomes an object.
 | `gap` | Skipped numbers, or no whole state yet | Yes |
 | `invalid` | Can't be applied | Yes |
 | `waiting` | The whole state was asked for and hasn't come | |
+
+`sync.full(message)` returns the state of a whole state message, and
+`sync.reset()` forgets the numbering, for a connection that is gone.
 
 Layouts opened from a file have no socket: they read
 `out/program_state.json` again and again instead, which is always the whole

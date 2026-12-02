@@ -59,7 +59,8 @@ layout side is described in `docs/layout-data.md`, under *Custom player data*.
   one's.
 - **Team logos**: a team on the scoreboard gets the logo named after its team name.
 
-Drop images on either tab to add them.
+Drop images on either tab (or **Add...**) to add them; **Rename...**, **Delete** and
+**Open folder** manage the rest.
 
 ## Where the files are
 

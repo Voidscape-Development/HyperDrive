@@ -24,21 +24,19 @@ A pack with a newer version shows **Update available** and an **Update** button.
 **Review updates** lists every update with its size, to untick any you'd rather skip
 before updating. ⋯ on an installed pack opens its folder or removes it.
 
-When a pack of the game you're using has an update, ☰ › **Download assets** gets a badge.
+When a pack you have has an update, ☰ › **Download assets** gets a badge.
 Without a connection, the window shows the packs you already have.
 
 Packs go in `user_data/games/<game>/`. The assets come from the community
 [StreamHelperAssets](https://github.com/joaorb64/StreamHelperAssets/) database: to add a
-game or fix a character, contribute there (☰ › **Help** › **Contribute to the Asset
-Database**).
+game or fix a character, contribute there (☰ › **Contribute to the Asset Database**).
 
 ## Picking the game
 
 The game dropdown at the top of the window picks the game; it's set for you when a
-start.gg event is loaded. Type to filter it. ⟳ reloads the game's assets, e.g. after adding
-files by hand.
-
-Games with modded characters show a **Modded content** checkbox to include them.
+start.gg event is loaded. Type to filter it. The ⌄ button next to it (*Game options*) has
+**Reload game assets** (e.g. after adding files by hand), **Download assets**, and for
+games with modded characters, **Modded content** to include them.
 
 ## Languages
 
@@ -49,4 +47,4 @@ HyperDrive's own language.
 
 The scoreboard's character grid shows the player's mains and recently picked characters on
 top. Turn those rows off in
-[Settings › Character Select](hyperdrive://open/settings/character-select).
+[Settings › Character select](hyperdrive://open/settings/character-select).

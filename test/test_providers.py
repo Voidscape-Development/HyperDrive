@@ -32,7 +32,6 @@ from src.GameAssetManager import GameAssetManager
 from src.SettingsManager import SettingsManager
 from src.TournamentDataManager import TournamentDataManager
 from src.TournamentDataProvider import Providers
-from src.TournamentDataProvider.ParryGGDataProvider import ParryGGDataProvider
 from src.TournamentDataProvider.StartGGDataProvider import StartGGDataProvider
 from src.TournamentDataProvider.TournamentDataProvider import TournamentDataProvider
 
@@ -51,7 +50,6 @@ def TestProviderClassFor():
     cases = {
         "https://www.start.gg/tournament/t/event/e": StartGGDataProvider,
         "https://start.gg/admin/tournament/t/brackets/123": StartGGDataProvider,
-        "https://parry.gg/t/e": ParryGGDataProvider,
         "https://challonge.com/t": None,
         "": None,
         None: None,
@@ -88,14 +86,9 @@ def TestDeclarations():
 
     # What each can do today
     assert [f for f in FLAGS if getattr(StartGGDataProvider, f)] == FLAGS
-    assert [f for f in FLAGS if getattr(ParryGGDataProvider, f)] == [
-        "SUPPORTS_STATS",
-        "SUPPORTS_COMPLETED_SETS",
-    ]
     for flag in FLAGS:
         assert getattr(TournamentDataProvider, flag) is False, flag
 
-    # parry.gg names its rounds with start.gg's TranslateRoundName
     from src.TournamentDataProvider import StartGGConvert
 
     assert StartGGDataProvider.TranslateRoundName is StartGGConvert.TranslateRoundName
@@ -217,7 +210,7 @@ def TestLoadingAnEvent():
             manager, made, missing, games = LoadEvent(load, "https://challonge.com/t", settings)
             assert manager.provider is None and made == [] and not missing, load
     finally:
-        Providers.PROVIDERS[:] = [StartGGDataProvider, ParryGGDataProvider]
+        Providers.PROVIDERS[:] = [StartGGDataProvider]
 
 
 def TestGameFromProvider():
@@ -229,7 +222,7 @@ def TestGameFromProvider():
             manager.SetGameFromProvider()
             assert games.calls == [(kind, 1386)], (url, games.calls)
     finally:
-        Providers.PROVIDERS[:] = [StartGGDataProvider, ParryGGDataProvider]
+        Providers.PROVIDERS[:] = [StartGGDataProvider]
 
 
 def TestGameChanged():
@@ -257,7 +250,7 @@ def TestGameChanged():
         FakeProvider.game = None
         manager.signals.game_changed.disconnect(onGame)
         manager.signals.tournament_data_updated.disconnect(onData)
-        Providers.PROVIDERS[:] = [StartGGDataProvider, ParryGGDataProvider]
+        Providers.PROVIDERS[:] = [StartGGDataProvider]
 
 
 def TestGetMatchDoesNotWaitForASlowApi():
@@ -279,19 +272,6 @@ def TestGetMatchDoesNotWaitForASlowApi():
     assert result.get("id") == "123" and "from" not in result, result
 
 
-def TestParrySetListStates():
-    """parry.gg's matches get start.gg's set states in the set list"""
-    from parrygg.models.bracket_pb2 import MatchState
-
-    from src.TournamentDataProvider.ParryGGDataProvider import _startgg_set_state
-
-    assert _startgg_set_state(MatchState.MATCH_STATE_UNSPECIFIED) == 1
-    assert _startgg_set_state(MatchState.MATCH_STATE_PENDING) == 1
-    assert _startgg_set_state(MatchState.MATCH_STATE_READY) == 1
-    assert _startgg_set_state(MatchState.MATCH_STATE_IN_PROGRESS) == 2
-    assert _startgg_set_state(MatchState.MATCH_STATE_COMPLETED) == 3
-
-
 def TestCityState():
     """The venue's city and state together, for layouts without the address"""
     from src.TournamentDataProvider.TournamentDataProvider import CityState
@@ -309,49 +289,6 @@ def TestHashtag():
     assert Hashtag("#HDI42 ") == "HDI42"
     assert Hashtag("HDI42") == "HDI42"
     assert Hashtag(None) == ""
-
-
-def TestParryCityState():
-    """parry.gg's venue city and state from its address, and its other
-    tournament info"""
-    from parrygg.models.tournament_pb2 import Tournament
-
-    def Data(withAddress):
-        from parrygg.models.event_pb2 import LocationType
-
-        tournament = Tournament(
-            name="T",
-            venue_address="1 Example Street, Springfield",
-            num_attendees=300,
-            time_zone="America/Chicago",
-            location_type=LocationType.LOCATION_TYPE_HYBRID,
-        )
-        if withAddress:
-            tournament.address.locality = "Springfield"
-            tournament.address.administrative_area_level_1 = "Illinois"
-        event = tournament.events.add(slug="singles", name="Singles")
-        if withAddress:
-            event.location_type = LocationType.LOCATION_TYPE_OFFLINE
-        response = types.SimpleNamespace(tournament=tournament)
-        service = types.SimpleNamespace(GetTournament=lambda *a, **k: response)
-        # Not constructed: that asks parry.gg for the tournament
-        provider = ParryGGDataProvider.__new__(ParryGGDataProvider)
-        provider.channel = types.SimpleNamespace(close=lambda: None)
-        provider.tournament_service = service
-        provider.tournament_slug, provider.event_slug = "t", "singles"
-        provider.metadata, provider._timeout = [], 1
-        return provider.GetTournamentData()
-
-    data = Data(True)
-    assert data["city"] == "Springfield" and data["state"] == "Illinois", data
-    assert data["cityState"] == "Springfield, Illinois", data
-    assert data["numAttendees"] == 300 and data["timezone"] == "America/Chicago", data
-    assert data["locationType"] == "offline", data
-    assert data["hashtag"] == "" and data["discord"] == "", data
-    data = Data(False)
-    assert data["city"] == "" and data["cityState"] == "", data
-    # The event's location type not set: the tournament's
-    assert data["locationType"] == "hybrid", data
 
 
 def TestAppContext():
@@ -405,10 +342,8 @@ if __name__ == "__main__":
         TestGameFromProvider,
         TestGameChanged,
         TestGetMatchDoesNotWaitForASlowApi,
-        TestParrySetListStates,
         TestCityState,
         TestHashtag,
-        TestParryCityState,
         TestAppContext,
         TestSeedsArePerProvider,
     ]:

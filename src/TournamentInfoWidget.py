@@ -62,7 +62,7 @@ SUMMARY_KEYS = [
     "banner",
 ]
 
-PROVIDER_NAMES = {"StartGG": "start.gg", "ParryGG": "parry.gg"}
+PROVIDER_NAMES = {"StartGG": "start.gg"}
 
 # Below this width, the side column goes under the form
 NARROW_WIDTH = 820

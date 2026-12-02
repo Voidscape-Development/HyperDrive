@@ -6,7 +6,7 @@ its own), on plays its show animation again. What's off stays off when HyperDriv
 or OBS reloads the source.
 
 It's an alternative to hiding sources in OBS: the layout animates out instead of
-disappearing.
+disappearing. It's also in the [web dashboard](web-pages.md#the-dashboard).
 
 ## Layouts and groups
 
@@ -25,8 +25,9 @@ The [Stream Deck plugin](stream-deck.md) has a Display Controls action that ligh
 its layout is shown.
 
 For other tools (Stream Deck's *Website* or *API Ninja* actions, Bitfocus Companion…),
-right-click an entry and **Copy toggle link**, **Copy show link** or **Copy hide link**. The
-links are:
+right-click an entry and **Copy toggle link**, **Copy show link**, **Copy hide link** or
+**Copy state link**. A group's menu also has **Copy layout URL parameter** (its
+`?display=<group>`) and **Remove group**. The links are:
 
 | Link | |
 | - | - |

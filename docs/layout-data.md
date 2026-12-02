@@ -159,19 +159,22 @@ Each channel's focus:
 | `scoreboard` | `follow`: the scoreboard followed. Its set is the one with its start.gg set id, or between its two teams. |
 | `interval`, `step`, `steps` | `tour`: seconds per step, the step shown and how many there are |
 | `phase` | Id of the phase the channel shows, in `bracket.phases` |
+| `projected` | The channel shows projected winners |
 
 The same can be set from the web server, on the channel in `?channel=<name>`
 (`main` without it; 404 `NO_CHANNEL` for one that doesn't exist): `GET
 /bracket-focus` answers what's in focus, the channels and the rounds, sets
 and players there are to pick from, `POST /bracket-focus` takes `{mode, sets,
 rounds, side, player, scoreboard, interval}`, `{"move": 1}` (`-1`) for the next
-(previous) round, or `{"phase": <id>}` for the phase it shows (the `GET`
+(previous) round, `{"projected": true}` (`false`, or `"toggle"`) for projected
+winners, or `{"phase": <id>}` for the phase it shows (the `GET`
 answer's `phases` lists them, `[{value, label, section}]`, section `local`
 or `startgg`; 404 `NO_PHASE` for one that isn't there). As links, e.g. for a Stream Deck: `/bracket-focus/all`,
 `/bracket-focus/next-round`, `/bracket-focus/previous-round`,
 `/bracket-focus/winners`, `/bracket-focus/losers`,
-`/bracket-focus/follow?scoreboard=<n>`, `/bracket-focus/tour?interval=<seconds>`
-`/bracket-focus/player?id=<slot>` and `/bracket-focus/phase?phase=<id>`, with `&channel=<name>` for a channel
+`/bracket-focus/follow?scoreboard=<n>`, `/bracket-focus/tour?interval=<seconds>`,
+`/bracket-focus/player?id=<slot>`, `/bracket-focus/phase?phase=<id>` and
+`/bracket-focus/projected?on=<1|0>` (toggled without `on`), with `&channel=<name>` for a channel
 other than `main`.
 
 The layout draws the bracket once at full size and moves and scales it to
@@ -201,8 +204,9 @@ The main channel's player list, and its phase and phase group names (as in
 | `average_set_minutes` | How long the event's last sets took (the median), or `null` before it's known |
 
 Each set has start.gg's set data (`id`, `match`, `phase`, `best_of`,
-`best_of_text`, `state`, `station`, `team: {"1": {teamName, losers, seed,
-player: {"1": {...}}}, "2": {...}}`), plus:
+`best_of_text`, `state`, `station`, `event` (its event's slug),
+`isCurrentEvent`, `team: {"1": {teamName, losers, seed, player: {"1":
+{...}}}, "2": {...}}`), plus:
 
 | Key | |
 | - | - |
@@ -214,7 +218,7 @@ player: {"1": {...}}}, "2": {...}}`), plus:
 | `eta_minutes` | The same, in minutes from now: `0` for a set being played |
 | `started_at` | When start.gg says the set started, or `null` |
 
-Its players (`team.T.player.P`) have their start.gg or parry.gg `id`, as the scoreboard's
+Its players (`team.T.player.P`) have their start.gg `id`, as the scoreboard's
 players do, which the commentary dashboard uses to look up their stats
 (`POST /commentary-preview` with `{"teams": [[player...], [player...]]}`).
 
@@ -224,7 +228,7 @@ unchanged.
 ## `completed_sets`
 
 The event's last 10 completed sets, from "Pull Latest Completed Sets"
-(start.gg or parry.gg), most recent first, keyed `"1"`, `"2"`... Shown by
+(start.gg), most recent first, keyed `"1"`, `"2"`... Shown by
 `layout/completed_sets/` (`list.html`, `ticker.html`, `scroll.html`, `card.html` and
 `column.html`, and `upset_alert.html` for new upsets; see its `settings.json`).
 
@@ -240,7 +244,7 @@ The event's last 10 completed sets, from "Pull Latest Completed Sets"
 | `upset_factor` | Placement rounds the winner was expected to finish below the loser, `0` when it isn't an upset |
 
 `country` and `state` are like the scoreboard players' (with `asset`, the
-flag), from the player's start.gg / parry.gg profile, or the local player
+flag), from the player's start.gg profile, or the local player
 database when the profile has no location. `characters` are the characters
 the player used in the set, in the order they first picked them
 (`{"1": {name, en_name, codename, assets}}`), empty when the provider has no
@@ -256,8 +260,7 @@ it has none, for layouts to brand themselves with.
 Where the venue is, for layouts that don't show the whole address
 (`tournamentInfo.address`): `cityState` is the city and state together, e.g.
 `"Springfield, IL"`, and can be changed in the Tournament Info tab. `city`
-and `state` are the tournament's own, from start.gg or parry.gg (parry.gg
-gives the state's full name). `""` when the tournament has none, e.g. online.
+and `state` are the tournament's own, from start.gg. `""` when the tournament has none, e.g. online.
 
 ## More of `tournamentInfo`
 
@@ -397,7 +400,7 @@ HyperDrive checks the folders every second, so changes to the files reach the
 layouts while the person is on stream; so do a player's `avatar`, `sponsor_logo`
 and `sponsor_logos`. A file replaced by another with the same name keeps the
 same path, so a layout showing it doesn't load it again. Turn custom data off
-with *Export custom player data* in Settings > General.
+with *Send custom player data to the layouts* in Settings > Data & file export.
 
 A player's `avatar` is `user_data/player_avatar/<sponsor> <tag>.png`, or
 `<tag>.png` when there's none with their sponsor, so it stays when their
@@ -444,8 +447,11 @@ each `update()`:
   `--p1/p2-score-bg-color`, `--p1/p2-score-color`, and
   `--p1/p2-sponsor-color` with custom sponsor colors), plus `--chip-color`,
   `--chip-bg`, `--bracket-score-bg`, `--bracket-sponsor-bg`,
-  `--bracket-winner-color`, `--bracket-line-color`, `--strike-striked-color`
-  and `--strike-selected-color`, and adds `hd-theme-colors` to `<body>`.
+  `--bracket-winner-color`, `--bracket-line-color`, `--strike-striked-color`,
+  `--strike-selected-color` and `--on-accent-color` (white or dark text,
+  whichever reads better on the primary color), and adds
+  `hd-theme-colors` to `<body>`. `--on-bracket-winner-color` (the same for
+  the winner highlight) is set either way.
   These go in a stylesheet, so a color a layout sets on `:root` itself
   (e.g. a scoreboard's team colors) wins.
 - Display options add classes to `<body>`, only for values that change what

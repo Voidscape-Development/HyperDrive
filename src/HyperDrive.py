@@ -1320,9 +1320,7 @@ class Window(QMainWindow):
                 self.FillEventsMenu([])
 
         worker = Worker(
-            lambda progress_callback=None, cancel_event=None: FetchTournamentEvents(
-                parsed, SettingsManager.Get("api_keys.parrygg")
-            )
+            lambda progress_callback=None, cancel_event=None: FetchTournamentEvents(parsed)
         )
         worker.signals.result.connect(loaded)
         worker.signals.error.connect(failed)

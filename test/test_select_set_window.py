@@ -113,7 +113,6 @@ def TestSetFields():
     assert StreamName("https://youtube.com/@channel/") == "@channel"
     assert StreamName("twitch.tv/side") == "side"
     assert StreamName(None) == StreamName("") == ""
-    # parry.gg's YouTube streams
     assert StreamName("https://www.youtube.com/@channel/live") == "@channel"
     # The provider's name for it first: a YouTube channel's address has its id
     youtube = "https://youtube.com/channel/UCiHOK00jVASaoM7WPgi-hyg"

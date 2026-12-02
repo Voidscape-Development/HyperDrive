@@ -7771,7 +7771,6 @@
           "zh_TW": "75m"
         },
         "name": "75m",
-        "parrygg_slug": "75m",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_75m.png",
         "smashgg_id": "308"
       },
@@ -7795,7 +7794,6 @@
           "zh_TW": "村莊與街道"
         },
         "name": "Town and City",
-        "parrygg_slug": "town-and-city",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_City.png",
         "smashgg_id": "397"
       },
@@ -7819,7 +7817,6 @@
           "zh_TW": "Tortimer Island"
         },
         "name": "Tortimer Island",
-        "parrygg_slug": "tortimer-island",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Island.png",
         "smashgg_id": "396"
       },
@@ -7843,7 +7840,6 @@
           "zh_TW": "任天村"
         },
         "name": "Smashville",
-        "parrygg_slug": "smashville",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png",
         "smashgg_id": "387"
       },
@@ -7852,7 +7848,6 @@
         "display_name": "Balloon Fight",
         "en_name": "Balloon Fight",
         "name": "Balloon Fight",
-        "parrygg_slug": "balloon-fight",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_BalloonFight.png",
         "smashgg_id": "310"
       },
@@ -7876,7 +7871,6 @@
           "zh_TW": "戰場"
         },
         "name": "Battlefield",
-        "parrygg_slug": "battlefield",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png",
         "smashgg_id": "311"
       },
@@ -7900,7 +7894,6 @@
           "zh_TW": "大戰場"
         },
         "name": "Big Battlefield",
-        "parrygg_slug": "big-battlefield",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleFieldL.png",
         "smashgg_id": "312"
       },
@@ -7924,7 +7917,6 @@
           "zh_TW": "小戰場"
         },
         "name": "Small Battlefield",
-        "parrygg_slug": "small-battlefield",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleFieldS.png",
         "smashgg_id": "484"
       },
@@ -7948,7 +7940,6 @@
           "zh_TW": "安柏拉的時鐘塔"
         },
         "name": "Umbra Clock Tower",
-        "parrygg_slug": "umbra-clock-tower",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Bayo_Clock.png",
         "smashgg_id": "398"
       },
@@ -7972,7 +7963,6 @@
           "zh_TW": "天空祭壇"
         },
         "name": "Yggdrasil's Altar",
-        "parrygg_slug": "yggdrasils-altar",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Brave_Altar.png",
         "smashgg_id": "Brave_Altar"
       },
@@ -7996,7 +7986,6 @@
           "zh_TW": "螺旋山"
         },
         "name": "Spiral Mountain",
-        "parrygg_slug": "spiral-mountain",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Buddy_Spiral.png",
         "smashgg_id": "Buddy_Spiral"
       },
@@ -8020,7 +8009,6 @@
           "zh_TW": "康加叢林"
         },
         "name": "Kongo Jungle",
-        "parrygg_slug": "kongo-jungle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_DK_Jungle.png",
         "smashgg_id": "350"
       },
@@ -8044,7 +8032,6 @@
           "zh_TW": "叢林花園"
         },
         "name": "Jungle Japes",
-        "parrygg_slug": "jungle-japes",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_DK_Lodge.png",
         "smashgg_id": "347"
       },
@@ -8068,7 +8055,6 @@
           "zh_TW": "木筏和瀑布"
         },
         "name": "Kongo Falls",
-        "parrygg_slug": "kongo-falls",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_DK_WaterFall.png",
         "smashgg_id": "349"
       },
@@ -8092,7 +8078,6 @@
           "zh_TW": "三島道場"
         },
         "name": "Mishima Dojo",
-        "parrygg_slug": "mishima-dojo",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Demon_Dojo.png",
         "smashgg_id": "Demon_Dojo"
       },
@@ -8116,7 +8101,6 @@
           "zh_TW": "拳皇競技場"
         },
         "name": "King of Fighters Stadium",
-        "parrygg_slug": "king-of-fighters-stadium",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Dolly_Stadium.png",
         "smashgg_id": "Dolly_Stadium"
       },
@@ -8140,7 +8124,6 @@
           "zh_TW": "Dracula's Castle"
         },
         "name": "Dracula's Castle",
-        "parrygg_slug": "draculas-castle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Dracula_Castle.png",
         "smashgg_id": "323"
       },
@@ -8164,7 +8147,6 @@
           "zh_TW": "打獵"
         },
         "name": "Duck Hunt",
-        "parrygg_slug": "duck-hunt",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_DuckHunt.png",
         "smashgg_id": "326"
       },
@@ -8188,7 +8170,6 @@
           "zh_TW": "終點"
         },
         "name": "Final Destination",
-        "parrygg_slug": "final-destination",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_End.png",
         "smashgg_id": "328"
       },
@@ -8212,7 +8193,6 @@
           "zh_TW": "菲利亞鬥技場"
         },
         "name": "Arena Ferox",
-        "parrygg_slug": "arena-ferox",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FE_Arena.png",
         "smashgg_id": "309"
       },
@@ -8236,7 +8216,6 @@
           "zh_TW": "鬥技場"
         },
         "name": "Coliseum",
-        "parrygg_slug": "coliseum",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FE_Colloseum.png",
         "smashgg_id": "319"
       },
@@ -8260,7 +8239,6 @@
           "zh_TW": "加爾古‧瑪庫大修道院"
         },
         "name": "Garreg Mach Monastery",
-        "parrygg_slug": "garreg-mach-monastery",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FE_Shrine.png",
         "smashgg_id": "FE_Shrine"
       },
@@ -8284,7 +8262,6 @@
           "zh_TW": "攻城戰"
         },
         "name": "Castle Siege",
-        "parrygg_slug": "castle-siege",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FE_Siege.png",
         "smashgg_id": "318"
       },
@@ -8308,7 +8285,6 @@
           "zh_TW": "北方大空洞"
         },
         "name": "Northern Cave",
-        "parrygg_slug": "northern-cave",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FF_Cave.png",
         "smashgg_id": "497"
       },
@@ -8317,7 +8293,6 @@
         "display_name": "Midgar",
         "en_name": "Midgar",
         "name": "Midgar",
-        "parrygg_slug": "midgar",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FF_Midgar.png",
         "smashgg_id": "358"
       },
@@ -8341,7 +8316,6 @@
           "zh_TW": "平面世界X"
         },
         "name": "Flat Zone X",
-        "parrygg_slug": "flat-zone-x",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_FlatZoneX.png",
         "smashgg_id": "330"
       },
@@ -8365,7 +8339,6 @@
           "zh_TW": "行星柯內莉亞"
         },
         "name": "Corneria",
-        "parrygg_slug": "corneria",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Fox_Corneria.png",
         "smashgg_id": "320"
       },
@@ -8389,7 +8362,6 @@
           "zh_TW": "萊拉特巡航"
         },
         "name": "Lylat Cruise",
-        "parrygg_slug": "lylat-cruise",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Fox_LylatCruise.png",
         "smashgg_id": "353"
       },
@@ -8413,7 +8385,6 @@
           "zh_TW": "行星維諾"
         },
         "name": "Venom",
-        "parrygg_slug": "venom",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Fox_Venom.png",
         "smashgg_id": "400"
       },
@@ -8437,7 +8408,6 @@
           "zh_TW": "碧海"
         },
         "name": "Big Blue",
-        "parrygg_slug": "big-blue",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Fzero_Bigblue.png",
         "smashgg_id": "313"
       },
@@ -8461,7 +8431,6 @@
           "zh_TW": "寂靜城市SFC"
         },
         "name": "Mute City SNES",
-        "parrygg_slug": "mute-city-snes",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Fzero_Mutecity3DS.png",
         "smashgg_id": "364"
       },
@@ -8485,7 +8454,6 @@
           "zh_TW": "Port Town Aero Dive"
         },
         "name": "Port Town Aero Dive",
-        "parrygg_slug": "port-town-aero-dive",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Fzero_Porttown.png",
         "smashgg_id": "379"
       },
@@ -8509,7 +8477,6 @@
           "zh_TW": "Palutena's Temple"
         },
         "name": "Palutena's Temple",
-        "parrygg_slug": "palutenas-temple",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Icarus_Angeland.png",
         "smashgg_id": "370"
       },
@@ -8533,7 +8500,6 @@
           "zh_TW": "Skyworld"
         },
         "name": "Skyworld",
-        "parrygg_slug": "skyworld",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Icarus_SkyWorld.png",
         "smashgg_id": "386"
       },
@@ -8557,7 +8523,6 @@
           "zh_TW": "Reset Bomb Forest"
         },
         "name": "Reset Bomb Forest",
-        "parrygg_slug": "reset-bomb-forest",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Icarus_Uprising.png",
         "smashgg_id": "382"
       },
@@ -8581,7 +8546,6 @@
           "zh_TW": "峰頂"
         },
         "name": "Summit",
-        "parrygg_slug": "summit",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Ice_Top.png",
         "smashgg_id": "390"
       },
@@ -8605,7 +8569,6 @@
           "zh_TW": "瑪利歐賽道"
         },
         "name": "Mario Circuit",
-        "parrygg_slug": "mario-circuit",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kart_CircuitFor.png",
         "smashgg_id": "356"
       },
@@ -8629,7 +8592,6 @@
           "zh_TW": "8字形賽道"
         },
         "name": "Figure-8 Circuit",
-        "parrygg_slug": "figure-8-circuit",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kart_CircuitX.png",
         "smashgg_id": "327"
       },
@@ -8653,7 +8615,6 @@
           "zh_TW": "洞窟大作戰"
         },
         "name": "The Great Cave Offensive",
-        "parrygg_slug": "the-great-cave-offensive",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kirby_Cave.png",
         "smashgg_id": "340"
       },
@@ -8677,7 +8638,6 @@
           "zh_TW": "Fountain of Dreams"
         },
         "name": "Fountain of Dreams",
-        "parrygg_slug": "fountain-of-dreams",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kirby_Fountain.png",
         "smashgg_id": "331"
       },
@@ -8701,7 +8661,6 @@
           "zh_TW": "噗噗噗之國GB"
         },
         "name": "Dream Land GB",
-        "parrygg_slug": "dream-land-gb",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kirby_Gameboy.png",
         "smashgg_id": "325"
       },
@@ -8725,7 +8684,6 @@
           "zh_TW": "Green Greens"
         },
         "name": "Green Greens",
-        "parrygg_slug": "green-greens",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kirby_Greens.png",
         "smashgg_id": "342"
       },
@@ -8749,7 +8707,6 @@
           "zh_TW": "Halberd"
         },
         "name": "Halberd",
-        "parrygg_slug": "halberd",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kirby_Halberd.png",
         "smashgg_id": "344"
       },
@@ -8773,7 +8730,6 @@
           "zh_TW": "噗噗噗之国"
         },
         "name": "Dream Land",
-        "parrygg_slug": "dream-land",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Kirby_Pupupu64.png",
         "smashgg_id": "324"
       },
@@ -8797,7 +8753,6 @@
           "zh_TW": "路易吉洋樓"
         },
         "name": "Luigi's Mansion",
-        "parrygg_slug": "luigis-mansion",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_LuigiMansion.png",
         "smashgg_id": "352"
       },
@@ -8821,7 +8776,6 @@
           "zh_TW": "Shadow Moses Island"
         },
         "name": "Shadow Moses Island",
-        "parrygg_slug": "shadow-moses-island",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_MG_Shadowmoses.png",
         "smashgg_id": "384"
       },
@@ -8830,7 +8784,6 @@
         "display_name": "Mario Bros.",
         "en_name": "Mario Bros.",
         "name": "Mario Bros.",
-        "parrygg_slug": "mario-bros",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_MarioBros.png",
         "smashgg_id": "355"
       },
@@ -8839,7 +8792,6 @@
         "display_name": "3D Land",
         "en_name": "3D Land",
         "name": "3D Land",
-        "parrygg_slug": "super-mario-3d-land",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_3DLand.png",
         "smashgg_id": "307"
       },
@@ -8863,7 +8815,6 @@
           "zh_TW": "碧姬公主城堡 上空"
         },
         "name": "Peach's Castle",
-        "parrygg_slug": "peachs-castle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Castle64.png",
         "smashgg_id": "372"
       },
@@ -8887,7 +8838,6 @@
           "zh_TW": "碧姬公主城堡"
         },
         "name": "Princess Peach's Castle",
-        "parrygg_slug": "princess-peachs-castle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_CastleDx.png",
         "smashgg_id": "373"
       },
@@ -8911,7 +8861,6 @@
           "zh_TW": "Delfino Plaza"
         },
         "name": "Delfino Plaza",
-        "parrygg_slug": "delfino-plaza",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Dolpic.png",
         "smashgg_id": "321"
       },
@@ -8935,7 +8884,6 @@
           "zh_TW": "瑪利歐銀河"
         },
         "name": "Mario Galaxy",
-        "parrygg_slug": "mario-galaxy",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Galaxy.png",
         "smashgg_id": "357"
       },
@@ -8944,7 +8892,6 @@
         "display_name": "Super Mario Maker",
         "en_name": "Super Mario Maker",
         "name": "Super Mario Maker",
-        "parrygg_slug": "super-mario-maker",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Maker.png",
         "smashgg_id": "392"
       },
@@ -8968,7 +8915,6 @@
           "zh_TW": "原野"
         },
         "name": "Golden Plains",
-        "parrygg_slug": "golden-plains",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_NewBros2.png",
         "smashgg_id": "338"
       },
@@ -8992,7 +8938,6 @@
           "zh_TW": "紐頓市政廳"
         },
         "name": "New Donk City Hall",
-        "parrygg_slug": "new-donk-city-hall",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Odyssey.png",
         "smashgg_id": "365"
       },
@@ -9001,7 +8946,6 @@
         "display_name": "Paper Mario",
         "en_name": "Paper Mario",
         "name": "Paper Mario",
-        "parrygg_slug": "paper-mario",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Paper.png",
         "smashgg_id": "371"
       },
@@ -9025,7 +8969,6 @@
           "zh_TW": "古老的王國"
         },
         "name": "Mushroom Kingdom",
-        "parrygg_slug": "mushroom-kingdom",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Past64.png",
         "smashgg_id": "360"
       },
@@ -9049,7 +8992,6 @@
           "zh_TW": "古老的王國USA"
         },
         "name": "Mushroom Kingdom II",
-        "parrygg_slug": "mushroom-kingdom-ii",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_PastUsa.png",
         "smashgg_id": "361"
       },
@@ -9073,7 +9015,6 @@
           "zh_TW": "仿佛古老的王國"
         },
         "name": "Mushroomy Kingdom",
-        "parrygg_slug": "mushroomy-kingdom",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_PastX.png",
         "smashgg_id": "362"
       },
@@ -9097,7 +9038,6 @@
           "zh_TW": "彩虹巡航"
         },
         "name": "Rainbow Cruise",
-        "parrygg_slug": "rainbow-cruise",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Rainbow.png",
         "smashgg_id": "381"
       },
@@ -9121,7 +9061,6 @@
           "zh_TW": "瑪利歐U世界"
         },
         "name": "Mushroom Kingdom U",
-        "parrygg_slug": "mushroom-kingdom-u",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mario_Uworld.png",
         "smashgg_id": "363"
       },
@@ -9145,7 +9084,6 @@
           "zh_TW": "Brinstar Depths"
         },
         "name": "Brinstar Depths",
-        "parrygg_slug": "brinstar-depths",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Metroid_Kraid.png",
         "smashgg_id": "317"
       },
@@ -9154,7 +9092,6 @@
         "display_name": "Norfair",
         "en_name": "Norfair",
         "name": "Norfair",
-        "parrygg_slug": "norfair",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Metroid_Norfair.png",
         "smashgg_id": "367"
       },
@@ -9178,7 +9115,6 @@
           "zh_TW": "Frigate Orpheon"
         },
         "name": "Frigate Orpheon",
-        "parrygg_slug": "frigate-orpheon",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Metroid_Orpheon.png",
         "smashgg_id": "333"
       },
@@ -9187,7 +9123,6 @@
         "display_name": "Brinstar",
         "en_name": "Brinstar",
         "name": "Brinstar",
-        "parrygg_slug": "brinstar",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Metroid_ZebesDx.png",
         "smashgg_id": "316"
       },
@@ -9196,7 +9131,6 @@
         "display_name": "Fourside",
         "en_name": "Fourside",
         "name": "Fourside",
-        "parrygg_slug": "fourside",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mother_Fourside.png",
         "smashgg_id": "332"
       },
@@ -9205,7 +9139,6 @@
         "display_name": "Magicant",
         "en_name": "Magicant",
         "name": "Magicant",
-        "parrygg_slug": "magicant",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mother_Magicant.png",
         "smashgg_id": "354"
       },
@@ -9214,7 +9147,6 @@
         "display_name": "New Pork City",
         "en_name": "New Pork City",
         "name": "New Pork City",
-        "parrygg_slug": "new-pork-city",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mother_Newpork.png",
         "smashgg_id": "366"
       },
@@ -9223,7 +9155,6 @@
         "display_name": "Onett",
         "en_name": "Onett",
         "name": "Onett",
-        "parrygg_slug": "onett",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Mother_Onett.png",
         "smashgg_id": "368"
       },
@@ -9247,7 +9178,6 @@
           "zh_TW": "狗狗客廳"
         },
         "name": "Living Room",
-        "parrygg_slug": "living-room",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_NintenDogs.png",
         "smashgg_id": "351"
       },
@@ -9256,7 +9186,6 @@
         "display_name": "Pac-Land",
         "en_name": "Pac-Land",
         "name": "Pac-Land",
-        "parrygg_slug": "pac-land",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Pac_Land.png",
         "smashgg_id": "369"
       },
@@ -9280,7 +9209,6 @@
           "zh_TW": "Minecraft世界"
         },
         "name": "Minecraft World",
-        "parrygg_slug": "minecraft-world",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Pickel_World.png",
         "smashgg_id": "Pickel_World"
       },
@@ -9289,7 +9217,6 @@
         "display_name": "PictoChat 2",
         "en_name": "PictoChat 2",
         "name": "PictoChat 2",
-        "parrygg_slug": "pictochat-2",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Pictochat2.png",
         "smashgg_id": "374"
       },
@@ -9313,7 +9240,6 @@
           "zh_TW": "再會花園"
         },
         "name": "Garden of Hope",
-        "parrygg_slug": "garden-of-hope",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Pikmin_Garden.png",
         "smashgg_id": "335"
       },
@@ -9337,7 +9263,6 @@
           "zh_TW": "某個星球"
         },
         "name": "Distant Planet",
-        "parrygg_slug": "distant-planet",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Pikmin_Planet.png",
         "smashgg_id": "322"
       },
@@ -9346,7 +9271,6 @@
         "display_name": "Pilotwings",
         "en_name": "Pilotwings",
         "name": "Pilotwings",
-        "parrygg_slug": "pilotwings",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Pilotwings.png",
         "smashgg_id": "375"
       },
@@ -9370,7 +9294,6 @@
           "zh_TW": "Hanenbow"
         },
         "name": "Hanenbow",
-        "parrygg_slug": "hanenbow",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Plankton.png",
         "smashgg_id": "345"
       },
@@ -9394,7 +9317,6 @@
           "zh_TW": "卡洛斯寶可夢聯盟"
         },
         "name": "Kalos Pokémon League",
-        "parrygg_slug": "kalos-pok-mon-league",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Kalos.png",
         "smashgg_id": "348"
       },
@@ -9418,7 +9340,6 @@
           "zh_TW": "Pokémon Stadium"
         },
         "name": "Pokémon Stadium",
-        "parrygg_slug": "pok-mon-stadium",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium.png",
         "smashgg_id": "377"
       },
@@ -9442,7 +9363,6 @@
           "zh_TW": "Pokémon Stadium 2"
         },
         "name": "Pokémon Stadium 2",
-        "parrygg_slug": "pok-mon-stadium-2",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png",
         "smashgg_id": "378"
       },
@@ -9466,7 +9386,6 @@
           "zh_TW": "天冠山 槍之柱"
         },
         "name": "Spear Pillar",
-        "parrygg_slug": "spear-pillar",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Tengam.png",
         "smashgg_id": "388"
       },
@@ -9490,7 +9409,6 @@
           "zh_TW": "稜鏡塔"
         },
         "name": "Prism Tower",
-        "parrygg_slug": "prism-tower",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Tower.png",
         "smashgg_id": "380"
       },
@@ -9514,7 +9432,6 @@
           "zh_TW": "合眾寶可夢聯盟"
         },
         "name": "Unova Pokémon League",
-        "parrygg_slug": "unova-pok-mon-league",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Unova.png",
         "smashgg_id": "399"
       },
@@ -9538,7 +9455,6 @@
           "zh_TW": "金黃市"
         },
         "name": "Saffron City",
-        "parrygg_slug": "saffron-city",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Yamabuki.png",
         "smashgg_id": "383"
       },
@@ -9562,7 +9478,6 @@
           "zh_TW": "特設擂台"
         },
         "name": "Boxing Ring",
-        "parrygg_slug": "boxing-ring",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_PunchOutW.png",
         "smashgg_id": "314"
       },
@@ -9586,7 +9501,6 @@
           "zh_TW": "Wily Castle"
         },
         "name": "Wily's Castle",
-        "parrygg_slug": "wily-castle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Rock_Wily.png",
         "smashgg_id": "408"
       },
@@ -9610,7 +9524,6 @@
           "zh_TW": "Suzaku Castle"
         },
         "name": "Suzaku Castle",
-        "parrygg_slug": "suzaku-castle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_SF_Suzaku.png",
         "smashgg_id": "393"
       },
@@ -9634,7 +9547,6 @@
           "zh_TW": "Green Hill Zone"
         },
         "name": "Green Hill Zone",
-        "parrygg_slug": "green-hill-zone",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Sonic_Greenhill.png",
         "smashgg_id": "343"
       },
@@ -9658,7 +9570,6 @@
           "zh_TW": "Windy Hill Zone"
         },
         "name": "Windy Hill Zone",
-        "parrygg_slug": "windy-hill-zone",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Sonic_Windyhill.png",
         "smashgg_id": "403"
       },
@@ -9682,7 +9593,6 @@
           "zh_TW": "Moray Towers"
         },
         "name": "Moray Towers",
-        "parrygg_slug": "moray-towers",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Spla_Parking.png",
         "smashgg_id": "359"
       },
@@ -9706,7 +9616,6 @@
           "zh_TW": "瞬間交錯傳說"
         },
         "name": "Find Mii",
-        "parrygg_slug": "find-mii",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_StreetPass.png",
         "smashgg_id": "329"
       },
@@ -9730,7 +9639,6 @@
           "zh_TW": "彈簧競技場"
         },
         "name": "Spring Stadium",
-        "parrygg_slug": "spring-stadium",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Tantan_Spring.png",
         "smashgg_id": "Tantan_Spring"
       },
@@ -9754,7 +9662,6 @@
           "zh_TW": "Tomodachi Life"
         },
         "name": "Tomodachi Life",
-        "parrygg_slug": "tomodachi-life",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Tomodachi.png",
         "smashgg_id": "395"
       },
@@ -9778,7 +9685,6 @@
           "zh_TW": "虛空城"
         },
         "name": "Hollow Bastion",
-        "parrygg_slug": "hollow-bastion",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Trail_Castle.png",
         "smashgg_id": "513"
       },
@@ -9787,7 +9693,6 @@
         "display_name": "Gamer",
         "en_name": "Gamer",
         "name": "Gamer",
-        "parrygg_slug": "gamer",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Wario_Gamer.png",
         "smashgg_id": "334"
       },
@@ -9811,7 +9716,6 @@
           "zh_TW": "WarioWare, Inc."
         },
         "name": "WarioWare, Inc.",
-        "parrygg_slug": "warioware-inc",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Wario_Madein.png",
         "smashgg_id": "401"
       },
@@ -9835,7 +9739,6 @@
           "zh_TW": "Wii Fit健身房"
         },
         "name": "Wii Fit Studio",
-        "parrygg_slug": "wii-fit-studio",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_WiiFit.png",
         "smashgg_id": "402"
       },
@@ -9844,7 +9747,6 @@
         "display_name": "Wrecking Crew",
         "en_name": "Wrecking Crew",
         "name": "Wrecking Crew",
-        "parrygg_slug": "wrecking-crew",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_WreckingCrew.png",
         "smashgg_id": "404"
       },
@@ -9868,7 +9770,6 @@
           "zh_TW": "烏富島"
         },
         "name": "Wuhu Island",
-        "parrygg_slug": "wuhu-island",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_WufuIsland.png",
         "smashgg_id": "405"
       },
@@ -9892,7 +9793,6 @@
           "zh_TW": "阿爾斯特雲海"
         },
         "name": "Cloud Sea of Alrest",
-        "parrygg_slug": "cloud-sea-of-alrest",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Xeno_Alst.png",
         "smashgg_id": "Xeno_Alst"
       },
@@ -9916,7 +9816,6 @@
           "zh_TW": "Gaur Plain"
         },
         "name": "Gaur Plain",
-        "parrygg_slug": "gaur-plain",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Xeno_Gaur.png",
         "smashgg_id": "336"
       },
@@ -9925,7 +9824,6 @@
         "display_name": "Yoshi's Story",
         "en_name": "Yoshi's Story",
         "name": "Yoshi's Story",
-        "parrygg_slug": "yoshis-story",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Yoshi_CartBoard.png",
         "smashgg_id": "407"
       },
@@ -9949,7 +9847,6 @@
           "zh_TW": "Yoshi's Island"
         },
         "name": "Yoshi's Island",
-        "parrygg_slug": "yoshis-island-brawl",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Yoshi_Island.png",
         "smashgg_id": "406"
       },
@@ -9973,7 +9870,6 @@
           "zh_TW": "Super Happy Tree"
         },
         "name": "Super Happy Tree",
-        "parrygg_slug": "super-happy-tree",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Yoshi_Story.png",
         "smashgg_id": "391"
       },
@@ -9997,7 +9893,6 @@
           "zh_TW": "Yoshi's Island (Melee)"
         },
         "name": "Yoshi's Island (Melee)",
-        "parrygg_slug": "yoshis-island-melee",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Yoshi_Yoster.png"
       },
       "Zelda_Gerudo": {
@@ -10020,7 +9915,6 @@
           "zh_TW": "格魯德之谷"
         },
         "name": "Gerudo Valley",
-        "parrygg_slug": "gerudo-valley",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Gerudo.png",
         "smashgg_id": "337"
       },
@@ -10044,7 +9938,6 @@
           "zh_TW": "Great Bay"
         },
         "name": "Great Bay",
-        "parrygg_slug": "great-bay",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Greatbay.png",
         "smashgg_id": "339"
       },
@@ -10068,7 +9961,6 @@
           "zh_TW": "海拉鲁城堡"
         },
         "name": "Hyrule Castle",
-        "parrygg_slug": "hyrule-castle",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Hyrule.png",
         "smashgg_id": "346"
       },
@@ -10092,7 +9984,6 @@
           "zh_TW": "奧爾汀大橋"
         },
         "name": "Bridge of Eldin",
-        "parrygg_slug": "bridge-of-eldin",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Oldin.png",
         "smashgg_id": "315"
       },
@@ -10116,7 +10007,6 @@
           "zh_TW": "海盜船"
         },
         "name": "Pirate Ship",
-        "parrygg_slug": "pirate-ship",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Pirates.png",
         "smashgg_id": "376"
       },
@@ -10140,7 +10030,6 @@
           "zh_TW": "空中樓閣"
         },
         "name": "Skyloft",
-        "parrygg_slug": "skyloft",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Skyward.png",
         "smashgg_id": "385"
       },
@@ -10164,7 +10053,6 @@
           "zh_TW": "神殿"
         },
         "name": "Temple",
-        "parrygg_slug": "temple",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Temple.png",
         "smashgg_id": "394"
       },
@@ -10188,7 +10076,6 @@
           "zh_TW": "初始之塔"
         },
         "name": "Great Plateau Tower",
-        "parrygg_slug": "great-plateau-tower",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Tower.png",
         "smashgg_id": "341"
       },
@@ -10212,7 +10099,6 @@
           "zh_TW": "蒸汽火車"
         },
         "name": "Spirit Train",
-        "parrygg_slug": "spirit-train",
         "path": "./user_data/games/ssbu/stage_icon/stage_2_Zelda_Train.png",
         "smashgg_id": "389"
       }
@@ -11256,7 +11142,6 @@
               "zh_TW": "戰場"
             },
             "name": "Battlefield",
-            "parrygg_slug": "battlefield",
             "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png",
             "smashgg_id": "311"
           },
@@ -11384,7 +11269,6 @@
               "zh_TW": "Pokémon Stadium 2"
             },
             "name": "Pokémon Stadium 2",
-            "parrygg_slug": "pok-mon-stadium-2",
             "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png",
             "smashgg_id": "378"
           },
@@ -11512,7 +11396,6 @@
               "zh_TW": "任天村"
             },
             "name": "Smashville",
-            "parrygg_slug": "smashville",
             "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png",
             "smashgg_id": "387"
           },
@@ -11637,7 +11520,6 @@
               "zh_TW": "Port Town Aero Dive"
             },
             "name": "Port Town Aero Dive",
-            "parrygg_slug": "port-town-aero-dive",
             "path": "./user_data/games/ssbu/stage_icon/stage_2_Fzero_Porttown.png",
             "smashgg_id": "379"
           },

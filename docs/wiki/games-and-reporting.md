@@ -17,7 +17,8 @@ in for each game as it's won.
 - **Click Games** to see every game at once, with the score after each one. The game
   being played is highlighted, and games the set won't need are greyed out. **1** and
   **2** pick the winner of the game being played.
-- **Right-click a game square** to set its winner without opening anything.
+- **Right-click a game square** to set its winner (or a draw, or *Not played*) without
+  opening anything.
 - Clicking a character opens the character grid.
 - **☰ › Clear games**, in the Games pop-up, empties every game's result, stage and
   characters.
@@ -41,8 +42,8 @@ Then, with a set loaded from start.gg:
 
 - When a game's winner takes the set, its pop-up offers to **Report to start.gg**.
 - The Games pop-up's button says what it reports, e.g. **Report 3–1 · Tweek wins**
-  (**Ctrl+Enter**). It's greyed out until the set is won, and says why reporting isn't
-  possible yet when you point at it, e.g. when the set's bracket hasn't started on
+  (**Ctrl+Enter**). Until the set is won it reads **Report when the set ends**, greyed out.
+  When it's greyed out, pointing at it says why reporting isn't possible yet, e.g. when the set's bracket hasn't started on
   start.gg.
 - Its **☰** menu has the rest:
 
@@ -53,7 +54,7 @@ Then, with a set loaded from start.gg:
 | **Check start.gg token** | Checks the token in Settings works |
 | **Reset set on start.gg** | Resets the set on start.gg so it can be reported again. Sets that depend on it are reset too. The games here are kept |
 
-Without a token, or without a set from start.gg, nothing about start.gg is shown.
+Without a token, or without a set from start.gg, the report buttons aren't shown.
 
 To report sets that aren't on a scoreboard, or let players report their own sets for an
 admin to approve, see [Web reporting](web-reporting.md).
