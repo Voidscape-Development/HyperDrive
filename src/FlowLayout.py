@@ -61,18 +61,24 @@ class FlowLayout(QLayout):
     def _Do(self, rect, testOnly):
         margins = self.contentsMargins()
         area = rect.adjusted(margins.left(), margins.top(), -margins.right(), -margins.bottom())
-        x, y, lineHeight = area.x(), area.y(), 0
+        x, y, lineHeight, line = area.x(), area.y(), 0, []
         spacing = self.spacing()
+
+        # Items are centered vertically in their line
+        def Place():
+            if not testOnly:
+                for item, pos, hint in line:
+                    item.setGeometry(QRect(QPoint(pos, y + (lineHeight - hint.height()) // 2), hint))
+
         for item in self.items:
             if item.widget() is not None and item.widget().isHidden():
                 continue
             hint = item.sizeHint()
             if x + hint.width() > area.right() + 1 and lineHeight > 0:
-                x = area.x()
-                y += lineHeight + spacing
-                lineHeight = 0
-            if not testOnly:
-                item.setGeometry(QRect(QPoint(x, y), hint))
+                Place()
+                x, y, lineHeight, line = area.x(), y + lineHeight + spacing, 0, []
+            line.append((item, x, hint))
             x += hint.width() + spacing
             lineHeight = max(lineHeight, hint.height())
+        Place()
         return y + lineHeight - rect.y() + margins.bottom()
