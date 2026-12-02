@@ -1,7 +1,7 @@
 // Tokkon-style versus screen: a big diamond per player with the character
-// breaking out of its top, the player's info under it, and VS, the scores
-// (with best-of pips) and the match info in the center. Page options: avatar
-// (see versus.js); body classes no_stage (no stage background) and r3d (3D tilt).
+// breaking out of its top, the player's info under it, VS and the scores
+// (with best-of pips) in the center, and the tournament and match info at the
+// top. Page options: avatar (see versus.js); body classes no_stage (no stage background) and r3d (3D tilt).
 const side = (n) => `
   <div class="plane p${n}_plane"><div>
     <div class="p${n} cells">${[0, 1, 2, 3].map((i) => `<div class="cell k${i}"><div class="bg"></div><div class="art c${i}"></div></div>`).join("")}</div>
@@ -17,10 +17,12 @@ const score = (n) => `<div class="p${n} side_score"><div class="score"></div><di
 document.body.insertAdjacentHTML(
   "afterbegin",
   `<div class="stage"></div>${side(1)}${side(2)}
-  <div class="center container">
+  <div class="top container">
     <div class="group"><div class="logo"></div><div class="tournament"></div><div class="event"></div></div>
-    <div class="group"><div class="vs">VS</div><div class="scores">${score(1)}<div class="dash"></div>${score(2)}</div></div>
     <div class="group"><div class="match"></div><div class="row"><div class="phase"></div><div class="best_of"></div></div></div>
+  </div>
+  <div class="center">
+    <div class="group"><div class="vs">VS</div><div class="scores">${score(1)}<div class="dash"></div>${score(2)}</div></div>
   </div>`,
 );
 
@@ -54,7 +56,7 @@ HD.layout({
 
   intro(tl) {
     tl.from(".info", { y: 260, duration: 0.7, ease: "power3.out" }, 0)
-      .from(".center .group", { autoAlpha: 0, y: 30, duration: 0.5, stagger: 0.1 }, 0.2)
+      .from(".group", { autoAlpha: 0, y: 30, duration: 0.5, stagger: 0.1 }, 0.2)
       .from(".bg", { scale: 0, rotate: -90, duration: 0.5, ease: "back.out(1.6)", stagger: 0.08 }, 0.2)
       .from(".art", { y: 120, autoAlpha: 0, duration: 0.6, ease: "power3.out", stagger: 0.08 }, 0.5)
       .from(".tag", { autoAlpha: 0, y: 30, duration: 0.4 }, 0.8)

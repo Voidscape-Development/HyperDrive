@@ -75,23 +75,22 @@ body {
 .seed_logo { -webkit-mask-image: url(../icons/seed_leaf.svg); }
 .pronoun_logo { -webkit-mask-image: url(../icons/user.svg); }
 
-/* ── Center: tournament, VS and scores, match ── */
-.center {
+/* ── Top: tournament and match; center: VS and scores ── */
+.top, .center {
   position: absolute;
   top: 40px;
-  bottom: 60px;
   left: 50%;
   translate: -50% 0;
   width: 440px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 40px;
+  gap: 24px;
   text-align: center;
 }
+.center { top: 0; bottom: 0; justify-content: center; }
 .group { display: flex; flex-direction: column; align-items: center; }
 .row { display: flex; gap: 20px; }
-.center .logo { width: 72px; height: 72px; margin-bottom: 8px; background: url(../logo.png) center / contain no-repeat; }
+.top .logo { width: 72px; height: 72px; margin-bottom: 8px; background: url(../logo.png) center / contain no-repeat; }
 .tournament { font-size: 36px; max-width: 100%; }
 .event, .phase, .best_of { font-size: 26px; opacity: 0.75; max-width: 100%; }
 .match { font-size: 44px; max-width: 100%; }
