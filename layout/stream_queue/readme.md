@@ -1,5 +1,4 @@
 ## Stream Queue Layout
-(start.gg only, does no work with Challonge)
 
 This layout displays the next matches in the queue for either : 
 - The global stream queue of the tournament (matches on all the streams)
@@ -17,7 +16,7 @@ Note that you can assign a stream to a station, meaning that any match assigned 
 The "**queue**" of a stream or station is the list of matches assigned to that stream or station. The "stream queue" of the tournament is all the streamed sets for all the streams registered and can be viewed in the "Stream Queue" page.  
 
 This layout can display all of these things depending on the following : 
-- If you are tracking a stream or station in HyperDrive directly (using the gear icon next to "Track sets from a stream or station"), this stream or station's queue will be displayed
+- If you are tracking a stream or station in HyperDrive directly (with **Track a stream or station...** on the scoreboard), this stream or station's queue will be displayed
 - You can also use the options (either in settings.json or `window.settings`, see below) : 
   - The "stream" option will override the stream selected in HyperDrive : if there is a name between the quotes next to "stream", it will display the queue for that stream no matter what.
   - the "default_stream" option does the opposite : a stream name specified here will be used only if there is no stream selected in HyperDrive.  
