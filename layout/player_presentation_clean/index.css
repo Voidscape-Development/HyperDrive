@@ -1,0 +1,335 @@
+body {
+  font-family: var(--font);
+  font-weight: 700;
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  color: var(--text-color);
+}
+
+main {
+  --team: var(--p1-score-bg-color);
+  --tint: color-mix(in srgb, var(--team) 12%, var(--bg-color));
+  --chip: color-mix(in srgb, var(--team) 30%, var(--bg-color));
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  height: 100%;
+  padding: 0 80px;
+  box-sizing: border-box;
+}
+
+main.p2 {
+  --team: var(--p2-score-bg-color);
+  flex-direction: row-reverse;
+}
+
+.sponsor {
+  color: var(--p1-sponsor-color);
+  margin-right: 12px;
+}
+
+.p2 .sponsor {
+  color: var(--p2-sponsor-color);
+}
+
+/* ------------------- PLAYER CARD ------------------- */
+
+.player {
+  position: relative;
+  flex: 0 0 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 48px;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--tint);
+  border-radius: var(--border-radius);
+  border-left: 10px solid var(--team);
+}
+
+.p2 .player {
+  align-items: flex-end;
+  border-left: none;
+  border-right: 10px solid var(--team);
+}
+
+.player .name {
+  font-size: 96px;
+  line-height: 1.1;
+  max-width: 100%;
+}
+
+.real_name {
+  font-size: 44px;
+  opacity: 0.7;
+  max-width: 100%;
+}
+
+.player .text {
+  justify-content: flex-start;
+}
+
+.p2 .player .text {
+  justify-content: flex-end;
+}
+
+.real_name .slash {
+  opacity: 0.5;
+  margin: 0 8px;
+}
+
+.sponsor_logo {
+  position: absolute;
+  inset: 0 24px 0 auto;
+  width: 280px;
+  opacity: 0.12;
+  z-index: -1;
+}
+
+.p2 .sponsor_logo {
+  inset: 0 auto 0 24px;
+}
+
+.sponsor_logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.p2 .chips {
+  justify-content: flex-end;
+}
+
+.chips > div {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 16px;
+  font-size: 26px;
+  background: var(--chip);
+  border-radius: var(--border-radius-chip);
+  overflow: hidden;
+}
+
+.chips > .text_empty {
+  display: none;
+}
+
+.chips > .flagcountry,
+.chips > .flagstate {
+  padding-left: 0;
+  gap: 10px;
+}
+
+.custom_bio {
+  max-width: 100%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.flag {
+  height: 100%;
+  width: 56px;
+  object-fit: cover;
+}
+
+.twitter_logo,
+.seed_logo,
+.pronoun_logo {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  background: var(--text-color);
+  mask: url(../icons/user.svg) center / contain no-repeat;
+}
+
+.twitter_logo {
+  mask-image: url(../icons/twitter.svg);
+}
+
+.seed_logo {
+  mask-image: url(../icons/seed_leaf.svg);
+}
+
+/* ------------------- STATS ------------------- */
+
+.stats {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.results,
+.sets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  align-self: flex-start;
+  padding: 4px 20px;
+  font-size: 28px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  background: var(--team);
+  border-radius: var(--border-radius-chip);
+}
+
+.title:empty {
+  display: none;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  background: var(--bg-color);
+  border-radius: var(--border-radius);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--team) 35%, transparent);
+}
+
+/* Recent results */
+
+.results .row {
+  height: 96px;
+  padding: 0 32px;
+}
+
+.tournament_logo,
+.tournament_logo span {
+  flex: 0 0 96px;
+  height: 96px;
+  margin-left: -32px;
+  display: block;
+  background: center / cover no-repeat;
+}
+
+.tournament_logo.text_empty {
+  display: none;
+}
+
+.tournament_info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tournament_name {
+  font-size: 34px;
+}
+
+.event_name {
+  font-size: 20px;
+  letter-spacing: 1px;
+  opacity: 0.65;
+}
+
+.tournament_info .text {
+  justify-content: flex-start;
+}
+
+.placement {
+  flex-shrink: 0;
+  font-size: 52px;
+}
+
+.placement .text {
+  align-items: baseline;
+}
+
+.ordinal {
+  font-size: 26px;
+  align-self: flex-start;
+}
+
+.entrants {
+  font-size: 26px;
+  opacity: 0.6;
+  margin-left: 4px;
+}
+
+/* Current run */
+
+.sets .row {
+  height: 60px;
+  gap: 20px;
+  font-size: 26px;
+}
+
+.sets .row > div {
+  z-index: 1;
+}
+
+.result_tag {
+  flex: 0 0 60px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  background: #e53935;
+}
+
+.result_tag.winner {
+  background: #2e9e4f;
+}
+
+.phase_match {
+  flex: 0 0 330px;
+}
+
+.phase_match .text,
+.opponent .text {
+  justify-content: flex-start;
+}
+
+.set_score {
+  flex-shrink: 0;
+  padding: 4px 18px;
+  border-radius: var(--border-radius-pill);
+  background: color-mix(in srgb, var(--text-color) 18%, var(--bg-color));
+}
+
+.opponent {
+  flex: 1;
+  min-width: 0;
+  padding-right: 20px;
+}
+
+.vs {
+  font-size: 18px;
+  opacity: 0.6;
+  margin-right: 12px;
+}
+
+.sets .player_char,
+.sets .oponent_char {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 22%;
+  z-index: 0 !important;
+  opacity: 0.35;
+}
+
+.sets .player_char {
+  left: 60px;
+  mask-image: linear-gradient(to right, black, transparent);
+}
+
+.sets .oponent_char {
+  right: 0;
+  mask-image: linear-gradient(to left, black, transparent);
+}

@@ -1,0 +1,110 @@
+// Player presentation (clean): one player's card (name, real name, chips,
+// sponsor logo) beside their recent tournament results and their run in
+// this bracket. Page option player: 1 or 2
+const TOURNAMENTS = 4;
+const SETS = 4;
+
+const slashed = (names) =>
+  HD.join(
+    names.map((n) => HD.html`<span>${n}</span>`),
+    HD.html`<span class="slash">/</span>`,
+  );
+
+// Rows slide in one after the other from the player's side
+const slideRows = (selector, way) =>
+  gsap.from(selector, { x: way * -60, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.1 });
+
+const section = (title, rows) => [HD.html`<div class="title">${title}</div>`, rows];
+
+const resultRow = (_r, i) => HD.html`
+  <div class="row result${i + 1}">
+    <div class="tournament_logo"></div>
+    <div class="tournament_info"><div class="tournament_name"></div><div class="event_name"></div></div>
+    <div class="placement"></div>
+  </div>`;
+
+const setRow = ([, set], i) => {
+  const won = set.player_score > set.oponent_score;
+  return HD.html`
+    <div class="row set${i + 1}">
+      <div class="result_tag ${won && "winner"}">${won ? "W" : "L"}</div>
+      <div class="phase_match"></div>
+      <div class="player_char"></div>
+      <div class="set_score"></div>
+      <div class="oponent_char"></div>
+      <div class="opponent"></div>
+    </div>`;
+};
+
+HD.layout({
+  subscribe: ["score", "game"],
+  settings: { player: 1, display_titles: true },
+
+  intro(tl) {
+    const way = HD.settings.player == 1 ? 1 : -1;
+    tl.from("main .player", { x: way * -120, autoAlpha: 0, duration: 0.8, ease: "expo.out" }, 0);
+  },
+
+  update(s) {
+    const player = s.settings.player;
+    const way = player == 1 ? 1 : -1;
+    const t = s.teams[player - 1];
+    const solo = s.isTeams ? {} : t.player;
+
+    if (s.isTeams) {
+      const names = t.players.map((p) => p.name).filter(Boolean);
+      const teamName = t.team.teamName && t.team.teamName.trim();
+      t.set(".player .name", teamName || slashed(names));
+      t.set(".real_name", teamName && teamName !== names.join(" / ") && slashed(names));
+    } else {
+      t.set(".player .name", HD.html`<span class="sponsor">${solo.team}</span> ${solo.name}`);
+      t.set(".real_name", solo.real_name);
+    }
+    t.set(".sponsor_logo", HD.img(HD.asset(solo.sponsor_logo)));
+    t.set(".pronoun", HD.ui.chip("pronoun", solo.pronoun));
+    t.set(".twitter", HD.ui.chip("twitter", solo.twitter));
+    t.set(".seed", HD.ui.chip("seed", s.isTeams ? t.players[0] && t.players[0].seed : solo.seed, "Seed "));
+    t.set(".flagcountry", HD.ui.flag(solo.country, "flagname"));
+    t.set(".flagstate", HD.ui.flag(solo.state, "flagname"));
+    // bio.txt in the player's folder in user_data/custom_player_export/
+    t.set(".custom_bio", HD.custom(solo, "bio", ""));
+    HD.teamColors(s);
+    if (s.isTeams) return;
+
+    const titles = s.settings.display_titles;
+    const results = Object.values(_.get(s.score, ["history_sets", player]) || {}).slice(0, TOURNAMENTS);
+    if (HD.build(".results", results, () => section(titles ? "Recent Results" : "", results.map(resultRow)))) {
+      slideRows(".results .row", way);
+    }
+    results.forEach((r, i) => {
+      const row = `.results .result${i + 1}`;
+      HD.set(`${row} .tournament_name`, r.tournament_name);
+      HD.set(`${row} .event_name`, r.event_name);
+      HD.set(`${row} .tournament_logo`, r.tournament_picture && HD.html`<span style="background-image: url('${r.tournament_picture}')"></span>`);
+      HD.set(
+        `${row} .placement`,
+        HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span><span class="entrants">/${r.entrants}</span>`,
+      );
+    });
+
+    // Their run in this bracket, oldest set first
+    const sets = Object.entries(_.get(s.score, ["last_sets", player]) || {})
+      .slice(0, SETS)
+      .reverse();
+    if (HD.build(".sets", sets, () => section(titles ? "Current Run" : "", sets.map(setRow)))) {
+      slideRows(".sets .row", way);
+    }
+    sets.forEach(([key, set], i) => {
+      const row = `.sets .set${i + 1}`;
+      HD.set(`${row} .phase_match`, `${HD.text([set.phase_name, set.phase_id])} - ${set.round_name}`);
+      HD.set(
+        `${row} .opponent`,
+        HD.html`<span class="vs">VS</span>${set.oponent_team && HD.html`<span class="sponsor">${set.oponent_team}</span>`} ${set.oponent_name}`,
+      );
+      HD.set(`${row} .set_score`, `${set.player_score} - ${set.oponent_score}`);
+      for (const side of ["player_char", "oponent_char"]) {
+        s.characters(`${row} .${side}`, { source: ["score", s.n, "last_sets", player, key, side] });
+      }
+    });
+  },
+});
