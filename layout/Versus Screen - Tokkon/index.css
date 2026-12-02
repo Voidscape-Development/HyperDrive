@@ -201,7 +201,11 @@ body {
 .k0 .art {
   top: calc(-1 * var(--p));
   --m: calc(100% - var(--s) / 2);
-  clip-path: polygon(-100% var(--m), 0 var(--m), 50% 100%, 100% var(--m), 200% var(--m), 200% -100%, -100% -100%);
+  clip-path: polygon(calc(-1 * var(--s)) calc(var(--m) - var(--s)), 0 var(--m), 50% 100%, 100% var(--m),
+    calc(100% + var(--s)) calc(var(--m) - var(--s)), calc(100% + var(--s)) -200%, calc(-1 * var(--s)) -200%);
+  /* Fades art with a background baked in, rather than ending it on a box */
+  /* (centered on the diamond, over 3x the box so art past it fades too) */
+  mask: radial-gradient(ellipse 19.3% 23.3% at 50% 54.7%, #000 80%, transparent) center / 300% 300% no-repeat no-clip;
 }
 .art > .hd_character, .player_avatar { position: absolute; inset: 0; }
 .art > .hd_character { scale: 0.85; transform-origin: 50% 75%; }
