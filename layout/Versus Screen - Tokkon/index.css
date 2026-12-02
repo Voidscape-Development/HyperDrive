@@ -198,17 +198,25 @@ body {
   clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   filter: drop-shadow(0 0 4px var(--bg-color));
 }
+/* As wide as tall, so the whole image is inside it (and the fade) at the
+   same zoom; --l/--r: the diamond's side points */
 .k0 .art {
-  top: calc(-1 * var(--p));
   --m: calc(100% - var(--s) / 2);
-  clip-path: polygon(calc(-1 * var(--s)) calc(var(--m) - var(--s)), 0 var(--m), 50% 100%, 100% var(--m),
-    calc(100% + var(--s)) calc(var(--m) - var(--s)), calc(100% + var(--s)) -200%, calc(-1 * var(--s)) -200%);
+  --l: calc(var(--p) / 2);
+  --r: calc(100% - var(--p) / 2);
+  inset: calc(-1 * var(--p)) calc(-1 * var(--p) / 2) 0;
+  clip-path: polygon(calc(var(--l) - var(--s)) calc(var(--m) - var(--s)), var(--l) var(--m), 50% 100%, var(--r) var(--m),
+    calc(var(--r) + var(--s)) calc(var(--m) - var(--s)), calc(var(--r) + var(--s)) -100%, calc(var(--l) - var(--s)) -100%);
   /* Fades art with a background baked in, rather than ending it on a box */
-  /* (centered on the diamond, over 3x the box so art past it fades too) */
-  mask: radial-gradient(ellipse 19.3% 23.3% at 50% 54.7%, #000 80%, transparent) center / 300% 300% no-repeat no-clip;
+  mask: radial-gradient(ellipse 42% 70% at 50% 63.5%, #000 80%, transparent);
 }
 .art > .hd_character, .player_avatar { position: absolute; inset: 0; }
 .art > .hd_character { scale: 0.85; transform-origin: 50% 75%; }
+/* Art cut off in its file fades out at its sides and top instead of ending on a line */
+.k0 .hd-img {
+  mask: linear-gradient(90deg, transparent 4%, #000 22%, #000 78%, transparent 96%), linear-gradient(transparent, #000 10%);
+  mask-composite: intersect;
+}
 .cells:not(.solo) .k0 .art > .hd_character { scale: 1; }
 .player_avatar { inset: auto 20% 15% 20%; aspect-ratio: 1; display: flex; }
 .p2 .player_avatar { transform: scaleX(-1); }
