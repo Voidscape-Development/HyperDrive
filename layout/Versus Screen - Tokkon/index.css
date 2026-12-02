@@ -147,50 +147,71 @@ body {
 .r3d .p1_plane > div { transform-origin: left; transform: rotateY(12deg); }
 .r3d .p2_plane > div { transform-origin: right; transform: rotateY(-12deg); }
 
-.diamond {
-  position: absolute;
-  top: calc(var(--cy) - var(--d) / 2 / 1.4142);
-  width: calc(var(--d) / 1.4142);
-  aspect-ratio: 1;
-  rotate: 45deg;
-  border: 8px solid var(--text-color);
-  box-sizing: border-box;
-  box-shadow: 0 0 0 8px var(--bg-color), 24px 24px 0 8px rgb(0 0 0 / 0.45);
-}
-.p1.diamond {
-  left: calc(var(--cx) - var(--d) / 2 / 1.4142);
-  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--p1-score-bg-color) 55%, #fff), var(--p1-score-bg-color) 45%, color-mix(in srgb, var(--p1-score-bg-color) 40%, #000));
-}
-.p2.diamond {
-  right: calc(var(--cx) - var(--d) / 2 / 1.4142);
-  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--p2-score-bg-color) 55%, #fff), var(--p2-score-bg-color) 45%, color-mix(in srgb, var(--p2-score-bg-color) 40%, #000));
-}
-/* Halftone dots inside the diamond */
-.diamond::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(rgb(255 255 255 / 0.18) 2px, transparent 2.5px) 0 0 / 16px 16px;
-}
-.sponsor_logo { position: absolute; inset: 64%  4% 4% 64%; rotate: -45deg; }
-.sponsor_logo img { width: 100%; height: 100%; object-fit: contain; }
-
-/* The character: clipped to the diamond's lower half, free above it */
-.character {
+.cells {
   position: absolute;
   top: calc(var(--cy) - var(--d) / 2 - var(--pop));
+  left: calc(var(--cx) - var(--d) / 2);
   width: var(--d);
   height: calc(var(--d) + var(--pop));
-  clip-path: polygon(0 calc(100% - var(--d) / 2), 50% 100%, 100% calc(100% - var(--d) / 2), 70% 0, 30% 0);
+}
+/* P2 mirrors P1, characters facing inward */
+.p2.cells { left: auto; right: calc(var(--cx) - var(--d) / 2); transform: scaleX(-1); }
+
+/* A diamond of four diamonds, the first character on top; one character
+   takes the whole diamond. --x/--y: center, --s: diagonal, --p: pop-out. */
+.cell {
+  --p: 0px;
+  position: absolute;
+  left: calc(var(--x) - var(--s) / 2);
+  top: calc(var(--y) - var(--s) / 2);
+  width: var(--s);
+  height: var(--s);
+}
+.k0 { --x: calc(var(--d) / 2); --y: calc(var(--pop) + var(--d) / 4); --s: calc(var(--d) / 2); --p: 110px; }
+.k1 { --x: calc(var(--d) * 0.75); --y: calc(var(--pop) + var(--d) / 2); --s: calc(var(--d) / 2); }
+.k2 { --x: calc(var(--d) / 4); --y: calc(var(--pop) + var(--d) / 2); --s: calc(var(--d) / 2); }
+.k3 { --x: calc(var(--d) / 2); --y: calc(var(--pop) + var(--d) * 0.75); --s: calc(var(--d) / 2); }
+.solo .k0 { --y: calc(var(--pop) + var(--d) / 2); --s: var(--d); --p: var(--pop); }
+.solo .cell:not(.k0) { display: none; }
+
+.bg {
+  position: absolute;
+  inset: 14.64%;
+  rotate: 45deg;
+  border: 6px solid var(--text-color);
+  box-shadow: 0 0 0 6px var(--bg-color), 16px 16px 0 6px rgb(0 0 0 / 0.45);
+  background: radial-gradient(rgb(255 255 255 / 0.18) 2px, transparent 2.5px) 0 0 / 16px 16px,
+    radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--c) 55%, #fff), var(--c) 45%, color-mix(in srgb, var(--c) 40%, #000));
+}
+.p1 { --c: var(--p1-score-bg-color); }
+.p2 { --c: var(--p2-score-bg-color); }
+.k1 .bg, .k2 .bg, .k3 .bg { --c: color-mix(in srgb, var(--p1-score-bg-color) 70%, #000); }
+.p2 .k1 .bg, .p2 .k2 .bg, .p2 .k3 .bg { --c: color-mix(in srgb, var(--p2-score-bg-color) 70%, #000); }
+
+/* Characters: clipped to their diamond, the top one free above its middle */
+.art {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   filter: drop-shadow(0 0 4px var(--bg-color));
 }
-.p1.character { left: calc(var(--cx) - var(--d) / 2); }
-.p2.character { right: calc(var(--cx) - var(--d) / 2); }
-.character > .hd_character, .player_avatar { position: absolute; inset: 0; }
-.character > .hd_character { scale: 0.85; transform-origin: 50% 75%; }
-.p2.character > .hd_character { transform: scaleX(-1); }
+.k0 .art {
+  top: calc(-1 * var(--p));
+  clip-path: polygon(0 calc(100% - var(--s) / 2), 50% 100%, 100% calc(100% - var(--s) / 2), 80% 0, 20% 0);
+}
+.art > .hd_character, .player_avatar { position: absolute; inset: 0; }
+.art > .hd_character { scale: 0.85; transform-origin: 50% 75%; }
+.cells:not(.solo) .k0 .art > .hd_character { scale: 1; }
 .player_avatar { inset: auto 20% 15% 20%; aspect-ratio: 1; display: flex; }
+.p2 .player_avatar { transform: scaleX(-1); }
 .player_avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.badge { position: absolute; top: calc(var(--cy) + var(--d) / 4 - 50px); width: 130px; height: 100px; }
+.p1.badge { left: calc(var(--cx) + var(--d) / 4 + 20px); }
+.p2.badge { right: calc(var(--cx) + var(--d) / 4 + 20px); }
+.sponsor_logo, .sponsor_logo .text, .sponsor_logo img { width: 100%; height: 100%; object-fit: contain; }
 
 /* Character name tag on the diamond's bottom point */
 .tag {
