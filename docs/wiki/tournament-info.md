@@ -23,7 +23,7 @@ The top of the tab says where the info comes from. **Load from start.gg** fills
 it all in from the loaded [tournament](tournaments.md). It's filled in when an event is loaded,
 and you can change anything afterwards: a field you changed says **Edited**, and its
 **Revert** button gives it the tournament's value back. **Clear all** empties it, the tagline
-too.
+and images too.
 
 On the side, **On stream** gives a rough idea of how layouts use these fields, and
 **Sent to layouts** lists what they get (`tournamentInfo.*`), changed fields marked with a dot.

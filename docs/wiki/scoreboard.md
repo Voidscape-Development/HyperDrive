@@ -62,15 +62,19 @@ Above the teams:
 
 With a [tournament](tournaments.md) loaded:
 
-- **Load set from …** lists the event's sets. Double-click one to load its players,
-  characters, phase, match and best of. **Show completed sets** includes sets that are
-  over.
-- **Track sets from a stream or station** follows a start.gg stream or station: whenever
-  its set changes, the new set is loaded.
+- **Load a set...** lists the event's sets: filter them by status (**Not finished**,
+  **In progress**, **Completed**, **All**), stream, station or phase, or search them.
+  Double-click one (or select it and **Load set**) to load its players, characters, phase,
+  match and best of.
+- **Track a stream or station...** follows a start.gg stream or station: whenever its set
+  changes, the new set is loaded. The next set waits a few seconds first (**Load now**
+  loads it at once, **Hold** keeps the current set until you do).
 
 After loading, the scoreboard keeps itself up to date from start.gg (the score and the
-characters reported there). The **Auto update** line under the buttons shows the countdown
-to the next update; ✕ stops it. You can turn this off, or change how often it updates, in
+characters reported there) while **Keep scores updated** is checked in the set list. A bar
+above the buttons says what's being followed and when it checks again: **Change** picks
+another set, stream or station, and **Stop** stops the updates. You can turn this off, or
+change how often it updates, in
 [Settings › Scoreboard](hyperdrive://open/settings/scoreboard).
 
 To load the next set automatically when a set ends, use the [Stream queue](stream-queue.md).
@@ -108,7 +112,9 @@ In [Settings › Scoreboard](hyperdrive://open/settings/scoreboard):
 
 - **Update the loaded set automatically** (and how often, **Check every**) / **Update the
   score automatically**: the start.gg updates. Turn them off to stop them.
+- **Default best-of for start.gg sets**: for sets start.gg doesn't give one.
 - **Fill in characters when a set loads**: off, the characters you set stay.
+- **Wait before loading a tracked stream's next set**: 0 loads it at once.
 - **Players can change the score**: players report game winners from the
   [stage strike](stage-strike.md) page.
 - **Use the local player database for socials, pronouns and location**: takes them from your

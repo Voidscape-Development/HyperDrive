@@ -7,8 +7,8 @@ two teams of players, played one matchup at a time until a team runs out.
 
 | Mode | How it works |
 | - | - |
-| **Stock Pool** | Each player starts with a number of stocks (lives) and plays until they've lost them all, then the team's next player comes in. The team that runs out of stocks loses |
-| **First To** | Each matchup is played to a number of game wins; the loser is out |
+| **Stock Pool (Platformers)** | Each player starts with a number of stocks (lives) and plays until they've lost them all, then the team's next player comes in. The team that runs out of stocks loses |
+| **First To (First To X Team Individuals)** | Each matchup is played to a number of game wins; the loser is out |
 | **Stock Pool (Limited Plays)**, **First To (Limited Plays)** | The same, with only some of each team's players playing: see [Players on deck](#players-on-deck) |
 
 The starting stocks (Stock Pool) and games to win a matchup (First To) default to the values
@@ -16,7 +16,9 @@ in [Settings › Crew battles](hyperdrive://open/settings/crew-battles).
 
 ## Running a battle
 
-1. Pick the **Mode**, and the number of **Players** and **Characters** per team.
+1. Pick the **Mode**, and the number of **Players** and **Characters** per team. The
+   **Phase** and **Match** next to them work like the [scoreboard](scoreboard.md)'s, and
+   the 👁 menu hides player fields you don't use.
 2. Fill in each team's name and players (type a tag to fill in a player from your
    [Player database](player-database.md)).
 3. During the battle, set each player's stocks or games won. The active player is marked
