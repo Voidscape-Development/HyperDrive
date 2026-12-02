@@ -40,32 +40,31 @@ main.p2 {
   position: relative;
   flex: 0 0 760px;
   align-self: flex-end;
-  margin-bottom: 80px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 48px;
+  gap: 4px;
+  padding: 24px 36px;
   box-sizing: border-box;
   overflow: hidden;
   background: var(--tint);
-  border-radius: var(--border-radius);
-  border-left: 10px solid var(--team);
+  border-radius: var(--border-radius) var(--border-radius) 0 0;
+  border-left: 8px solid var(--team);
 }
 
 .p2 .player {
   align-items: flex-end;
   border-left: none;
-  border-right: 10px solid var(--team);
+  border-right: 8px solid var(--team);
 }
 
 .player .name {
-  font-size: 96px;
+  font-size: 72px;
   line-height: 1.1;
   max-width: 100%;
 }
 
 .real_name {
-  font-size: 44px;
+  font-size: 34px;
   opacity: 0.7;
   max-width: 100%;
 }
@@ -86,7 +85,7 @@ main.p2 {
 .sponsor_logo {
   position: absolute;
   inset: 0 24px 0 auto;
-  width: 280px;
+  width: 200px;
   opacity: 0.12;
   z-index: -1;
 }
@@ -104,8 +103,8 @@ main.p2 {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 16px;
+  gap: 8px;
+  margin-top: 10px;
 }
 
 .p2 .chips {
@@ -115,9 +114,9 @@ main.p2 {
 .chips > div {
   display: flex;
   align-items: center;
-  height: 44px;
-  padding: 0 16px;
-  font-size: 26px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 22px;
   background: var(--chip);
   border-radius: var(--border-radius-chip);
   overflow: hidden;
@@ -141,7 +140,7 @@ main.p2 {
 
 .flag {
   height: 100%;
-  width: 56px;
+  width: 48px;
   object-fit: cover;
 }
 
