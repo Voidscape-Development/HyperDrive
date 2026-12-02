@@ -44,9 +44,9 @@ Contrast Dark** and **High Contrast Light**, then your own themes.
 ### [Scoreboard](hyperdrive://open/settings/scoreboard)
 
 How the [scoreboard](scoreboard.md) follows start.gg: automatic set and score updates and how
-often they run, filling in characters when a set loads, the wait before a tracked stream's
-next set, what players can do from the stage strike page, and using your local player
-database for player info.
+often they run, the best-of given to start.gg sets that have none, filling in characters
+when a set loads, the wait before a tracked stream's next set, what players can do from the
+stage strike page, and using your local player database for player info.
 
 ### [Player cards](hyperdrive://open/settings/display-options)
 

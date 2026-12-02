@@ -22,8 +22,9 @@ HTML overlays that you add to OBS or any other streaming software as browser sou
   stats file, an image) managed from the Player Database window, or by dropping files in
   `user_data`. The layouts get changes live
   (see [`docs/layout-data.md`](docs/layout-data.md#custom-player-data-custom)).
-- **Web pages for your phone or a second screen:** a remote scoreboard, stage strike and
-  character select, served by HyperDrive itself.
+- **Web pages for your phone or a second screen:** a dashboard that runs the event from a
+  browser, a remote scoreboard, stage strike, character select and set reporting, served by
+  HyperDrive itself.
 - **A built-in guide** (☰ > Guide) explaining every part of HyperDrive, with search and
   links that open the window being described. Its pages are in [`docs/wiki`](docs/wiki).
 
@@ -51,6 +52,7 @@ these from any device on the same network at `http://<HyperDrive's address>:5500
 
 | Page | What it does |
 | - | - |
+| `/` | The dashboard: every part of HyperDrive (scoreboards, stream queue, bracket, commentary...) from a browser |
 | `/scoreboard` | Remote scoreboard: scores, players, characters and sets |
 | `/stage-strike-app` | Stage strike for the players |
 | `/character-select` | Character select for the players |
@@ -140,9 +142,9 @@ streams. The plugin's code is in [`streamdeck/`](streamdeck).
 
 ## Player database
 
-Players are saved in `user_data/players.db`. You can edit them in the Player DB window,
+Players are saved in `user_data/players.db`. You can edit them in the Player Database window,
 or from a browser at `/admin`. The first time this version runs, it imports any existing
-`local_players.json` and renames that file to `local_players.json.bak`. The Player DB
+`local_players.json` and renames that file to `local_players.json.bak`. The Player Database
 window can still import and export the JSON format.
 
 ## Running from source
@@ -157,9 +159,9 @@ uv run main.py
 
 `HyperDrive.sh` (Linux and macOS) and `HyperDrive.bat` (Windows) do the same.
 
-The stage strike, character select and remote scoreboard pages are a separate Vite
-app in [`stage_strike_app/`](stage_strike_app). Its build is committed, so you only need to
-rebuild it if you change it:
+The web pages (the dashboard, remote scoreboard, stage strike, character select, reporting
+and commentary pages) are a separate Vite app in [`stage_strike_app/`](stage_strike_app).
+Its build is committed, so you only need to rebuild it if you change it:
 
 ```sh
 cd stage_strike_app
@@ -174,10 +176,11 @@ uv run ruff check .    # lint
 uv run ruff format .   # format
 ```
 
-The tests in [`test/`](test) are standalone scripts. Run them from the repository root:
+The tests in [`test/`](test) are standalone scripts. Run them from the repository root
+(`QT_QPA_PLATFORM=offscreen` lets the ones that use Qt run without a display):
 
 ```sh
-uv run python test/test_stream_queue.py
+QT_QPA_PLATFORM=offscreen uv run python test/test_stream_queue.py
 ```
 
 To work on layouts:
@@ -193,9 +196,12 @@ GitHub Actions does the rest:
 
 - `build_app.yml` builds the Windows zip and publishes it as `latest-build`.
 - `build_release.yml` turns that build into a versioned release.
-- `lint.yml` runs Ruff.
+- `build_streamdeck.yml` packs the Stream Deck plugin and adds it to `latest-build`.
+- `lint.yml` runs Ruff, and `tests.yml` runs the tests.
+- `check_layouts.yml` renders the layouts a pull request changes, before and after.
 - `update_previews.yml` renders the layout preview images.
 - `update_countries.yml` refreshes `assets/countries.json` every week.
+- `update_startgg_schema.yml` refreshes start.gg's GraphQL schemas in `docs/startgg/` every day.
 
 ## Credits
 

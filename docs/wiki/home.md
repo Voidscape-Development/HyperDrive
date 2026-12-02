@@ -26,11 +26,12 @@ from a fresh install to a scoreboard on stream in a few minutes.
 
 ## Using this guide
 
-- Use the **search box** at the top to find any word in the guide. Press Enter to open the
-  first result.
+- Use the **search box** at the top (Ctrl+F) to find any word in the guide. Press Enter to
+  open the first result.
 - Links in **bold accent color** like [Open the settings](hyperdrive://open/settings)
   open that part of HyperDrive for you.
-- **Back** and **Forward** work like in a browser (Alt+Left and Alt+Right).
+- **Back** and **Forward** work like in a browser (Alt+Left and Alt+Right). **Home**
+  (Alt+Home) comes back to this page.
 - The guide is also served by HyperDrive's web server at `http://<HyperDrive's address>:5500/wiki`,
   so you can read it on a phone or a second screen while you work.
 

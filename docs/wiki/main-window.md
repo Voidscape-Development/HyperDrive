@@ -44,6 +44,7 @@ Closed a widget by mistake? Bring it back from the Widgets button (grid icon) in
 | - | - |
 | **Guide** | This guide |
 | **Always on top** | Keeps HyperDrive above other windows |
+| **Check for updates** | Says updates aren't available yet: see [Troubleshooting](troubleshooting.md#updating-hyperdrive) to update |
 | **Download assets** | Character and stage icons for your games (see [Game assets](game-assets.md)) |
 | **Player database** | Your saved players (see [Player database](player-database.md)) |
 | **Seed editor** | Seeds set by hand (see [Player database](player-database.md#seeds)) |
@@ -54,4 +55,4 @@ Closed a widget by mistake? Bring it back from the Widgets button (grid icon) in
 | **Report a bug** | Opens HyperDrive's issues page |
 | **Contribute to the Asset Database** | Opens the asset database's page, for adding your game's icons |
 | **Settings** | See [Settings](settings.md) |
-| **About** | The version, and links to the source code and releases |
+| **About** | The version, and links to the source code, releases and issues |

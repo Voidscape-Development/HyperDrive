@@ -17,7 +17,7 @@ packs you want and click **Download**. See [Game assets](game-assets.md) for mor
 HyperDrive works without a tournament: you can type players and scores by hand. Loading
 one from start.gg fills in players, sets, seeds and brackets for you.
 
-1. Click [Set tournament](hyperdrive://open/set-tournament).
+1. Click [Load tournament](hyperdrive://open/set-tournament) in the top bar.
 2. Paste the tournament's link, a start.gg short link or its slug, and click **OK**.
 3. Pick the event (e.g. *Ultimate Singles*) in the list.
 
@@ -39,7 +39,7 @@ take.
 
 Open the [Scoreboard](hyperdrive://open/scoreboard) tab.
 
-- With a tournament loaded, click **Load set from …** and double-click a set. Its players,
+- With a tournament loaded, click **Load a set...** and double-click a set. Its players,
   characters, phase and match name are filled in.
 - Without one, type the players' tags, pick their characters and set the phase and match.
 - Change the score with the arrows next to each team's score. **Swap teams** switches the
