@@ -38,7 +38,7 @@ dependencies = [
 [dependency-groups]
 dev = ["ruff"]
 # Builds the Windows executable (build_app.yml)
-build = ["nuitka"]
+build = ["pyinstaller"]
 # pyside6-lrelease generates the .qm translation binaries (build_app.yml)
 locale = ["pyside6"]
 # Renders the layout previews and compares them (update_previews.yml,
