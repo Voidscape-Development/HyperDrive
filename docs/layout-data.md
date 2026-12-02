@@ -204,8 +204,9 @@ The main channel's player list, and its phase and phase group names (as in
 | `average_set_minutes` | How long the event's last sets took (the median), or `null` before it's known |
 
 Each set has start.gg's set data (`id`, `match`, `phase`, `best_of`,
-`best_of_text`, `state`, `station`, `event` (its event's slug), `isCurrentEvent`, `team: {"1": {teamName, losers, seed,
-player: {"1": {...}}}, "2": {...}}`), plus:
+`best_of_text`, `state`, `station`, `event` (its event's slug),
+`isCurrentEvent`, `team: {"1": {teamName, losers, seed, player: {"1":
+{...}}}, "2": {...}}`), plus:
 
 | Key | |
 | - | - |
@@ -446,9 +447,9 @@ each `update()`:
   `--p1/p2-score-bg-color`, `--p1/p2-score-color`, and
   `--p1/p2-sponsor-color` with custom sponsor colors), plus `--chip-color`,
   `--chip-bg`, `--bracket-score-bg`, `--bracket-sponsor-bg`,
-  `--bracket-winner-color`, `--bracket-line-color`, `--strike-striked-color`
-  and `--strike-selected-color`, and `--on-accent-color` (white or dark
-  text, whichever reads better on the primary color), and adds
+  `--bracket-winner-color`, `--bracket-line-color`, `--strike-striked-color`,
+  `--strike-selected-color` and `--on-accent-color` (white or dark text,
+  whichever reads better on the primary color), and adds
   `hd-theme-colors` to `<body>`. `--on-bracket-winner-color` (the same for
   the winner highlight) is set either way.
   These go in a stylesheet, so a color a layout sets on `:root` itself
