@@ -68,7 +68,9 @@ class FlowLayout(QLayout):
         def Place():
             if not testOnly:
                 for item, pos, hint in line:
-                    item.setGeometry(QRect(QPoint(pos, y + (lineHeight - hint.height()) // 2), hint))
+                    item.setGeometry(
+                        QRect(QPoint(pos, y + (lineHeight - hint.height()) // 2), hint)
+                    )
 
         for item in self.items:
             if item.widget() is not None and item.widget().isHidden():

@@ -50,7 +50,10 @@ class _FormScroll(QScrollArea):
     def minimumSizeHint(self):
         hint = super().minimumSizeHint()
         if self.widget():
-            width = self.widget().minimumSizeHint().width() + self.verticalScrollBar().sizeHint().width()
+            width = (
+                self.widget().minimumSizeHint().width()
+                + self.verticalScrollBar().sizeHint().width()
+            )
             hint.setWidth(width + 2 * self.frameWidth())
         return hint
 
