@@ -39,6 +39,8 @@ main.p2 {
 .player {
   position: relative;
   flex: 0 0 760px;
+  align-self: flex-end;
+  margin-bottom: 80px;
   display: flex;
   flex-direction: column;
   gap: 8px;
