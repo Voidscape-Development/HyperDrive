@@ -9,9 +9,9 @@ It needs a start.gg event (see [Tournaments](tournaments.md)).
 ## Streams
 
 Streams in start.gg's stream queue are added automatically (turn off **Add start.gg's
-streams automatically** to pick them yourself). **+** adds a stream by hand: type its name,
-e.g. the Twitch channel. A stream with the same name as one in start.gg's stream queue gets
-its queue.
+streams automatically**, in the ⚙ menu, to pick them yourself). **+** adds a stream by hand:
+type its name, e.g. the Twitch channel. A stream with the same name as one in start.gg's
+stream queue gets its queue. A tab's ✕ removes its stream.
 
 For each stream:
 
@@ -19,12 +19,16 @@ For each stream:
 | - | - |
 | **Scoreboard** | The scoreboard showing this stream's sets |
 | **Load next set** | Loads the queue's next set into that scoreboard now |
-| **After a set** | What happens when the set on the scoreboard is over (reported, or finished on start.gg): *Do nothing*, *Ask to load the next set* or *Load the next set* |
+
+**After a set**, at the top, is what happens when the set on a stream's scoreboard is over
+(reported, or finished on start.gg): *Do nothing*, *Ask to load the next set* (the default)
+or *Load the next set*.
 
 ## The queue
 
-Each set shows its station, its status (*In progress*, *Called*, *Finished*) and when it
-**Starts**: an estimate, from how long the event's last sets took.
+Each set shows its station, its status (*In progress*, *Called*, *Finished*, or *On stream*
+for the set on the stream's scoreboard) and when it **Starts**: an estimate, from how long
+the event's last sets took. Double-click a set to load it; drag sets to reorder them.
 
 The buttons under the queue:
 
@@ -53,8 +57,8 @@ With a start.gg API token from an admin of the tournament (in
 
 ## Updating
 
-The queues update by themselves; **Update every** sets how often. **Update the queues now**
-updates them immediately.
+The queues update by themselves; **Update every** sets how often (15 seconds by default).
+The button before it, **Update the queues now**, updates them immediately.
 
 ## Layouts
 

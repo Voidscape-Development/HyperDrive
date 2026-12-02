@@ -39,8 +39,9 @@ theme from the one in use. Changes are saved and sent to the layouts as you make
 can watch them in OBS.
 
 **Use this theme's colors, fonts and corners in layouts**, at the top, decides whether the
-layouts take the theme's colors at all. While it's off, the options that need it are dimmed
-and each layout keeps its own look; what's shown and the animations still apply.
+layouts take the theme's colors and corners at all. While it's off, the options that need it
+are dimmed and each layout keeps its own colors and corners; the font, text case and outline,
+what's shown and the animations still apply.
 
 **Find an option in any section** (Ctrl+F) leaves only the options that match. A dot before
 an option means it isn't at its default; ↶ next to it puts the default back.
@@ -51,7 +52,8 @@ an option means it isn't at its default; ↶ next to it puts the default back.
 | Animations | Whether changes animate, and how fast |
 | Teams | Each team's color and score text color |
 | Player chips | What the boxes with a player's name show (pronouns, seed, socials, flags, avatar, the losers [L] badge) and their colors |
-| Bracket, Standings | What the bracket layouts show: avatars, characters, flags, seeds, round names, set letters, and the bracket focus layout's highlight, dimming, zoom and caption. The **Focus glow** table turns the outline and glow around the sets in focus on or off for each focus mode (Ctrl+click selection, round mode, winners/losers side, player's run, followed set, tour), and its **Color** is the **Focus highlight** or that mode's **Own color** |
+| Bracket | What the bracket layouts show: avatars, characters, flags, seeds, round names, set letters, and the bracket focus layout's highlight, dimming, zoom and caption. The **Focus glow** table turns the outline and glow around the sets in focus on or off for each focus mode (Ctrl+click selection, round mode, winners/losers side, player's run, followed set, tour), and its **Color** is the **Focus highlight** or that mode's **Own color** |
+| Standings | The standings' columns (game difference, points, Buchholz) and how many players at the top are highlighted |
 | Stage strike, Stream queue | Those layouts' options |
 | Versus | Custom sponsor colors on versus screens |
 

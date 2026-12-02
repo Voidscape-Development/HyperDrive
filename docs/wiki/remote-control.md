@@ -23,7 +23,7 @@ too, with their parameters in the address or in a JSON body.
 | `/scoreboardN-set?best-of=5&phase=<name>&match=<name>` | Sets the best of, phase and/or match |
 | `/scoreboardN-get` | The scoreboard's data |
 | `/scoreboardN-stats-refresh` | Gets the players' stats again: head-to-head, last sets, past events and upset factor |
-| `/stream-queue/load-next?stream=<name>` | Loads a stream's next set into its scoreboard |
+| `/stream-queue/load-next?stream=<name>` (or `?scoreboard=N`) | Loads a stream's next set into its scoreboard |
 | `/display/...` | Shows or hides layouts (see [Display controls](display-controls.md)) |
 | `/team-battle-teamT-scoreup`, `/team-battle-teamT-next-player` | Crew battles |
 | `/program-state` | Everything HyperDrive sends to the layouts, as JSON |
@@ -38,11 +38,12 @@ busy to do it within 10 seconds, or is still starting.
 
 Layouts and HyperDrive's own pages use socket.io on the same port. After connecting, the
 server sends `program_state` (everything) and then `program_state_update` (only what
-changed) on each change.
+changed) on each change. To get only some top-level keys, connect with
+`auth: {"state_keys": ["score", "game"]}`.
 
 Clients can emit the same actions as the links, with JSON: e.g. `team_scoreup` with
 `{"scoreboardNumber": 1, "team": 1}`, `swap_teams`, `load_set`, `display`,
-`bracket_focus`, `stage_strike_undo`. Each is answered with an event of the same name,
+`bracket_focus_set`, `stage_strike_undo`. Each is answered with an event of the same name,
 and through the event's acknowledgement if you ask for one. The parameters have the same
 names as in the links' addresses, plus `scoreboardNumber` (1 without it). When it can't be
 done, the answer is `{"error": <why>, "status": <the HTTP status above>}`.
@@ -52,5 +53,6 @@ done, the answer is `{"error": <why>, "status": <the HTTP status above>}`.
 What's in the program state, key by key, is described in `docs/layout-data.md` in
 HyperDrive's repository. See [Making layouts](making-layouts.md).
 
-> The web server has no password: anyone on your network can use it. Don't expose port
-> 5500 to the internet.
+> These links and socket.io have no password (the [dashboard PIN](web-pages.md#locking-the-dashboard)
+> doesn't cover them): anyone on your network can use them. Don't expose port 5500 to the
+> internet.

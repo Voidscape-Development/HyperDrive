@@ -9,8 +9,8 @@ round robin and swiss.
 - **The header** shows the [channel](#channels) tabs, the channel's phase as its title (click it
   to show another phase), the people button for the phases and players window, and on the right
   the **start.gg** button: where the bracket comes from, and loading it.
-- **The bar under it** is what goes on stream: the channel's **Top** N and the
-  [focus](#bracket-focus).
+- **The bar under it** is what goes on stream: the channel's **Top** N, **Projected** and
+  the [focus](#bracket-focus).
 - **Over the bracket**, bottom right: **Update sets** and **Auto update** (once a start.gg
   phase group is loaded), then zoom out, zoom in and **Fit**. Bottom left, when sets have
   players placed by hand: **Clear manual changes**.
@@ -47,12 +47,16 @@ window, then **New phase**:
 | **Rebuild bracket** | Builds the bracket again from the seeds, clearing its results |
 | **Pair next round** (swiss) | Pairs the next round from the standings, avoiding rematches |
 
-**Players** edits the player list. Double-click a set in the bracket to enter its score.
+**Players** edits the player list. Double-click a set in the bracket to enter its score, or
+right-click it to set its winner, clear its result or focus the layout on it. Drag a player
+onto another slot to swap them, and double-click a round's name to rename it.
 
 ## What goes on stream
 
 - **Top**: only sends the sets of players who can still finish in the top N, e.g. a top 8
   out of a bigger bracket.
+- **Projected**: sets not played yet show the players projected by seeding, like start.gg's
+  projected bracket.
 - **Clear manual changes** (over the bracket, when there are some): puts back the players
   the bracket gives each set, undoing players placed by hand.
 - **Fit** zooms the view to the whole bracket.
@@ -81,7 +85,7 @@ layout shows now is on the right of the bar.
 | **Follow** | Keeps zooming to the set on a **Scoreboard** |
 | **Tour** | Shows the whole bracket, then each round in turn, over and over, **Each step** seconds; ◀ ▶ skip steps |
 
-The sets in focus are outlined with a glow. To show some modes without it (e.g. a whole side, where every set would glow), turn off that mode's **Focus glow** in [Layout themes](layout-themes.md), under Bracket. Each mode can also have a glow color of its own (**own color**), otherwise it's the theme's **Focus highlight** color.
+The sets in focus are outlined with a glow. To show some modes without it (e.g. a whole side, where every set would glow), turn off that mode's **Focus glow** in [Layout themes](layout-themes.md), under Bracket. Each mode can also have a glow color of its own (**Own color**), otherwise it's the theme's **Focus highlight** color.
 
 The focus can also be driven from a phone at `/bracket-focus-app` (see
 [Web pages](web-pages.md)) or a [Stream Deck](stream-deck.md).

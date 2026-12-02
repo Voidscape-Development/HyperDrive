@@ -6,17 +6,23 @@ change it.
 
 ## How a layout gets its data
 
-Layouts include `layout/include/globals.js` and call `LoadEverything()`. It connects to
-HyperDrive's web server with socket.io and calls the functions your page defines:
+Each page loads `layout/include/globals.js`, and its script describes the layout with
+`HD.layout({...})`. The runtime connects to HyperDrive's web server with socket.io and calls
+the layout's functions:
 
-- `Update(event)`: each time something changes. `event.data` is everything HyperDrive sends
-  (the *program state*), `event.oldData` what it was before, to animate only what changed.
-- `Start()`: once, after the first update: the layout's show animation.
-- `Hide()` (optional): the hide animation for [display controls](display-controls.md). By
+- `update(s)`: each time something changes. `s.data` is everything HyperDrive sends (the
+  *program state*), `s.old` what it was before, and `s.changed(path)` tells what changed, to
+  animate only that.
+- `intro(tl, s)`: adds the show animation to a GSAP timeline.
+- `outro(s)` (optional): the hide animation for [display controls](display-controls.md). By
   default the show animation plays backwards.
 
-If the web server can't be reached, `globals.js` falls back to reading
-`out/program_state.json`, which HyperDrive also writes.
+The full reference is
+[docs/layouts.md](https://github.com/Voidscape-Development/HyperDrive/blob/main/docs/layouts.md)
+in HyperDrive's repository.
+
+Opened from a file, or when the web server can't be reached, `globals.js` reads
+`out/program_state.json` instead, which HyperDrive also writes.
 
 `layout/include/` also has the libraries the layouts use: gsap for animations (its plugins
 are in `include/gsap/`; a layout loads the ones it needs with `plugins` in `HD.layout()`), jQuery and
@@ -31,6 +37,7 @@ in HyperDrive's repository. The main parts:
 | Key | |
 | - | - |
 | `score.N` | Scoreboard N: its teams, players, characters, score, phase, match, best of, games and stage strike |
+| `game` | The game picked, with its stages |
 | `commentary` | The commentators |
 | `tournamentInfo` | The [tournament info](tournament-info.md), logo and banner |
 | `player_list` | The [player list](player-list.md) (top 8s) |
@@ -45,9 +52,9 @@ To see the real data, open `http://127.0.0.1:5500/program-state` in a browser.
 
 ## URL options
 
-Anything after `?` in the layout's URL becomes a global variable in the page:
-`?scoreboardNumber=2` sets `window.scoreboardNumber` (1 by default). `?display=` is handled
-by `globals.js`, and `?channel=` by `bracket.js`.
+Anything after `?` in the layout's URL is a page option, which wins over the layout's
+settings (`s.settings`): `?scoreboardNumber=2` shows scoreboard 2 (1 by default).
+`?display=` is handled by `globals.js`, and `?channel=` by the bracket layouts.
 
 ## Testing a layout in a browser
 
@@ -58,7 +65,9 @@ Opening a layout from disk in Chrome needs a flag:
 3. Turn on the device toolbar and set the size to 1920x1080.
 
 Or open it through the web server, which needs no flag:
-`http://127.0.0.1:5500/layout/<folder>/<page>.html`.
+`http://127.0.0.1:5500/layout/<folder>/<page>.html`. The dev harness,
+`http://127.0.0.1:5500/layout/dev.html`, shows a page with HyperDrive's state or sample data
+you can edit.
 
 ## Theme colors
 
