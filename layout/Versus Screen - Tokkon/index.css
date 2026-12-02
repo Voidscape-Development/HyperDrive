@@ -61,6 +61,7 @@ body {
   background: color-mix(in srgb, var(--c) 35%, var(--bg-color));
   clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
 }
+.p2 .info_grid .text > div, .p2 .controller .text { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 100%, 10px 100%); }
 .info_grid .text > .flagcountry, .info_grid .text > .flagstate { padding-left: 10px; }
 .flag { width: 46px; height: 28px; object-fit: cover; }
 .controller.text_empty, .info_grid.text_empty { display: none; }
