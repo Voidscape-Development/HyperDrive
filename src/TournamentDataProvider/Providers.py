@@ -3,10 +3,9 @@ link is for. Adding a provider: a TournamentDataProvider subclass with its
 HOST (and the rest of "What the provider is" and "What it can do" in
 TournamentDataProvider.py) listed here."""
 
-from .ParryGGDataProvider import ParryGGDataProvider
 from .StartGGDataProvider import StartGGDataProvider
 
-PROVIDERS = [StartGGDataProvider, ParryGGDataProvider]
+PROVIDERS = [StartGGDataProvider]
 
 
 def ProviderClassFor(url):

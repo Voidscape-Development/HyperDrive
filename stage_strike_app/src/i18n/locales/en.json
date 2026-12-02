@@ -142,7 +142,7 @@
     "refresh_stats": "Refresh stats",
     "stats_refreshing": "Asking for the players' stats again...",
     "stats_refresh_failed": "Couldn't ask HyperDrive for the stats",
-    "stats_unavailable": "Not available: stats need a 1v1 set from start.gg or parry.gg.",
+    "stats_unavailable": "Not available: stats need a 1v1 set from start.gg.",
     "stats_singles_only": "Stats are only shown for 1v1 sets.",
     "no_players_loaded": "No players are loaded on this side.",
     "no_player": "No player",

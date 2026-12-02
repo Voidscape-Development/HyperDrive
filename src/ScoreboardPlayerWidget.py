@@ -578,8 +578,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
                     if SettingsManager.Get("general.disable_overwrite", False):
                         data = data | item
 
-            # Provider-side lazy enrichment (e.g. parry → mains from a
-            # linked start.gg account). No-op for providers that don't
+            # Provider-side lazy enrichment (e.g. mains). No-op for providers that don't
             # override EnrichPlayerData; cached so repeated loads are free.
             # Bulk loads (e.g. a whole bracket) pass enrichBlocking=False so
             # a cache miss is fetched in the background instead of making a

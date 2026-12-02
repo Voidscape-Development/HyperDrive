@@ -1,6 +1,6 @@
 # Tournaments
 
-HyperDrive pulls tournament data from **start.gg** and **parry.gg**. Loading an event
+HyperDrive pulls tournament data from **start.gg**. Loading an event
 fills in the scoreboard's sets, the players and their seeds, the bracket and the stream
 queue.
 
@@ -18,12 +18,6 @@ queue.
 The game is selected from the event. The top bar then shows the tournament and event; click
 it for **Repull entrants**, **Load a different tournament…** and **Unload tournament**, with
 the tournament's events listed below them: click one to switch to it.
-
-### parry.gg
-
-parry.gg needs an API key: create one at parry.gg/api-keys and paste it in
-[Settings › API keys](hyperdrive://open/settings/api-keys). Some features (the stream queue,
-reporting) are start.gg only.
 
 ## Players who registered late
 

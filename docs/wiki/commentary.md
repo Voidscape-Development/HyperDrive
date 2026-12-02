@@ -23,7 +23,7 @@ Commentary tab has the link). It follows the scoreboard live and shows:
   and characters, with their notes: *Additional information* from the
   [Player database](player-database.md) and their custom data (a bio, a stats file...,
   see [Player database](player-database.md)).
-- **Their stats**, for 1v1 sets from start.gg or parry.gg: their head-to-head, their sets
+- **Their stats**, for 1v1 sets from start.gg: their head-to-head, their sets
   in this event and their results at past events, with how they did against their seed.
   *Refresh stats* asks for them again.
 - **The set**: the score, the upset it would be, each game's stage, characters and

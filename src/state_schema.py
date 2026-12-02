@@ -42,7 +42,7 @@ class LooseMarker:
 # A JSON object that is free-form, or not described here
 Loose = Annotated[dict[str, Any], LooseMarker]
 
-# Ids come from the tournament providers: numbers (start.gg) or text (parry.gg)
+# Ids come from the tournament providers: numbers (start.gg) or text
 Id = int | str
 
 
@@ -168,7 +168,6 @@ class Stage(StateModel):
     path: str | None = F("The stage's image")
     locale: dict[str, str] | None = F("Names by language")
     smashgg_id: Id | None = None
-    parrygg_slug: str | None = None
 
 
 class Ruleset(StateModel):
@@ -403,7 +402,6 @@ class GameInfo(StateModel):
     smashgg_id: Id | None = None
     igdb_id: Id | None = None
     challonge_game_id: Id | None = None
-    parrygg_slug: str | None = None
     has_stages: bool | None = None
     has_variants: bool | None = None
     has_colors: bool | None = None

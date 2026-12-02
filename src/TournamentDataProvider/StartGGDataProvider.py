@@ -39,7 +39,6 @@ class StartGGDataProvider(TournamentDataProvider):
     ICON = "./assets/icons/startgg.svg"
     ICON_THEMED = True
     COMPLETED_SETS_BUTTON = QT_TRANSLATE_NOOP("app", "Pull Latest Completed Sets from StartGG")
-    # parry.gg names its rounds like start.gg does
     TranslateRoundName = staticmethod(StartGGConvert.TranslateRoundName)
 
     # GetTournamentPhaseGroup returns the phase group's sets and how they
@@ -1200,9 +1199,7 @@ class StartGGDataProvider(TournamentDataProvider):
     def GetStreamMatchId(self, station):
         streamName = station
         # Accept either a bare identifier string or the station dict produced
-        # by GetStations (parry's multi-capacity streams need the dict for slot
-        # context; start.gg streams are always capacity 1, so just use the
-        # identifier).
+        # by GetStations
         if isinstance(streamName, dict):
             streamName = streamName.get("identifier", "")
         streamSet = None
@@ -1910,8 +1907,7 @@ class StartGGDataProvider(TournamentDataProvider):
         # That query no longer embeds the per-entrant sets->games->selections
         # lookup (it single-handedly pushed StartGG's GraphQL complexity
         # budget over the 1000-object cap on larger brackets), so mains are
-        # fetched here per-player instead, same as ParryGGDataProvider does
-        # for linked accounts. Without blocking, only cached ones (the
+        # fetched here per-player instead. Without blocking, only cached ones (the
         # manager fetches the others in the background, see PlayerMains.py).
         if not playerData or playerData.get("mains"):
             return playerData

@@ -87,7 +87,7 @@ export function LoadTournamentDialog({open, onOpenChange}: {open: boolean; onOpe
                 <DialogHeader>
                     <DialogTitle>Load a tournament</DialogTitle>
                     <DialogDescription>
-                        Paste a start.gg or parry.gg tournament or event link, a start.gg short link, or the tournament's slug.
+                        Paste a start.gg tournament or event link, a start.gg short link, or the tournament's slug.
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={find} className="flex gap-2">

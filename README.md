@@ -9,7 +9,7 @@ A stream helper for fighting game tournaments!
 HyperDrive loads sets, players and brackets from your tournament and sends them to
 HTML overlays that you add to OBS or any other streaming software as browser sources.
 
-- **Tournament data** from start.gg and parry.gg.
+- **Tournament data** from start.gg.
 - **Scoreboards** for players, teams and commentators, with a stream queue, a bracket
   view and player stats such as recent sets and head-to-head.
 - **Crew/team battles** (Stock Pool or First To), with an in-game scoreboard, a roster

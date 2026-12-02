@@ -1091,7 +1091,7 @@ class WebServerActions(QObject):
                 "url": parsed["url"],
             }
         try:
-            return FetchTournamentEvents(parsed, SettingsManager.Get("api_keys.parrygg"))
+            return FetchTournamentEvents(parsed)
         except TournamentLookupError as e:
             return {"error": e.code, "message": str(e)}
 

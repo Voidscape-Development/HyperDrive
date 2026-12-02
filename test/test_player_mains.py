@@ -4,7 +4,7 @@
 #   or the game changes
 # - TournamentDataManager.LoadEntrants and EnrichPlayer: the manager, not the
 #   provider, saves players and starts the background fetching, and only for
-#   providers with SUPPORTS_MAINS_PREFETCH (start.gg, not parry.gg)
+#   providers with SUPPORTS_MAINS_PREFETCH (start.gg)
 # - start.gg's MainsKey, IsMainsCached, FetchMains and EnrichPlayerData
 # Run from the repository root: python test/test_player_mains.py
 import os
@@ -104,7 +104,7 @@ class FakeProvider(TournamentDataProvider):
 
 
 class NoPrefetch(FakeProvider):
-    """Like parry.gg: mains only through EnrichPlayerData"""
+    """Mains only through EnrichPlayerData"""
 
     SUPPORTS_MAINS_PREFETCH = False
 

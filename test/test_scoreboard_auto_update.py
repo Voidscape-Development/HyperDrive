@@ -188,7 +188,6 @@ def TestTrackingBarText():
 
     queues = {"Main": queue}
     assert QueueOf(MODE_STREAM, "main", queues, {}) is queue
-    assert QueueOf(MODE_STREAM, "main (Slot 1/2)", queues, {}) is queue
     assert QueueOf(MODE_STREAM, "side", queues, {}) == []
     assert [s["id"] for s in QueueOf(MODE_STATION, 4, {}, {"2": queue[2], "1": queue[1]})] == [
         2,
@@ -403,7 +402,7 @@ def TestDefaultBestOf():
             return self.scoreColumn.findChild(QSpinBox, "best_of").value()
 
     try:
-        for provider, expected in [("StartGG", 3), ("ParryGG", 0)]:
+        for provider, expected in [("StartGG", 3), ("Other", 0)]:
             scoreboardModule.TournamentDataManager.instance = types.SimpleNamespace(
                 provider=types.SimpleNamespace(NAME=provider)
             )

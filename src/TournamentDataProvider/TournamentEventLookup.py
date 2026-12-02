@@ -14,14 +14,11 @@ from .StartGGClient import GQL_URL, HEADERS, ReadQuery, StartGGClient
 STARTGG_GQL_URL = GQL_URL
 STARTGG_URL = "https://www.start.gg/"
 STARTGG_HEADERS = HEADERS
-PARRY_URL = "https://parry.gg/"
 REQUEST_TIMEOUT_SECS = 20
-PARRY_TIMEOUT_SECS = 10
 
 # Errors FetchTournamentEvents can raise, so callers can show their own text
 ERROR_NOT_FOUND = "not_found"
 ERROR_NO_EVENTS = "no_events"
-ERROR_PARRY_KEY = "parrygg_api_key_missing"
 
 # Event states, the same for every provider
 STATE_UPCOMING = "upcoming"
@@ -32,13 +29,9 @@ _STARTGG_EVENT = re.compile(r"(.*start\.gg/tournament/[^/?#]*/event[s]?/[^/?#]*)
 _STARTGG_ADMIN_EVENT = re.compile(r".*start\.gg/admin/tournament/[^/?#]+/brackets/[^/?#]+")
 _STARTGG_TOURNAMENT = re.compile(r".*start\.gg/(?:admin/)?tournament/([^/?#]+)")
 _STARTGG_SHORT = re.compile(r".*start\.gg/([^/?#]+)/?(?:[?#].*)?$")
-_PARRY = re.compile(r".*parry\.gg/(.*)")
 _BARE_SLUG = re.compile(r"^[A-Za-z0-9_-]+$")
 _BARE_EVENT_PATH = re.compile(r"^tournament/[^/?#]+/event[s]?/[^/?#]+$")
 _BARE_TOURNAMENT_PATH = re.compile(r"^tournament/([^/?#]+)/?$")
-
-# parry.gg paths that aren't tournaments
-_PARRY_RESERVED = {"profile", "_manage"}
 
 
 class TournamentLookupError(Exception):
@@ -58,12 +51,6 @@ def NormalizeEventURL(url):
             url = matches.group(0)
             # Some URLs in startgg have eventS but the API doesn't work with that format
             url = url.replace("/events/", "/event/")
-    elif "parry.gg" in url:
-        # Remove the "_manage" part of admin urls first
-        url = url.replace("/_manage", "")
-        matches = re.match("(.*parry.gg/[^/]*/[^/]*)", url)
-        if matches:
-            url = matches.group()
     return url
 
 
@@ -72,10 +59,10 @@ def ParseTournamentInput(text):
 
     Returns one of:
       {"kind": "event", "url": ...} - an event that can be loaded directly
-      {"kind": "tournament", "provider": "startgg"|"parrygg"|None,
+      {"kind": "tournament", "provider": "startgg"|None,
        "slug": ..., "short": bool} - pick one of its events first
       None - not something HyperDrive can load
-    A None provider is a bare slug, which could be on either site.
+    A None provider is a bare slug.
     """
     text = (text or "").strip()
     if not text:
@@ -101,16 +88,6 @@ def ParseTournamentInput(text):
                 "short": True,
             }
         return None
-
-    if "parry.gg" in text:
-        matches = _PARRY.match(text)
-        path = matches.group(1).split("?")[0].split("#")[0] if matches else ""
-        segments = [s for s in path.split("/") if s and s != "_manage"]
-        if not segments or segments[0] in _PARRY_RESERVED:
-            return None
-        if len(segments) >= 2:
-            return {"kind": "event", "url": NormalizeEventURL(text)}
-        return {"kind": "tournament", "provider": "parrygg", "slug": segments[0], "short": False}
 
     # No site given: a bare slug or a start.gg path without the domain
     text = text.strip("/")
@@ -142,16 +119,10 @@ def ParseTournamentLink(text):
         return parsed
 
     url = parsed["url"]
-    if "parry.gg" in url:
-        provider = "parrygg"
-        slug = _PARRY.match(url).group(1).split("/")[0]
-    else:
-        provider = "startgg"
-        slug = _STARTGG_TOURNAMENT.match(url).group(1)
     return {
         "kind": "tournament",
-        "provider": provider,
-        "slug": slug,
+        "provider": "startgg",
+        "slug": _STARTGG_TOURNAMENT.match(url).group(1),
         "short": False,
         "eventUrl": url,
     }
@@ -159,7 +130,6 @@ def ParseTournamentLink(text):
 
 def IsSameEvent(url, otherUrl):
     # Compares event slugs only, as a tournament can have more than one slug
-    # (parry.gg event URLs use the primary one)
     def EventSlug(u):
         return (u or "").split("?")[0].split("#")[0].rstrip("/").rsplit("/", 1)[-1].lower()
 
@@ -169,29 +139,15 @@ def IsSameEvent(url, otherUrl):
 # =====================================================
 # FETCHING EVENTS
 # =====================================================
-def FetchTournamentEvents(parsed, parryApiKey=None):
+def FetchTournamentEvents(parsed):
     """Lists the events of a tournament ParseTournamentInput found.
 
     Returns {"provider", "tournamentName", "tournamentUrl", "events": [...]},
     each event being {"name", "url", "numEntrants", "game", "gameId",
     "startAt", "state", "location"}. Raises TournamentLookupError.
     """
-    provider = parsed.get("provider")
     slug = parsed.get("slug")
-
-    if provider == "startgg":
-        result = _FetchStartGG(slug, short=parsed.get("short", False))
-    elif provider == "parrygg":
-        if not parryApiKey:
-            raise TournamentLookupError(
-                ERROR_PARRY_KEY, "A parry.gg API key is needed to load parry.gg tournaments"
-            )
-        result = _FetchParryGG(slug, parryApiKey)
-    else:
-        # A bare slug: try start.gg first, then parry.gg if there's a key for it
-        result = _FetchStartGG(slug, short=False)
-        if result is None and parryApiKey:
-            result = _FetchParryGG(slug, parryApiKey)
+    result = _FetchStartGG(slug, short=parsed.get("short", False))
 
     if result is None:
         raise TournamentLookupError(ERROR_NOT_FOUND, f"Tournament '{slug}' was not found")
@@ -286,71 +242,5 @@ def MapStartGGTournament(tournament):
         "provider": "startgg",
         "tournamentName": tournament.get("name", ""),
         "tournamentUrl": STARTGG_URL + (tournament.get("slug") or ""),
-        "events": events,
-    }
-
-
-# =====================================================
-# PARRY.GG
-# =====================================================
-def _FetchParryGG(slug, apiKey):
-    import grpc
-    from parrygg.services.tournament_service_pb2 import GetTournamentRequest
-    from parrygg.services.tournament_service_pb2_grpc import TournamentServiceStub
-
-    try:
-        with grpc.secure_channel("api.parry.gg:443", grpc.ssl_channel_credentials()) as channel:
-            request = GetTournamentRequest()
-            request.tournament_slug = slug
-            response = TournamentServiceStub(channel).GetTournament(
-                request, metadata=[("x-api-key", apiKey)], timeout=PARRY_TIMEOUT_SECS
-            )
-    except grpc.RpcError as e:
-        if e.code() == grpc.StatusCode.UNAUTHENTICATED:
-            raise TournamentLookupError(ERROR_PARRY_KEY, "Invalid parry.gg API key")
-        if e.code() != grpc.StatusCode.NOT_FOUND:
-            logger.error(f"ParryGG gRPC error: {e}")
-        return None
-    return MapParryGGTournament(response.tournament, slug)
-
-
-def MapParryGGTournament(tournament, slug):
-    from parrygg.models.event_pb2 import EventState, LocationType
-    from parrygg.models.slug_pb2 import SlugType
-
-    states = {
-        EventState.EVENT_STATE_IN_PROGRESS: STATE_ACTIVE,
-        EventState.EVENT_STATE_COMPLETED: STATE_COMPLETED,
-    }
-    locations = {
-        LocationType.LOCATION_TYPE_ONLINE: "online",
-        LocationType.LOCATION_TYPE_OFFLINE: "offline",
-        LocationType.LOCATION_TYPE_HYBRID: "hybrid",
-    }
-
-    # Event URLs use the tournament's primary slug, like parry.gg's own links
-    tournamentSlug = next(
-        (s.slug for s in tournament.slugs if s.type == SlugType.SLUG_TYPE_PRIMARY), slug
-    )
-
-    events = []
-    for event in tournament.events:
-        events.append(
-            {
-                "name": event.name,
-                "url": PARRY_URL + tournamentSlug + "/" + event.slug,
-                "numEntrants": event.entrant_count,
-                "game": event.game.name,
-                # The parry provider sets the game from this (see GetTournamentData)
-                "gameId": event.game.slug or None,
-                "startAt": event.start_date.seconds or None,
-                "state": states.get(event.state, STATE_UPCOMING),
-                "location": locations.get(event.location_type, ""),
-            }
-        )
-    return {
-        "provider": "parrygg",
-        "tournamentName": tournament.name,
-        "tournamentUrl": PARRY_URL + tournamentSlug,
         "events": events,
     }

@@ -20,7 +20,6 @@ import src.TournamentDataProvider.TournamentEventLookup as lookup
 from src.TournamentDataProvider.TournamentEventLookup import (
     ERROR_NO_EVENTS,
     ERROR_NOT_FOUND,
-    ERROR_PARRY_KEY,
     FetchTournamentEvents,
     IsSameEvent,
     MapStartGGTournament,
@@ -57,11 +56,6 @@ def TestEventLinks():
             "tournament/genesis-x2/event/melee-singles",
             "https://www.start.gg/tournament/genesis-x2/event/melee-singles",
         ),
-        ("https://parry.gg/my-tourney/my-event", "https://parry.gg/my-tourney/my-event"),
-        (
-            "https://parry.gg/my-tourney/_manage/my-event/main/bracket",
-            "https://parry.gg/my-tourney/my-event",
-        ),
     ]:
         assert ParseTournamentInput(text) == Event(expected), text
 
@@ -78,7 +72,6 @@ def TestTournamentLinks():
         ("https://start.gg/gx2", Tournament("startgg", "gx2", short=True)),
         ("start.gg/gx2/", Tournament("startgg", "gx2", short=True)),
         ("tournament/genesis-x2", Tournament("startgg", "genesis-x2")),
-        ("https://parry.gg/my-tourney", Tournament("parrygg", "my-tourney")),
         ("  gx2  ", Tournament(None, "gx2")),
     ]:
         assert ParseTournamentInput(text) == expected, text
@@ -89,7 +82,7 @@ def TestInvalidInput():
         "",
         "   ",
         None,
-        "https://parry.gg/profile/someone",
+        "https://parry.gg/my-tourney",
         "https://www.start.gg/user/abc123",
         "not a slug",
         "https://example.com/x",
@@ -117,12 +110,6 @@ def TestTournamentLinkCutsEventLinks():
             "genesis-x2",
             "https://www.start.gg/tournament/genesis-x2/event/melee-singles",
         ),
-        (
-            "https://parry.gg/my-tourney/_manage/my-event/main/bracket",
-            "parrygg",
-            "my-tourney",
-            "https://parry.gg/my-tourney/my-event",
-        ),
     ]:
         expected = dict(Tournament(provider, slug), eventUrl=eventUrl)
         assert ParseTournamentLink(text) == expected, text
@@ -132,16 +119,18 @@ def TestTournamentLinkKeepsTournaments():
     for text in [
         "https://www.start.gg/tournament/genesis-x2",
         "start.gg/gx2",
-        "https://parry.gg/my-tourney",
         "gx2",
     ]:
         assert ParseTournamentLink(text) == ParseTournamentInput(text), text
-    for text in ["", None, "https://parry.gg/profile/someone", "https://example.com/x"]:
+    for text in ["", None, "https://parry.gg/my-tourney", "https://example.com/x"]:
         assert ParseTournamentLink(text) is None, text
 
 
 def TestIsSameEvent():
-    assert IsSameEvent("https://parry.gg/my-tourney/my-event", "https://parry.gg/alias/My-Event/")
+    assert IsSameEvent(
+        "https://www.start.gg/tournament/x/event/singles",
+        "https://www.start.gg/tournament/alias/event/Singles/",
+    )
     assert IsSameEvent(
         "https://www.start.gg/tournament/x/event/singles",
         "https://www.start.gg/tournament/x/event/singles?tab=1",
@@ -150,7 +139,7 @@ def TestIsSameEvent():
         "https://www.start.gg/tournament/x/event/singles",
         "https://www.start.gg/tournament/x/event/doubles",
     )
-    assert not IsSameEvent("https://parry.gg/my-tourney/my-event", None)
+    assert not IsSameEvent("https://www.start.gg/tournament/x/event/singles", None)
 
 
 def TestNormalizeKeepsOtherURLs():
@@ -205,44 +194,7 @@ def TestMapStartGG():
     assert side["state"] == "upcoming" and side["location"] == "online"
 
 
-def TestMapParryGG():
-    try:
-        from parrygg.models.event_pb2 import EventState, LocationType
-        from parrygg.models.slug_pb2 import SlugType
-        from parrygg.models.tournament_pb2 import Tournament as ParryTournament
-    except ImportError:
-        print("TestMapParryGG: parrygg not installed, skipped")
-        return
-    tournament = ParryTournament(name="My Tourney")
-    tournament.slugs.add(slug="custom", type=SlugType.SLUG_TYPE_CUSTOM)
-    tournament.slugs.add(slug="my-tourney", type=SlugType.SLUG_TYPE_PRIMARY)
-    event = tournament.events.add(
-        name="Singles",
-        slug="singles",
-        entrant_count=32,
-        state=EventState.EVENT_STATE_COMPLETED,
-        location_type=LocationType.LOCATION_TYPE_HYBRID,
-    )
-    event.game.name = "Rivals 2"
-    event.game.slug = "rivals-2"
-    event.start_date.seconds = 1739561400
-    result = lookup.MapParryGGTournament(tournament, "custom")
-    assert result["tournamentUrl"] == "https://parry.gg/my-tourney"
-    assert result["events"] == [
-        {
-            "name": "Singles",
-            "url": "https://parry.gg/my-tourney/singles",
-            "numEntrants": 32,
-            "game": "Rivals 2",
-            "gameId": "rivals-2",
-            "startAt": 1739561400,
-            "state": "completed",
-            "location": "hybrid",
-        }
-    ]
-
-
-def WithFakeProviders(startgg=None, parrygg=None, shortLinks=None):
+def WithFakeProviders(startgg=None, shortLinks=None):
     calls = []
 
     def fakeStartGG(slug):
@@ -253,13 +205,8 @@ def WithFakeProviders(startgg=None, parrygg=None, shortLinks=None):
         calls.append(("short", slug))
         return (shortLinks or {}).get(slug)
 
-    def fakeParryGG(slug, key):
-        calls.append(("parrygg", slug))
-        return (parrygg or {}).get(slug)
-
     lookup._QueryStartGGTournament = fakeStartGG
     lookup._StartGGShortLinkSlug = fakeShortLink
-    lookup._FetchParryGG = fakeParryGG
     return calls
 
 
@@ -271,18 +218,9 @@ def StartGGTournament(name):
     }
 
 
-def ParryResult(name):
-    return {
-        "provider": "parrygg",
-        "tournamentName": name,
-        "tournamentUrl": "",
-        "events": [{"name": "Singles"}],
-    }
-
-
-def ExpectError(code, parsed, key=None):
+def ExpectError(code, parsed):
     try:
-        FetchTournamentEvents(parsed, key)
+        FetchTournamentEvents(parsed)
     except TournamentLookupError as e:
         assert e.code == code, e.code
         return
@@ -310,26 +248,15 @@ def TestShortLinkFallsBackToAPI():
     assert calls == [("short", "tbh11"), ("startgg", "tbh11")]
 
 
-def TestBareSlugTriesStartGGThenParry():
-    calls = WithFakeProviders(parrygg={"my-tourney": ParryResult("Parry one")})
-    result = FetchTournamentEvents(Tournament(None, "my-tourney"), "key")
-    assert result["tournamentName"] == "Parry one"
-    assert calls == [("startgg", "my-tourney"), ("parrygg", "my-tourney")]
-
-    # Without a parry.gg key only start.gg is tried
-    calls = WithFakeProviders(parrygg={"my-tourney": ParryResult("Parry one")})
-    ExpectError(ERROR_NOT_FOUND, Tournament(None, "my-tourney"))
-    assert calls == [("startgg", "my-tourney")]
-
+def TestBareSlugTriesStartGG():
     calls = WithFakeProviders(startgg={"my-tourney": StartGGTournament("my-tourney")})
-    assert FetchTournamentEvents(Tournament(None, "my-tourney"), "key")["provider"] == "startgg"
+    assert FetchTournamentEvents(Tournament(None, "my-tourney"))["provider"] == "startgg"
     assert calls == [("startgg", "my-tourney")]
+    ExpectError(ERROR_NOT_FOUND, Tournament(None, "nope"))
 
 
 def TestErrors():
     WithFakeProviders()
-    ExpectError(ERROR_PARRY_KEY, Tournament("parrygg", "my-tourney"))
-    ExpectError(ERROR_NOT_FOUND, Tournament("parrygg", "my-tourney"), "key")
     ExpectError(ERROR_NOT_FOUND, Tournament("startgg", "nope"))
     WithFakeProviders(
         startgg={"empty": {"name": "Empty", "slug": "tournament/empty", "events": None}}

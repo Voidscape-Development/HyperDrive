@@ -30,7 +30,6 @@ still missing after updating, they may not be in the asset database yet (see
 ## The tournament doesn't load
 
 - Check the link: it should be a start.gg tournament or event link, a short link, or a slug.
-- parry.gg needs an API key in [Settings › API keys](hyperdrive://open/settings/api-keys).
 - start.gg may be down or limiting requests: wait a minute and try again.
 
 ## Reporting to start.gg fails

@@ -191,7 +191,7 @@ class DashboardActions:
     def tournament_events(self, url=None):
         """The events of a tournament, from its link or one of its events'
         (the loaded event's without a link), to pick one to load. Not on the
-        GUI thread: it asks start.gg or parry.gg."""
+        GUI thread: it asks start.gg."""
         from .TournamentDataManager import TournamentDataManager
         from .TournamentDataProvider.TournamentEventLookup import (
             FetchTournamentEvents,
@@ -206,7 +206,7 @@ class DashboardActions:
         if parsed is None:
             return {"error": "invalid_url", "message": "Not a tournament or event link"}
         try:
-            result = FetchTournamentEvents(parsed, SettingsManager.Get("api_keys.parrygg"))
+            result = FetchTournamentEvents(parsed)
         except TournamentLookupError as e:
             return {"error": e.code, "message": str(e)}
         return {**result, "selectedEventUrl": parsed.get("eventUrl")}

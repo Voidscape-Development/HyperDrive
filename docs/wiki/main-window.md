@@ -8,7 +8,7 @@ The bar shows what's loaded and holds what applies to every widget.
 
 | Control | What it does |
 | - | - |
-| Tournament | **Load tournament** loads one from start.gg or parry.gg (see [Tournaments](tournaments.md)). Once it's loaded, it shows the tournament, event and entrants; click it for **Repull entrants** (for players who registered after it was loaded), **Load a different tournament…**, **Unload tournament** and, below them, the tournament's other events, to switch to one |
+| Tournament | **Load tournament** loads one from start.gg (see [Tournaments](tournaments.md)). Once it's loaded, it shows the tournament, event and entrants; click it for **Repull entrants** (for players who registered after it was loaded), **Load a different tournament…**, **Unload tournament** and, below them, the tournament's other events, to switch to one |
 | Game dropdown | The game being played. It sets the characters, stages and icons. The arrow next to it has **Reload game assets**, **Download assets** and, for games with modded characters, **Modded content** |
 | **Completed sets** | Whether the sets that just finished are being pulled, for the `completed_sets` layouts, and when the next pull is. Click it for **Auto pull** and to pull now; ⟳ also pulls now |
 | Workspace (layers icon) | Saves the way the widgets are arranged under a name, and switches between saved arrangements. **Reset to default arrangement** puts every widget back |

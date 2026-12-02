@@ -80,7 +80,6 @@ automatically.
 
 | Key | Needed for |
 | - | - |
-| parry.gg | Loading parry.gg tournaments |
 | start.gg token | [Reporting sets](games-and-reporting.md), calling sets and assigning streams. From an admin of the tournament |
 
 Each shows **Set** or **Not set**; the eye button shows what you typed. Keys are stored in

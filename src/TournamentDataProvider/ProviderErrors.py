@@ -1,4 +1,4 @@
-"""What can go wrong asking a tournament data provider (start.gg, parry.gg),
+"""What can go wrong asking a tournament data provider (start.gg),
 so "it failed" can be told from "there's nothing": a provider method that
 couldn't get its answer raises a ProviderError, and only returns something
 empty when the provider said there's nothing. What shows the data keeps the
@@ -76,22 +76,6 @@ def FromHttpStatus(status, message, response=None, retryAfter=None):
     if status == 429:
         return RateLimitedError(message, retryAfter=retryAfter, response=response)
     return TransientError(message, response=response)
-
-
-def FromGrpc(error, what=""):
-    """The error for a grpc.RpcError (parry.gg)"""
-    import grpc
-
-    code = error.code() if callable(getattr(error, "code", None)) else None
-    details = error.details() if callable(getattr(error, "details", None)) else str(error)
-    message = f"{what}: {details}" if what else str(details)
-    if code in (grpc.StatusCode.UNAUTHENTICATED, grpc.StatusCode.PERMISSION_DENIED):
-        return AuthError(message)
-    if code == grpc.StatusCode.NOT_FOUND:
-        return NotFoundError(message)
-    if code == grpc.StatusCode.RESOURCE_EXHAUSTED:
-        return RateLimitedError(message)
-    return TransientError(message)
 
 
 # =====================================================

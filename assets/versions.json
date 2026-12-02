@@ -1,7 +1,6 @@
 {
     "program": "1.0.0",
     "supported_providers": [
-        "StartGG",
-        "ParryGG"
+        "StartGG"
     ]
 }

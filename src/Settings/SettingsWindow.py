@@ -314,7 +314,7 @@ class SettingsWindow(QDialog):
             _tr("settings.disable_autoupdate", "Update the loaded set automatically"),
             _tr(
                 "settings.disable_autoupdate",
-                "Games, characters and stages from start.gg or parry.gg while the set is played",
+                "Games, characters and stages from start.gg while the set is played",
             ),
             invert=True,
         )
@@ -553,7 +553,6 @@ class SettingsWindow(QDialog):
         page = SettingsPage(_tr("settings", "API keys"), plainText)
         self.Rows(
             page.AddGroup(),
-            self.ParryKey(),
             self.StartggKey(),
         )
         self.AddPage("api-keys", _tr("settings", "API keys"), "assets/icons/key.svg", page)
@@ -689,19 +688,6 @@ class SettingsWindow(QDialog):
         self.AddPage("data", _tr("settings", "Data & file export"), "assets/icons/db.svg", page)
 
     # The API keys, on their page and on the pages that need them
-    def ParryKey(self):
-        return Setting(
-            "api_keys.parrygg",
-            TYPE_PASSWORD,
-            "",
-            _tr("settings.api_keys", "parry.gg"),
-            _tr(
-                "settings.api_keys",
-                "For loading parry.gg tournaments. Get one at parry.gg/api-keys.",
-            ),
-            status=True,
-        )
-
     def StartggKey(self):
         return Setting(
             "api_keys.startgg",

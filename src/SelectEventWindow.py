@@ -8,7 +8,6 @@ from .Theme import Blend, Theme
 from .TournamentDataProvider.TournamentEventLookup import (
     ERROR_NO_EVENTS,
     ERROR_NOT_FOUND,
-    ERROR_PARRY_KEY,
     STATE_ACTIVE,
     STATE_COMPLETED,
     FetchTournamentEvents,
@@ -305,13 +304,11 @@ class SelectEventWindow(QDialog):
     # =====================================================
     # EVENT LIST
     # =====================================================
-    def Load(self, parsed, parryApiKey=None):
+    def Load(self, parsed):
         # An event link's event is selected once the list loads
         self.selectedEventUrl = parsed.get("eventUrl")
         worker = Worker(
-            lambda progress_callback=None, cancel_event=None: FetchTournamentEvents(
-                parsed, parryApiKey
-            )
+            lambda progress_callback=None, cancel_event=None: FetchTournamentEvents(parsed)
         )
         worker.signals.result.connect(self.SetEvents)
         worker.signals.error.connect(self.ShowError)
@@ -366,9 +363,6 @@ class SelectEventWindow(QDialog):
                 "app", "The tournament could not be found. Check the link or slug and try again."
             ),
             ERROR_NO_EVENTS: QApplication.translate("app", "This tournament has no events."),
-            ERROR_PARRY_KEY: QApplication.translate(
-                "app", "A valid parry.gg API key is needed to load parry.gg tournaments."
-            ),
         }.get(code, QApplication.translate("app", "The tournament's events could not be loaded."))
         self.header.setText(message)
         logger.error(f"Could not load tournament events: {value}")

@@ -1,5 +1,5 @@
 """What tournament data providers return: the contract every provider
-(start.gg, parry.gg, ...) follows, so the rest of the app doesn't depend on
+(start.gg, ...) follows, so the rest of the app doesn't depend on
 which one is in use. TournamentDataProvider's methods are annotated with
 these, and test/test_startgg_provider.py checks start.gg's results against
 them.

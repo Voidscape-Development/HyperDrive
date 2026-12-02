@@ -945,9 +945,7 @@ class BracketWidget(QDockWidget):
     def UpdateSourceChip(self):
         """The source button: where the channel's phase comes from."""
         provider = TournamentDataManager.instance.provider
-        source = {"StartGG": "start.gg", "ParryGG": "parry.gg"}.get(
-            getattr(provider, "NAME", ""), "start.gg"
-        )
+        source = {"StartGG": "start.gg"}.get(getattr(provider, "NAME", ""), "start.gg")
         phase = self.CurrentPhase()
         loaded = self.ProviderPhases()
         if provider is None:
