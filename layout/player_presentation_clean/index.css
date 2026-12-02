@@ -14,7 +14,7 @@ main {
   --chip: color-mix(in srgb, var(--team) 30%, var(--bg-color));
   display: flex;
   align-items: center;
-  gap: 80px;
+  justify-content: space-between;
   height: 100%;
   padding: 0 80px;
   box-sizing: border-box;
@@ -165,7 +165,8 @@ main.p2 {
 /* ------------------- STATS ------------------- */
 
 .stats {
-  flex: 1;
+  /* Its half of the screen, clear of the middle */
+  flex: 0 0 800px;
   display: flex;
   flex-direction: column;
   gap: 56px;
