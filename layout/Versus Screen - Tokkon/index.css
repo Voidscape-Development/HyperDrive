@@ -188,7 +188,8 @@ body {
 .k1 .bg, .k2 .bg, .k3 .bg { --c: color-mix(in srgb, var(--p1-score-bg-color) 70%, #000); }
 .p2 .k1 .bg, .p2 .k2 .bg, .p2 .k3 .bg { --c: color-mix(in srgb, var(--p2-score-bg-color) 70%, #000); }
 
-/* Characters: clipped to their diamond, the top one free above its middle */
+/* Characters: clipped to their diamond; above its middle, the top one is
+   free and ends at its own outline */
 .art {
   position: absolute;
   inset: 0;
@@ -199,7 +200,8 @@ body {
 }
 .k0 .art {
   top: calc(-1 * var(--p));
-  clip-path: polygon(0 calc(100% - var(--s) / 2), 50% 100%, 100% calc(100% - var(--s) / 2), 80% 0, 20% 0);
+  --m: calc(100% - var(--s) / 2);
+  clip-path: polygon(-100% var(--m), 0 var(--m), 50% 100%, 100% var(--m), 200% var(--m), 200% -100%, -100% -100%);
 }
 .art > .hd_character, .player_avatar { position: absolute; inset: 0; }
 .art > .hd_character { scale: 0.85; transform-origin: 50% 75%; }
