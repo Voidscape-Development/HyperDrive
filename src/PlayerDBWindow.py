@@ -44,6 +44,20 @@ def _SearchableCombo(model=None):
     return combo
 
 
+class _FormScroll(QScrollArea):
+    """Scrolls only vertically, so it's never narrower than its form."""
+
+    def minimumSizeHint(self):
+        hint = super().minimumSizeHint()
+        if self.widget():
+            width = (
+                self.widget().minimumSizeHint().width()
+                + self.verticalScrollBar().sizeHint().width()
+            )
+            hint.setWidth(width + 2 * self.frameWidth())
+        return hint
+
+
 class MainRow(QWidget):
     """One of a player's mains: character, skin, and the variant is kept as is."""
 
@@ -191,7 +205,7 @@ class PlayersTab(QWidget):
         bottom.addWidget(self.deleteBt)
 
         # Player form
-        formScroll = QScrollArea()
+        formScroll = _FormScroll()
         formScroll.setWidgetResizable(True)
         formScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         splitter.addWidget(formScroll)
