@@ -14,6 +14,8 @@ const slashed = (names) =>
 const slideRows = (selector, way) =>
   gsap.from(selector, { x: way * -60, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.1 });
 
+const dotted = (parts) => parts.filter(Boolean).join("  ·  ");
+
 const section = (title, rows) => [HD.html`<div class="title">${title}</div>`, rows];
 
 const resultRow = (_r, i) => HD.html`
@@ -21,16 +23,21 @@ const resultRow = (_r, i) => HD.html`
     <div class="placement"></div>
     <div class="tournament_logo"></div>
     <div class="tournament_info"><div class="tournament_name"></div><div class="event_name"></div></div>
+    <div class="date"></div>
   </div>`;
 
 const setRow = ([, set], i) => {
   const won = set.player_score > set.oponent_score;
+  // The winner was seeded lower than the loser
+  const [winner, loser] = won ? [set.player_seed, set.oponent_seed] : [set.oponent_seed, set.player_seed];
+  const upset = winner && loser && winner > loser;
   return HD.html`
     <div class="row set${i + 1}">
       <div class="result_tag ${won && "winner"}">${won ? "W" : "L"}</div>
       <div class="set_info"><div class="opponent"></div><div class="phase_match"></div></div>
       <div class="player_char"></div>
       <div class="oponent_char"></div>
+      ${upset && HD.html`<div class="upset">Upset</div>`}
       <div class="set_score"></div>
     </div>`;
 };
@@ -78,7 +85,9 @@ HD.layout({
     results.forEach((r, i) => {
       const row = `.results .result${i + 1}`;
       HD.set(`${row} .tournament_name`, r.tournament_name);
-      HD.set(`${row} .event_name`, r.event_name);
+      const spr = r.spr != null && `${r.spr > 0 ? "+" : ""}${r.spr} SPR`;
+      HD.set(`${row} .event_name`, dotted([r.event_name, r.seed && `Seed ${r.seed}`, spr]));
+      HD.set(`${row} .date`, r.event_date_month && `${r.event_date_month.slice(0, 3)} ${r.event_date_day}, ${r.event_date_year}`);
       HD.set(`${row} .tournament_logo`, r.tournament_picture && HD.html`<span style="background-image: url('${r.tournament_picture}')"></span>`);
       HD.set(
         `${row} .placement`,
@@ -95,7 +104,8 @@ HD.layout({
     }
     sets.forEach(([key, set], i) => {
       const row = `.sets .set${i + 1}`;
-      HD.set(`${row} .phase_match`, `${HD.text([set.phase_name, set.phase_id])} - ${set.round_name}`);
+      const round = `${HD.text([set.phase_name, set.phase_id])} - ${set.round_name}`;
+      HD.set(`${row} .phase_match`, dotted([round, set.oponent_seed && `Seed ${set.oponent_seed}`]));
       HD.set(
         `${row} .opponent`,
         HD.html`<span class="vs">vs</span>${set.oponent_team && HD.html`<span class="sponsor">${set.oponent_team}</span>`} ${set.oponent_name}`,

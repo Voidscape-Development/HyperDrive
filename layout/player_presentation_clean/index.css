@@ -249,6 +249,22 @@ main.p2 {
   color: var(--muted);
 }
 
+.date {
+  flex-shrink: 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.upset {
+  flex-shrink: 0;
+  padding: 3px 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--team);
+  border: 1px solid var(--team);
+}
+
 .entrants {
   align-self: flex-end;
   margin: 0 0 8px 8px;
