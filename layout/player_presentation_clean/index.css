@@ -207,7 +207,7 @@ main.p2 {
 /* Recent results */
 
 .placement {
-  flex: 0 0 72px;
+  flex: 0 0 116px;
   font-size: 48px;
   color: var(--team);
 }
@@ -249,7 +249,8 @@ main.p2 {
 }
 
 .entrants {
-  flex-shrink: 0;
+  align-self: flex-end;
+  margin: 0 0 8px 8px;
   font-size: 18px;
   color: var(--muted);
 }

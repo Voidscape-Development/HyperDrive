@@ -21,7 +21,6 @@ const resultRow = (_r, i) => HD.html`
     <div class="placement"></div>
     <div class="tournament_logo"></div>
     <div class="tournament_info"><div class="tournament_name"></div><div class="event_name"></div></div>
-    <div class="entrants"></div>
   </div>`;
 
 const setRow = ([, set], i) => {
@@ -83,9 +82,8 @@ HD.layout({
       HD.set(`${row} .tournament_logo`, r.tournament_picture && HD.html`<span style="background-image: url('${r.tournament_picture}')"></span>`);
       HD.set(
         `${row} .placement`,
-        HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span>`,
+        HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span>${r.entrants && HD.html`<span class="entrants">of ${r.entrants}</span>`}`,
       );
-      HD.set(`${row} .entrants`, r.entrants && `of ${r.entrants}`);
     });
 
     // Their run in this bracket, oldest set first
