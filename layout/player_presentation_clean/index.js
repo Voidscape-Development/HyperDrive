@@ -87,8 +87,14 @@ HD.layout({
       HD.set(`${row} .tournament_name`, r.tournament_name);
       const spr = r.spr != null && `${r.spr > 0 ? "+" : ""}${r.spr} SPR`;
       HD.set(`${row} .event_name`, dotted([r.event_name, r.seed && `Seed ${r.seed}`, spr]));
-      HD.set(`${row} .date`, r.event_date_month && `${r.event_date_month.slice(0, 3)} ${r.event_date_day}, ${r.event_date_year}`);
-      HD.set(`${row} .tournament_logo`, r.tournament_picture && HD.html`<span style="background-image: url('${r.tournament_picture}')"></span>`);
+      HD.set(
+        `${row} .date`,
+        r.event_date_month && `${r.event_date_month.slice(0, 3)} ${r.event_date_day}, ${r.event_date_year}`,
+      );
+      HD.set(
+        `${row} .tournament_logo`,
+        r.tournament_picture && HD.html`<span style="background-image: url('${r.tournament_picture}')"></span>`,
+      );
       HD.set(
         `${row} .placement`,
         HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span>${r.entrants && HD.html`<span class="entrants">of ${r.entrants}</span>`}`,
@@ -104,8 +110,8 @@ HD.layout({
     }
     sets.forEach(([key, set], i) => {
       const row = `.sets .set${i + 1}`;
-      const round = `${HD.text([set.phase_name, set.phase_id])} - ${set.round_name}`;
-      HD.set(`${row} .phase_match`, dotted([round, set.oponent_seed && `Seed ${set.oponent_seed}`]));
+      const phase = HD.text([set.phase_name, set.phase_id]);
+      HD.set(`${row} .phase_match`, dotted([phase, set.round_name, set.oponent_seed && `Seed ${set.oponent_seed}`]));
       HD.set(
         `${row} .opponent`,
         HD.html`<span class="vs">vs</span>${set.oponent_team && HD.html`<span class="sponsor">${set.oponent_team}</span>`} ${set.oponent_name}`,

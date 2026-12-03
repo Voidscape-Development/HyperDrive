@@ -37,8 +37,7 @@ main.p2 {
 
 /* Panels: flat, with the team's color as a rule on top */
 .player,
-.results,
-.sets {
+.stats {
   background: var(--bg-color);
   border-top: 4px solid var(--team);
 }
@@ -73,9 +72,7 @@ main.p2 {
 }
 
 .real_name {
-  font-size: 20px;
-  text-transform: uppercase;
-  letter-spacing: 3px;
+  font-size: 24px;
   color: var(--muted);
   max-width: 100%;
 }
@@ -168,23 +165,26 @@ main.p2 {
 .stats {
   /* Its half of the screen, clear of the middle */
   flex: 0 0 800px;
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
+  align-self: flex-end;
+  padding: 4px 32px 24px;
+  box-sizing: border-box;
 }
 
 .results,
 .sets {
   display: flex;
   flex-direction: column;
-  padding: 0 32px;
+}
+
+.sets {
+  margin-top: 20px;
 }
 
 .title {
-  padding: 18px 0 10px;
-  font-size: 18px;
+  padding: 16px 0 8px;
+  font-size: 20px;
   text-transform: uppercase;
-  letter-spacing: 4px;
+  letter-spacing: 1px;
   color: var(--muted);
 }
 
@@ -197,7 +197,7 @@ main.p2 {
   display: flex;
   align-items: center;
   gap: 24px;
-  height: 84px;
+  height: 80px;
   border-top: 1px solid var(--rule);
 }
 
@@ -244,26 +244,21 @@ main.p2 {
 .event_name,
 .phase_match {
   margin-top: 4px;
-  font-size: 16px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  font-size: 19px;
   color: var(--muted);
 }
 
 .date {
   flex-shrink: 0;
-  font-size: 18px;
+  font-size: 19px;
   color: var(--muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .upset {
   flex-shrink: 0;
-  padding: 3px 8px;
-  font-size: 14px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  font-size: 19px;
   color: var(--team);
-  border: 1px solid var(--team);
 }
 
 .entrants {
@@ -274,10 +269,6 @@ main.p2 {
 }
 
 /* Current run */
-
-.sets .row {
-  height: 76px;
-}
 
 .result_tag {
   flex: 0 0 24px;
@@ -294,14 +285,15 @@ main.p2 {
 }
 
 .vs {
-  font-size: 16px;
+  font-size: 19px;
+  font-weight: 400;
   color: var(--muted);
   margin-right: 10px;
 }
 
 .set_score {
   flex: 0 0 80px;
-  font-size: 34px;
+  font-size: 36px;
   font-variant-numeric: tabular-nums;
 }
 
