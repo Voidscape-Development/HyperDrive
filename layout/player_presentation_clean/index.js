@@ -11,8 +11,15 @@ const slashed = (names) =>
   );
 
 // Rows slide in one after the other from the player's side
-const slideRows = (selector, way) =>
-  gsap.from(selector, { x: way * -60, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.1 });
+const rowsIn = () => ({
+  x: HD.settings.player == 1 ? -60 : 60,
+  autoAlpha: 0,
+  duration: 0.5,
+  ease: "power3.out",
+  stagger: 0.08,
+});
+// Rows rebuilt once on screen; the intro brings in the first ones
+const slideRows = (selector) => HD.shown() && gsap.from(selector, rowsIn());
 
 const dotted = (parts) => parts.filter(Boolean).join("  ·  ");
 
@@ -46,14 +53,25 @@ HD.layout({
   subscribe: ["score", "game"],
   settings: { player: 1, display_titles: true },
 
+  // The card slides in, the stats panel wipes up, then its titles and rows
   intro(tl) {
-    const way = HD.settings.player == 1 ? 1 : -1;
-    tl.from("main .player", { x: way * -120, autoAlpha: 0, duration: 0.8, ease: "expo.out" }, 0);
+    tl.from(
+      "main .player",
+      { x: HD.settings.player == 1 ? -120 : 120, autoAlpha: 0, duration: 0.8, ease: "expo.out" },
+      0,
+    )
+      .fromTo(
+        ".stats",
+        { clipPath: "inset(100% 0% 0% 0%)" },
+        { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power3.inOut" },
+        0.25,
+      )
+      .from(".stats .title", { autoAlpha: 0, y: 8, duration: 0.4, stagger: 0.15 }, 0.65)
+      .from(".stats .row", rowsIn(), 0.8);
   },
 
   update(s) {
     const player = s.settings.player;
-    const way = player == 1 ? 1 : -1;
     const t = s.teams[player - 1];
     const solo = s.isTeams ? {} : t.player;
 
@@ -80,7 +98,7 @@ HD.layout({
     const titles = s.settings.display_titles;
     const results = Object.values(_.get(s.score, ["history_sets", player]) || {}).slice(0, TOURNAMENTS);
     if (HD.build(".results", results, () => section(titles ? "Recent Results" : "", results.map(resultRow)))) {
-      slideRows(".results .row", way);
+      slideRows(".results .row");
     }
     results.forEach((r, i) => {
       const row = `.results .result${i + 1}`;
@@ -106,7 +124,7 @@ HD.layout({
       .slice(0, SETS)
       .reverse();
     if (HD.build(".sets", sets, () => section(titles ? "Current Run" : "", sets.map(setRow)))) {
-      slideRows(".sets .row", way);
+      slideRows(".sets .row");
     }
     sets.forEach(([key, set], i) => {
       const row = `.sets .set${i + 1}`;
