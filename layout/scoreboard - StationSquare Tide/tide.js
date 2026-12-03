@@ -12,7 +12,8 @@ HD.layout({
       .sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom);
 
     items.forEach((el, i) => {
-      const w = el.offsetWidth, h = el.offsetHeight, amp = Math.min(16, h * 0.35), pad = 24, wave = { p: 0 };
+      const [w, h, pad, wave] = [el.offsetWidth, el.offsetHeight, 24, { p: 0 }];
+      const amp = Math.min(16, h * 0.35);
       // Clips the item below the water line: two sines drifting apart for a rolling swell
       const clip = () => {
         if (wave.p >= 1) return gsap.set(el, { clipPath: "none" });
