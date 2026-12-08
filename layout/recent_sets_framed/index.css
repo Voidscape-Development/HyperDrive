@@ -228,3 +228,20 @@ body.hd-text-none {
     transform: rotate(360deg);
   }
 }
+
+/* Squircle corners where the browser has corner-shape (Chromium 139+); a
+   squircle reads smaller than a circle arc, so the radius is larger */
+@supports (corner-shape: squircle) {
+  .frame,
+  .score {
+    corner-shape: squircle;
+  }
+
+  .frame {
+    border-radius: calc(var(--border-radius) * 4);
+  }
+
+  .score {
+    border-radius: calc(var(--border-radius) * 2.5);
+  }
+}

@@ -2,7 +2,8 @@
 // sets against each other (up to 5), winner's score lit in the accent color
 const DATE = { month: "short", day: "2-digit", year: "numeric" };
 
-const score = (set, side) => HD.html`<div class="score ${set.winner == side ? "won" : "lost"}">${set.score[side]}</div>`;
+const score = (set, side) =>
+  HD.html`<div class="score ${set.winner == side ? "won" : "lost"}">${set.score[side]}</div>`;
 
 const setRow = (set, i) => HD.html`
   <div class="set_container set_${i}">
