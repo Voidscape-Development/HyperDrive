@@ -100,9 +100,6 @@ body.hd-text-none {
   padding: 0 16px;
   white-space: nowrap;
   --rs-edge: linear-gradient(90deg, var(--rs-accent-light), transparent 40% 60%, var(--rs-accent-light));
-  /* A rounded strip: a side tint, the characters clipped inside */
-  overflow: hidden;
-  border-radius: calc(var(--border-radius) * 1.2 + 8px);
   background: linear-gradient(
     90deg,
     color-mix(in srgb, var(--rs-accent) 18%, transparent),
@@ -111,20 +108,24 @@ body.hd-text-none {
   );
 }
 
-/* Its accent edge, brightest at the ends: a ring masked to the border */
-.set_container::before {
+/* Accent edges over the row's top and bottom, framing the characters */
+.set_container::before,
+.set_container::after {
   content: "";
   position: absolute;
-  inset: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
   z-index: 1;
-  border: 3px solid transparent;
-  border-radius: inherit;
-  corner-shape: inherit;
-  background: var(--rs-edge) border-box;
-  mask:
-    linear-gradient(#000 0 0) padding-box exclude,
-    linear-gradient(#000 0 0);
-  pointer-events: none;
+  background: var(--rs-edge);
+}
+
+.set_container::before {
+  top: 0;
+}
+
+.set_container::after {
+  bottom: 0;
 }
 
 .set_col {
@@ -259,8 +260,7 @@ body.hd-text-none {
    squircle reads smaller than a circle arc, so the radius is larger */
 @supports (corner-shape: squircle) {
   .frame,
-  .score,
-  .set_container {
+  .score {
     corner-shape: squircle;
   }
 
@@ -270,9 +270,5 @@ body.hd-text-none {
 
   .score {
     border-radius: calc(var(--border-radius) * 2.5);
-  }
-
-  .set_container {
-    border-radius: calc(var(--border-radius) * 2.5 + 8px);
   }
 }
