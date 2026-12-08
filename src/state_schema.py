@@ -298,6 +298,14 @@ class HistorySet(StateModel):
     bracket_type: str | None = None
 
 
+class RecentSetGame(StateModel):
+    """A game of a head to head set: its winner and characters (codenames)."""
+
+    winner: int | None = F("`0` (team 1) or `1`")
+    p1: str | None = None
+    p2: str | None = None
+
+
 class RecentSet(StateModel):
     id: Id | None = None
     tournament: str | None = None
@@ -309,13 +317,44 @@ class RecentSet(StateModel):
     winner: int | None = F("`0` or `1`")
     online: bool | None = None
     timestamp: int | None = None
+    games: list[RecentSetGame] | None = F("The games with characters reported")
+
+
+class H2HCharacter(StateModel):
+    codename: str | None = None
+    name: str | None = None
+
+
+class H2HStreak(StateModel):
+    winner: int | None = F("`0` (team 1) or `1`")
+    count: int | None = F("Sets in a row, the most recent ones")
+
+
+class H2HMatchup(StateModel):
+    """Games of one character pairing."""
+
+    p1: H2HCharacter | None = None
+    p2: H2HCharacter | None = None
+    games: list[int] | None = F("Games won, `[team 1, team 2]`")
+
+
+class HeadToHead(StateModel):
+    """The two players' record over every set between them."""
+
+    sets: list[int] | None = F("Sets won, `[team 1, team 2]`")
+    games: list[int] | None = F("Games won, `[team 1, team 2]`, of the sets with a game score")
+    streak: H2HStreak | None = None
+    first_met: int | None = F("Timestamp of the first set")
+    last_met: int | None = F("Timestamp of the most recent set")
+    matchups: list[H2HMatchup] | None = F("Character pairings, most games first")
 
 
 class RecentSets(StateModel):
     """Sets the scoreboard's two players played against each other."""
 
     state: str | None = F("`loading` or `done`")
-    sets: list[RecentSet] | None = None
+    sets: list[RecentSet] | None = F("Every set between them, most recent first")
+    h2h: HeadToHead | None = F("`null` without sets")
     request_time: float | None = None
 
 

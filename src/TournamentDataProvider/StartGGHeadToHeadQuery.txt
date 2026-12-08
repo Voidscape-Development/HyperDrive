@@ -17,6 +17,7 @@ query HeadToHeadQuery($pid1: ID!, $pid2: ID!, $page: Int!, $perPage: Int!) {
 					}
 				}
 				games {
+					winnerId
 					selections {
 						entrant {
 							id

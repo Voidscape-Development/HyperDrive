@@ -4,6 +4,7 @@ import orjson
 from loguru import logger
 from qtpy.QtCore import *
 
+from .Helpers.HeadToHead import HeadToHead
 from .Helpers.SeedPerformance import PlacementRounds, SeedPerformanceRating
 from .StateManager import StateManager
 from .TournamentDataManager import TournamentDataManager
@@ -83,6 +84,7 @@ class StatsUtil:
                 {
                     "state": "done",
                     "sets": data.get("sets"),
+                    "h2h": HeadToHead(data.get("sets")),
                     "request_time": data.get("request_time"),
                 },
                 replace=True,

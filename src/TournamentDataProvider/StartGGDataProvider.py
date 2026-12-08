@@ -74,11 +74,11 @@ class StartGGDataProvider(TournamentDataProvider):
     UserProfileQuery = None
     _request_timeout_secs = 20.0
 
-    # Head-to-head: the 100 most recent sets between two players, 20 a
-    # request, keeping each under start.gg's complexity cap of 1000 objects
-    # (a best of 5 costs ~30)
+    # Head-to-head: every set between two players (up to 1000, most recent
+    # first), 20 a request, keeping each under start.gg's complexity cap of
+    # 1000 objects (a best of 5 costs ~30)
     _recent_sets_per_page = 20
-    _recent_sets_max_sets = 100
+    _recent_sets_max_sets = 1000
 
     # The fields that come from the local player DB instead of start.gg with
     # the general.local_player_data setting: the set queries leave them out
@@ -1708,6 +1708,10 @@ class StartGGDataProvider(TournamentDataProvider):
             "nodes": deep_get(sets, "nodes", []) or [],
         }
 
+    def _RecentSetCodename(self, char_id):
+        char = self.context.games.GetCharacterFromStartGGId(char_id) if char_id else None
+        return char[1].get("codename", char[0]) if char else None
+
     def _ParseRecentSet(self, _set, event, pid1, pid2):
         try:
             p1Slot = StartGGConvert.RecentSetPlayer1Slot(_set, pid1, pid2)
@@ -1739,14 +1743,24 @@ class StartGGDataProvider(TournamentDataProvider):
             else:
                 score = ["W", "L"] if winner == 0 else ["L", "W"]
 
-            # Count characters per entrant from game selections
+            # Count characters per entrant from game selections, and keep
+            # each game's winner and characters for the character matchups
             chars_by_entrant = {p1Entrant: Counter(), p2Entrant: Counter()}
+            games = []
             for game in _set.get("games") or []:
+                picks = {}
                 for selection in game.get("selections") or []:
                     eid = str(deep_get(selection, "entrant.id") or "")
                     char_id = selection.get("selectionValue")
                     if eid in chars_by_entrant and char_id:
                         chars_by_entrant[eid][char_id] += 1
+                        picks.setdefault(eid, char_id)
+                chars = [self._RecentSetCodename(picks.get(e)) for e in (p1Entrant, p2Entrant)]
+                gameWinner = str(game.get("winnerId") or "")
+                if all(chars) and gameWinner in (p1Entrant, p2Entrant):
+                    games.append(
+                        {"winner": int(gameWinner == p2Entrant), "p1": chars[0], "p2": chars[1]}
+                    )
 
             def _resolve_char_dict_recent(eid):
                 result = {}
@@ -1781,6 +1795,7 @@ class StartGGDataProvider(TournamentDataProvider):
                 "phase_id": phaseIdentifier,
                 "p1_char": {"character": _resolve_char_dict_recent(p1Entrant)},
                 "p2_char": {"character": _resolve_char_dict_recent(p2Entrant)},
+                "games": games,
             }
         except Exception as e:
             logger.error(traceback.format_exc())

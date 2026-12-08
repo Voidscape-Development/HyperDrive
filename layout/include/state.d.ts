@@ -306,6 +306,15 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  /** A game of a head to head set: its winner and characters (codenames). */
+  interface RecentSetGame {
+    /** `0` (team 1) or `1` */
+    winner?: number | null;
+    p1?: string | null;
+    p2?: string | null;
+    [key: string]: any;
+  }
+
   interface RecentSet {
     id?: number | string | null;
     tournament?: string | null;
@@ -319,6 +328,47 @@ declare namespace HDState {
     winner?: number | null;
     online?: boolean | null;
     timestamp?: number | null;
+    /** The games with characters reported */
+    games?: RecentSetGame[] | null;
+    [key: string]: any;
+  }
+
+  interface H2HCharacter {
+    codename?: string | null;
+    name?: string | null;
+    [key: string]: any;
+  }
+
+  interface H2HStreak {
+    /** `0` (team 1) or `1` */
+    winner?: number | null;
+    /** Sets in a row, the most recent ones */
+    count?: number | null;
+    [key: string]: any;
+  }
+
+  /** Games of one character pairing. */
+  interface H2HMatchup {
+    p1?: H2HCharacter | null;
+    p2?: H2HCharacter | null;
+    /** Games won, `[team 1, team 2]` */
+    games?: number[] | null;
+    [key: string]: any;
+  }
+
+  /** The two players' record over every set between them. */
+  interface HeadToHead {
+    /** Sets won, `[team 1, team 2]` */
+    sets?: number[] | null;
+    /** Games won, `[team 1, team 2]`, of the sets with a game score */
+    games?: number[] | null;
+    streak?: H2HStreak | null;
+    /** Timestamp of the first set */
+    first_met?: number | null;
+    /** Timestamp of the most recent set */
+    last_met?: number | null;
+    /** Character pairings, most games first */
+    matchups?: H2HMatchup[] | null;
     [key: string]: any;
   }
 
@@ -326,7 +376,10 @@ declare namespace HDState {
   interface RecentSets {
     /** `loading` or `done` */
     state?: string | null;
+    /** Every set between them, most recent first */
     sets?: RecentSet[] | null;
+    /** `null` without sets */
+    h2h?: HeadToHead | null;
     request_time?: number | null;
     [key: string]: any;
   }
