@@ -6,11 +6,12 @@ recent first): what score.N.recent_sets.h2h holds."""
 def HeadToHead(sets):
     """{sets, games, streak, first_met, last_met, matchups}, None without
     sets. Pairs are [team 1, team 2]; games counts only sets with a game
-    score; matchups are by games, most played first."""
+    score; matchups are by games, most played first, each character as the
+    sets have it."""
     sets = [s for s in sets or [] if s.get("winner") in (0, 1)]
     if not sets:
         return None
-    wins, games, names, matchups = [0, 0], [0, 0], {}, {}
+    wins, games, chars, matchups = [0, 0], [0, 0], {}, {}
     for s in sets:
         wins[s["winner"]] += 1
         for side, score in enumerate(s.get("score") or []):
@@ -18,15 +19,16 @@ def HeadToHead(sets):
                 games[side] += score
         for key in ("p1_char", "p2_char"):
             for char in ((s.get(key) or {}).get("character") or {}).values():
-                names.setdefault(char.get("codename"), char.get("name"))
+                chars.setdefault(char.get("codename"), char)
         for game in s.get("games") or []:
             matchups.setdefault((game["p1"], game["p2"]), [0, 0])[game["winner"]] += 1
 
     streak = next((i for i, s in enumerate(sets) if s["winner"] != sets[0]["winner"]), len(sets))
     times = [s["timestamp"] for s in sets if s.get("timestamp")]
 
+    # As the sets' p1_char: {"character": {"1": name, codename, assets...}}
     def char(codename):
-        return {"codename": codename, "name": names.get(codename, codename)}
+        return {"character": {"1": chars.get(codename) or {"codename": codename, "name": codename}}}
 
     return {
         "sets": wins,

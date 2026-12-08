@@ -333,12 +333,6 @@ declare namespace HDState {
     [key: string]: any;
   }
 
-  interface H2HCharacter {
-    codename?: string | null;
-    name?: string | null;
-    [key: string]: any;
-  }
-
   interface H2HStreak {
     /** `0` (team 1) or `1` */
     winner?: number | null;
@@ -349,8 +343,9 @@ declare namespace HDState {
 
   /** Games of one character pairing. */
   interface H2HMatchup {
-    p1?: H2HCharacter | null;
-    p2?: H2HCharacter | null;
+    /** `{character: {1: ...}}`, like a set's `p1_char` */
+    p1?: Loose | null;
+    p2?: Loose | null;
     /** Games won, `[team 1, team 2]` */
     games?: number[] | null;
     [key: string]: any;

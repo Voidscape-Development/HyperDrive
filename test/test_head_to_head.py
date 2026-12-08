@@ -57,13 +57,13 @@ def TestHeadToHead():
     # Most games first, names from the sets' characters
     assert h2h["matchups"] == [
         {
-            "p1": {"codename": "mario", "name": "Mario"},
-            "p2": {"codename": "link", "name": "Link"},
+            "p1": {"character": {"1": {"codename": "mario", "name": "Mario"}}},
+            "p2": {"character": {"1": {"codename": "link", "name": "Link"}}},
             "games": [2, 3],
         },
         {
-            "p1": {"codename": "mario", "name": "Mario"},
-            "p2": {"codename": "samus", "name": "Samus"},
+            "p1": {"character": {"1": {"codename": "mario", "name": "Mario"}}},
+            "p2": {"character": {"1": {"codename": "samus", "name": "Samus"}}},
             "games": [0, 2],
         },
     ], h2h["matchups"]
@@ -83,7 +83,8 @@ def TestMirror():
     assert mirrored["games"] == h2h["games"][::-1]
     assert mirrored["streak"] == {"winner": 0, "count": 2}
     first = mirrored["matchups"][0]
-    assert (first["p1"]["codename"], first["p2"]["codename"], first["games"]) == (
+    codename = lambda side: first[side]["character"]["1"]["codename"]  # noqa: E731
+    assert (codename("p1"), codename("p2"), first["games"]) == (
         "link",
         "mario",
         [3, 2],

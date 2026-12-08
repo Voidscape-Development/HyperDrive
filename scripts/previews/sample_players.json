@@ -425,7 +425,34 @@
       "winner": 0,
       "round": "Grand Final",
       "phase_name": "Top 8",
-      "phase_id": ""
+      "phase_id": "",
+      "games": [
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link"
+        }
+      ]
     },
     {
       "id": 2,
@@ -440,7 +467,29 @@
       "winner": 1,
       "round": "Winners Final",
       "phase_name": "Top 8",
-      "phase_id": ""
+      "phase_id": "",
+      "games": [
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link"
+        },
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link"
+        }
+      ]
     },
     {
       "id": 3,
@@ -455,7 +504,29 @@
       "winner": 0,
       "round": "Losers Semi-Final",
       "phase_name": "Top 24",
-      "phase_id": ""
+      "phase_id": "",
+      "games": [
+        {
+          "winner": 0,
+          "p1": "pikachu",
+          "p2": "samus"
+        },
+        {
+          "winner": 0,
+          "p1": "pikachu",
+          "p2": "samus"
+        },
+        {
+          "winner": 0,
+          "p1": "pikachu",
+          "p2": "samus"
+        },
+        {
+          "winner": 1,
+          "p1": "pikachu",
+          "p2": "samus"
+        }
+      ]
     }
   ],
   "last_sets": [

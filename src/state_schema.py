@@ -320,11 +320,6 @@ class RecentSet(StateModel):
     games: list[RecentSetGame] | None = F("The games with characters reported")
 
 
-class H2HCharacter(StateModel):
-    codename: str | None = None
-    name: str | None = None
-
-
 class H2HStreak(StateModel):
     winner: int | None = F("`0` (team 1) or `1`")
     count: int | None = F("Sets in a row, the most recent ones")
@@ -333,8 +328,8 @@ class H2HStreak(StateModel):
 class H2HMatchup(StateModel):
     """Games of one character pairing."""
 
-    p1: H2HCharacter | None = None
-    p2: H2HCharacter | None = None
+    p1: Loose | None = F("`{character: {1: ...}}`, like a set's `p1_char`")
+    p2: Loose | None = None
     games: list[int] | None = F("Games won, `[team 1, team 2]`")
 
 

@@ -11727,10 +11727,99 @@
       "phase": "Top 8",
       "phase_size": null,
       "recent_sets": {
+        "h2h": {
+          "first_met": 1784000000,
+          "games": [
+            7,
+            6
+          ],
+          "last_met": 1788000000,
+          "matchups": [
+            {
+              "games": [
+                4,
+                5
+              ],
+              "p1": {
+                "character": {
+                  "1": {
+                    "codename": "mario",
+                    "name": "mario"
+                  }
+                }
+              },
+              "p2": {
+                "character": {
+                  "1": {
+                    "codename": "link",
+                    "name": "link"
+                  }
+                }
+              }
+            },
+            {
+              "games": [
+                3,
+                1
+              ],
+              "p1": {
+                "character": {
+                  "1": {
+                    "codename": "pikachu",
+                    "name": "pikachu"
+                  }
+                }
+              },
+              "p2": {
+                "character": {
+                  "1": {
+                    "codename": "samus",
+                    "name": "samus"
+                  }
+                }
+              }
+            }
+          ],
+          "sets": [
+            2,
+            1
+          ],
+          "streak": {
+            "count": 1,
+            "winner": 0
+          }
+        },
         "request_time": 1,
         "sets": [
           {
             "event": "Ultimate Singles",
+            "games": [
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 0
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 0
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 0
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 1
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 1
+              }
+            ],
             "id": 1,
             "online": false,
             "phase_id": "",
@@ -11746,6 +11835,28 @@
           },
           {
             "event": "Ultimate Singles",
+            "games": [
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 1
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 1
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 1
+              },
+              {
+                "p1": "mario",
+                "p2": "link",
+                "winner": 0
+              }
+            ],
             "id": 2,
             "online": true,
             "phase_id": "",
@@ -11761,6 +11872,28 @@
           },
           {
             "event": "Ultimate Singles",
+            "games": [
+              {
+                "p1": "pikachu",
+                "p2": "samus",
+                "winner": 0
+              },
+              {
+                "p1": "pikachu",
+                "p2": "samus",
+                "winner": 0
+              },
+              {
+                "p1": "pikachu",
+                "p2": "samus",
+                "winner": 0
+              },
+              {
+                "p1": "pikachu",
+                "p2": "samus",
+                "winner": 1
+              }
+            ],
             "id": 3,
             "online": false,
             "phase_id": "",
