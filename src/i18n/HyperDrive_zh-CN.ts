@@ -1697,7 +1697,7 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="765"/>
-        <location filename="../ScoreboardWidget.py" line="189"/>
+        <location filename="../ScoreboardWidget.py" line="190"/>
         <location filename="../CommentaryWidget.py" line="58"/>
         <location filename="../PlayerListWidget.py" line="87"/>
         <source>Characters per player</source>
@@ -1852,7 +1852,7 @@
     </message>
     <message>
         <location filename="../ScoreboardPlayerWidget.py" line="100"/>
-        <location filename="../ScoreboardWidget.py" line="236"/>
+        <location filename="../ScoreboardWidget.py" line="237"/>
         <location filename="../CommentaryWidget.py" line="91"/>
         <location filename="../DisplayOptions.py" line="30"/>
         <source>Additional information</source>
@@ -2140,7 +2140,7 @@
         <translation>按局数设置禁图的格式不正确</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="196"/>
+        <location filename="../ScoreboardWidget.py" line="197"/>
         <source>Players per team</source>
         <translation>每队选手数量</translation>
     </message>
@@ -2149,7 +2149,7 @@
         <translation>生成缩略图</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="220"/>
+        <location filename="../ScoreboardWidget.py" line="221"/>
         <location filename="../PlayerDBWindow.py" line="232"/>
         <location filename="../PlayerDBWindow.py" line="327"/>
         <location filename="../CommentaryWidget.py" line="75"/>
@@ -2170,7 +2170,7 @@
     <message>
         <location filename="../ScoreboardPlayerWidget.py" line="83"/>
         <location filename="../BracketWidget.py" line="1474"/>
-        <location filename="../ScoreboardWidget.py" line="226"/>
+        <location filename="../ScoreboardWidget.py" line="227"/>
         <location filename="../PlayerDBWindow.py" line="727"/>
         <location filename="../PlayerDBWindow.py" line="816"/>
         <location filename="../CommentaryWidget.py" line="81"/>
@@ -2180,7 +2180,7 @@
         <translation>种子位</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="227"/>
+        <location filename="../ScoreboardWidget.py" line="228"/>
         <location filename="../CommentaryWidget.py" line="82"/>
         <location filename="../DisplayOptions.py" line="21"/>
         <source>Birthday</source>
@@ -2190,7 +2190,7 @@
         <location filename="../ScoreboardPlayerWidget.py" line="88"/>
         <location filename="../TeamPlayerWidget.py" line="65"/>
         <location filename="../TournamentInfoWidget.py" line="428"/>
-        <location filename="../ScoreboardWidget.py" line="229"/>
+        <location filename="../ScoreboardWidget.py" line="230"/>
         <location filename="../CommentaryWidget.py" line="84"/>
         <location filename="../TeamBattleWidget.py" line="255"/>
         <location filename="../DisplayOptions.py" line="23"/>
@@ -2199,7 +2199,7 @@
     </message>
     <message>
         <location filename="../SocialsWidget.py" line="36"/>
-        <location filename="../ScoreboardWidget.py" line="222"/>
+        <location filename="../ScoreboardWidget.py" line="223"/>
         <location filename="../PlayerDBWindow.py" line="330"/>
         <location filename="../CommentaryWidget.py" line="77"/>
         <location filename="../TeamBattleWidget.py" line="250"/>
@@ -2208,7 +2208,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="233"/>
+        <location filename="../ScoreboardWidget.py" line="234"/>
         <location filename="../CommentaryWidget.py" line="88"/>
         <location filename="../TeamBattleWidget.py" line="178"/>
         <location filename="../TeamBattleWidget.py" line="259"/>
@@ -2218,7 +2218,7 @@
         <translation>角色</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="234"/>
+        <location filename="../ScoreboardWidget.py" line="235"/>
         <location filename="../PlayerDBWindow.py" line="235"/>
         <location filename="../PlayerDBWindow.py" line="328"/>
         <location filename="../CommentaryWidget.py" line="89"/>
@@ -2360,7 +2360,7 @@
         <translation>自动收录直播/分台对局</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="308"/>
+        <location filename="../ScoreboardWidget.py" line="309"/>
         <source>Open {0} in a browser to edit the scoreboard remotely.</source>
         <translation>在浏览器中打开 {0} 即可远程控制计分板。</translation>
     </message>
@@ -2369,8 +2369,8 @@
         <translation>测试版</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="327"/>
-        <location filename="../ScoreboardWidget.py" line="393"/>
+        <location filename="../ScoreboardWidget.py" line="328"/>
+        <location filename="../ScoreboardWidget.py" line="394"/>
         <source>TEAM {0}</source>
         <translation>{0}P/队</translation>
     </message>
@@ -2686,22 +2686,22 @@
         <translation>已成功发布至Bluesky账号{0}</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="295"/>
+        <location filename="../ScoreboardWidget.py" line="296"/>
         <source>Load a set...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="302"/>
+        <location filename="../ScoreboardWidget.py" line="303"/>
         <source>Track a stream or station...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="488"/>
+        <location filename="../ScoreboardWidget.py" line="489"/>
         <source>Who won each game of the set and with which characters, and reporting it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="576"/>
+        <location filename="../ScoreboardWidget.py" line="577"/>
         <source>Clear the players, scores, phase and match, and unlink the loaded set</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2722,23 +2722,23 @@
         <translation type="obsolete">胜者组决赛、败者组半决赛等</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="641"/>
+        <location filename="../ScoreboardWidget.py" line="642"/>
         <source>Load set from {0}</source>
         <translation>从{0}中加载对局</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="254"/>
+        <location filename="../ScoreboardWidget.py" line="255"/>
         <location filename="../CommentaryWidget.py" line="109"/>
         <source>Compact player cards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="975"/>
+        <location filename="../ScoreboardWidget.py" line="971"/>
         <source>Clear All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="976"/>
+        <location filename="../ScoreboardWidget.py" line="972"/>
         <source>Clear the players, scores, phase and match of this scoreboard, and unlink the loaded set?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4401,7 +4401,7 @@
     <message>
         <location filename="../BracketWidget.py" line="1480"/>
         <location filename="../GamesPopup.py" line="576"/>
-        <location filename="../ScoreboardWidget.py" line="485"/>
+        <location filename="../ScoreboardWidget.py" line="486"/>
         <location filename="../AssetDownloaderWindow.py" line="891"/>
         <source>Games</source>
         <translation type="unfinished"></translation>
