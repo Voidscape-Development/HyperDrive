@@ -59,8 +59,16 @@ body.hd-text-none {
   white-space: nowrap;
 }
 
+.players .text {
+  place-content: start;
+}
+
 .player_2 {
   text-align: right;
+}
+
+.player_2 .text {
+  place-content: end;
 }
 
 .sponsor {
