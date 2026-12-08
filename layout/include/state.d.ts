@@ -310,8 +310,11 @@ declare namespace HDState {
   interface RecentSetGame {
     /** `0` (team 1) or `1` */
     winner?: number | null;
+    /** Character codename, `null` when not reported */
     p1?: string | null;
     p2?: string | null;
+    /** `{codename, name}`, `null` when not reported */
+    stage?: Loose | null;
     [key: string]: any;
   }
 
@@ -328,7 +331,7 @@ declare namespace HDState {
     winner?: number | null;
     online?: boolean | null;
     timestamp?: number | null;
-    /** The games with characters reported */
+    /** The games with a winner reported, in order */
     games?: RecentSetGame[] | null;
     [key: string]: any;
   }
@@ -351,6 +354,23 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  /** A character one side played against the other. */
+  interface H2HUsage {
+    /** `{1: ...}`, like a set's `p1_char.character` */
+    character?: Loose | null;
+    games?: number | null;
+    won?: number | null;
+    [key: string]: any;
+  }
+
+  interface H2HStage {
+    /** `{codename, name}` */
+    stage?: Loose | null;
+    /** Games won there, `[team 1, team 2]` */
+    games?: number[] | null;
+    [key: string]: any;
+  }
+
   /** The two players' record over every set between them. */
   interface HeadToHead {
     /** Sets won, `[team 1, team 2]` */
@@ -358,12 +378,26 @@ declare namespace HDState {
     /** Games won, `[team 1, team 2]`, of the sets with a game score */
     games?: number[] | null;
     streak?: H2HStreak | null;
+    /** Winners of the last 5 sets, most recent first */
+    form?: number[] | null;
     /** Timestamp of the first set */
     first_met?: number | null;
     /** Timestamp of the most recent set */
     last_met?: number | null;
+    /** Game 1s won, `[team 1, team 2]` */
+    game1?: number[] | null;
+    /** Sets won that went the distance (2-1, 3-2...) */
+    deciders?: number[] | null;
+    /** Sets won after losing game 1 */
+    comebacks?: number[] | null;
+    /** Sets won after losing every game up to match point */
+    reverse_sweeps?: number[] | null;
     /** Character pairings, most games first */
     matchups?: H2HMatchup[] | null;
+    /** `[team 1's, team 2's]` characters, most played first */
+    usage?: H2HUsage[][] | null;
+    /** Stages, most played first */
+    stages?: H2HStage[] | null;
     [key: string]: any;
   }
 

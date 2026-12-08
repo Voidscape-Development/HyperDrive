@@ -409,23 +409,25 @@ def TestHeadToHead():
     provider.GetRecentSets(["1", "u1"], ["2", "u2"], H.ULTIMATE_ID, callback, 0, None, None)
     assert [s["id"] for s in callback.value["sets"]] == list(range(100))
 
-    # Each game's winner and characters, from team 1's side (player 1 is in
-    # the second slot here); games missing a character or winner left out
+    # Each game's winner, characters and stage in order, from team 1's side
+    # (player 1 is in the second slot here); games without a winner left out
     def Pick(entrant, char):
         return {"entrant": {"id": entrant}, "selectionValue": char}
 
     sets = [H2HSet(0, 1000, players=("2", "1"), scores=(1, 2))]
+    both = [Pick("e1", 1271), Pick("e2", 1273)]
     sets[0]["games"] = [
-        {"winnerId": "e2", "selections": [Pick("e1", 1271), Pick("e2", 1273)]},
-        {"winnerId": "e1", "selections": [Pick("e1", 1271), Pick("e2", 1273)]},
-        {"winnerId": "e1", "selections": [Pick("e1", 1271)]},
-        {"winnerId": None, "selections": [Pick("e1", 1271), Pick("e2", 1273)]},
+        {"orderNum": 2, "winnerId": "e1", "selections": both, "stage": None},
+        {"orderNum": 1, "winnerId": "e2", "selections": both, "stage": {"id": 999}},
+        {"orderNum": 3, "winnerId": "e1", "selections": [Pick("e1", 1271)]},
+        {"orderNum": 4, "winnerId": None, "selections": both},
     ]
     provider.GetRecentSets(["1", "u1"], ["2", "u2"], H.ULTIMATE_ID, callback, 0, None, None)
     games = callback.value["sets"][0]["games"]
     assert games == [
-        {"winner": 1, "p1": "bayonetta", "p2": "bowser"},
-        {"winner": 0, "p1": "bayonetta", "p2": "bowser"},
+        {"winner": 1, "p1": "bayonetta", "p2": "bowser", "stage": None},  # Unknown stage
+        {"winner": 0, "p1": "bayonetta", "p2": "bowser", "stage": None},
+        {"winner": 0, "p1": "bayonetta", "p2": None, "stage": None},
     ], games
 
     # A failed request: no sets

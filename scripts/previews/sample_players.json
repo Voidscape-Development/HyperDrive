@@ -430,27 +430,47 @@
         {
           "winner": 0,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "battlefield",
+            "name": "Battlefield"
+          }
         },
         {
           "winner": 0,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "smashville",
+            "name": "Smashville"
+          }
         },
         {
           "winner": 0,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "pokemon_stadium_2",
+            "name": "Pokémon Stadium 2"
+          }
         },
         {
           "winner": 1,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "final_destination",
+            "name": "Final Destination"
+          }
         },
         {
           "winner": 1,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "town_and_city",
+            "name": "Town and City"
+          }
         }
       ]
     },
@@ -472,22 +492,38 @@
         {
           "winner": 1,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "battlefield",
+            "name": "Battlefield"
+          }
         },
         {
           "winner": 1,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "smashville",
+            "name": "Smashville"
+          }
         },
         {
           "winner": 1,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "pokemon_stadium_2",
+            "name": "Pokémon Stadium 2"
+          }
         },
         {
           "winner": 0,
           "p1": "mario",
-          "p2": "link"
+          "p2": "link",
+          "stage": {
+            "codename": "final_destination",
+            "name": "Final Destination"
+          }
         }
       ]
     },
@@ -509,22 +545,38 @@
         {
           "winner": 0,
           "p1": "pikachu",
-          "p2": "samus"
+          "p2": "samus",
+          "stage": {
+            "codename": "town_and_city",
+            "name": "Town and City"
+          }
         },
         {
           "winner": 0,
           "p1": "pikachu",
-          "p2": "samus"
+          "p2": "samus",
+          "stage": {
+            "codename": "battlefield",
+            "name": "Battlefield"
+          }
         },
         {
           "winner": 0,
           "p1": "pikachu",
-          "p2": "samus"
+          "p2": "samus",
+          "stage": {
+            "codename": "smashville",
+            "name": "Smashville"
+          }
         },
         {
           "winner": 1,
           "p1": "pikachu",
-          "p2": "samus"
+          "p2": "samus",
+          "stage": {
+            "codename": "pokemon_stadium_2",
+            "name": "Pokémon Stadium 2"
+          }
         }
       ]
     }

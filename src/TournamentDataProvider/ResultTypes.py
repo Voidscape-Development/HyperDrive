@@ -433,12 +433,14 @@ class HistorySets(TypedDict):
 
 
 class RecentSetGame(TypedDict):
-    """A game of a RecentSet: its winner and characters' codenames"""
+    """A game of a RecentSet: its winner, characters' codenames and stage"""
 
     # 0 or 1
     winner: int
-    p1: str
-    p2: str
+    p1: str | None
+    p2: str | None
+    # {codename, name}
+    stage: dict | None
 
 
 class RecentSet(TypedDict):

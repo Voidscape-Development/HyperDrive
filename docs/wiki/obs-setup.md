@@ -48,7 +48,7 @@ OBS runs on another computer, use HyperDrive's computer's address instead of `12
 | `stream_queue`, `stream_queue_simple` | Upcoming sets (see [Stream queue](stream-queue.md)) |
 | `completed_sets` | Sets that just finished: a ticker, a list, a full-screen scrolling list (for a vertical stream or a venue screen) or cards, and an alert for upsets (`upset_alert.html`) |
 | `game_log` | The set's games so far: stages, characters and who won each, as a strip, a column or a full screen recap |
-| `last_sets`, `recent_sets`, `recent_sets_full`, `recent_sets_framed`, `matchups_framed`, `tournament_history` | Player stats: recent sets, head-to-head, character matchups and past results |
+| `last_sets`, `recent_sets`, `recent_sets_full`, `recent_sets_framed`, `head_to_head_framed`, `tournament_history` | Player stats: recent sets, head-to-head breakdown (characters, clutch stats, stages) and past results |
 | `tale_of_the_tape` | Both players' stats face to face before their set: seeds, head-to-head, finishes and last meetings |
 | `half_stats` | A half screen stats panel for split screen displays: `player1.html` fills the right half of the screen, `player2.html` the left. Seed, event record, recent finishes and recent sets |
 | `starting_soon` | Starting soon and be right back screens: a countdown, the next sets on stream and the latest results |

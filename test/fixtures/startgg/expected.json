@@ -16153,16 +16153,25 @@
      {
       "p1": "hero",
       "p2": "joker",
+      "stage": null,
       "winner": 0
      },
      {
       "p1": "hero",
       "p2": "captain_falcon",
+      "stage": {
+       "codename": "stage_484",
+       "name": "Stage 484"
+      },
       "winner": 0
      },
      {
       "p1": "hero",
       "p2": "wolf",
+      "stage": {
+       "codename": "stage_484",
+       "name": "Stage 484"
+      },
       "winner": 0
      }
     ],
@@ -16221,21 +16230,28 @@
      {
       "p1": "hero",
       "p2": "r_o_b",
+      "stage": null,
       "winner": 0
      },
      {
       "p1": "hero",
       "p2": "r_o_b",
+      "stage": null,
       "winner": 0
      },
      {
       "p1": "hero",
       "p2": "r_o_b",
+      "stage": null,
       "winner": 1
      },
      {
       "p1": "hero",
       "p2": "r_o_b",
+      "stage": {
+       "codename": "stage_378",
+       "name": "Stage 378"
+      },
       "winner": 0
      }
     ],
@@ -16302,16 +16318,28 @@
      {
       "p1": "hero",
       "p2": "r_o_b",
+      "stage": {
+       "codename": "stage_484",
+       "name": "Stage 484"
+      },
       "winner": 0
      },
      {
       "p1": "hero",
       "p2": "bayonetta",
+      "stage": {
+       "codename": "stage_513",
+       "name": "Stage 513"
+      },
       "winner": 1
      },
      {
       "p1": "hero",
       "p2": "bayonetta",
+      "stage": {
+       "codename": "stage_513",
+       "name": "Stage 513"
+      },
       "winner": 1
      }
     ],

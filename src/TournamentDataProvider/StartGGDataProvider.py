@@ -1712,6 +1712,16 @@ class StartGGDataProvider(TournamentDataProvider):
         char = self.context.games.GetCharacterFromStartGGId(char_id) if char_id else None
         return char[1].get("codename", char[0]) if char else None
 
+    def _RecentSetStage(self, stage_id):
+        stage = self.context.games.GetStageFromStartGGId(stage_id) if stage_id else None
+        if not stage:
+            return None
+        codename, info = stage[0], stage[1]
+        return {
+            "codename": info.get("codename", codename),
+            "name": info.get("display_name") or info.get("name", codename),
+        }
+
     def _ParseRecentSet(self, _set, event, pid1, pid2):
         try:
             p1Slot = StartGGConvert.RecentSetPlayer1Slot(_set, pid1, pid2)
@@ -1744,10 +1754,11 @@ class StartGGDataProvider(TournamentDataProvider):
                 score = ["W", "L"] if winner == 0 else ["L", "W"]
 
             # Count characters per entrant from game selections, and keep
-            # each game's winner and characters for the character matchups
+            # each game's winner, characters and stage, in order, for the
+            # head-to-head's stats (HeadToHead)
             chars_by_entrant = {p1Entrant: Counter(), p2Entrant: Counter()}
             games = []
-            for game in _set.get("games") or []:
+            for game in sorted(_set.get("games") or [], key=lambda g: g.get("orderNum") or 0):
                 picks = {}
                 for selection in game.get("selections") or []:
                     eid = str(deep_get(selection, "entrant.id") or "")
@@ -1755,11 +1766,12 @@ class StartGGDataProvider(TournamentDataProvider):
                     if eid in chars_by_entrant and char_id:
                         chars_by_entrant[eid][char_id] += 1
                         picks.setdefault(eid, char_id)
-                chars = [self._RecentSetCodename(picks.get(e)) for e in (p1Entrant, p2Entrant)]
                 gameWinner = str(game.get("winnerId") or "")
-                if all(chars) and gameWinner in (p1Entrant, p2Entrant):
+                if gameWinner in (p1Entrant, p2Entrant):
+                    p1, p2 = (self._RecentSetCodename(picks.get(e)) for e in (p1Entrant, p2Entrant))
+                    stage = self._RecentSetStage(deep_get(game, "stage.id"))
                     games.append(
-                        {"winner": int(gameWinner == p2Entrant), "p1": chars[0], "p2": chars[1]}
+                        {"winner": int(gameWinner == p2Entrant), "p1": p1, "p2": p2, "stage": stage}
                     )
 
             def _resolve_char_dict_recent(eid):
