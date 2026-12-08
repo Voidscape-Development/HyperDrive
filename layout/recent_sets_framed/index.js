@@ -43,21 +43,6 @@ HD.layout({
           ? sets.map(setRow)
           : HD.html`<div class="empty">No sets found</div>`,
     );
-    // Sets and games won by each, over all the sets, the leader's count lit
-    const all = loading ? [] : recent.sets || [];
-    const count = (fn) => [0, 1].map((n) => _.sumBy(all, (set) => fn(set, n)));
-    const pair = ([a, b], suffix = "") =>
-      all.length
-        ? HD.html`<span class="${a > b ? "lead" : ""}">${a}</span> – <span class="${b > a ? "lead" : ""}">${b}</span>${suffix}`
-        : "";
-    HD.set(".record_sets", pair(count((set, n) => +(set.winner == n))));
-    HD.set(
-      ".record_games",
-      pair(
-        count((set, n) => Math.max(0, Number(set.score[n]) || 0)),
-        " GAMES",
-      ),
-    );
     if (loading) return;
     sets.forEach((_set, i) => {
       for (const side of ["p1_char", "p2_char"]) {
