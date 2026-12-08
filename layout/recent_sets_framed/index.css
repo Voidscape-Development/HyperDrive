@@ -99,33 +99,6 @@ body.hd-text-none {
   height: 112px;
   padding: 0 16px;
   white-space: nowrap;
-  --rs-edge: linear-gradient(90deg, var(--rs-accent-light), transparent 40% 60%, var(--rs-accent-light));
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--rs-accent) 18%, transparent),
-    transparent 40% 60%,
-    color-mix(in srgb, var(--rs-accent) 18%, transparent)
-  );
-}
-
-/* Accent edges over the row's top and bottom, framing the characters */
-.set_container::before,
-.set_container::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 3px;
-  z-index: 1;
-  background: var(--rs-edge);
-}
-
-.set_container::before {
-  top: 0;
-}
-
-.set_container::after {
-  bottom: 0;
 }
 
 .set_col {
