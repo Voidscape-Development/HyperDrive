@@ -1,25 +1,12 @@
 // recent_sets_framed's companion: the two players' head-to-head broken down
-// (score.N.recent_sets.h2h): the matchup being played (else the most played)
-// with its record, each side's characters, the record and clutch stats, and
-// the stages
+// (score.N.recent_sets.h2h). The header has their characters on the
+// scoreboard behind them and the games each won in that matchup; under it,
+// each side's characters, the record and clutch stats, and the stages
 const name = (slot) => (Object.values(slot.character)[0] || {}).name;
 const codename = (slot) => (Object.values(slot.character)[0] || {}).codename;
 const pct = (won, of) => (of ? Math.round((won / of) * 100) : 0);
 const lit = (a, b) => (a > b ? "lead" : "");
 const ring = () => HD.html`<div class="lds-ring"><div></div><div></div><div></div><div></div></div>`;
-
-const live = (m, label) => {
-  const [a, b] = m.games;
-  return HD.html`
-    <div class="set_container live">
-      <div class="score ${a >= b ? "won" : "lost"}">${a}</div>
-      <div class="p1_char"></div>
-      <div class="set_col col_1"><div class="set_text">${name(m.p1)}</div><div class="set_subtext">${label}</div></div>
-      <div class="set_col col_2"><div class="set_text">${name(m.p2)}</div><div class="set_subtext">${a + b} GAMES</div></div>
-      <div class="p2_char"></div>
-      <div class="score ${b >= a ? "won" : "lost"}">${b}</div>
-    </div>`;
-};
 
 const usage = (list, n) => HD.html`
   <div class="usage usage_${n}">
@@ -47,8 +34,8 @@ const stage = ({ stage, games: [a, b] }) => HD.html`
     <div class="stage_record"><span class="${lit(a, b)}">${a}</span> – <span class="${lit(b, a)}">${b}</span></div>
   </div>`;
 
-const breakdown = (h2h, m, label) => HD.html`
-  ${m && live(m, label)}
+const breakdown = (h2h) => HD.html`
+  <div class="section_header">LIFETIME BREAKDOWN</div>
   <div class="middle">
     ${usage(h2h.usage[0], 1)}
     <div class="stats">
@@ -75,24 +62,33 @@ HD.layout({
       HD.set(`.player_${n} .name`, player.name);
     }
 
+    // Their characters on the scoreboard, big behind them
+    for (const { n } of s.teams) s.characters(`.hero_${n}`, { source: ["score", s.n, "team", String(n)] });
+
     const recent = s.score.recent_sets || {};
     const loading = recent.state === "loading";
     const h2h = loading ? null : recent.h2h;
-    // The matchup on the scoreboard, else the most played one
-    const playing = s.teams.map(({ player }) => _.get(player, "character.1.codename"));
-    const matchups = (h2h && h2h.matchups) || [];
-    const found = matchups.findIndex((m) => codename(m.p1) === playing[0] && codename(m.p2) === playing[1]);
-    const i = Math.max(found, 0);
-    const label = found >= 0 ? "THIS MATCHUP" : "MOST PLAYED";
-    HD.build(".breakdown", [loading, h2h, i, label], () =>
-      loading ? ring() : h2h ? breakdown(h2h, matchups[i], label) : HD.html`<div class="empty">No sets found</div>`,
+    HD.build(".breakdown", [loading, h2h], () =>
+      loading ? ring() : h2h ? breakdown(h2h) : HD.html`<div class="empty">No sets found</div>`,
     );
+
+    // The games each won in the matchup on the scoreboard, hidden when
+    // they never played it
+    const playing = s.teams.map(({ player }) => _.get(player, "character.1.codename"));
+    const m = ((h2h && h2h.matchups) || []).find((x) => codename(x.p1) === playing[0] && codename(x.p2) === playing[1]);
+    [0, 1].forEach((side) => {
+      const box = $(`.player_${side + 1} .matchup`);
+      box.toggleClass("hidden", !m);
+      if (!m) return;
+      const [won, lost] = side ? [...m.games].reverse() : m.games;
+      box
+        .text(won)
+        .toggleClass("won", won >= lost)
+        .toggleClass("lost", won < lost);
+    });
     if (!h2h) return;
 
     const source = ["score", s.n, "recent_sets", "h2h"];
-    if (matchups[i]) {
-      for (const p of ["p1", "p2"]) s.characters(`.live .${p}_char`, { source: [...source, "matchups", i, p] });
-    }
     h2h.usage.forEach((list, side) =>
       list.slice(0, 4).forEach((_u, j) =>
         s.characters(`.usage_${side + 1} .use_${j} .icon`, {

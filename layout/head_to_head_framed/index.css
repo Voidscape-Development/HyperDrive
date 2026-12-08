@@ -132,3 +132,76 @@
 .stage_record {
   font-size: 34px;
 }
+
+/* The characters on the scoreboard, big and faded behind each player, the
+   section header taking over from the header's line */
+.frame {
+  overflow: hidden;
+}
+
+.hero {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 300px;
+  opacity: 0.5;
+  --fade-down: linear-gradient(to bottom, #000 55%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.hero_1 {
+  left: 0;
+  mask-image: linear-gradient(to right, #000 25%, transparent 90%), var(--fade-down);
+}
+
+.hero_2 {
+  right: 0;
+  mask-image: linear-gradient(to left, #000 25%, transparent 90%), var(--fade-down);
+}
+
+.title,
+.players,
+.breakdown {
+  position: relative;
+  z-index: 1;
+}
+
+.players {
+  border-bottom: none;
+  padding-top: 24px;
+}
+
+.players > div {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.player_2 {
+  flex-direction: row-reverse;
+}
+
+.players .score.hidden {
+  display: none;
+}
+
+.section_header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 30px;
+  letter-spacing: 4px;
+}
+
+.section_header::before,
+.section_header::after {
+  content: "";
+  flex: 1;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--rs-accent-light));
+}
+
+.section_header::after {
+  background: linear-gradient(90deg, var(--rs-accent-light), transparent);
+}
