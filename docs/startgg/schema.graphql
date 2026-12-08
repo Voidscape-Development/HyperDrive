@@ -4521,6 +4521,13 @@ type ShopOrderShipping {
 
   """Shipping for the items the shop ships itself."""
   staticAmount: Float
+
+  """
+  [{id, fulfillingVendorId, amount}]: the shipping charged for each fulfilling
+  vendor's items (fulfillingVendorId null for the shop owner). Adds up to
+  amount; null when it can't be split.
+  """
+  vendorShipping: JSON
 }
 
 """Shop Product"""
