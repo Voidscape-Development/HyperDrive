@@ -18,6 +18,7 @@ from .GamesPopup import GamePopup, GamesSheetPopup
 from .GamesTracker import GamesTracker
 from .Helpers.DictHelper import deep_get
 from .Helpers.DirHelper import ResolvePath
+from .Helpers.HeadToHead import HeadToHead, MirrorSet
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.MediaHelper import MediaHelper
 from .PlayerDB import PlayerDB
@@ -924,17 +925,12 @@ class ScoreboardWidget(QWidget):
         recentSets = StateManager.Get(f"{base}.recent_sets")
         if recentSets and recentSets.get("state") == "done":
             # Head to head sets are from team 1's side: mirror them
-            sets = []
-            for s in recentSets.get("sets") or []:
-                s = dict(s)
-                if isinstance(s.get("score"), list):
-                    s["score"] = list(reversed(s["score"]))
-                if s.get("winner") in (0, 1):
-                    s["winner"] = 1 - s["winner"]
-                if "p1_char" in s or "p2_char" in s:
-                    s["p1_char"], s["p2_char"] = s.get("p2_char"), s.get("p1_char")
-                sets.append(s)
-            StateManager.Set(f"{base}.recent_sets", dict(recentSets, sets=sets), replace=True)
+            sets = [MirrorSet(s) for s in recentSets.get("sets") or []]
+            StateManager.Set(
+                f"{base}.recent_sets",
+                dict(recentSets, sets=sets, h2h=HeadToHead(sets)),
+                replace=True,
+            )
         elif recentSets:
             # Still loading for the old order, ask again for the new one
             self.stats.signals.RecentSetsSignal.emit()

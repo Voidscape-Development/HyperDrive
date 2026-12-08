@@ -401,11 +401,34 @@ def TestHeadToHead():
     first = callback.value["sets"][0]
     assert first["winner"] == 0 and first["score"] == [2, 1] and first["tournament"] == "Weekly"
 
-    # No more than the most recent 100 sets
+    # Every set, up to the most recent _recent_sets_max_sets
     sets = [H2HSet(i, 1000 - i) for i in range(150)]
-    asked.clear()
+    provider.GetRecentSets(["1", "u1"], ["2", "u2"], H.ULTIMATE_ID, callback, 0, None, None)
+    assert [s["id"] for s in callback.value["sets"]] == list(range(150))
+    provider._recent_sets_max_sets = 100
     provider.GetRecentSets(["1", "u1"], ["2", "u2"], H.ULTIMATE_ID, callback, 0, None, None)
     assert [s["id"] for s in callback.value["sets"]] == list(range(100))
+
+    # Each game's winner, characters and stage in order, from team 1's side
+    # (player 1 is in the second slot here); games without a winner left out
+    def Pick(entrant, char):
+        return {"entrant": {"id": entrant}, "selectionValue": char}
+
+    sets = [H2HSet(0, 1000, players=("2", "1"), scores=(1, 2))]
+    both = [Pick("e1", 1271), Pick("e2", 1273)]
+    sets[0]["games"] = [
+        {"orderNum": 2, "winnerId": "e1", "selections": both, "stage": None},
+        {"orderNum": 1, "winnerId": "e2", "selections": both, "stage": {"id": 999}},
+        {"orderNum": 3, "winnerId": "e1", "selections": [Pick("e1", 1271)]},
+        {"orderNum": 4, "winnerId": None, "selections": both},
+    ]
+    provider.GetRecentSets(["1", "u1"], ["2", "u2"], H.ULTIMATE_ID, callback, 0, None, None)
+    games = callback.value["sets"][0]["games"]
+    assert games == [
+        {"winner": 1, "p1": "bayonetta", "p2": "bowser", "stage": None},  # Unknown stage
+        {"winner": 0, "p1": "bayonetta", "p2": "bowser", "stage": None},
+        {"winner": 0, "p1": "bayonetta", "p2": None, "stage": None},
+    ], games
 
     # A failed request: no sets
     provider.QueryRequests = lambda *args, **kwargs: {}

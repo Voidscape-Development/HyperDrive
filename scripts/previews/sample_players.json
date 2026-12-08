@@ -425,7 +425,59 @@
       "winner": 0,
       "round": "Grand Final",
       "phase_name": "Top 8",
-      "phase_id": ""
+      "phase_id": "",
+      "games": [
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "BattleField",
+            "name": "Battlefield",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
+          }
+        },
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "Animal_Village",
+            "name": "Smashville",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
+          }
+        },
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "Poke_Stadium2",
+            "name": "Pokémon Stadium 2",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
+          }
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "End",
+            "name": "Final Destination",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_End.png"
+          }
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "Animal_City",
+            "name": "Town and City",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_City.png"
+          }
+        }
+      ]
     },
     {
       "id": 2,
@@ -440,7 +492,49 @@
       "winner": 1,
       "round": "Winners Final",
       "phase_name": "Top 8",
-      "phase_id": ""
+      "phase_id": "",
+      "games": [
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "BattleField",
+            "name": "Battlefield",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
+          }
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "Animal_Village",
+            "name": "Smashville",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
+          }
+        },
+        {
+          "winner": 1,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "Poke_Stadium2",
+            "name": "Pokémon Stadium 2",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
+          }
+        },
+        {
+          "winner": 0,
+          "p1": "mario",
+          "p2": "link",
+          "stage": {
+            "codename": "End",
+            "name": "Final Destination",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_End.png"
+          }
+        }
+      ]
     },
     {
       "id": 3,
@@ -455,7 +549,49 @@
       "winner": 0,
       "round": "Losers Semi-Final",
       "phase_name": "Top 24",
-      "phase_id": ""
+      "phase_id": "",
+      "games": [
+        {
+          "winner": 0,
+          "p1": "pikachu",
+          "p2": "samus",
+          "stage": {
+            "codename": "Animal_City",
+            "name": "Town and City",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_City.png"
+          }
+        },
+        {
+          "winner": 0,
+          "p1": "pikachu",
+          "p2": "samus",
+          "stage": {
+            "codename": "BattleField",
+            "name": "Battlefield",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
+          }
+        },
+        {
+          "winner": 0,
+          "p1": "pikachu",
+          "p2": "samus",
+          "stage": {
+            "codename": "Animal_Village",
+            "name": "Smashville",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
+          }
+        },
+        {
+          "winner": 1,
+          "p1": "pikachu",
+          "p2": "samus",
+          "stage": {
+            "codename": "Poke_Stadium2",
+            "name": "Pokémon Stadium 2",
+            "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
+          }
+        }
+      ]
     }
   ],
   "last_sets": [

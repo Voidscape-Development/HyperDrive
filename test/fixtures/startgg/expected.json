@@ -16149,6 +16149,34 @@
   "sets": [
    {
     "event": "Ultimate Singles",
+    "games": [
+     {
+      "p1": "hero",
+      "p2": "joker",
+      "stage": null,
+      "winner": 0
+     },
+     {
+      "p1": "hero",
+      "p2": "captain_falcon",
+      "stage": {
+       "codename": "stage_484",
+       "name": "Stage 484",
+       "path": null
+      },
+      "winner": 0
+     },
+     {
+      "p1": "hero",
+      "p2": "wolf",
+      "stage": {
+       "codename": "stage_484",
+       "name": "Stage 484",
+       "path": null
+      },
+      "winner": 0
+     }
+    ],
     "id": 108909603,
     "online": false,
     "p1_char": {
@@ -16200,6 +16228,36 @@
    },
    {
     "event": "Ultimate Singles",
+    "games": [
+     {
+      "p1": "hero",
+      "p2": "r_o_b",
+      "stage": null,
+      "winner": 0
+     },
+     {
+      "p1": "hero",
+      "p2": "r_o_b",
+      "stage": null,
+      "winner": 0
+     },
+     {
+      "p1": "hero",
+      "p2": "r_o_b",
+      "stage": null,
+      "winner": 1
+     },
+     {
+      "p1": "hero",
+      "p2": "r_o_b",
+      "stage": {
+       "codename": "stage_378",
+       "name": "Stage 378",
+       "path": null
+      },
+      "winner": 0
+     }
+    ],
     "id": 108909602,
     "online": false,
     "p1_char": {
@@ -16237,6 +16295,7 @@
    },
    {
     "event": "Ultimate Singles",
+    "games": [],
     "id": 78931975,
     "online": false,
     "p1_char": {
@@ -16258,6 +16317,38 @@
    },
    {
     "event": "Ultimate Singles",
+    "games": [
+     {
+      "p1": "hero",
+      "p2": "r_o_b",
+      "stage": {
+       "codename": "stage_484",
+       "name": "Stage 484",
+       "path": null
+      },
+      "winner": 0
+     },
+     {
+      "p1": "hero",
+      "p2": "bayonetta",
+      "stage": {
+       "codename": "stage_513",
+       "name": "Stage 513",
+       "path": null
+      },
+      "winner": 1
+     },
+     {
+      "p1": "hero",
+      "p2": "bayonetta",
+      "stage": {
+       "codename": "stage_513",
+       "name": "Stage 513",
+       "path": null
+      },
+      "winner": 1
+     }
+    ],
     "id": 78644912,
     "online": false,
     "p1_char": {
@@ -16302,6 +16393,7 @@
    },
    {
     "event": "718Singles",
+    "games": [],
     "id": 60561634,
     "online": false,
     "p1_char": {
@@ -16323,6 +16415,7 @@
    },
    {
     "event": "718Singles",
+    "games": [],
     "id": 60561633,
     "online": false,
     "p1_char": {
@@ -16344,6 +16437,7 @@
    },
    {
     "event": "Ultimate Singles",
+    "games": [],
     "id": 56033564,
     "online": false,
     "p1_char": {
@@ -16365,6 +16459,7 @@
    },
    {
     "event": "Ultimate Singles",
+    "games": [],
     "id": 56033495,
     "online": false,
     "p1_char": {

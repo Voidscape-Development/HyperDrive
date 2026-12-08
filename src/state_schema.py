@@ -298,6 +298,15 @@ class HistorySet(StateModel):
     bracket_type: str | None = None
 
 
+class RecentSetGame(StateModel):
+    """A game of a head to head set: its winner and characters (codenames)."""
+
+    winner: int | None = F("`0` (team 1) or `1`")
+    p1: str | None = F("Character codename, `null` when not reported")
+    p2: str | None = None
+    stage: Loose | None = F("`{codename, name, path}` (`path`: its icon), `null` when not reported")
+
+
 class RecentSet(StateModel):
     id: Id | None = None
     tournament: str | None = None
@@ -309,13 +318,59 @@ class RecentSet(StateModel):
     winner: int | None = F("`0` or `1`")
     online: bool | None = None
     timestamp: int | None = None
+    games: list[RecentSetGame] | None = F("The games with a winner reported, in order")
+
+
+class H2HStreak(StateModel):
+    winner: int | None = F("`0` (team 1) or `1`")
+    count: int | None = F("Sets in a row, the most recent ones")
+
+
+class H2HMatchup(StateModel):
+    """Games of one character pairing."""
+
+    p1: Loose | None = F("`{character: {1: ...}}`, like a set's `p1_char`")
+    p2: Loose | None = None
+    games: list[int] | None = F("Games won, `[team 1, team 2]`")
+
+
+class H2HUsage(StateModel):
+    """A character one side played against the other."""
+
+    character: Loose | None = F("`{1: ...}`, like a set's `p1_char.character`")
+    games: int | None = None
+    won: int | None = None
+
+
+class H2HStage(StateModel):
+    stage: Loose | None = F("`{codename, name, path}`, as a game's `stage`")
+    games: list[int] | None = F("Games won there, `[team 1, team 2]`")
+
+
+class HeadToHead(StateModel):
+    """The two players' record over every set between them."""
+
+    sets: list[int] | None = F("Sets won, `[team 1, team 2]`")
+    games: list[int] | None = F("Games won, `[team 1, team 2]`, of the sets with a game score")
+    streak: H2HStreak | None = None
+    form: list[int] | None = F("Winners of the last 5 sets, most recent first")
+    first_met: int | None = F("Timestamp of the first set")
+    last_met: int | None = F("Timestamp of the most recent set")
+    game1: list[int] | None = F("Game 1s won, `[team 1, team 2]`")
+    deciders: list[int] | None = F("Sets won that went the distance (2-1, 3-2...)")
+    comebacks: list[int] | None = F("Sets won after losing game 1")
+    reverse_sweeps: list[int] | None = F("Sets won after losing every game up to match point")
+    matchups: list[H2HMatchup] | None = F("Character pairings, most games first")
+    usage: list[list[H2HUsage]] | None = F("`[team 1's, team 2's]` characters, most played first")
+    stages: list[H2HStage] | None = F("Stages, most played first")
 
 
 class RecentSets(StateModel):
     """Sets the scoreboard's two players played against each other."""
 
     state: str | None = F("`loading` or `done`")
-    sets: list[RecentSet] | None = None
+    sets: list[RecentSet] | None = F("Every set between them, most recent first")
+    h2h: HeadToHead | None = F("`null` without sets")
     request_time: float | None = None
 
 

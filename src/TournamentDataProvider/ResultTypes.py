@@ -432,6 +432,17 @@ class HistorySets(TypedDict):
     history_sets: list[HistorySet]
 
 
+class RecentSetGame(TypedDict):
+    """A game of a RecentSet: its winner, characters' codenames and stage"""
+
+    # 0 or 1
+    winner: int
+    p1: str | None
+    p2: str | None
+    # {codename, name, path (its icon)}
+    stage: dict | None
+
+
 class RecentSet(TypedDict):
     """A set two players played against each other"""
 
@@ -448,6 +459,7 @@ class RecentSet(TypedDict):
     timestamp: int
     p1_char: CharacterSlot
     p2_char: CharacterSlot
+    games: list[RecentSetGame]
 
 
 class RecentSets(TypedDict):
