@@ -439,7 +439,7 @@ class RecentSetGame(TypedDict):
     winner: int
     p1: str | None
     p2: str | None
-    # {codename, name}
+    # {codename, name, path (its icon)}
     stage: dict | None
 
 

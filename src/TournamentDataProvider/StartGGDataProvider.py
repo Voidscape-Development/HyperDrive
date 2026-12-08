@@ -1720,6 +1720,7 @@ class StartGGDataProvider(TournamentDataProvider):
         return {
             "codename": info.get("codename", codename),
             "name": info.get("display_name") or info.get("name", codename),
+            "path": info.get("path"),
         }
 
     def _ParseRecentSet(self, _set, event, pid1, pid2):

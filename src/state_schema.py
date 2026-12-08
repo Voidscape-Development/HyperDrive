@@ -304,7 +304,7 @@ class RecentSetGame(StateModel):
     winner: int | None = F("`0` (team 1) or `1`")
     p1: str | None = F("Character codename, `null` when not reported")
     p2: str | None = None
-    stage: Loose | None = F("`{codename, name}`, `null` when not reported")
+    stage: Loose | None = F("`{codename, name, path}` (`path`: its icon), `null` when not reported")
 
 
 class RecentSet(StateModel):
@@ -343,7 +343,7 @@ class H2HUsage(StateModel):
 
 
 class H2HStage(StateModel):
-    stage: Loose | None = F("`{codename, name}`")
+    stage: Loose | None = F("`{codename, name, path}`, as a game's `stage`")
     games: list[int] | None = F("Games won there, `[team 1, team 2]`")
 
 

@@ -42,7 +42,7 @@ const form = (winners) => {
 };
 
 const stage = ({ stage, games: [a, b] }) => HD.html`
-  <div class="stage_chip">
+  <div class="stage_chip" style="${stage.path ? `--icon: url('${HD.asset(stage.path)}')` : ""}">
     <div class="stage_name">${stage.name}</div>
     <div class="stage_record"><span class="${lit(a, b)}">${a}</span> – <span class="${lit(b, a)}">${b}</span></div>
   </div>`;

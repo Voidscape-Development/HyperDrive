@@ -11812,8 +11812,9 @@
                 1
               ],
               "stage": {
-                "codename": "battlefield",
-                "name": "Battlefield"
+                "codename": "BattleField",
+                "name": "Battlefield",
+                "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
               }
             },
             {
@@ -11822,8 +11823,9 @@
                 1
               ],
               "stage": {
-                "codename": "smashville",
-                "name": "Smashville"
+                "codename": "Animal_Village",
+                "name": "Smashville",
+                "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
               }
             },
             {
@@ -11832,8 +11834,9 @@
                 2
               ],
               "stage": {
-                "codename": "pokemon_stadium_2",
-                "name": "Pokémon Stadium 2"
+                "codename": "Poke_Stadium2",
+                "name": "Pokémon Stadium 2",
+                "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
               }
             },
             {
@@ -11842,8 +11845,9 @@
                 1
               ],
               "stage": {
-                "codename": "final_destination",
-                "name": "Final Destination"
+                "codename": "End",
+                "name": "Final Destination",
+                "path": "./user_data/games/ssbu/stage_icon/stage_2_End.png"
               }
             },
             {
@@ -11852,8 +11856,9 @@
                 1
               ],
               "stage": {
-                "codename": "town_and_city",
-                "name": "Town and City"
+                "codename": "Animal_City",
+                "name": "Town and City",
+                "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_City.png"
               }
             }
           ],
@@ -11917,8 +11922,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "battlefield",
-                  "name": "Battlefield"
+                  "codename": "BattleField",
+                  "name": "Battlefield",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
                 },
                 "winner": 0
               },
@@ -11926,8 +11932,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "smashville",
-                  "name": "Smashville"
+                  "codename": "Animal_Village",
+                  "name": "Smashville",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
                 },
                 "winner": 0
               },
@@ -11935,8 +11942,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "pokemon_stadium_2",
-                  "name": "Pokémon Stadium 2"
+                  "codename": "Poke_Stadium2",
+                  "name": "Pokémon Stadium 2",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
                 },
                 "winner": 0
               },
@@ -11944,8 +11952,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "final_destination",
-                  "name": "Final Destination"
+                  "codename": "End",
+                  "name": "Final Destination",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_End.png"
                 },
                 "winner": 1
               },
@@ -11953,8 +11962,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "town_and_city",
-                  "name": "Town and City"
+                  "codename": "Animal_City",
+                  "name": "Town and City",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_City.png"
                 },
                 "winner": 1
               }
@@ -11979,8 +11989,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "battlefield",
-                  "name": "Battlefield"
+                  "codename": "BattleField",
+                  "name": "Battlefield",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
                 },
                 "winner": 1
               },
@@ -11988,8 +11999,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "smashville",
-                  "name": "Smashville"
+                  "codename": "Animal_Village",
+                  "name": "Smashville",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
                 },
                 "winner": 1
               },
@@ -11997,8 +12009,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "pokemon_stadium_2",
-                  "name": "Pokémon Stadium 2"
+                  "codename": "Poke_Stadium2",
+                  "name": "Pokémon Stadium 2",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
                 },
                 "winner": 1
               },
@@ -12006,8 +12019,9 @@
                 "p1": "mario",
                 "p2": "link",
                 "stage": {
-                  "codename": "final_destination",
-                  "name": "Final Destination"
+                  "codename": "End",
+                  "name": "Final Destination",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_End.png"
                 },
                 "winner": 0
               }
@@ -12032,8 +12046,9 @@
                 "p1": "pikachu",
                 "p2": "samus",
                 "stage": {
-                  "codename": "town_and_city",
-                  "name": "Town and City"
+                  "codename": "Animal_City",
+                  "name": "Town and City",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_City.png"
                 },
                 "winner": 0
               },
@@ -12041,8 +12056,9 @@
                 "p1": "pikachu",
                 "p2": "samus",
                 "stage": {
-                  "codename": "battlefield",
-                  "name": "Battlefield"
+                  "codename": "BattleField",
+                  "name": "Battlefield",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_BattleField.png"
                 },
                 "winner": 0
               },
@@ -12050,8 +12066,9 @@
                 "p1": "pikachu",
                 "p2": "samus",
                 "stage": {
-                  "codename": "smashville",
-                  "name": "Smashville"
+                  "codename": "Animal_Village",
+                  "name": "Smashville",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Animal_Village.png"
                 },
                 "winner": 0
               },
@@ -12059,8 +12076,9 @@
                 "p1": "pikachu",
                 "p2": "samus",
                 "stage": {
-                  "codename": "pokemon_stadium_2",
-                  "name": "Pokémon Stadium 2"
+                  "codename": "Poke_Stadium2",
+                  "name": "Pokémon Stadium 2",
+                  "path": "./user_data/games/ssbu/stage_icon/stage_2_Poke_Stadium2.png"
                 },
                 "winner": 1
               }

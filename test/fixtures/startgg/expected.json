@@ -16161,7 +16161,8 @@
       "p2": "captain_falcon",
       "stage": {
        "codename": "stage_484",
-       "name": "Stage 484"
+       "name": "Stage 484",
+       "path": null
       },
       "winner": 0
      },
@@ -16170,7 +16171,8 @@
       "p2": "wolf",
       "stage": {
        "codename": "stage_484",
-       "name": "Stage 484"
+       "name": "Stage 484",
+       "path": null
       },
       "winner": 0
      }
@@ -16250,7 +16252,8 @@
       "p2": "r_o_b",
       "stage": {
        "codename": "stage_378",
-       "name": "Stage 378"
+       "name": "Stage 378",
+       "path": null
       },
       "winner": 0
      }
@@ -16320,7 +16323,8 @@
       "p2": "r_o_b",
       "stage": {
        "codename": "stage_484",
-       "name": "Stage 484"
+       "name": "Stage 484",
+       "path": null
       },
       "winner": 0
      },
@@ -16329,7 +16333,8 @@
       "p2": "bayonetta",
       "stage": {
        "codename": "stage_513",
-       "name": "Stage 513"
+       "name": "Stage 513",
+       "path": null
       },
       "winner": 1
      },
@@ -16338,7 +16343,8 @@
       "p2": "bayonetta",
       "stage": {
        "codename": "stage_513",
-       "name": "Stage 513"
+       "name": "Stage 513",
+       "path": null
       },
       "winner": 1
      }

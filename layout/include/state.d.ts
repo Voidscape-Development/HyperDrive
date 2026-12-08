@@ -313,7 +313,7 @@ declare namespace HDState {
     /** Character codename, `null` when not reported */
     p1?: string | null;
     p2?: string | null;
-    /** `{codename, name}`, `null` when not reported */
+    /** `{codename, name, path}` (`path`: its icon), `null` when not reported */
     stage?: Loose | null;
     [key: string]: any;
   }
@@ -364,7 +364,7 @@ declare namespace HDState {
   }
 
   interface H2HStage {
-    /** `{codename, name}` */
+    /** `{codename, name, path}`, as a game's `stage` */
     stage?: Loose | null;
     /** Games won there, `[team 1, team 2]` */
     games?: number[] | null;

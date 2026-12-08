@@ -116,7 +116,11 @@
   min-width: 200px;
   padding: 6px 24px;
   border-radius: calc(var(--border-radius) * 1.2);
-  background: color-mix(in srgb, var(--rs-accent) 14%, transparent);
+  /* The stage's icon, darkened under the text */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.8)),
+    var(--icon, none) center / cover,
+    color-mix(in srgb, var(--rs-accent) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--rs-accent) 40%, transparent);
 }
 
