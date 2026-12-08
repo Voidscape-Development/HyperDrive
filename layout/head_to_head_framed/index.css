@@ -121,7 +121,7 @@
     linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.8)),
     var(--icon, none) center / cover,
     color-mix(in srgb, var(--rs-accent) 14%, transparent);
-  border: 1px solid color-mix(in srgb, var(--rs-accent) 40%, transparent);
+  border: 3px solid color-mix(in srgb, var(--rs-accent) 40%, transparent);
 }
 
 .stage_name {
