@@ -176,6 +176,13 @@
   display: flex;
   align-items: center;
   gap: 24px;
+  /* Long names are cut in .who, so the score box's shadow isn't */
+  overflow: visible;
+}
+
+.who {
+  min-width: 0;
+  overflow: hidden;
 }
 
 .player_2 {
