@@ -93,12 +93,12 @@ def TestSelectedCharacter():
 
 def TestSelectedCharacterOverSavedMains():
     # Saved mains first, then the set's selected character: it goes first
-    # and the others move down, keeping their skins
+    # and the others move down, all keeping their skins
     p = FakePlayer(3)
     p.ApplyMains({"ssbm": [["Fox", 1], ["Sheik", 2], ["Falco", 3]]})
     p.ApplyMains(["Sheik", 0])
     assert p.Slots() == ["Sheik", "Fox", "Falco"], p.Slots()
-    assert p.Skins() == [0, 1, 3], p.Skins()
+    assert p.Skins() == [2, 1, 3], p.Skins()
 
     p = FakePlayer(3)
     p.ApplyMains({"ssbm": [["Fox"], ["Sheik"], ["Falco"]]})

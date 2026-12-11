@@ -80,16 +80,8 @@ class PlayerWidgetMixin:
         single [name, skin] character (a set's selected character). The
         characters already in the slots (e.g. the player database's mains)
         move down after them, so none is lost while there's room, and a
-        character is only ever put in one slot."""
-        if isinstance(mains, dict):
-            game = GameAssetManager.instance.selectedGame or {}
-            codename = game.get("codename")
-            entries = mains.get(codename) or mains.get(game.get("base_game_dir", codename)) or []
-        elif isinstance(mains, list) and mains and isinstance(mains[0], str):
-            entries = [mains]
-        else:
-            entries = []
-
+        character is only ever put in one slot. A set's character already
+        in a slot keeps that slot's skin and variant."""
         current = []
         for _, character, color, variant in self.character_elements:
             data = character.currentData(Qt.ItemDataRole.UserRole)
@@ -98,6 +90,15 @@ class PlayerWidgetMixin:
                 current.append(
                     [data["en_name"], color.currentIndex(), (variantData or {}).get("en_name")]
                 )
+
+        if isinstance(mains, dict):
+            game = GameAssetManager.instance.selectedGame or {}
+            codename = game.get("codename")
+            entries = mains.get(codename) or mains.get(game.get("base_game_dir", codename)) or []
+        elif isinstance(mains, list) and mains and isinstance(mains[0], str):
+            entries = [next((c for c in current if c[0] == mains[0]), mains)]
+        else:
+            entries = []
 
         unique = []
         for main in entries + current:
