@@ -2483,7 +2483,9 @@ type Phase {
   """Phase groups under this phase, paginated"""
   phaseGroups(query: PhaseGroupPageQuery): PhaseGroupConnection
 
-  """The relative order of this phase within an event"""
+  """
+  The order of this phase within its event, following progressions: a phase comes before the phases it progresses into
+  """
   phaseOrder: Int
 
   """Information about the progressions into this phase"""
