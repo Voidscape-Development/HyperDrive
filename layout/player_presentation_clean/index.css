@@ -163,11 +163,19 @@ main.p2 {
 /* ------------------- STATS ------------------- */
 
 .stats {
-  /* Its half of the screen, clear of the middle */
-  flex: 0 0 800px;
-  align-self: flex-end;
-  padding: 4px 32px 24px;
+  /* Its whole half of the screen, edge to edge, content at the bottom */
+  flex: 0 0 960px;
+  align-self: stretch;
+  margin-right: -80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 4px 48px 48px;
   box-sizing: border-box;
+}
+
+.p2 .stats {
+  margin: 0 0 0 -80px;
 }
 
 .results,
