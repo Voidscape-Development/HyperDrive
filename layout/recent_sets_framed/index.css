@@ -167,6 +167,8 @@ body.hd-text-none {
   bottom: 0;
   width: 30%;
   overflow: hidden;
+  /* Keeps the characters' own z-index under the scores */
+  z-index: 0;
 }
 
 .p1_char {

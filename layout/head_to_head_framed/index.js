@@ -94,6 +94,9 @@ HD.layout({
         s.characters(`.usage_${side + 1} .use_${j} .icon`, {
           source: [...source, "usage", side, j],
           asset_key: "base_files/icon",
+          scale_fill_x: true,
+          scale_fill_y: true,
+          custom_zoom: 1,
         }),
       ),
     );
