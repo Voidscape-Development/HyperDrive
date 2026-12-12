@@ -11,15 +11,12 @@ const slashed = (names) =>
   );
 
 // Rows slide in one after the other from the player's side
-const rowsIn = () => ({
-  x: HD.settings.player == 1 ? -60 : 60,
-  autoAlpha: 0,
-  duration: 0.5,
-  ease: "power3.out",
-  stagger: 0.08,
-});
+// (fromTo, not from: replayed while rows are mid-slide, e.g. when OBS shows the
+// source again, from would keep their half-faded state as where they end)
+const rowsFrom = () => ({ x: HD.settings.player == 1 ? -60 : 60, autoAlpha: 0 });
+const rowsTo = { x: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out", stagger: 0.08 };
 // Rows rebuilt once on screen; the intro brings in the first ones
-const slideRows = (selector) => HD.shown() && gsap.from(selector, rowsIn());
+const slideRows = (selector) => HD.shown() && gsap.fromTo(selector, rowsFrom(), rowsTo);
 
 const dotted = (parts) => parts.filter(Boolean).join("  ·  ");
 
@@ -55,9 +52,10 @@ HD.layout({
 
   // The card slides in, the stats panel wipes up, then its titles and rows
   intro(tl) {
-    tl.from(
+    tl.fromTo(
       "main .player",
-      { x: HD.settings.player == 1 ? -120 : 120, autoAlpha: 0, duration: 0.8, ease: "expo.out" },
+      { x: HD.settings.player == 1 ? -120 : 120, autoAlpha: 0 },
+      { x: 0, autoAlpha: 1, duration: 0.8, ease: "expo.out" },
       0,
     )
       .fromTo(
@@ -66,8 +64,8 @@ HD.layout({
         { clipPath: "inset(0% 0% 0% 0%)", duration: 0.6, ease: "power3.inOut" },
         0.25,
       )
-      .from(".stats .title", { autoAlpha: 0, y: 8, duration: 0.4, stagger: 0.15 }, 0.65)
-      .from(".stats .row", rowsIn(), 0.8);
+      .fromTo(".stats .title", { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.15 }, 0.65)
+      .fromTo(".stats .row", rowsFrom(), rowsTo, 0.8);
   },
 
   update(s) {
