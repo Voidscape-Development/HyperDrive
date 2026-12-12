@@ -313,4 +313,6 @@ main.p2 {
 .sets .oponent_char {
   flex: 0 0 56px;
   height: 56px;
+  /* The art is zoomed on the face and would spill out of the row */
+  overflow: hidden;
 }
