@@ -35,11 +35,15 @@ main.p2 {
   color: var(--p2-sponsor-color);
 }
 
-/* Panels: flat, with the team's color as a rule on top */
+/* Panels: flat, with the team's color as a rule on top. The stats half is
+   see-through, so a custom background can show behind it */
 .player,
 .stats {
-  background: var(--bg-color);
   border-top: 4px solid var(--team);
+}
+
+.player {
+  background: var(--bg-color);
 }
 
 .text {
