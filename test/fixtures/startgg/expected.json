@@ -14334,10 +14334,14 @@
     "slots": [
      {
       "entrantId": "24992030",
+      "placement": 2,
+      "prereqId": "108909601",
       "prereqType": "set"
      },
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909664",
       "prereqType": "set"
      }
     ],
@@ -14353,10 +14357,14 @@
     "slots": [
      {
       "entrantId": "24971452",
+      "placement": 1,
+      "prereqId": "108909662",
       "prereqType": "set"
      },
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909663",
       "prereqType": "set"
      }
     ],
@@ -14372,10 +14380,14 @@
     "slots": [
      {
       "entrantId": "24934395",
+      "placement": 2,
+      "prereqId": "108909600",
       "prereqType": "set"
      },
      {
       "entrantId": "24971452",
+      "placement": 1,
+      "prereqId": "108909660",
       "prereqType": "set"
      }
     ],
@@ -14391,10 +14403,14 @@
     "slots": [
      {
       "entrantId": "24993522",
+      "placement": 2,
+      "prereqId": "108909599",
       "prereqType": "set"
      },
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909661",
       "prereqType": "set"
      }
     ],
@@ -14410,10 +14426,14 @@
     "slots": [
      {
       "entrantId": "24971452",
+      "placement": 1,
+      "prereqId": "108909656",
       "prereqType": "set"
      },
      {
       "entrantId": "24950229",
+      "placement": 1,
+      "prereqId": "108909657",
       "prereqType": "set"
      }
     ],
@@ -14429,10 +14449,14 @@
     "slots": [
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909658",
       "prereqType": "set"
      },
      {
       "entrantId": "24993024",
+      "placement": 1,
+      "prereqId": "108909659",
       "prereqType": "set"
      }
     ],
@@ -14448,10 +14472,14 @@
     "slots": [
      {
       "entrantId": "24971452",
+      "placement": 2,
+      "prereqId": "108909596",
       "prereqType": "set"
      },
      {
       "entrantId": "24992752",
+      "placement": 1,
+      "prereqId": "108909652",
       "prereqType": "set"
      }
     ],
@@ -14467,10 +14495,14 @@
     "slots": [
      {
       "entrantId": "24950229",
+      "placement": 2,
+      "prereqId": "108909595",
       "prereqType": "set"
      },
      {
       "entrantId": "24994571",
+      "placement": 1,
+      "prereqId": "108909653",
       "prereqType": "set"
      }
     ],
@@ -14486,10 +14518,14 @@
     "slots": [
      {
       "entrantId": "24944719",
+      "placement": 2,
+      "prereqId": "108909598",
       "prereqType": "set"
      },
      {
       "entrantId": "24983974",
+      "placement": 1,
+      "prereqId": "108909654",
       "prereqType": "set"
      }
     ],
@@ -14505,10 +14541,14 @@
     "slots": [
      {
       "entrantId": "24993024",
+      "placement": 2,
+      "prereqId": "108909597",
       "prereqType": "set"
      },
      {
       "entrantId": "24994293",
+      "placement": 1,
+      "prereqId": "108909655",
       "prereqType": "set"
      }
     ],
@@ -14524,10 +14564,14 @@
     "slots": [
      {
       "entrantId": "24992752",
+      "placement": 1,
+      "prereqId": "108909644",
       "prereqType": "set"
      },
      {
       "entrantId": "24995727",
+      "placement": 1,
+      "prereqId": "108909645",
       "prereqType": "set"
      }
     ],
@@ -14543,10 +14587,14 @@
     "slots": [
      {
       "entrantId": "24994571",
+      "placement": 1,
+      "prereqId": "108909646",
       "prereqType": "set"
      },
      {
       "entrantId": "24971004",
+      "placement": 1,
+      "prereqId": "108909647",
       "prereqType": "set"
      }
     ],
@@ -14562,10 +14610,14 @@
     "slots": [
      {
       "entrantId": "24983974",
+      "placement": 1,
+      "prereqId": "108909648",
       "prereqType": "set"
      },
      {
       "entrantId": "24992501",
+      "placement": 1,
+      "prereqId": "108909649",
       "prereqType": "set"
      }
     ],
@@ -14581,10 +14633,14 @@
     "slots": [
      {
       "entrantId": "24994293",
+      "placement": 1,
+      "prereqId": "108909650",
       "prereqType": "set"
      },
      {
       "entrantId": "24989234",
+      "placement": 1,
+      "prereqId": "108909651",
       "prereqType": "set"
      }
     ],
@@ -14600,10 +14656,14 @@
     "slots": [
      {
       "entrantId": "24992752",
+      "placement": 2,
+      "prereqId": "108909594",
       "prereqType": "set"
      },
      {
       "entrantId": "24984278",
+      "placement": 1,
+      "prereqId": "108909636",
       "prereqType": "set"
      }
     ],
@@ -14619,10 +14679,14 @@
     "slots": [
      {
       "entrantId": "24988156",
+      "placement": 2,
+      "prereqId": "108909593",
       "prereqType": "set"
      },
      {
       "entrantId": "24995727",
+      "placement": 1,
+      "prereqId": "108909637",
       "prereqType": "set"
      }
     ],
@@ -14638,10 +14702,14 @@
     "slots": [
      {
       "entrantId": "24994571",
+      "placement": 2,
+      "prereqId": "108909592",
       "prereqType": "set"
      },
      {
       "entrantId": "24995640",
+      "placement": 1,
+      "prereqId": "108909638",
       "prereqType": "set"
      }
     ],
@@ -14657,10 +14725,14 @@
     "slots": [
      {
       "entrantId": "24962101",
+      "placement": 2,
+      "prereqId": "108909591",
       "prereqType": "set"
      },
      {
       "entrantId": "24971004",
+      "placement": 1,
+      "prereqId": "108909639",
       "prereqType": "set"
      }
     ],
@@ -14676,10 +14748,14 @@
     "slots": [
      {
       "entrantId": "24967967",
+      "placement": 2,
+      "prereqId": "108909590",
       "prereqType": "set"
      },
      {
       "entrantId": "24983974",
+      "placement": 1,
+      "prereqId": "108909640",
       "prereqType": "set"
      }
     ],
@@ -14695,10 +14771,14 @@
     "slots": [
      {
       "entrantId": "24992634",
+      "placement": 2,
+      "prereqId": "108909589",
       "prereqType": "set"
      },
      {
       "entrantId": "24992501",
+      "placement": 1,
+      "prereqId": "108909641",
       "prereqType": "set"
      }
     ],
@@ -14714,10 +14794,14 @@
     "slots": [
      {
       "entrantId": "24994293",
+      "placement": 2,
+      "prereqId": "108909588",
       "prereqType": "set"
      },
      {
       "entrantId": "24994321",
+      "placement": 1,
+      "prereqId": "108909642",
       "prereqType": "set"
      }
     ],
@@ -14733,10 +14817,14 @@
     "slots": [
      {
       "entrantId": "24979658",
+      "placement": 2,
+      "prereqId": "108909587",
       "prereqType": "set"
      },
      {
       "entrantId": "24989234",
+      "placement": 1,
+      "prereqId": "108909643",
       "prereqType": "set"
      }
     ],
@@ -14752,10 +14840,14 @@
     "slots": [
      {
       "entrantId": "24995727",
+      "placement": 1,
+      "prereqId": "108909622",
       "prereqType": "set"
      },
      {
       "entrantId": "24993792",
+      "placement": 1,
+      "prereqId": "108909623",
       "prereqType": "set"
      }
     ],
@@ -14771,10 +14863,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909620",
       "prereqType": "bye"
      },
      {
       "entrantId": "24984278",
+      "placement": 1,
+      "prereqId": "108909621",
       "prereqType": "set"
      }
     ],
@@ -14790,10 +14886,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909624",
       "prereqType": "bye"
      },
      {
       "entrantId": "24995640",
+      "placement": 1,
+      "prereqId": "108909625",
       "prereqType": "set"
      }
     ],
@@ -14809,10 +14909,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909626",
       "prereqType": "bye"
      },
      {
       "entrantId": "24971004",
+      "placement": 1,
+      "prereqId": "108909627",
       "prereqType": "set"
      }
     ],
@@ -14828,10 +14932,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909628",
       "prereqType": "bye"
      },
      {
       "entrantId": "24983974",
+      "placement": 1,
+      "prereqId": "108909629",
       "prereqType": "set"
      }
     ],
@@ -14847,10 +14955,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909630",
       "prereqType": "bye"
      },
      {
       "entrantId": "24992501",
+      "placement": 1,
+      "prereqId": "108909631",
       "prereqType": "set"
      }
     ],
@@ -14866,10 +14978,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909632",
       "prereqType": "bye"
      },
      {
       "entrantId": "24994321",
+      "placement": 1,
+      "prereqId": "108909633",
       "prereqType": "set"
      }
     ],
@@ -14885,10 +15001,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909634",
       "prereqType": "bye"
      },
      {
       "entrantId": "24989234",
+      "placement": 1,
+      "prereqId": "108909635",
       "prereqType": "set"
      }
     ],
@@ -14904,10 +15024,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909571",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909604",
       "prereqType": "bye"
      }
     ],
@@ -14923,10 +15047,14 @@
     "slots": [
      {
       "entrantId": "24984278",
+      "placement": 2,
+      "prereqId": "108909572",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909605",
       "prereqType": "bye"
      }
     ],
@@ -14942,10 +15070,14 @@
     "slots": [
      {
       "entrantId": "24995727",
+      "placement": 2,
+      "prereqId": "108909573",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909606",
       "prereqType": "bye"
      }
     ],
@@ -14961,10 +15093,14 @@
     "slots": [
      {
       "entrantId": "24993792",
+      "placement": 2,
+      "prereqId": "108909574",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909607",
       "prereqType": "bye"
      }
     ],
@@ -14980,10 +15116,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909575",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909608",
       "prereqType": "bye"
      }
     ],
@@ -14999,10 +15139,14 @@
     "slots": [
      {
       "entrantId": "24995640",
+      "placement": 2,
+      "prereqId": "108909576",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909609",
       "prereqType": "bye"
      }
     ],
@@ -15018,10 +15162,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909577",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909610",
       "prereqType": "bye"
      }
     ],
@@ -15037,10 +15185,14 @@
     "slots": [
      {
       "entrantId": "24971004",
+      "placement": 2,
+      "prereqId": "108909578",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909611",
       "prereqType": "bye"
      }
     ],
@@ -15056,10 +15208,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909579",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909612",
       "prereqType": "bye"
      }
     ],
@@ -15075,10 +15231,14 @@
     "slots": [
      {
       "entrantId": "24983974",
+      "placement": 2,
+      "prereqId": "108909580",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909613",
       "prereqType": "bye"
      }
     ],
@@ -15094,10 +15254,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909581",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909614",
       "prereqType": "bye"
      }
     ],
@@ -15113,10 +15277,14 @@
     "slots": [
      {
       "entrantId": "24992501",
+      "placement": 2,
+      "prereqId": "108909582",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909615",
       "prereqType": "bye"
      }
     ],
@@ -15132,10 +15300,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909583",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909616",
       "prereqType": "bye"
      }
     ],
@@ -15151,10 +15323,14 @@
     "slots": [
      {
       "entrantId": "24994321",
+      "placement": 2,
+      "prereqId": "108909584",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909617",
       "prereqType": "bye"
      }
     ],
@@ -15170,10 +15346,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909585",
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909618",
       "prereqType": "bye"
      }
     ],
@@ -15189,10 +15369,14 @@
     "slots": [
      {
       "entrantId": "24989234",
+      "placement": 2,
+      "prereqId": "108909586",
       "prereqType": "set"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": "108909619",
       "prereqType": "bye"
      }
     ],
@@ -15208,10 +15392,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15227,10 +15415,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15246,10 +15438,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15265,10 +15461,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15284,10 +15484,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15303,10 +15507,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15322,10 +15530,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15341,10 +15553,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15360,10 +15576,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15379,10 +15599,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15398,10 +15622,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15417,10 +15645,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15436,10 +15668,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15455,10 +15691,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15474,10 +15714,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15493,10 +15737,14 @@
     "slots": [
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15512,10 +15760,14 @@
     "slots": [
      {
       "entrantId": "24984278",
+      "placement": null,
+      "prereqId": "42245680",
       "prereqType": "seed"
      },
      {
       "entrantId": "24979658",
+      "placement": null,
+      "prereqId": "42239321",
       "prereqType": "seed"
      }
     ],
@@ -15531,10 +15783,14 @@
     "slots": [
      {
       "entrantId": "24991374",
+      "placement": null,
+      "prereqId": "42254237",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15550,10 +15806,14 @@
     "slots": [
      {
       "entrantId": "24993522",
+      "placement": null,
+      "prereqId": "42257228",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15569,10 +15829,14 @@
     "slots": [
      {
       "entrantId": "24971452",
+      "placement": null,
+      "prereqId": "42226420",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15588,10 +15852,14 @@
     "slots": [
      {
       "entrantId": "24950229",
+      "placement": null,
+      "prereqId": "42196342",
       "prereqType": "seed"
      },
      {
       "entrantId": "24995727",
+      "placement": null,
+      "prereqId": "42260064",
       "prereqType": "seed"
      }
     ],
@@ -15607,10 +15875,14 @@
     "slots": [
      {
       "entrantId": "24962101",
+      "placement": null,
+      "prereqId": "42213639",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15626,10 +15898,14 @@
     "slots": [
      {
       "entrantId": "24934395",
+      "placement": null,
+      "prereqId": "42174065",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15645,10 +15921,14 @@
     "slots": [
      {
       "entrantId": "24944719",
+      "placement": null,
+      "prereqId": "42188927",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15664,10 +15944,14 @@
     "slots": [
      {
       "entrantId": "24992030",
+      "placement": null,
+      "prereqId": "42255124",
       "prereqType": "seed"
      },
      {
       "entrantId": null,
+      "placement": null,
+      "prereqId": null,
       "prereqType": "bye"
      }
     ],
@@ -15683,10 +15967,14 @@
     "slots": [
      {
       "entrantId": "24994293",
+      "placement": null,
+      "prereqId": "42258377",
       "prereqType": "seed"
      },
      {
       "entrantId": "24993792",
+      "placement": null,
+      "prereqId": "42257692",
       "prereqType": "seed"
      }
     ],
@@ -15702,10 +15990,14 @@
     "slots": [
      {
       "entrantId": "24992634",
+      "placement": null,
+      "prereqId": "42255803",
       "prereqType": "seed"
      },
      {
       "entrantId": "24995640",
+      "placement": null,
+      "prereqId": "42259981",
       "prereqType": "seed"
      }
     ],
@@ -15721,10 +16013,14 @@
     "slots": [
      {
       "entrantId": "24967967",
+      "placement": null,
+      "prereqId": "42221223",
       "prereqType": "seed"
      },
      {
       "entrantId": "24971004",
+      "placement": null,
+      "prereqId": "42225728",
       "prereqType": "seed"
      }
     ],
@@ -15740,10 +16036,14 @@
     "slots": [
      {
       "entrantId": "24983974",
+      "placement": null,
+      "prereqId": "42245078",
       "prereqType": "seed"
      },
      {
       "entrantId": "24993024",
+      "placement": null,
+      "prereqId": "42256515",
       "prereqType": "seed"
      }
     ],
@@ -15759,10 +16059,14 @@
     "slots": [
      {
       "entrantId": "24994571",
+      "placement": null,
+      "prereqId": "42258710",
       "prereqType": "seed"
      },
      {
       "entrantId": "24992501",
+      "placement": null,
+      "prereqId": "42255672",
       "prereqType": "seed"
      }
     ],
@@ -15778,10 +16082,14 @@
     "slots": [
      {
       "entrantId": "24994321",
+      "placement": null,
+      "prereqId": "42258405",
       "prereqType": "seed"
      },
      {
       "entrantId": "24988156",
+      "placement": null,
+      "prereqId": "42250311",
       "prereqType": "seed"
      }
     ],
@@ -15797,10 +16105,14 @@
     "slots": [
      {
       "entrantId": "24992752",
+      "placement": null,
+      "prereqId": "42256090",
       "prereqType": "seed"
      },
      {
       "entrantId": "24989234",
+      "placement": null,
+      "prereqId": "42251650",
       "prereqType": "seed"
      }
     ],
@@ -15816,10 +16128,14 @@
     "slots": [
      {
       "entrantId": "24991374",
+      "placement": 1,
+      "prereqId": "108909571",
       "prereqType": "set"
      },
      {
       "entrantId": "24979658",
+      "placement": 1,
+      "prereqId": "108909572",
       "prereqType": "set"
      }
     ],
@@ -15835,10 +16151,14 @@
     "slots": [
      {
       "entrantId": "24950229",
+      "placement": 1,
+      "prereqId": "108909573",
       "prereqType": "set"
      },
      {
       "entrantId": "24994293",
+      "placement": 1,
+      "prereqId": "108909574",
       "prereqType": "set"
      }
     ],
@@ -15854,10 +16174,14 @@
     "slots": [
      {
       "entrantId": "24993522",
+      "placement": 1,
+      "prereqId": "108909575",
       "prereqType": "set"
      },
      {
       "entrantId": "24992634",
+      "placement": 1,
+      "prereqId": "108909576",
       "prereqType": "set"
      }
     ],
@@ -15873,10 +16197,14 @@
     "slots": [
      {
       "entrantId": "24971452",
+      "placement": 1,
+      "prereqId": "108909577",
       "prereqType": "set"
      },
      {
       "entrantId": "24967967",
+      "placement": 1,
+      "prereqId": "108909578",
       "prereqType": "set"
      }
     ],
@@ -15892,10 +16220,14 @@
     "slots": [
      {
       "entrantId": "24962101",
+      "placement": 1,
+      "prereqId": "108909579",
       "prereqType": "set"
      },
      {
       "entrantId": "24993024",
+      "placement": 1,
+      "prereqId": "108909580",
       "prereqType": "set"
      }
     ],
@@ -15911,10 +16243,14 @@
     "slots": [
      {
       "entrantId": "24934395",
+      "placement": 1,
+      "prereqId": "108909581",
       "prereqType": "set"
      },
      {
       "entrantId": "24994571",
+      "placement": 1,
+      "prereqId": "108909582",
       "prereqType": "set"
      }
     ],
@@ -15930,10 +16266,14 @@
     "slots": [
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909583",
       "prereqType": "set"
      },
      {
       "entrantId": "24988156",
+      "placement": 1,
+      "prereqId": "108909584",
       "prereqType": "set"
      }
     ],
@@ -15949,10 +16289,14 @@
     "slots": [
      {
       "entrantId": "24992030",
+      "placement": 1,
+      "prereqId": "108909585",
       "prereqType": "set"
      },
      {
       "entrantId": "24992752",
+      "placement": 1,
+      "prereqId": "108909586",
       "prereqType": "set"
      }
     ],
@@ -15968,10 +16312,14 @@
     "slots": [
      {
       "entrantId": "24991374",
+      "placement": 1,
+      "prereqId": "108909587",
       "prereqType": "set"
      },
      {
       "entrantId": "24950229",
+      "placement": 1,
+      "prereqId": "108909588",
       "prereqType": "set"
      }
     ],
@@ -15987,10 +16335,14 @@
     "slots": [
      {
       "entrantId": "24993522",
+      "placement": 1,
+      "prereqId": "108909589",
       "prereqType": "set"
      },
      {
       "entrantId": "24971452",
+      "placement": 1,
+      "prereqId": "108909590",
       "prereqType": "set"
      }
     ],
@@ -16006,10 +16358,14 @@
     "slots": [
      {
       "entrantId": "24993024",
+      "placement": 1,
+      "prereqId": "108909591",
       "prereqType": "set"
      },
      {
       "entrantId": "24934395",
+      "placement": 1,
+      "prereqId": "108909592",
       "prereqType": "set"
      }
     ],
@@ -16025,10 +16381,14 @@
     "slots": [
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909593",
       "prereqType": "set"
      },
      {
       "entrantId": "24992030",
+      "placement": 1,
+      "prereqId": "108909594",
       "prereqType": "set"
      }
     ],
@@ -16044,10 +16404,14 @@
     "slots": [
      {
       "entrantId": "24991374",
+      "placement": 1,
+      "prereqId": "108909595",
       "prereqType": "set"
      },
      {
       "entrantId": "24993522",
+      "placement": 1,
+      "prereqId": "108909596",
       "prereqType": "set"
      }
     ],
@@ -16063,10 +16427,14 @@
     "slots": [
      {
       "entrantId": "24934395",
+      "placement": 1,
+      "prereqId": "108909597",
       "prereqType": "set"
      },
      {
       "entrantId": "24992030",
+      "placement": 1,
+      "prereqId": "108909598",
       "prereqType": "set"
      }
     ],
@@ -16082,10 +16450,14 @@
     "slots": [
      {
       "entrantId": "24991374",
+      "placement": 1,
+      "prereqId": "108909599",
       "prereqType": "set"
      },
      {
       "entrantId": "24992030",
+      "placement": 1,
+      "prereqId": "108909600",
       "prereqType": "set"
      }
     ],
@@ -16101,10 +16473,14 @@
     "slots": [
      {
       "entrantId": "24991374",
+      "placement": 1,
+      "prereqId": "108909601",
       "prereqType": "set"
      },
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909665",
       "prereqType": "set"
      }
     ],
@@ -16120,10 +16496,14 @@
     "slots": [
      {
       "entrantId": "24944719",
+      "placement": 1,
+      "prereqId": "108909602",
       "prereqType": "set"
      },
      {
       "entrantId": "24991374",
+      "placement": 2,
+      "prereqId": "108909602",
       "prereqType": "set"
      }
     ],
