@@ -210,14 +210,6 @@ body {
   justify-content: flex-end;
 }
 
-.score, .phase, .match, .best_of {
-  -webkit-text-stroke: 4px var(--bg-color);
-}
-
-.flagname {
-  -webkit-text-stroke: 4px var(--bg-color);
-}
-
 .p2 .name_twitter {
   margin-right: unset;
   margin-left: auto;
