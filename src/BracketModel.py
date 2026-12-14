@@ -1509,10 +1509,13 @@ def _ProviderSlots(s):
 
 def ApplyProviderUpdate(bracket, sets):
     """Refreshes results from the provider. Returns False if the provider's
-    sets changed (new sets, rewired, reseeded or new entrants), so it
+    sets changed (added, removed, rewired, reseeded or new entrants), so it
     has to be loaded again."""
     byProvider = {m.providerId: m for m in bracket.matches.values() if m.providerId}
     entrantIndex = getattr(bracket, "entrantIndex", {})
+    # Sets gone from the provider, e.g. a player removed from a pool
+    if not set(byProvider) <= {str(s.get("id")) for s in sets or []}:
+        return False
     for s in sets or []:
         id = str(s.get("id"))
         m = byProvider.get(id)

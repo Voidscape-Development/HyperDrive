@@ -27,7 +27,7 @@ Once it's loaded, **Update sets** in the bracket's bottom right corner updates t
 without reloading the players. **Auto update**, next to it, does it periodically as the
 bracket progresses, and counts down to the next update; the interval is in
 [Settings › General](hyperdrive://open/settings/general). If the phase group itself changed
-on start.gg (sets added or rewired, reseeded, or players replaced), either one loads it again.
+on start.gg (players added, removed or replaced, reseeded, or sets rewired), either one loads it again.
 
 Results come from start.gg. Changes you make here only change what's shown on stream.
 
