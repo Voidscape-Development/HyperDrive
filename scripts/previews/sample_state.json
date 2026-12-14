@@ -10201,8 +10201,7 @@
         "primary_color": "#ffb800",
         "secondary_color": "#121212",
         "text_case": "layout",
-        "text_color": "#ffffff",
-        "text_outline": true
+        "text_color": "#ffffff"
       },
       "stage_strike": {
         "selected_color": "#ffb800",

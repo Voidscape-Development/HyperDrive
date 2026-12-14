@@ -25,7 +25,6 @@ TEXT_KEYS = (
     "general.text_color",
     "general.font_family",
     "general.text_case",
-    "general.text_outline",
 )
 # The bracket's focus glow fields, for every focus mode
 GLOW_KEYS = tuple(
@@ -245,20 +244,6 @@ class LayoutThemePreview(QWidget):
         y = rect.center().y() + (metrics.ascent() - metrics.descent()) / 2
         path = QPainterPath()
         path.addText(QPointF(x, y), font, text)
-        if self.values["general"]["text_outline"]:
-            outline = QColor("#000000") if QColor(color).lightnessF() > 0.5 else QColor("#ffffff")
-            outline.setAlphaF(0.55)
-            p.setPen(
-                QPen(
-                    outline,
-                    2,
-                    Qt.PenStyle.SolidLine,
-                    Qt.PenCapStyle.RoundCap,
-                    Qt.PenJoinStyle.RoundJoin,
-                )
-            )
-            p.setBrush(Qt.BrushStyle.NoBrush)
-            p.drawPath(path)
         p.setPen(Qt.PenStyle.NoPen)
         p.setBrush(QColor(color))
         p.drawPath(path)

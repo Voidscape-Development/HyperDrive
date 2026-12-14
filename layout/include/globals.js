@@ -433,7 +433,6 @@ HD.layouts = {};
     ["hd-hide-state-flag", "chip", "state_flag_display", false],
     ["hd-hide-avatar", "chip", "avatar_display", false],
     ["hd-hide-losers", "chip", "losers_display", false],
-    ["hd-no-text-outline", "general", "text_outline", false],
     ["hd-bracket-hide-avatar", "bracket", "avatar_display", false],
     ["hd-bracket-hide-character", "bracket", "character_display", false],
     ["hd-bracket-hide-country-flag", "bracket", "country_flag_display", false],
