@@ -198,6 +198,7 @@ main:not(:has(.player)) {
   font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
+  text-align: center;
   color: var(--muted);
 }
 
