@@ -1,6 +1,6 @@
 // Player presentation (clean): one player's card (name, real name, chips,
 // sponsor logo) beside their recent tournament results and their run in
-// this bracket. Page option player: 1 or 2
+// this bracket. Page option player: 1 or 2. stats_p1/p2.html leave the card out
 const TOURNAMENTS = 4;
 const SETS = 4;
 

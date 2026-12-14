@@ -26,6 +26,11 @@ main.p2 {
   flex-direction: row-reverse;
 }
 
+/* Stats only (stats_p1/p2.html): the stats stay on the same half as in the full page */
+main:not(:has(.player)) {
+  justify-content: flex-end;
+}
+
 .sponsor {
   color: var(--p1-sponsor-color);
   margin-right: 10px;
