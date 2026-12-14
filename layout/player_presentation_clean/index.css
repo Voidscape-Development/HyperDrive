@@ -168,14 +168,14 @@ main:not(:has(.player)) {
 /* ------------------- STATS ------------------- */
 
 .stats {
-  /* Its whole half of the screen, edge to edge, content at the bottom */
+  /* Its whole half of the screen, edge to edge, content centered */
   flex: 0 0 960px;
   align-self: stretch;
   margin-right: -80px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 4px 48px 48px;
+  justify-content: center;
+  padding: 48px;
   box-sizing: border-box;
 }
 
