@@ -316,9 +316,15 @@ def TestProviderDoubleElimination():
     assert reset.players == [1, 2] and not reset.notNeeded
 
     # Refreshing the results
-    assert ApplyProviderUpdate(bracket, [{"id": "51", "score": [3, 0], "finished": True}])
+    sets = DoubleElim4()
+    sets[5].update(score=[1, 3], finished=True)
+    sets[6].update(score=[3, 0], finished=True)
+    assert ApplyProviderUpdate(bracket, sets)
     assert bracket.Results()[:2] == [1, 2]
     assert not ApplyProviderUpdate(bracket, [{"id": "new", "score": [0, 0]}])
+    # Same sets, but reseeded or rewired: loaded again too
+    assert ApplyProviderUpdate(bracket, DoubleElim4())
+    assert not ApplyProviderUpdate(bracket, DoubleElim4(a2=Seed(3)))
 
 
 def TestProviderByesAndMissingSets():
@@ -414,10 +420,11 @@ def TestProviderPool():
     assert len(bracket.matches) == 3
     assert bracket.byes == {"1": [3]}
     # Paired after being loaded
-    assert ApplyProviderUpdate(
-        bracket, [{"id": "4", "score": [0, 0], "slots": [{"entrantId": "e2"}, {"entrantId": "e3"}]}]
-    )
+    sets[3] = {"id": "4", "score": [0, 0], "slots": [{"entrantId": "e2"}, {"entrantId": "e3"}]}
+    assert ApplyProviderUpdate(bracket, sets)
     assert ByProvider(bracket, "4").players == [2, 3]
+    # A player removed: their sets are gone, so it's loaded again
+    assert not ApplyProviderUpdate(bracket, sets[:2] + sets[3:])
 
 
 # Phases

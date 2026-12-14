@@ -127,6 +127,8 @@ class BracketMatch:
         self.isReset = False
         # Round the provider put it in (abs), for its column
         self.providerRound = None
+        # Where the provider said its slots come from, to spot it changing
+        self.providerSlots = None
 
         # Worked out by Bracket.Resolve
         self.players = [PENDING, PENDING]
@@ -173,6 +175,7 @@ class BracketMatch:
             "isGrandFinal": self.isGrandFinal,
             "isReset": self.isReset,
             "providerRound": self.providerRound,
+            "providerSlots": self.providerSlots,
         }
 
     @classmethod
@@ -189,6 +192,7 @@ class BracketMatch:
         m.isGrandFinal = bool(data.get("isGrandFinal"))
         m.isReset = bool(data.get("isReset"))
         m.providerRound = data.get("providerRound")
+        m.providerSlots = data.get("providerSlots")
         return m
 
 
@@ -1421,6 +1425,7 @@ def FromProviderSets(type, sets, seedCount, entrantIds=None, progressionsOut=0):
         m.identifier = s.get("identifier") or ""
         m.name = s.get("name") or ""
         m.providerId = str(s.get("id"))
+        m.providerSlots = _ProviderSlots(s)
         _ApplyProviderResult(m, s)
         bracket.matches[m.id] = m
 
@@ -1489,11 +1494,28 @@ def _MarkGrandFinals(bracket):
             m.side = SIDE_THIRD_PLACE
 
 
+def _ProviderSlots(s):
+    # Where each slot comes from; seeded slots also by who's in them
+    return [
+        [
+            slot.get("prereqType"),
+            slot.get("prereqId"),
+            slot.get("placement"),
+            slot.get("entrantId") if slot.get("prereqType") == "seed" else None,
+        ]
+        for slot in list(s.get("slots") or [])[:2]
+    ]
+
+
 def ApplyProviderUpdate(bracket, sets):
-    """Refreshes results from the provider. Returns False if the provider
-    has sets the bracket doesn't (it changed, so it has to be loaded again)."""
+    """Refreshes results from the provider. Returns False if the provider's
+    sets changed (added, removed, rewired, reseeded or new entrants), so it
+    has to be loaded again."""
     byProvider = {m.providerId: m for m in bracket.matches.values() if m.providerId}
     entrantIndex = getattr(bracket, "entrantIndex", {})
+    # Sets gone from the provider, e.g. a player removed from a pool
+    if not set(byProvider) <= {str(s.get("id")) for s in sets or []}:
+        return False
     for s in sets or []:
         id = str(s.get("id"))
         m = byProvider.get(id)
@@ -1502,6 +1524,18 @@ def ApplyProviderUpdate(bracket, sets):
                 slot.get("prereqType") == "bye" for slot in s.get("slots") or []
             ):
                 continue
+            return False
+        if entrantIndex and any(
+            slot.get("entrantId") and slot.get("entrantId") not in entrantIndex
+            for slot in s.get("slots") or []
+        ):
+            return False
+        # Swiss rounds get paired after loading, so only elimination slots are fixed
+        if (
+            not bracket.IsPool()
+            and s.get("slots")
+            and m.providerSlots not in (None, _ProviderSlots(s))
+        ):
             return False
         _ApplyProviderResult(m, s)
         if bracket.IsPool():
