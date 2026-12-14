@@ -561,6 +561,10 @@ class StartGGDataProvider(TournamentDataProvider):
                         "slots": [
                             {
                                 "prereqType": as_dict(slot).get("prereqType"),
+                                "prereqId": str(as_dict(slot).get("prereqId"))
+                                if as_dict(slot).get("prereqId") is not None
+                                else None,
+                                "placement": as_dict(slot).get("prereqPlacement"),
                                 "entrantId": str(deep_get(slot, "entrant.id"))
                                 if deep_get(slot, "entrant.id") is not None
                                 else None,

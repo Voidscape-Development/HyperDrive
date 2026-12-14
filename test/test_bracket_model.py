@@ -319,6 +319,9 @@ def TestProviderDoubleElimination():
     assert ApplyProviderUpdate(bracket, [{"id": "51", "score": [3, 0], "finished": True}])
     assert bracket.Results()[:2] == [1, 2]
     assert not ApplyProviderUpdate(bracket, [{"id": "new", "score": [0, 0]}])
+    # Same sets, but reseeded or rewired: loaded again too
+    assert ApplyProviderUpdate(bracket, DoubleElim4())
+    assert not ApplyProviderUpdate(bracket, DoubleElim4(a2=Seed(3)))
 
 
 def TestProviderByesAndMissingSets():
