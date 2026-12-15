@@ -371,13 +371,11 @@ body {
 .t1 .score {
   color: var(--p1-score-color);
   /* background: var(--p1-score-bg-color); */
-  -webkit-text-stroke: 1px var(--p1-score-bg-color);
   text-shadow: 0px 0px 6px var(--p1-score-bg-color);
 }
 .t2 .score {
   color: var(--p2-score-color);
   /* background: var(--p2-score-bg-color); */
-  -webkit-text-stroke: 1px var(--p2-score-bg-color);
   text-shadow: 0px 0px 6px var(--p2-score-bg-color);
 }
 

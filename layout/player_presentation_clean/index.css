@@ -26,6 +26,11 @@ main.p2 {
   flex-direction: row-reverse;
 }
 
+/* Stats only (stats_p1/p2.html): the stats stay on the same half as in the full page */
+main:not(:has(.player)) {
+  justify-content: flex-end;
+}
+
 .sponsor {
   color: var(--p1-sponsor-color);
   margin-right: 10px;
@@ -35,9 +40,9 @@ main.p2 {
   color: var(--p2-sponsor-color);
 }
 
-/* Panels: flat, with the team's color as a rule on top */
-.player,
-.stats {
+/* Player card: flat, with the team's color as a rule on top. The stats half
+   is see-through, so a custom background can show behind it */
+.player {
   background: var(--bg-color);
   border-top: 4px solid var(--team);
 }
@@ -163,14 +168,14 @@ main.p2 {
 /* ------------------- STATS ------------------- */
 
 .stats {
-  /* Its whole half of the screen, edge to edge, content at the bottom */
+  /* Its whole half of the screen, edge to edge, content centered */
   flex: 0 0 960px;
   align-self: stretch;
   margin-right: -80px;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  padding: 4px 48px 48px;
+  justify-content: center;
+  padding: 48px;
   box-sizing: border-box;
 }
 
@@ -193,6 +198,7 @@ main.p2 {
   font-size: 20px;
   text-transform: uppercase;
   letter-spacing: 1px;
+  text-align: center;
   color: var(--muted);
 }
 

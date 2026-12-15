@@ -458,7 +458,7 @@ each `update()`:
   layouts show. `main.css` and `include/bracket.css` hide by them:
   `hd-hide-pronouns`, `hd-hide-seed`, `hd-hide-social`,
   `hd-hide-country-flag`, `hd-hide-state-flag`, `hd-hide-avatar`,
-  `hd-hide-losers`, `hd-no-text-outline`, `hd-text-upper`, `hd-text-none`,
+  `hd-hide-losers`, `hd-text-upper`, `hd-text-none`,
   `hd-bracket-hide-avatar`, `hd-bracket-hide-character`,
   `hd-bracket-hide-country-flag`, `hd-bracket-hide-state-flag`,
   `hd-bracket-hide-seed`, `hd-bracket-hide-round-names`,

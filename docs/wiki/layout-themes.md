@@ -23,7 +23,7 @@ shared look to get started quickly:
 | Theme | Look |
 | - | - |
 | Esports Neon | Dark purple with neon cyan and magenta, gradients, square corners, UPPERCASE, quick animations |
-| Clean Minimal | Slate and soft indigo, rounded corners, no text outline, text as typed, calmer animations |
+| Clean Minimal | Slate and soft indigo, rounded corners, text as typed, calmer animations |
 | Classic Broadcast | Navy and gold, a TV sports look in Roboto Condensed and UPPERCASE |
 | Daytime | Light backgrounds with dark text and blue highlights, rounded corners |
 
@@ -48,7 +48,7 @@ an option means it isn't at its default; ↶ next to it puts the default back.
 
 | Section | What it changes |
 | - | - |
-| General | The primary, secondary and text colors, the background (a color or a gradient), the font, the text case, the text outline and corner roundness |
+| General | The primary, secondary and text colors, the background (a color or a gradient), the font, the text case and corner roundness |
 | Animations | Whether changes animate, and how fast |
 | Teams | Each team's color and score text color |
 | Player chips | What the boxes with a player's name show (pronouns, seed, socials, flags, avatar, the losers [L] badge) and their colors |

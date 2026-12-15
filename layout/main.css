@@ -101,13 +101,6 @@
   display: none;
 }
 
-/* Global text stroke — contrasting outline computed from each element's own color,
-   paint-order ensures the stroke renders behind the fill so letterforms stay clean */
-body {
-  -webkit-text-stroke: 4px rgb(from currentColor calc(255 - r) calc(255 - g) calc(255 - b) / 0.15);
-  paint-order: stroke fill;
-}
-
 /* Layouts fill the browser source, so percentage heights resolve against it */
 html,
 body {
@@ -248,10 +241,6 @@ body.hd-hide-state-flag :is(.flagstate, .player_state),
 body.hd-hide-avatar :is(.avatar, .online_avatar, .player_avatar, .floating_online_avatar),
 body.hd-hide-losers :is(.losers_badge, .losers_container, .losers_icons) {
   display: none !important;
-}
-
-body.hd-no-text-outline {
-  -webkit-text-stroke: 0;
 }
 
 body.hd-text-upper .text {

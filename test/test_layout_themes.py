@@ -429,10 +429,8 @@ def TestBuiltinThemes():
                 assert fieldKey in schema[sectionKey], (name, sectionKey, fieldKey)
                 assert theme["values"][sectionKey][fieldKey] == value, (name, fieldKey)
                 # They change the look only
-                assert schema[sectionKey][fieldKey].type != "checkbox" or fieldKey in (
-                    "apply_colors",
-                    "text_outline",
-                ), (name, fieldKey)
+                isCheckbox = schema[sectionKey][fieldKey].type == "checkbox"
+                assert not isCheckbox or fieldKey == "apply_colors", (name, fieldKey)
         assert theme["values"]["general"]["apply_colors"] is True
         # What isn't set is the default
         for sectionKey, fields in defaults.items():

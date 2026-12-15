@@ -133,14 +133,6 @@ body {
   position: relative;
 }
 
-.p1 .name {
-  -webkit-text-stroke: 8px color-mix(in srgb, var(--p1-score-bg-color) 15%, var(--bg-color) 85%);
-}
-
-.p2 .name {
-  -webkit-text-stroke: 8px color-mix(in srgb, var(--p2-score-bg-color) 15%, var(--bg-color) 85%);
-}
-
 .team_name {
   font-size: 42px;
   font-weight: bold;

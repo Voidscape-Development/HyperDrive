@@ -35,6 +35,5 @@ body {
   font-size: 100px;
   font-family: var(--font);
   font-weight: 700;
-  -webkit-text-stroke: 8px black;
 }
 

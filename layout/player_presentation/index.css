@@ -227,7 +227,6 @@ body {
 .container .name {
   font-size: 72px;
   overflow: hidden;
-  -webkit-text-stroke: 3px var(--bg-color);
   display: flex;
   justify-content: flex-start;
 }
