@@ -38,7 +38,7 @@ def Open(current="#ff0000", groups=None, alpha=False):
 # A group's swatch is picked with its data; the current color is marked
 groups = [("Game", [Swatch("#ff0000", "Red", 1), Swatch("#0000ff", "Blue", 2, "Note")])]
 picker = Open(groups=groups)
-swatches = picker.findChildren(SwatchButton)[:2]
+swatches = picker.findChildren(SwatchButton)
 assert [s.toolTip() for s in swatches] == ["Red", "Blue\nNote"]
 assert swatches[0].selected and not swatches[1].selected
 swatches[1].click()
