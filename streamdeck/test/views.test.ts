@@ -28,6 +28,7 @@ const state: State = {
 		},
 	},
 	display: { folders: { scoreboard: false }, groups: {} },
+	layout_theme: { id: "default", themes: [{ id: "default", name: "Default" }, { id: "builtin:daytime", name: "Daytime" }] },
 	team_battle: {
 		battle_mode: "STOCK_POOL",
 		battle_value: 3,
@@ -53,6 +54,13 @@ describe("views", () => {
 		expect(views.displayKey(t, { target: "folder:scoreboard" }, state)).toMatchObject({ state: "off", bottom: "Hidden", icon: "eyeOff" });
 		expect(views.displayKey(t, { target: "group:nope" }, state)).toMatchObject({ state: undefined, bottom: "Unknown" });
 		expect(views.displayKey(t, {}, state).top).toBe("Pick a layout");
+	});
+
+	it("lights the layout theme in use", () => {
+		expect(views.layoutThemeKey(t, { theme: "default" }, state)).toMatchObject({ state: "on", main: "Default" });
+		expect(views.layoutThemeKey(t, { theme: "builtin:daytime" }, state)).toMatchObject({ state: "off", main: "Daytime" });
+		expect(views.layoutThemeKey(t, {}, state)).toMatchObject({ main: "Default", bottom: "Next theme" });
+		expect(views.layoutThemeStrip(t, state).main).toBe("Default");
 	});
 
 	it("steps through the layouts on a dial", () => {

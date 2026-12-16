@@ -26,6 +26,10 @@
 		"Name": "Display Controls",
 		"Tooltip": "Shows, hides or toggles a layout folder, a group or everything. Lit while shown."
 	},
+	"com.voidscape.hyperdrive.layout-theme": {
+		"Name": "Layout Theme",
+		"Tooltip": "Switches the layouts' theme: a given one (lit while in use), or the next or previous one."
+	},
 	"com.voidscape.hyperdrive.battle-score": {
 		"Name": "Team Battle Score",
 		"Tooltip": "A team scores in the Crew/Team Battle, or undoes a point. Shows the active player."
@@ -74,6 +78,9 @@
 		"hidden": "Hidden",
 		"show": "Show",
 		"hide": "Hide",
+		"layoutTheme": "Theme",
+		"nextTheme": "Next theme",
+		"previousTheme": "Previous theme",
 		"teamBattle": "Team battle",
 		"noTeamBattle": "No team battle",
 		"noPlayer": "No player",

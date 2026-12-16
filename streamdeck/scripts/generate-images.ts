@@ -30,6 +30,7 @@ const actions: Record<string, { icon: IconName; key: Look }> = {
 	"team-color": { icon: "color", key: { swatch: "#e54c4c", bottom: "Team 1" } },
 	"load-set": { icon: "queue", key: { icon: "queue", bottom: "Load next" } },
 	display: { icon: "eye", key: { icon: "eye", bottom: "Display" } },
+	"layout-theme": { icon: "palette", key: { icon: "palette", top: "Theme", main: "Default" } },
 	"battle-score": { icon: "stocks", key: { icon: "plus", top: "Team 1", main: "—" } },
 	"battle-player": { icon: "next", key: { icon: "next", bottom: "Next player" } },
 	"battle-reset": { icon: "reset", key: { icon: "reset", top: "Hold to reset", bottom: "Reset stocks" } },

@@ -3,6 +3,7 @@ import streamDeck from "@elgato/streamdeck";
 import { redrawAll, sendStatus } from "./actions/base.ts";
 import { BracketFocusAction, StageStrikeAction } from "./actions/bracket.ts";
 import { DisplayAction } from "./actions/display.ts";
+import { LayoutThemeAction } from "./actions/layout-theme.ts";
 import { LoadSetAction, ResetAction, ScoreAction, SwapTeamsAction, TeamColorAction } from "./actions/scoreboard.ts";
 import { BattlePlayerAction, BattleResetAction, BattleScoreAction } from "./actions/team-battle.ts";
 import { parseAddress } from "./hyperdrive/connection.ts";
@@ -17,6 +18,7 @@ for (const action of [
 	new TeamColorAction(),
 	new LoadSetAction(),
 	new DisplayAction(),
+	new LayoutThemeAction(),
 	new BattleScoreAction(),
 	new BattlePlayerAction(),
 	new BattleResetAction(),

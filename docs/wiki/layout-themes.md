@@ -72,6 +72,13 @@ lower keeps the first color close to its side, higher spreads it further across.
 
 Themes are saved in `user_data/layout_themes.json`.
 
+## Switching from a Stream Deck or OBS
+
+The **Layout Theme** action of the [Stream Deck plugin](stream-deck.md) switches to a theme, or
+to the next or previous one, and HyperDrive Companion has hotkeys and automation actions for it.
+Other tools can open `/layout-theme/<name>` (or `/layout-theme/next`, `/layout-theme/previous`)
+on the web server: see [Remote control](remote-control.md).
+
 ## For layout makers
 
 The theme in use is sent to the layouts as `layout_theme`, with ready-to-use CSS custom

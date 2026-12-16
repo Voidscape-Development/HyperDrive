@@ -1037,6 +1037,28 @@ class WebServerActions(QObject):
             DisplayControls.instance.AddGroups(groups)
 
     # =====================================================
+    # LAYOUT THEMES
+    # =====================================================
+    def layout_themes(self):
+        from .LayoutOptions.LayoutThemes import LayoutThemes
+
+        return {"active": LayoutThemes.ActiveName(), "themes": LayoutThemes.List()}
+
+    def set_layout_theme(self, name):
+        from .LayoutOptions.LayoutThemes import LayoutThemes
+        from .LayoutOptions.LayoutThemeWindow import LayoutThemeWindow
+
+        theme = LayoutThemes.Find(name)
+        if theme is None:
+            return "UNKNOWN_THEME", 404
+        window = LayoutThemeWindow.instance
+        if window is not None and window.isVisible():
+            window.SelectTheme(theme)  # Saves its edits and shows the theme
+        else:
+            LayoutThemes.SetActive(theme)
+        return self.layout_themes()
+
+    # =====================================================
     # LOADING PLAYERS FROM TAGS
     # =====================================================
     def load_player_from_tag(self, scoreboard, tag, team, player, no_mains=False):

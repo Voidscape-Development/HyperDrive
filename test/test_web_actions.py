@@ -329,6 +329,8 @@ CASES = {
         ("folder", "scoreboard", "toggle"),
     ),
     "display_register": (None, {"groups": ["main"]}, (["main"],)),
+    "layout_themes": (("GET", "/layout-themes"), None, ()),
+    "set_layout_theme": (("GET", "/layout-theme/next"), {"name": "next"}, ("next",)),
     "load_player_from_tag": (
         ("GET", "/scoreboard2-load-player-from-tag-1-2?tag=A%26amp%3BB"),
         {"scoreboardNumber": 2, "tag": "A&amp;B", "team": 1, "player": 2},

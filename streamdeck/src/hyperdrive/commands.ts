@@ -30,6 +30,9 @@ export const scoreboard = {
 	openSetSelector: (sb: number): Request => ({ path: `/scoreboard${sb}-open-set` }),
 };
 
+/** A layout theme by its id or name, or "next" / "previous" */
+export const layoutTheme = (theme: string): Request => ({ path: `/layout-theme/${enc(theme)}` });
+
 export const display = {
 	set: (target: DisplayTarget, action: "show" | "hide" | "toggle"): Request => ({
 		path:

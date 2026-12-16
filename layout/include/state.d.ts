@@ -853,6 +853,10 @@ declare namespace HDState {
   /** The theme picked in Layout themes. globals.js applies it. */
   interface LayoutTheme {
     name?: string | null;
+    /** Its id, for /layout-theme/<id> */
+    id?: string | null;
+    /** Every theme to pick from, as {"id", "name"}, as Layout themes lists them */
+    themes?: Record<string, string>[] | null;
     /** Every field, by section (see LayoutThemeSchema() in src/LayoutOptions/LayoutThemes.py) */
     values?: Record<string, Record<string, any>> | null;
     /** The values as CSS custom properties */

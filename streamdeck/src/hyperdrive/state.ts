@@ -227,6 +227,19 @@ export function displayShown(state: State, target: DisplayTarget): boolean | und
 }
 
 // ---------------------------------------------------------------------------
+// Layout themes
+
+export type LayoutTheme = { id: string; name: string };
+
+/** Every layout theme, as HyperDrive lists them. */
+export function layoutThemes(state: State): LayoutTheme[] {
+	return get<LayoutTheme[]>(state, "layout_theme.themes") ?? [];
+}
+
+/** The id of the theme in use. */
+export const activeLayoutTheme = (state: State): string | undefined => get<string>(state, "layout_theme.id");
+
+// ---------------------------------------------------------------------------
 // Bracket focus
 
 export type BracketFocus = {

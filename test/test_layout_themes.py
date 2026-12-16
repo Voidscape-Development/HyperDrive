@@ -341,8 +341,22 @@ def TestManager():
         )
         assert LayoutThemes.UniqueName("Mine") == "Mine (2)"
         assert LayoutThemes.UniqueName("Default") == "Default (2)"
-        # Saving a theme that isn't in use doesn't change the layouts
+        # Saving a theme that isn't in use doesn't change the layouts, only the list
         assert StateManager.state["layout_theme"]["name"] == "Default"
+        assert StateManager.state["layout_theme"]["themes"][0] == {"id": "Mine", "name": "Mine"}
+
+        # Found by id or name, and next / previous go around the list
+        ids = [theme["id"] for theme in LayoutThemes.List()]
+        assert ids == ["Mine", *LayoutThemes.BuiltinNames()]
+        assert LayoutThemes.Find("mine") == "Mine"
+        assert LayoutThemes.Find("Esports neon") == ids[2]
+        assert LayoutThemes.Find("Nope") is None
+        assert LayoutThemes.Find("next") == ids[2]
+        assert LayoutThemes.Find("previous") == "Mine"
+        LayoutThemes.SetActive(ids[-1])
+        assert LayoutThemes.Find("next") == "Mine"
+        assert StateManager.state["layout_theme"]["id"] == ids[-1]
+        LayoutThemes.SetActive(DEFAULT_THEME)
 
         LayoutThemes.SetActive("Mine")
         assert StateManager.state["layout_theme"]["name"] == "Mine"
