@@ -900,8 +900,8 @@ class LayoutThemes:
                 LayoutThemes.data["active"] = theme["name"]
         themes[theme["name"]] = {"values": theme["values"]}
         LayoutThemes.Save()
-        if LayoutThemes.ActiveName() == theme["name"]:
-            LayoutThemes.ExportToState()
+        # Also when it isn't in use: the list of themes changed
+        LayoutThemes.ExportToState()
         return theme
 
     @staticmethod
@@ -950,6 +950,31 @@ class LayoutThemes:
         return BuiltinThemeNames().get(name, name)
 
     @staticmethod
+    def List():
+        """Every theme as {"id", "name"}, in the order the window lists them:
+        the user's, then the built-in ones"""
+        names = [*sorted(LayoutThemes.UserThemes(), key=str.lower), *LayoutThemes.BuiltinNames()]
+        return [{"id": name, "name": LayoutThemes.DisplayName(name)} for name in names]
+
+    @staticmethod
+    def Find(name):
+        """A theme's id from its id or its name (case ignored), or "next" /
+        "previous" for the one after or before the one in use, or None"""
+        ids = [theme["id"] for theme in LayoutThemes.List()]
+        if name in ("next", "previous"):
+            i = ids.index(LayoutThemes.ActiveName())
+            return ids[(i + (1 if name == "next" else -1)) % len(ids)]
+        name = str(name).strip().casefold()
+        return next(
+            (
+                t["id"]
+                for t in LayoutThemes.List()
+                if name in (t["id"].casefold(), t["name"].casefold())
+            ),
+            None,
+        )
+
+    @staticmethod
     def IsBuiltin(name):
         return name == DEFAULT_THEME or name in _BUILTIN_VALUES
 
@@ -982,4 +1007,7 @@ class LayoutThemes:
     def ExportToState():
         theme = dict(LayoutThemes.Active())
         theme["name"] = LayoutThemes.DisplayName(theme["name"])
-        StateManager.Set("layout_theme", StateExport(theme))
+        StateManager.Set(
+            "layout_theme",
+            {**StateExport(theme), "id": LayoutThemes.ActiveName(), "themes": LayoutThemes.List()},
+        )

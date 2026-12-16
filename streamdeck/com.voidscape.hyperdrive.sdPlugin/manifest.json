@@ -1,7 +1,7 @@
 {
 	"$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
 	"Name": "HyperDrive",
-	"Version": "1.1.0.0",
+	"Version": "1.2.0.0",
 	"Author": "Voidscape Development",
 	"Description": "Control HyperDrive, the stream helper for fighting game tournaments: scores, Display Controls, Crew/Team Battle, stage strike and bracket focus, with live state on the keys.",
 	"URL": "https://github.com/Voidscape-Development/HyperDrive",
@@ -148,6 +148,33 @@
 					"Rotate": "Pick a layout",
 					"Push": "Show / hide",
 					"Touch": "Show / hide"
+				}
+			}
+		},
+		{
+			"Name": "Layout Theme",
+			"UUID": "com.voidscape.hyperdrive.layout-theme",
+			"Icon": "imgs/actions/layout-theme",
+			"Tooltip": "Switches the layouts' theme: a given one (lit while in use), or the next or previous one.",
+			"PropertyInspectorPath": "ui/layout-theme.html",
+			"Controllers": [
+				"Keypad",
+				"Encoder"
+			],
+			"States": [
+				{
+					"Image": "imgs/keys/layout-theme",
+					"ShowTitle": false
+				}
+			],
+			"SupportedInMultiActions": true,
+			"Encoder": {
+				"layout": "layouts/canvas.json",
+				"Icon": "imgs/actions/layout-theme",
+				"TriggerDescription": {
+					"Rotate": "Switch themes",
+					"Push": "Next theme",
+					"Touch": "Next theme"
 				}
 			}
 		},

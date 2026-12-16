@@ -39,6 +39,8 @@
     "GET /get-comms",
     "GET /get-match-{setId}",
     "GET /get-sets",
+    "GET /layout-theme/{name}",
+    "GET /layout-themes",
     "GET /layouts",
     "GET /load-commentator-from-tag-{caster}",
     "GET /match-names",
@@ -140,6 +142,7 @@
     "POST /dashboard-api/unlock",
     "POST /display/all/{action}",
     "POST /display/{kind}/{name}/{action}",
+    "POST /layout-theme/{name}",
     "POST /load-commentator-from-tag-{caster}",
     "POST /reporting-api/submissions",
     "POST /reporting-api/unlock",
@@ -207,6 +210,7 @@
     "get_sets",
     "get_swap",
     "get_tournament_events",
+    "layout_themes",
     "load_commentator_from_tag",
     "load_player_from_tag",
     "load_set",
@@ -223,6 +227,7 @@
     "score",
     "set",
     "set_current_stage",
+    "set_layout_theme",
     "set_tournament",
     "stage_strike_confirm_clicked",
     "stage_strike_match_win",
@@ -418,6 +423,12 @@
       "display_state"
     ],
     "display_register": [],
+    "layout_themes": [
+      "layout_themes"
+    ],
+    "set_layout_theme": [
+      "set_layout_theme"
+    ],
     "load_player_from_tag": [
       "load_player_from_tag"
     ],

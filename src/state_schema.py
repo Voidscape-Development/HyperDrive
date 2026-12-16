@@ -743,6 +743,10 @@ class LayoutTheme(StateModel):
     """The theme picked in Layout themes. globals.js applies it."""
 
     name: str | None = None
+    id: str | None = F("Its id, for /layout-theme/<id>")
+    themes: list[dict[str, str]] | None = F(
+        'Every theme to pick from, as {"id", "name"}, as Layout themes lists them'
+    )
     values: dict[str, dict[str, Any]] | None = F(
         "Every field, by section (see LayoutThemeSchema() in src/LayoutOptions/LayoutThemes.py)"
     )

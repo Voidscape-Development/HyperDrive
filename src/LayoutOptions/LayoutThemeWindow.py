@@ -339,8 +339,12 @@ class HoverWatcher(QObject):
 
 
 class LayoutThemeWindow(QDialog):
+    # The window, once opened, so the web server's theme switches show in it
+    instance = None
+
     def __init__(self, parent=None):
         super().__init__(parent=parent)
+        LayoutThemeWindow.instance = self
         self.setWindowTitle(_tr("Layout Themes"))
 
         self.editing = None  # the user theme being edited, as a theme dict

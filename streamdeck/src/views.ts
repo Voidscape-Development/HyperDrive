@@ -22,6 +22,8 @@ export type ResetSettings = { scoreboard?: string; kind?: ResetKind; requireHold
 export type TeamColorSettings = { scoreboard?: string; team?: string; color?: string };
 export type LoadSetSettings = { scoreboard?: string; source?: "queue" | "stream" | "selector" };
 export type DisplaySettings = { target?: string; action?: "toggle" | "show" | "hide" };
+/** theme: a theme's id, or "next" / "previous" */
+export type LayoutThemeSettings = { theme?: string };
 export type BattleScoreSettings = { team?: string; direction?: "up" | "down" };
 export type BattlePlayerSettings = { team?: string; mode?: "next" | "player"; player?: string };
 export type BattleResetSettings = { kind?: "stocks" | "all"; requireHold?: boolean };
@@ -174,6 +176,24 @@ export function stepDisplayTarget(state: State, current: string | undefined, tic
 	const index = current ? targets.indexOf(current) : -1;
 	const next = (((index < 0 ? 0 : index + ticks) % targets.length) + targets.length) % targets.length;
 	return targets[next];
+}
+
+// ---------------------------------------------------------------------------
+// Layout themes
+
+export function layoutThemeKey(t: Translate, s: LayoutThemeSettings, state: State): Look {
+	const theme = s.theme ?? "next";
+	const active = hd.activeLayoutTheme(state);
+	const name = (id: string | undefined) => hd.layoutThemes(state).find((x) => x.id === id)?.name;
+	if (theme === "next" || theme === "previous") {
+		return { icon: theme === "next" ? "right" : "left", top: t("layoutTheme"), main: name(active) ?? "", bottom: t(`${theme}Theme`) };
+	}
+	return { icon: "palette", top: t("layoutTheme"), main: name(theme) ?? theme, state: active === undefined ? undefined : active === theme ? "on" : "off" };
+}
+
+export function layoutThemeStrip(t: Translate, state: State): StripLook {
+	const active = hd.activeLayoutTheme(state);
+	return { icon: "palette", top: t("layoutTheme"), main: hd.layoutThemes(state).find((x) => x.id === active)?.name ?? t("unknown") };
 }
 
 // ---------------------------------------------------------------------------

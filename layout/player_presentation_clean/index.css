@@ -170,6 +170,8 @@ main:not(:has(.player)) {
 .stats {
   /* Its whole half of the screen, edge to edge, content centered */
   flex: 0 0 960px;
+  /* Long tournament names don't widen it */
+  min-width: 0;
   align-self: stretch;
   margin-right: -80px;
   display: flex;

@@ -722,6 +722,24 @@ ACTIONS: tuple[Action, ...] = (
         doc="Layouts send the groups in their ?display= so they're listed",
     ),
     # =====================================================
+    # LAYOUT THEMES
+    # =====================================================
+    Action(
+        "layout_themes",
+        gui=True,
+        http=(GET("/layout-themes"),),
+        socket="layout_themes",
+        doc="The layout themes and the one in use",
+    ),
+    Action(
+        "set_layout_theme",
+        (InPath("name", required=True),),
+        gui=True,
+        http=(LINK("/layout-theme/{name}"),),
+        socket="set_layout_theme",
+        doc="Use a layout theme, by its id or name, or next / previous",
+    ),
+    # =====================================================
     # LOADING PLAYERS FROM TAGS
     # =====================================================
     Action(
