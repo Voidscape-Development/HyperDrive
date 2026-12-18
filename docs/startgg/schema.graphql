@@ -5643,7 +5643,9 @@ input TournamentPageFilter {
   ids: [ID]
 
   """
-  If true, filter to only tournaments the currently authed user is an admin of
+  If true, filter to only tournaments the currently authed user has a role on.
+  On the public API the token needs the tournament.manager or
+  tournament.reporter scope (personal tokens are exempt).
   """
   isCurrentUserAdmin: Boolean
   isFeatured: Boolean
