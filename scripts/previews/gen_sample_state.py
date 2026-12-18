@@ -20,7 +20,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 os.chdir(ROOT)
 sys.path.insert(0, ROOT)
-os.environ["QT_API"] = "PyQt6"
+os.environ["QT_API"] = "pyside6"
 
 from qasync import QEventLoop  # noqa: E402
 from qtpy.QtCore import QTimer  # noqa: E402

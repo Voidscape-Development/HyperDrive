@@ -18,9 +18,9 @@ class StatsSignals(QObject):
     PlayerHistoryStandingsP2Signal = Signal()
     UpsetFactorCalculation = Signal()
 
-    recent_sets_updated = Signal(dict)
-    last_sets_updated = Signal(dict)
-    history_sets_updated = Signal(dict)
+    recent_sets_updated = Signal(object)
+    last_sets_updated = Signal(object)
+    history_sets_updated = Signal(object)
 
 
 class StatsUtil:

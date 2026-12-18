@@ -1,8 +1,11 @@
 import bisect
 import glob
+import hashlib
 import os
 import re
 import shutil
+import threading
+import time
 import traceback
 
 import orjson
@@ -71,12 +74,122 @@ def Localized(locales, keys, default):
     return default
 
 
-def PilToIcon(img) -> QIcon:
-    img = img.convert("RGBA")
-    # QImage doesn't copy data: it must outlive the QPixmap conversion
-    data = img.tobytes("raw", "RGBA")
-    qimg = QImage(data, img.width, img.height, QImage.Format.Format_RGBA8888)
-    return QIcon(QPixmap.fromImage(qimg))
+ICON_CACHE_DIR = "./user_data/icon_cache"
+# An icon not used for this long is deleted when the games are loaded
+ICON_CACHE_MAX_AGE = 30 * 24 * 60 * 60
+SKIN_ICON_SIZE = (128, 96)
+STAGE_ICON_SIZE = 64
+
+
+def CachedIconPath(source, settings, make, cacheDir=ICON_CACHE_DIR):
+    """A PNG of make(the image at source), made once and kept in cacheDir.
+    The key has the file's size and time and the settings make uses, so a
+    changed asset or config makes a new one."""
+    stat = os.stat(source)
+    key = [os.path.abspath(source), stat.st_mtime_ns, stat.st_size, settings]
+    digest = hashlib.sha1(orjson.dumps(key, option=orjson.OPT_SORT_KEYS)).hexdigest()
+    path = os.path.join(cacheDir, digest + ".png")
+    try:
+        # Marked as used, so PruneIconCache keeps it
+        os.utime(path)
+        return path
+    except FileNotFoundError:
+        pass
+    os.makedirs(cacheDir, exist_ok=True)
+    # Written aside and renamed, so a half-written file is never used
+    temp = f"{path}.{threading.get_ident()}.tmp"
+    with Image.open(source) as img:
+        make(img).save(temp, format="png")
+    os.replace(temp, path)
+    return path
+
+
+def PruneIconCache(cacheDir=ICON_CACHE_DIR, maxAge=ICON_CACHE_MAX_AGE):
+    """Deletes the icons not used for maxAge seconds: those of games not
+    played lately and of assets that changed, and leftover partial files."""
+    oldest = time.time() - maxAge
+    try:
+        entries = list(os.scandir(cacheDir))
+    except FileNotFoundError:
+        return
+    for entry in entries:
+        try:
+            if entry.is_file() and entry.stat().st_mtime < oldest:
+                os.remove(entry.path)
+        except OSError:
+            pass
+
+
+def SkinIconPath(asset, cacheDir=ICON_CACHE_DIR):
+    """The skin's icon for the pickers, cropped by CropSkinIcon"""
+    fields = ("average_size", "rescaling_factor", "uncropped_edge", "eyesight", "type")
+    settings = ["skin", SKIN_ICON_SIZE, *(asset.get(f) for f in fields)]
+    return CachedIconPath(asset["asset"], settings, lambda img: CropSkinIcon(img, asset), cacheDir)
+
+
+def StageIconPath(source, cacheDir=ICON_CACHE_DIR):
+    """The stage's icon for the pickers: its image, STAGE_ICON_SIZE at most"""
+
+    def Shrink(img):
+        multiplier = STAGE_ICON_SIZE / max(img.width, img.height)
+        size = (int(img.width * multiplier), int(img.height * multiplier))
+        return img.resize(size, Image.BILINEAR)
+
+    return CachedIconPath(source, ["stage", STAGE_ICON_SIZE], Shrink, cacheDir)
+
+
+def CropSkinIcon(img, asset):
+    """The skin's image zoomed and cropped to SKIN_ICON_SIZE around its
+    eyesight, without showing past a cropped edge."""
+    targetW, targetH = SKIN_ICON_SIZE
+    originalW, originalH = img.width, img.height
+
+    proportional_zoom = 1
+    averageSize = asset.get("average_size")
+    if averageSize:
+        proportional_zoom = max(
+            0,
+            targetW / averageSize.get("x", 0) * 1.2,
+            targetH / averageSize.get("y", 0) * 1.2,
+        )
+
+    # For cropped assets, zoom to fill
+    zoom_x = targetW / originalW
+    zoom_y = targetH / originalH
+    rescalingFactor = asset.get("rescaling_factor") or 1
+    customZoom = 1
+    uncropped_edge = asset.get("uncropped_edge") or []
+
+    if not uncropped_edge:
+        minZoom = max(zoom_x, zoom_y)
+    elif all(edge in uncropped_edge for edge in "udlr"):
+        # Zoom out icons to fit, in on uncropped assets
+        customZoom = 0.5 if "icon" in asset.get("type", []) else 1.2
+        minZoom = customZoom * proportional_zoom * rescalingFactor
+    elif "l" not in uncropped_edge and "r" not in uncropped_edge:
+        minZoom = zoom_x
+    elif "u" not in uncropped_edge and "d" not in uncropped_edge:
+        minZoom = zoom_y
+    else:
+        minZoom = customZoom * proportional_zoom * rescalingFactor
+
+    zoom = max(minZoom, customZoom * minZoom)
+    eyesight = asset.get("eyesight") or {"x": originalW / 2, "y": originalH / 2}
+
+    xx = -eyesight["x"] * zoom + targetW / 2
+    if "l" not in uncropped_edge:
+        xx = min(xx, 0)
+    if "r" not in uncropped_edge:
+        xx = max(xx, targetW - originalW * zoom)
+
+    yy = -eyesight["y"] * zoom + targetH / 2
+    if "u" not in uncropped_edge:
+        yy = min(yy, 0)
+    if "d" not in uncropped_edge:
+        yy = max(yy, targetH - originalH * zoom)
+
+    img = img.resize((int(originalW * zoom), int(originalH * zoom)), Image.BILINEAR)
+    return img.crop((int(-xx), int(-yy), int(-xx + targetW), int(-yy + targetH)))
 
 
 class GameAssetManagerSignals(QObject):
@@ -138,6 +251,7 @@ class GameAssetManager(QObject):
     def LoadGames(self):
         class GameLoaderThread(QThread):
             def run(self):
+                PruneIconCache()
                 with StateManager.SaveBlock():
                     self.parent().games = {}
                     self.parent().assetDirCache = {}
@@ -688,30 +802,22 @@ class GameAssetManager(QObject):
             logger.error(traceback.format_exc())
 
     def LoadStageImage(self, stage, items, progress_callback, cancel_event):
+        # A path only: the icon is made on the main thread. No icon for a
+        # stage without an image.
+        path = stage.get("path")
+        if not path or not os.path.exists(path):
+            return [items, None]
         try:
-            if stage.get("path") and os.path.exists(stage.get("path")):
-                img = Image.open(stage.get("path"))
-                resizeMultiplier = 64 / max(img.width, img.height)
-                img = img.resize(
-                    (int(img.width * resizeMultiplier), int(img.height * resizeMultiplier)),
-                    Image.BILINEAR,
-                )
-                return [items, PilToIcon(img)]
-        except Exception as e:
-            img = QPixmap("./assets/icons/cancel.svg").scaled(32, 32)
-            icon = QIcon(img)
+            return [items, StageIconPath(path)]
+        except Exception:
             logger.error(traceback.format_exc())
-            return [items, icon]
+            return [items, "./assets/icons/cancel.svg"]
 
     def LoadStageImageComplete(self, result):
-        try:
-            if result is not None:
-                if result[0] and result[1]:
-                    for item in result[0]:
-                        item.setIcon(result[1])
-        except Exception as e:
-            logger.error(traceback.format_exc())
-            return None
+        items, path = result
+        for item in items if path else []:
+            if item:
+                item.setIcon(QIcon(path))
 
     # =====================================================
     # CHARACTERS
@@ -907,103 +1013,30 @@ class GameAssetManager(QObject):
             self.threadpool.start(w)
 
     def LoadSkinImages(self, allAssetData, allItem, skinModel, progress_callback, cancel_event):
-        try:
-            icons = []
-
-            for assetData in allAssetData:
-                # Set to use first asset as a fallback
-                assets = assetData["assets"]
-                asset = (
-                    assets.get(GameAssetManager.instance.biggestCompletePack)
-                    or assets.get("full")
-                    or assets.get("base_files/icon")
-                    or None
-                )
-
+        # Paths only: icons are made on the main thread
+        paths = []
+        for assetData in allAssetData:
+            assets = assetData["assets"]
+            asset = (
+                assets.get(GameAssetManager.instance.biggestCompletePack)
+                or assets.get("full")
+                or assets.get("base_files/icon")
+            )
+            try:
+                paths.append(SkinIconPath(asset))
+            except Exception:
                 if asset:
-                    # pix = QPixmap(asset["asset"])
-                    img = Image.open(asset["asset"])
-                else:
-                    # pix = QPixmap("./assets/icons/cancel.svg").scaled(16,16)
-                    img = Image.open("./assets/icons/cancel.svg")
-
-                targetW = 128
-                targetH = 96
-
-                originalW = img.width
-                originalH = img.height
-
-                proportional_zoom = 1
-
-                averageSize = asset.get("average_size")
-                if averageSize:
-                    proportional_zoom = max(
-                        0,
-                        targetW / averageSize.get("x", 0) * 1.2,
-                        targetH / averageSize.get("y", 0) * 1.2,
-                    )
-
-                # For cropped assets, zoom to fill
-                # Calculate max zoom
-                zoom_x = targetW / originalW
-                zoom_y = targetH / originalH
-
-                rescalingFactor = asset.get("rescaling_factor") or 1
-                customZoom = 1
-
-                uncropped_edge = asset.get("uncropped_edge") or []
-
-                if not uncropped_edge:
-                    minZoom = max(zoom_x, zoom_y)
-                else:
-                    if all(edge in uncropped_edge for edge in "udlr"):
-                        if "icon" in asset.get("type", []):
-                            customZoom = 0.5  # Add zoom for icons to fit
-                        else:
-                            customZoom = 1.2  # Add zoom in for uncropped assets
-                        minZoom = customZoom * proportional_zoom * rescalingFactor
-                    elif "l" not in uncropped_edge and "r" not in uncropped_edge:
-                        minZoom = zoom_x
-                    elif "u" not in uncropped_edge and "d" not in uncropped_edge:
-                        minZoom = zoom_y
-                    else:
-                        minZoom = customZoom * proportional_zoom * rescalingFactor
-
-                zoom = max(minZoom, customZoom * minZoom)
-
-                # Centering on the eyesight, without showing past a cropped edge
-                eyesight = asset.get("eyesight") or {"x": originalW / 2, "y": originalH / 2}
-
-                xx = -eyesight["x"] * zoom + targetW / 2
-                if "l" not in uncropped_edge:
-                    xx = min(xx, 0)
-                if "r" not in uncropped_edge:
-                    xx = max(xx, targetW - originalW * zoom)
-
-                yy = -eyesight["y"] * zoom + targetH / 2
-                if "u" not in uncropped_edge:
-                    yy = min(yy, 0)
-                if "d" not in uncropped_edge:
-                    yy = max(yy, targetH - originalH * zoom)
-
-                img = img.resize((int(originalW * zoom), int(originalH * zoom)), Image.BILINEAR)
-                img = img.crop((int(-xx), int(-yy), int(-xx + 128), int(-yy + 96)))
-                icons.append(PilToIcon(img))
-
-            return list(zip(allItem, icons))
-        except Exception as e:
-            logger.error(traceback.format_exc())
-            return None
+                    logger.error(traceback.format_exc())
+                paths.append("./assets/icons/cancel.svg")
+        return list(zip(allItem, paths))
 
     def LoadSkinImagesComplete(self, results):
         try:
-            for result in results:
-                if result is not None:
-                    if result[0] and result[1]:
-                        result[0].setIcon(result[1])
-        except Exception as e:
+            for item, path in results or []:
+                if item and path:
+                    item.setIcon(QIcon(path))
+        except Exception:
             logger.error(traceback.format_exc())
-            return None
 
     def BuildStockIcons(self, gameObj, game_dir, iconPack):
         """Paths of each character's icons, by skin. A character the icon

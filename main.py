@@ -7,7 +7,7 @@ import signal
 import sys
 
 # Before anything imports Qt
-os.environ["QT_API"] = "PyQt6"
+os.environ.setdefault("QT_API", "pyside6")
 
 
 if __name__ == "__main__":

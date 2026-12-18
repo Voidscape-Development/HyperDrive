@@ -18,10 +18,10 @@ class BracketViewSignals(QObject):
     selectionChanged = Signal()
     # Sets and rounds deselected (ctrl+click or the menu), so they leave the focus
     # if they're in it
-    unselected = Signal(list, list)
+    unselected = Signal(object, object)
     # Asked from a menu: focus the layout on sets, rounds or a player
-    focusSets = Signal(list)
-    focusRounds = Signal(list)
+    focusSets = Signal(object)
+    focusRounds = Signal(object)
     focusPlayer = Signal(int)
     # The view was zoomed in or out
     zoomChanged = Signal()

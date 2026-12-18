@@ -15,7 +15,9 @@ dependencies = [
     "orjson",
     "pillow",
     "py7zr",
-    "pyqt6",
+    # Essentials has every Qt module HyperDrive uses, and pyside6-lrelease
+    # for the .qm translation binaries (build_app.yml)
+    "pyside6-essentials",
     "python-dateutil==2.9.0",
     "python-dotenv",
     "python-socketio>=5.17.0",
@@ -37,8 +39,6 @@ dependencies = [
 dev = ["ruff"]
 # Builds the Windows executable (build_app.yml)
 build = ["pyinstaller"]
-# pyside6-lrelease generates the .qm translation binaries (build_app.yml)
-locale = ["pyside6"]
 # Renders the layout previews and compares them (update_previews.yml,
 # check_layouts.yml)
 previews = ["pillow", "playwright", "py7zr", "requests"]
