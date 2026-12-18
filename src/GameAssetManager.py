@@ -73,36 +73,45 @@ def Localized(locales, keys, default):
     return default
 
 
-def PilToIcon(img) -> QIcon:
-    img = img.convert("RGBA")
-    # QImage doesn't copy data: it must outlive the QPixmap conversion
-    data = img.tobytes("raw", "RGBA")
-    qimg = QImage(data, img.width, img.height, QImage.Format.Format_RGBA8888)
-    return QIcon(QPixmap.fromImage(qimg))
-
-
-SKIN_ICON_CACHE_DIR = "./user_data/skin_icon_cache"
+ICON_CACHE_DIR = "./user_data/icon_cache"
 SKIN_ICON_SIZE = (128, 96)
+STAGE_ICON_SIZE = 64
 
 
-def SkinIconPath(asset, cacheDir=SKIN_ICON_CACHE_DIR):
-    """A PNG of the skin's icon for the pickers, made once and kept in
-    cacheDir. The key has the file's size and time and what the crop is
-    worked out from, so a changed asset or config makes a new one."""
-    source = asset["asset"]
+def CachedIconPath(source, settings, make, cacheDir=ICON_CACHE_DIR):
+    """A PNG of make(the image at source), made once and kept in cacheDir.
+    The key has the file's size and time and the settings make uses, so a
+    changed asset or config makes a new one."""
     stat = os.stat(source)
-    fields = ("average_size", "rescaling_factor", "uncropped_edge", "eyesight", "type")
-    key = [os.path.abspath(source), stat.st_mtime_ns, stat.st_size, SKIN_ICON_SIZE]
-    key += [asset.get(f) for f in fields]
+    key = [os.path.abspath(source), stat.st_mtime_ns, stat.st_size, settings]
     digest = hashlib.sha1(orjson.dumps(key, option=orjson.OPT_SORT_KEYS)).hexdigest()
     path = os.path.join(cacheDir, digest + ".png")
     if not os.path.exists(path):
         os.makedirs(cacheDir, exist_ok=True)
         # Written aside and renamed, so a half-written file is never used
         temp = f"{path}.{threading.get_ident()}.tmp"
-        CropSkinIcon(Image.open(source), asset).save(temp, format="png")
+        with Image.open(source) as img:
+            make(img).save(temp, format="png")
         os.replace(temp, path)
     return path
+
+
+def SkinIconPath(asset, cacheDir=ICON_CACHE_DIR):
+    """The skin's icon for the pickers, cropped by CropSkinIcon"""
+    fields = ("average_size", "rescaling_factor", "uncropped_edge", "eyesight", "type")
+    settings = ["skin", SKIN_ICON_SIZE, *(asset.get(f) for f in fields)]
+    return CachedIconPath(asset["asset"], settings, lambda img: CropSkinIcon(img, asset), cacheDir)
+
+
+def StageIconPath(source, cacheDir=ICON_CACHE_DIR):
+    """The stage's icon for the pickers: its image, STAGE_ICON_SIZE at most"""
+
+    def Shrink(img):
+        multiplier = STAGE_ICON_SIZE / max(img.width, img.height)
+        size = (int(img.width * multiplier), int(img.height * multiplier))
+        return img.resize(size, Image.BILINEAR)
+
+    return CachedIconPath(source, ["stage", STAGE_ICON_SIZE], Shrink, cacheDir)
 
 
 def CropSkinIcon(img, asset):
@@ -768,30 +777,22 @@ class GameAssetManager(QObject):
             logger.error(traceback.format_exc())
 
     def LoadStageImage(self, stage, items, progress_callback, cancel_event):
+        # A path only: the icon is made on the main thread. No icon for a
+        # stage without an image.
+        path = stage.get("path")
+        if not path or not os.path.exists(path):
+            return [items, None]
         try:
-            if stage.get("path") and os.path.exists(stage.get("path")):
-                img = Image.open(stage.get("path"))
-                resizeMultiplier = 64 / max(img.width, img.height)
-                img = img.resize(
-                    (int(img.width * resizeMultiplier), int(img.height * resizeMultiplier)),
-                    Image.BILINEAR,
-                )
-                return [items, PilToIcon(img)]
-        except Exception as e:
-            img = QPixmap("./assets/icons/cancel.svg").scaled(32, 32)
-            icon = QIcon(img)
+            return [items, StageIconPath(path)]
+        except Exception:
             logger.error(traceback.format_exc())
-            return [items, icon]
+            return [items, "./assets/icons/cancel.svg"]
 
     def LoadStageImageComplete(self, result):
-        try:
-            if result is not None:
-                if result[0] and result[1]:
-                    for item in result[0]:
-                        item.setIcon(result[1])
-        except Exception as e:
-            logger.error(traceback.format_exc())
-            return None
+        items, path = result
+        for item in items if path else []:
+            if item:
+                item.setIcon(QIcon(path))
 
     # =====================================================
     # CHARACTERS

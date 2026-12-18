@@ -1,6 +1,6 @@
-# Checks the cache of the skins' picker icons: made once, used again while
+# Checks the cache of the skins' and stages' picker icons: made once, used again while
 # the asset is the same, and made again when the file or its crop changes.
-# Run from the repository root: python test/test_skin_icon_cache.py
+# Run from the repository root: python test/test_icon_cache.py
 import os
 import sys
 import tempfile
@@ -20,7 +20,7 @@ from qtpy.QtWidgets import QApplication
 
 app = QApplication.instance() or QApplication(sys.argv)
 
-from src.GameAssetManager import SKIN_ICON_SIZE, SkinIconPath
+from src.GameAssetManager import SKIN_ICON_SIZE, SkinIconPath, StageIconPath
 
 
 def TestCache():
@@ -46,6 +46,19 @@ def TestCache():
         assert SkinIconPath(asset, cache) != path
         # Nothing half-written left behind
         assert not [f for f in os.listdir(cache) if f.endswith(".tmp")]
+
+
+def TestStage():
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        source = os.path.join(root, "battlefield.png")
+        Image.new("RGBA", (400, 200), (0, 255, 0, 255)).save(source)
+        path = StageIconPath(source, cache)
+        with Image.open(path) as icon:
+            assert icon.size == (64, 32), icon.size
+        assert StageIconPath(source, cache) == path
+        # The same file as a skin is another icon
+        assert SkinIconPath({"asset": source}, cache) != path
 
 
 if __name__ == "__main__":
