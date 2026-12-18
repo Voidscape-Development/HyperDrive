@@ -5,6 +5,7 @@ import os
 import re
 import shutil
 import threading
+import time
 import traceback
 
 import orjson
@@ -74,6 +75,8 @@ def Localized(locales, keys, default):
 
 
 ICON_CACHE_DIR = "./user_data/icon_cache"
+# An icon not used for this long is deleted when the games are loaded
+ICON_CACHE_MAX_AGE = 30 * 24 * 60 * 60
 SKIN_ICON_SIZE = (128, 96)
 STAGE_ICON_SIZE = 64
 
@@ -86,14 +89,35 @@ def CachedIconPath(source, settings, make, cacheDir=ICON_CACHE_DIR):
     key = [os.path.abspath(source), stat.st_mtime_ns, stat.st_size, settings]
     digest = hashlib.sha1(orjson.dumps(key, option=orjson.OPT_SORT_KEYS)).hexdigest()
     path = os.path.join(cacheDir, digest + ".png")
-    if not os.path.exists(path):
-        os.makedirs(cacheDir, exist_ok=True)
-        # Written aside and renamed, so a half-written file is never used
-        temp = f"{path}.{threading.get_ident()}.tmp"
-        with Image.open(source) as img:
-            make(img).save(temp, format="png")
-        os.replace(temp, path)
+    try:
+        # Marked as used, so PruneIconCache keeps it
+        os.utime(path)
+        return path
+    except FileNotFoundError:
+        pass
+    os.makedirs(cacheDir, exist_ok=True)
+    # Written aside and renamed, so a half-written file is never used
+    temp = f"{path}.{threading.get_ident()}.tmp"
+    with Image.open(source) as img:
+        make(img).save(temp, format="png")
+    os.replace(temp, path)
     return path
+
+
+def PruneIconCache(cacheDir=ICON_CACHE_DIR, maxAge=ICON_CACHE_MAX_AGE):
+    """Deletes the icons not used for maxAge seconds: those of games not
+    played lately and of assets that changed, and leftover partial files."""
+    oldest = time.time() - maxAge
+    try:
+        entries = list(os.scandir(cacheDir))
+    except FileNotFoundError:
+        return
+    for entry in entries:
+        try:
+            if entry.is_file() and entry.stat().st_mtime < oldest:
+                os.remove(entry.path)
+        except OSError:
+            pass
 
 
 def SkinIconPath(asset, cacheDir=ICON_CACHE_DIR):
@@ -227,6 +251,7 @@ class GameAssetManager(QObject):
     def LoadGames(self):
         class GameLoaderThread(QThread):
             def run(self):
+                PruneIconCache()
                 with StateManager.SaveBlock():
                     self.parent().games = {}
                     self.parent().assetDirCache = {}

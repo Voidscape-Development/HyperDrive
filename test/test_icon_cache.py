@@ -1,5 +1,6 @@
 # Checks the cache of the skins' and stages' picker icons: made once, used again while
-# the asset is the same, and made again when the file or its crop changes.
+# the asset is the same, made again when the file or its crop changes, and
+# pruned when not used for a while.
 # Run from the repository root: python test/test_icon_cache.py
 import os
 import sys
@@ -20,7 +21,12 @@ from qtpy.QtWidgets import QApplication
 
 app = QApplication.instance() or QApplication(sys.argv)
 
-from src.GameAssetManager import SKIN_ICON_SIZE, SkinIconPath, StageIconPath
+from src.GameAssetManager import (
+    SKIN_ICON_SIZE,
+    PruneIconCache,
+    SkinIconPath,
+    StageIconPath,
+)
 
 
 def TestCache():
@@ -33,11 +39,14 @@ def TestCache():
         path = SkinIconPath(asset, cache)
         with Image.open(path) as icon:
             assert icon.size == SKIN_ICON_SIZE, icon.size
-        made = os.stat(path).st_mtime_ns
+        # Marked, to tell whether it's made again
+        with open(path, "ab") as f:
+            f.write(b"mark")
 
         # Same asset: the same file, not made again
         assert SkinIconPath(dict(asset), cache) == path
-        assert os.stat(path).st_mtime_ns == made
+        with open(path, "rb") as f:
+            assert f.read().endswith(b"mark")
 
         # Another crop or a changed file: a new icon
         assert SkinIconPath({**asset, "eyesight": {"x": 10, "y": 10}}, cache) != path
@@ -59,6 +68,26 @@ def TestStage():
         assert StageIconPath(source, cache) == path
         # The same file as a skin is another icon
         assert SkinIconPath({"asset": source}, cache) != path
+
+
+def TestPrune():
+    with tempfile.TemporaryDirectory() as root:
+        cache = os.path.join(root, "cache")
+        PruneIconCache(cache)  # No cache yet: nothing to do
+        sources = []
+        for name in ("used", "unused"):
+            sources.append(os.path.join(root, name + ".png"))
+            Image.new("RGBA", (100, 100)).save(sources[-1])
+        used, unused = (StageIconPath(source, cache) for source in sources)
+        partial = os.path.join(cache, "left.png.1.tmp")
+        open(partial, "wb").close()
+        old = time.time() - 31 * 24 * 60 * 60
+        for path in (used, unused, partial):
+            os.utime(path, (old, old))
+        # Used again since: kept, the others deleted
+        assert StageIconPath(sources[0], cache) == used
+        PruneIconCache(cache)
+        assert os.listdir(cache) == [os.path.basename(used)]
 
 
 if __name__ == "__main__":
