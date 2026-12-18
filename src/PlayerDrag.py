@@ -9,6 +9,8 @@ stay where they are: their data is moved, with the swaps the move buttons
 already use.
 """
 
+import weakref
+
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -33,7 +35,10 @@ class _Grip(QLabel):
     def __init__(self, player, board):
         super().__init__()
         self.setObjectName("dragGrip")
-        self.player = player
+        # Weak (_DropTarget uses its parent): a player and its grip pointing at each
+        # other are freed by the garbage collector, which with PySide6 can
+        # delete them in an order that crashes in the event filters
+        self.player = weakref.ref(player)
         self.board = board
         self.pressPos = None
         SetLabelIcon(self, "assets/icons/grip.svg", QApplication.translate("app", "Drag to move"))
@@ -52,7 +57,7 @@ class _Grip(QLabel):
         distance = (event.position().toPoint() - self.pressPos).manhattanLength()
         if distance >= QApplication.startDragDistance():
             self.pressPos = None
-            self.board.StartDrag(self.player, self)
+            self.board.StartDrag(self.player(), self)
 
     def mouseReleaseEvent(self, event):
         self.pressPos = None
@@ -88,16 +93,16 @@ class _DropTarget(QObject):
 
     def __init__(self, player, board):
         super().__init__(player)
-        self.player = player
         self.board = board
         self.highlight = _DropHighlight(player)
         player.setAcceptDrops(True)
         player.installEventFilter(self)
 
     def eventFilter(self, obj, event):
+        player = self.parent()
         kind = event.type()
         if kind in (QEvent.Type.DragEnter, QEvent.Type.DragMove):
-            if event.mimeData().hasFormat(MIME_TYPE) and self.board.CanDrop(_dragged, self.player):
+            if event.mimeData().hasFormat(MIME_TYPE) and self.board.CanDrop(_dragged, player):
                 event.acceptProposedAction()
                 self.highlight.Show()
             else:
@@ -109,11 +114,11 @@ class _DropTarget(QObject):
             return True
         if kind == QEvent.Type.Drop:
             self.highlight.hide()
-            if event.mimeData().hasFormat(MIME_TYPE) and self.board.CanDrop(_dragged, self.player):
+            if event.mimeData().hasFormat(MIME_TYPE) and self.board.CanDrop(_dragged, player):
                 event.acceptProposedAction()
                 # After the drag ends, so the source's drag loop is finished
                 source = _dragged
-                QTimer.singleShot(0, lambda: self.board.Move(source, self.player))
+                QTimer.singleShot(0, lambda: self.board.Move(source, player))
             else:
                 event.ignore()
             return True

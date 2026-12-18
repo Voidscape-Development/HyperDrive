@@ -34,7 +34,7 @@ jobs:
         id: extract_branch
 
       - name: Install Python dependencies
-        run: uv sync --frozen --no-dev --group locale
+        run: uv sync --frozen --no-dev
 
       - name: Generate locale files
         run: |

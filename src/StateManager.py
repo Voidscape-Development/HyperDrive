@@ -18,7 +18,7 @@ from .SettingsManager import SettingsManager
 
 class StateManagerSignals(QObject):
     state_big_change = Signal()
-    state_updated = Signal(dict)
+    state_updated = Signal(object)
 
 
 class StateManagerSaveScheduler(QObject):

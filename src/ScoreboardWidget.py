@@ -92,7 +92,7 @@ class ScoreboardWidgetSignals(QObject):
     CommandScoreChange = Signal(int, int)
     CommandTeamColor = Signal(int, str)
     SwapTeams = Signal()
-    ChangeSetData = Signal(dict)
+    ChangeSetData = Signal(object)
     # A different set was loaded, so its stage strike starts over
     NewSetLoaded = Signal()
     # The set on the scoreboard is over (reported here or finished on

@@ -1,6 +1,6 @@
 # Development
 
-HyperDrive is a Python and Qt (PyQt6) application, with a FastAPI and socket.io web server,
+HyperDrive is a Python and Qt (PySide6) application, with a FastAPI and socket.io web server,
 HTML layouts, and a React app for the web dashboard and phone pages. Its source code is on
 [GitHub](https://github.com/Voidscape-Development/HyperDrive).
 

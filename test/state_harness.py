@@ -8,7 +8,7 @@ import sys
 import tempfile
 import types
 
-os.environ.setdefault("QT_API", "PyQt6")
+os.environ.setdefault("QT_API", "pyside6")
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 REPO = os.path.abspath(".")

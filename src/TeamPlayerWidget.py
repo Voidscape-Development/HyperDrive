@@ -163,7 +163,9 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             ]
         )
 
-        self.dynamicSpinner.valueChanged.connect(self.instanceSignals.dynamicSpinner_changed.emit)
+        self.dynamicSpinner.valueChanged.connect(
+            lambda _: self.instanceSignals.dynamicSpinner_changed.emit()
+        )
         self.dynamicSpinner.valueChanged.connect(self.SpinnerHandling)
 
         self.SetCharactersPerPlayer(1)

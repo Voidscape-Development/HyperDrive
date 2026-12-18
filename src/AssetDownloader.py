@@ -55,7 +55,7 @@ class DownloadJob:
 
 class AssetDownloaderSignals(QObject):
     # {game: [pack info]} of installed packs with a newer version
-    AssetUpdates = Signal(dict)
+    AssetUpdates = Signal(object)
     # The catalog loaded, failed to load or started loading
     catalogChanged = Signal()
     # Jobs added, removed, started or finished
