@@ -2075,6 +2075,9 @@ type Mutation {
   """Regenerate an oauth application's secret"""
   regenerateAuthClientSecret(id: ID!): String
 
+  """Re-send an account accept email"""
+  resendAccountAcceptEmail(email: String!, tournamentId: ID!): User
+
   """Reset the password of a user"""
   resetPassword(confirmationId: ID, fields: resetPassword!, id: ID, token: String): User
 
