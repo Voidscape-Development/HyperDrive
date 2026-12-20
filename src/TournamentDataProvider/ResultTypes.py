@@ -129,7 +129,12 @@ class BracketSlot(BracketSlotResult):
     placement: int | None
 
 
-class _BracketSetBase(TypedDict):
+class _BracketSetOptional(TypedDict, total=False):
+    # Character keys each slot played, most played first, when asked for
+    characters: list
+
+
+class _BracketSetBase(_BracketSetOptional):
     id: str
     score: list
     finished: bool

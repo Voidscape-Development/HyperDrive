@@ -380,6 +380,13 @@ class BracketWidget(QDockWidget):
                 "Update the set results of the loaded phase groups periodically. The interval can be changed in Settings > General.",
             )
         )
+        self.cbSetCharacters = QCheckBox(QApplication.translate("app", "Set characters"))
+        self.cbSetCharacters.setToolTip(
+            QApplication.translate(
+                "app",
+                "Show the characters played in each set, as reported on start.gg, instead of the players' characters. Updates take longer.",
+            )
+        )
         self.labelAutoUpdateTimer = QLabel()
 
         # The player list changes as it's built, which updates these
@@ -472,6 +479,7 @@ class BracketWidget(QDockWidget):
         self.updateSeparator.setFixedSize(1, 18)
         updateLayout.addWidget(self.updateSeparator)
         updateLayout.addWidget(self.cbAutoUpdateSets)
+        updateLayout.addWidget(self.cbSetCharacters)
         # As wide as its longest text, so the bar doesn't jump as it counts
         self.labelAutoUpdateTimer.setMinimumWidth(
             self.labelAutoUpdateTimer.fontMetrics().horizontalAdvance(
@@ -562,6 +570,10 @@ class BracketWidget(QDockWidget):
             Scheduler.instance.Start("bracket_sets")
         self.UpdateAutoUpdateTimer()
         self.cbAutoUpdateSets.toggled.connect(self.ToggleAutoUpdateSets)
+        self.cbSetCharacters.setChecked(
+            SettingsManager.Get("general.bracket_set_characters", False)
+        )
+        self.cbSetCharacters.toggled.connect(self.ToggleSetCharacters)
 
         # Changes from the last second are saved on the way out
         QApplication.instance().aboutToQuit.connect(
@@ -1764,6 +1776,7 @@ class BracketWidget(QDockWidget):
                     path,
                     self.ProgressionTargets(phase),
                     projected,
+                    SettingsManager.Get("general.bracket_set_characters", False),
                 )
                 if phase.bracket
                 else {}
@@ -2045,6 +2058,13 @@ class BracketWidget(QDockWidget):
             Scheduler.instance.Start("bracket_sets", run_now=True)
         else:
             Scheduler.instance.Stop("bracket_sets")
+
+    def ToggleSetCharacters(self, enabled):
+        SettingsManager.Set("general.bracket_set_characters", enabled)
+        # Off goes back to the players' characters; on fetches the sets' games
+        self.Changed(rebuildView=False)
+        if enabled and self.ProviderPhases() and not self.fetching:
+            self.FetchSets()
 
     def UpdateAutoUpdateTimer(self):
         scheduler = Scheduler.instance

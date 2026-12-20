@@ -2,6 +2,7 @@
 # bracket.bracket for the main channel, see docs/layout-data.md).
 from .BracketModel import *
 from .BracketView import SourceText
+from .Helpers.CompletedSetsHelper import Character
 from .StateManager import StateManager
 
 
@@ -25,12 +26,16 @@ def TeamName(playerId, players=None):
     )
 
 
-def PlayerExport(bracket, m, slot, teamName, projected=None):
-    """projected: the player projected into the slot while it's pending"""
+def PlayerExport(bracket, m, slot, teamName, projected=None, characters=False):
+    """projected: the player projected into the slot while it's pending;
+    characters: with the characters they played in the set"""
     player = m.players[slot]
     projected = projected if player == PENDING and projected and projected > 0 else None
     player = projected or player
+    played = (m.characters or [[], []])[slot] if characters and m.override[slot] is None else []
+    played = [c for c in map(Character, played or []) if c]
     return {
+        "character": {i + 1: c for i, c in enumerate(played)},
         "id": player if player > 0 else None,
         "seed": bracket.SeedOf(player) if player > 0 and bracket.SeedOf(player) != 9999 else None,
         "name": teamName(player) if player > 0 else "",
@@ -43,7 +48,9 @@ def PlayerExport(bracket, m, slot, teamName, projected=None):
     }
 
 
-def ExportBracket(bracket, name, limit=None, players=None, progressions=None, projected=False):
+def ExportBracket(
+    bracket, name, limit=None, players=None, progressions=None, projected=False, characters=False
+):
     """The bracket's export. limit: only its top N (elimination); players:
     where its player list is in the state; progressions: {place: where the
     player going on in that place goes}; projected: pending slots show who
@@ -95,7 +102,8 @@ def ExportBracket(bracket, name, limit=None, players=None, progressions=None, pr
             "row": m.row,
             "roundName": bracket.RoundName(m.side, m.column),
             "players": [
-                PlayerExport(bracket, m, slot, teamName, shown[0][slot]) for slot in range(2)
+                PlayerExport(bracket, m, slot, teamName, shown[0][slot], characters)
+                for slot in range(2)
             ],
             "score": list(m.score),
             "completed": bool(m.finished),

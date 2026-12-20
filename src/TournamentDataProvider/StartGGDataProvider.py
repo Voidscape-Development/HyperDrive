@@ -391,11 +391,22 @@ class StartGGDataProvider(TournamentDataProvider):
         # order), so a set could move from one page to another while the
         # pages were fetched and be missed entirely.
         sortType = "ROUND"
+        # Games make each set much bigger: fewer per page, under start.gg's
+        # limit of objects a request returns
+        withCharacters = self.context.BracketSetCharacters()
 
         def fetchPage(page):
             setsData = self._Gql(
                 "TournamentPhaseGroupSetsQuery",
-                {"id": id, "page": page, "perPage": 100, "sortType": sortType},
+                {
+                    "id": id,
+                    "page": page,
+                    "perPage": 25,
+                    "sortType": sortType,
+                    "withCharacters": True,
+                }
+                if withCharacters
+                else {"id": id, "page": page, "perPage": 100, "sortType": sortType},
                 StartGGDataProvider.TournamentPhaseGroupSetsQuery,
             )
 
@@ -527,7 +538,7 @@ class StartGGDataProvider(TournamentDataProvider):
                 else None
                 for seed in seeds
             ]
-            finalData["sets"] = StartGGConvert.BuildGraphSets(seeds, sets)
+            finalData["sets"] = StartGGConvert.BuildGraphSets(seeds, sets, self.context.games)
             finalData["progressionsIn"] = len(
                 [s for s in seeds if deep_get(s, "progressionSource.originPhaseGroup.id")]
             )
@@ -558,6 +569,11 @@ class StartGGDataProvider(TournamentDataProvider):
                         "score": [s.get("entrant1Score"), s.get("entrant2Score")],
                         "finished": s.get("state", 0) == 3,
                         "winnerSlot": StartGGConvert.SetWinnerSlot(s),
+                        **(
+                            {"characters": StartGGConvert.SetCharacters(s, self.context.games)}
+                            if "games" in s
+                            else {}
+                        ),
                         "slots": [
                             {
                                 "prereqType": as_dict(slot).get("prereqType"),

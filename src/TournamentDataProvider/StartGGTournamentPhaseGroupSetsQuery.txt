@@ -1,4 +1,4 @@
-query TournamentPhaseGroupSetsQuery($id: ID!, $page: Int!, $perPage: Int!, $sortType: SetSortType) {
+query TournamentPhaseGroupSetsQuery($id: ID!, $page: Int!, $perPage: Int!, $sortType: SetSortType, $withCharacters: Boolean = false) {
 	phaseGroup(id: $id) {
 		sets(page: $page, perPage: $perPage, filters: {showByes: true, hideEmpty: false}, sortType: $sortType) {
 			pageInfo {
@@ -21,6 +21,14 @@ query TournamentPhaseGroupSetsQuery($id: ID!, $page: Int!, $perPage: Int!, $sort
 							name
 							groupCount
 						}
+					}
+				}
+				games @include(if: $withCharacters) {
+					selections {
+						entrant {
+							id
+						}
+						selectionValue
 					}
 				}
 				slots {
