@@ -29,9 +29,9 @@ var HDBracket = {
   // phase it shows, with its top N) in place of the main channel's:
   // bracket.bracket, bracket.players, bracket.phase and bracket.phaseGroup.
   // bracket.playersPath is where its players are in the state, for
-  // CharacterDisplay's source, and bracket.placement where the bracket focus
-  // layouts place it (null without one). A channel that isn't there shows
-  // nothing.
+  // CharacterDisplay's source, bracket.bracketPath where its bracket is,
+  // and bracket.placement where the bracket focus layouts place it (null
+  // without one). A channel that isn't there shows nothing.
   ForChannel(data, channel) {
     if (!data || !data.bracket) return data;
     const exported = _.get(data, ["bracket", "channels", channel]);
@@ -54,6 +54,7 @@ var HDBracket = {
         phase: exported.phase || "",
         phaseGroup: exported.phaseGroup || "",
         playersPath: exported.playersPath,
+        bracketPath: ["bracket", "channels", channel, "bracket"],
         placement: exported.placement || null,
       },
     };
@@ -310,8 +311,12 @@ var HDBracket = {
         HD.set(row.find(".character_container"), "");
         return;
       }
+      // The characters played in the set (singles), or the player's own
+      const played = singles && _.size(slot.character) > 0;
       s.characters(row.find(".character_container"), {
-        source: `${data.bracket.playersPath || "bracket.players"}.slot.${slot.id}`,
+        source: played
+          ? [...(data.bracket.bracketPath || ["bracket", "bracket"]), "sets", set.id, "players", n]
+          : `${data.bracket.playersPath || "bracket.players"}.slot.${slot.id}`,
         slice_character: singles ? undefined : [0, 1],
       });
     });

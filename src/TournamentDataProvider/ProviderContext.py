@@ -21,6 +21,10 @@ class ProviderContext:
         local player database instead of the provider"""
         raise NotImplementedError
 
+    def BracketSetCharacters(self) -> bool:
+        """Bracket sets come with the characters played in them"""
+        return False
+
     def GetSavedPlayer(self, tag) -> dict | None:
         """The player saved in the local player database under tag"""
         raise NotImplementedError
@@ -39,6 +43,9 @@ class AppContext(ProviderContext):
 
     def UseLocalPlayerData(self):
         return bool(SettingsManager.Get("general.local_player_data", False))
+
+    def BracketSetCharacters(self):
+        return bool(SettingsManager.Get("general.bracket_set_characters", False))
 
     def GetSavedPlayer(self, tag):
         return PlayerDB.GetPlayer(tag)

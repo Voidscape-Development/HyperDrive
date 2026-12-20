@@ -129,6 +129,8 @@ class BracketMatch:
         self.providerRound = None
         # Where the provider said its slots come from, to spot it changing
         self.providerSlots = None
+        # Character keys each slot played, from the provider's games
+        self.characters = None
 
         # Worked out by Bracket.Resolve
         self.players = [PENDING, PENDING]
@@ -176,6 +178,7 @@ class BracketMatch:
             "isReset": self.isReset,
             "providerRound": self.providerRound,
             "providerSlots": self.providerSlots,
+            "characters": self.characters,
         }
 
     @classmethod
@@ -193,6 +196,7 @@ class BracketMatch:
         m.isReset = bool(data.get("isReset"))
         m.providerRound = data.get("providerRound")
         m.providerSlots = data.get("providerSlots")
+        m.characters = data.get("characters")
         return m
 
 
@@ -1458,6 +1462,7 @@ def _ApplyProviderResult(m, s):
     m.score = [v if v is not None else 0 for v in score]
     m.finished = bool(s.get("finished"))
     m.winnerOverride = s.get("winnerSlot") if s.get("winnerSlot") in (0, 1) else None
+    m.characters = s.get("characters")
 
 
 def _MarkGrandFinals(bracket):

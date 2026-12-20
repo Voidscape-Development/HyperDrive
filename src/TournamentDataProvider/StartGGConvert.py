@@ -98,6 +98,17 @@ def ParseSetGames(_set, entrantIds, gameAssets=None):
     return games
 
 
+def SetCharacters(_set, gameAssets=None):
+    """The characters each slot played in the set's reported games, most
+    played first: [[slot 0's], [slot 1's]]"""
+    entrantIds = [str(deep_get(slot, "entrant.id")) for slot in as_list(_set.get("slots"))[:2]]
+    counts = [Counter(), Counter()]
+    for game in ParseSetGames(_set, entrantIds, gameAssets):
+        for slot, characters in enumerate(game["characters"]):
+            counts[slot].update(characters)
+    return [[c for c, _ in count.most_common()] for count in counts]
+
+
 def ParseMatchDataOldApi(respTasks, gameAssets):
     entities = as_dict(as_dict(respTasks).get("entities"))
     sets = as_dict(entities.get("sets"))
@@ -382,7 +393,7 @@ def SetWinnerSlot(s):
     return None
 
 
-def BuildGraphSets(seeds, sets):
+def BuildGraphSets(seeds, sets, gameAssets=None):
     # The phase group's sets in the bracket model's format
     # (BracketModel.FromProviderSets), with players as their 1-based
     # entrant index (by seed)
@@ -433,6 +444,7 @@ def BuildGraphSets(seeds, sets):
                 "finished": s.get("state", 0) == 3,
                 "winnerSlot": SetWinnerSlot(s),
                 "slots": slots,
+                **({"characters": SetCharacters(s, gameAssets)} if "games" in s else {}),
             }
         )
 
