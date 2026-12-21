@@ -32,7 +32,7 @@ def OpenFolder(folder: str):
 
 
 def ShowError(parent, message: str):
-    QMessageBox.warning(parent, QApplication.translate("app", "Player media"), message)
+    QMessageBox.warning(parent, QApplication.translate("app", "Player Media"), message)
 
 
 def ConfirmOverwrite(parent, path: str) -> bool:
@@ -40,7 +40,7 @@ def ConfirmOverwrite(parent, path: str) -> bool:
         return True
     answer = QMessageBox.question(
         parent,
-        QApplication.translate("app", "Replace file"),
+        QApplication.translate("app", "Replace File"),
         QApplication.translate("app", "{0} already exists. Replace it?").format(
             os.path.basename(path)
         ),
@@ -752,7 +752,7 @@ class PlayerMediaTab(QWidget):
             return True
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Unsaved changes"),
+            QApplication.translate("app", "Unsaved Changes"),
             QApplication.translate("app", "Save the changes to {0}?").format(
                 os.path.basename(self.editingFile)
             ),

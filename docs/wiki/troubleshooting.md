@@ -29,12 +29,12 @@ still missing after updating, they may not be in the asset database yet (see
 
 ## The tournament doesn't load
 
-- Check the link: it should be a start.gg tournament or event link, a short link, or a slug.
-- start.gg may be down or limiting requests: wait a minute and try again.
+- Check the link: it should be a Start.GG tournament or event link, a short link, or a slug.
+- Start.GG may be down or limiting requests: wait a minute and try again.
 
-## Reporting to start.gg fails
+## Reporting to Start.GG fails
 
-In the Games window, click ☰ › **Check start.gg token**. The token must belong to an
+In the Games window, click ☰ › **Check Start.GG Token**. The token must belong to an
 account that's an admin of the tournament, and the set's bracket must have started. See
 [Games and reporting](games-and-reporting.md).
 
@@ -66,5 +66,5 @@ Your version is in ☰ › [About](hyperdrive://open/about).
 HyperDrive writes logs to the `logs/` folder next to it: `hyperdrive.log`,
 `hyperdrive-error.log`, and `hyperdrive-crash.log` after a crash.
 
-To report a bug, use ☰ › **Report a bug**, say what you did and what happened, and
+To report a bug, use ☰ › **Report a Bug**, say what you did and what happened, and
 attach the logs. Remove anything private from them first.

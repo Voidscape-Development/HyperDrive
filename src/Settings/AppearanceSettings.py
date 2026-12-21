@@ -198,7 +198,7 @@ class AppearanceSettings(SettingsPage):
         self.renameButton.setIcon(ThemedIcon("assets/icons/pencil.svg"))
         self.renameButton.clicked.connect(self.Rename)
         self.editor.header.addWidget(self.renameButton)
-        self.resetColorsButton = QPushButton(_tr("Reset all colors"))
+        self.resetColorsButton = QPushButton(_tr("Reset All Colors"))
         self.resetColorsButton.setIcon(ThemedIcon("assets/icons/undo.svg"))
         self.resetColorsButton.setToolTip(
             _tr(
@@ -442,7 +442,7 @@ class AppearanceSettings(SettingsPage):
             return
         answer = QMessageBox.question(
             self,
-            _tr("Reset all colors"),
+            _tr("Reset All Colors"),
             _tr('Reset every color of "{0}" to default?').format(self.editing["name"]),
         )
         if answer != QMessageBox.StandardButton.Yes:
@@ -514,7 +514,7 @@ class AppearanceSettings(SettingsPage):
             return
         name = self.editing["name"]
         answer = QMessageBox.question(
-            self, _tr("Delete theme"), _tr('Delete the theme "{0}"?').format(name)
+            self, _tr("Delete Theme"), _tr('Delete the theme "{0}"?').format(name)
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
@@ -531,7 +531,7 @@ class AppearanceSettings(SettingsPage):
     def Import(self):
         self.SaveEdits()
         path, _ = QFileDialog.getOpenFileName(
-            self, _tr("Import theme"), "", _tr("HyperDrive Theme") + " (*.json)"
+            self, _tr("Import Theme"), "", _tr("HyperDrive Theme") + " (*.json)"
         )
         if not path:
             return
@@ -540,7 +540,7 @@ class AppearanceSettings(SettingsPage):
         except ValueError as e:
             logger.error(f"Could not import theme {path}: {e}")
             QMessageBox.warning(
-                self, _tr("Import theme"), _tr("This file isn't a HyperDrive theme.")
+                self, _tr("Import Theme"), _tr("This file isn't a HyperDrive theme.")
             )
             return
         theme["name"] = Theme.UniqueName(theme["name"])
@@ -552,7 +552,7 @@ class AppearanceSettings(SettingsPage):
         theme = Theme.Current()
         path, _ = QFileDialog.getSaveFileName(
             self,
-            _tr("Export theme"),
+            _tr("Export Theme"),
             f"{theme['name']}.json",
             _tr("HyperDrive Theme") + " (*.json)",
         )
@@ -565,5 +565,5 @@ class AppearanceSettings(SettingsPage):
         except OSError as e:
             logger.error(f"Could not export theme to {path}: {e}")
             QMessageBox.warning(
-                self, _tr("Export theme"), _tr("The theme could not be saved.") + f"\n\n{e}"
+                self, _tr("Export Theme"), _tr("The theme could not be saved.") + f"\n\n{e}"
             )

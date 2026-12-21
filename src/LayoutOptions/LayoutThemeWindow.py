@@ -1068,7 +1068,7 @@ class LayoutThemeWindow(QDialog):
             return
         name = self.editing["name"]
         answer = QMessageBox.question(
-            self, _tr("Delete theme"), _tr('Delete the theme "{0}"?').format(name)
+            self, _tr("Delete Theme"), _tr('Delete the theme "{0}"?').format(name)
         )
         if answer != QMessageBox.StandardButton.Yes:
             return
@@ -1084,7 +1084,7 @@ class LayoutThemeWindow(QDialog):
     def Import(self):
         self.SaveEdits()
         path, _ = QFileDialog.getOpenFileName(
-            self, _tr("Import theme"), "", _tr("HyperDrive Layout Theme") + " (*.json)"
+            self, _tr("Import Theme"), "", _tr("HyperDrive Layout Theme") + " (*.json)"
         )
         if not path:
             return
@@ -1093,7 +1093,7 @@ class LayoutThemeWindow(QDialog):
         except ValueError as e:
             logger.error(f"Could not import layout theme {path}: {e}")
             QMessageBox.warning(
-                self, _tr("Import theme"), _tr("This file isn't a HyperDrive layout theme.")
+                self, _tr("Import Theme"), _tr("This file isn't a HyperDrive layout theme.")
             )
             return
         theme["name"] = LayoutThemes.UniqueName(theme["name"])
@@ -1106,7 +1106,7 @@ class LayoutThemeWindow(QDialog):
         theme["name"] = LayoutThemes.DisplayName(theme["name"])
         path, _ = QFileDialog.getSaveFileName(
             self,
-            _tr("Export theme"),
+            _tr("Export Theme"),
             f"{theme['name']}.json",
             _tr("HyperDrive Layout Theme") + " (*.json)",
         )
@@ -1119,7 +1119,7 @@ class LayoutThemeWindow(QDialog):
         except OSError as e:
             logger.error(f"Could not export layout theme to {path}: {e}")
             QMessageBox.warning(
-                self, _tr("Export theme"), _tr("The theme could not be saved.") + f"\n\n{e}"
+                self, _tr("Export Theme"), _tr("The theme could not be saved.") + f"\n\n{e}"
             )
 
     # =====================================================

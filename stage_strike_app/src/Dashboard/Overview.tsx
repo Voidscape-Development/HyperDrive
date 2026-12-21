@@ -123,8 +123,8 @@ function LiveSet({number, score}: {number: number; score?: HDScoreInfo}) {
                     );
                 })}
                 <div className="flex-1"/>
-                <Button variant="secondary" onClick={actions.swap}>Swap teams</Button>
-                <Button variant="secondary" onClick={actions.reset}>Reset score</Button>
+                <Button variant="secondary" onClick={actions.swap}>Swap Teams</Button>
+                <Button variant="secondary" onClick={actions.reset}>Reset Score</Button>
             </div>
         </div>
     );
@@ -135,7 +135,7 @@ function UpNext({scoreboard}: {scoreboard: number}) {
     const stream = queue?.streams?.find((s) => Number(s.scoreboard) === scoreboard) ?? queue?.streams?.[0];
 
     if (!stream) {
-        return <EmptyState>No streams yet. They show up when start.gg has a stream queue, or add one in Stream Queue.</EmptyState>;
+        return <EmptyState>No streams yet. They show up when Start.GG has a stream queue, or add one in Stream Queue.</EmptyState>;
     }
     const sets = stream.sets.filter((s) => !s.onStream).slice(0, 3);
     return (
@@ -161,7 +161,7 @@ function UpNext({scoreboard}: {scoreboard: number}) {
                         .then(() => toast.success("Loading the next set"))
                         .catch(() => toast.error("Couldn't load the next set."))}
                 >
-                    Load next set
+                    Load Next Set
                 </Button>
             </div>
         </div>
@@ -194,8 +194,8 @@ function OnStream() {
         <div className="flex flex-col">
             {shown.map(([name, on]) => <LayoutSwitch key={name} name={name} shown={on}/>)}
             <div className="flex gap-2 pt-3">
-                <Button variant="secondary" className="flex-1" onClick={() => dashboard.display.all("show").catch(() => {})}>Show all</Button>
-                <Button variant="secondary" className="flex-1" onClick={() => dashboard.display.all("hide").catch(() => {})}>Hide all</Button>
+                <Button variant="secondary" className="flex-1" onClick={() => dashboard.display.all("show").catch(() => {})}>Show All</Button>
+                <Button variant="secondary" className="flex-1" onClick={() => dashboard.display.all("hide").catch(() => {})}>Hide All</Button>
             </div>
         </div>
     );
@@ -284,23 +284,23 @@ export default function Overview() {
         <PageBody>
             <PageHeader title="Overview" description={[name, info?.tournamentName].filter(Boolean).join(" · ")}/>
             {status && !status.tournament.loaded && (
-                <EmptyState action={<Button onClick={() => setLoadOpen(true)}>Load tournament</Button>}>
+                <EmptyState action={<Button onClick={() => setLoadOpen(true)}>Load Tournament</Button>}>
                     No tournament is loaded. Load one to get its players, bracket and stream queue.
                 </EmptyState>
             )}
             <LoadTournamentDialog open={loadOpen} onOpenChange={setLoadOpen}/>
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-3">
-                <Panel title="Live set" action={<PanelLink to="/dashboard/scoreboard">Open scoreboard</PanelLink>} className="xl:col-span-2">
+                <Panel title="Live Set" action={<PanelLink to="/dashboard/scoreboard">Open Scoreboard</PanelLink>} className="xl:col-span-2">
                     <LiveSet number={selected} score={scores?.[selected]}/>
                 </Panel>
-                <Panel title="Up next" action={<PanelLink to="/dashboard/stream-queue">Stream Queue</PanelLink>} bodyClassName="flex-1">
+                <Panel title="Up Next" action={<PanelLink to="/dashboard/stream-queue">Stream Queue</PanelLink>} bodyClassName="flex-1">
                     <UpNext scoreboard={selected}/>
                 </Panel>
-                <Panel title="On stream" action={<PanelLink to="/dashboard/display-controls">Display Controls</PanelLink>}>
+                <Panel title="On Stream" action={<PanelLink to="/dashboard/display-controls">Display Controls</PanelLink>}>
                     <OnStream/>
                 </Panel>
-                <Panel title="Recent results"><RecentResults/></Panel>
-                <Panel title="On commentary" action={<PanelLink to="/dashboard/commentary">Commentary</PanelLink>}>
+                <Panel title="Recent Results"><RecentResults/></Panel>
+                <Panel title="On Commentary" action={<PanelLink to="/dashboard/commentary">Commentary</PanelLink>}>
                     <Commentators/>
                 </Panel>
                 <Panel title="Tournament" action={<PanelLink to="/dashboard/tournament-info">Tournament Info</PanelLink>}>

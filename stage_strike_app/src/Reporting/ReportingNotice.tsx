@@ -6,10 +6,10 @@ import {Alert, AlertDescription, AlertTitle} from "@/components/ui/alert";
  */
 
 const MESSAGES: Record<string, [string, string]> = {
-    NO_TOURNAMENT: ["No tournament loaded", "Load a start.gg event in HyperDrive (or from the dashboard's sidebar) to report its sets."],
-    NOT_STARTGG: ["Not a start.gg event", "Reporting from the web pages only works with start.gg events."],
+    NO_TOURNAMENT: ["No tournament loaded", "Load a Start.GG event in HyperDrive (or from the dashboard's sidebar) to report its sets."],
+    NOT_STARTGG: ["Not a Start.GG event", "Reporting from the web pages only works with Start.GG events."],
     STATIONS_DISABLED: ["Reporting stations are off", "Turn them on in HyperDrive's Settings › Web Reporting."],
-    OFFLINE: ["HyperDrive didn't answer", "Is it running? This page keeps trying."],
+    OFFLINE: ["No connection to production", "This page keeps trying. Notify a tournament organizer if it stays like this."],
 };
 
 export function ReportingNotice({error, data}: {
@@ -20,9 +20,9 @@ export function ReportingNotice({error, data}: {
     if (error) {
         notice = MESSAGES[error.code] ?? ["Couldn't get the sets", error.message];
     } else if (data?.error) {
-        notice = ["start.gg couldn't be reached", `${data.error}. The sets shown may be out of date.`];
+        notice = ["Start.GG couldn't be reached", `${data.error}. The sets shown may be out of date.`];
     } else if (data && data.hasToken === false) {
-        notice = ["No start.gg API token", "Set one in HyperDrive's Settings › API Keys, from an account that's an admin of the tournament, to report sets."];
+        notice = ["No Start.GG API token", "Set one in HyperDrive's Settings › API Keys, from an account that's an admin of the tournament, to report sets."];
     }
     if (!notice) {
         return null;

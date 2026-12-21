@@ -53,7 +53,7 @@ export function ApprovalSection() {
 export function StationSection() {
     return (
         <PageBody className="max-w-3xl">
-            <PageHeader title="Player reporting" description="What players see at a reporting station (/report). Results sent here wait for approval too."/>
+            <PageHeader title="Player Reporting" description="What players see at a reporting station (/report). Results sent here wait for approval too."/>
             <StationContent api={dashboardStationApi}/>
         </PageBody>
     );

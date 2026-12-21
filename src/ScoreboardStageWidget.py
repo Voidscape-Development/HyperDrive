@@ -204,7 +204,7 @@ class ScoreboardStageWidget(QDockWidget):
         self.rulesetName.textEdited.connect(self.FormEdited)
         nameLabel.setBuddy(self.rulesetName)
         row.addWidget(self.rulesetName, 1)
-        self.dirtyLabel = QLabel("● " + QApplication.translate("app", "Unsaved changes"))
+        self.dirtyLabel = QLabel("● " + QApplication.translate("app", "Unsaved Changes"))
         self.dirtyLabel.setObjectName("dirtyLabel")
         row.addWidget(self.dirtyLabel)
         self.btClear = QPushButton(QApplication.translate("app", "Revert"))

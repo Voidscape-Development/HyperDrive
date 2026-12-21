@@ -262,7 +262,7 @@ export default function BracketFocusPage() {
                         {phases.map((p, i) => <Fragment key={p.value}>
                             {i > 0 && p.section !== phases[i - 1].section && <SelectSeparator/>}
                             <SelectItem value={p.value}>
-                                {p.section === "startgg" ? `${p.label} · start.gg` : p.label}
+                                {p.section === "startgg" ? `${p.label} · Start.GG` : p.label}
                             </SelectItem>
                         </Fragment>)}
                     </SelectContent>

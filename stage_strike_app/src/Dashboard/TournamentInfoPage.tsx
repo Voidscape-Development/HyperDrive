@@ -63,7 +63,7 @@ export default function TournamentInfoPage() {
         <PageBody>
             <PageHeader title="Tournament Info" description="What the layouts show about the event. Filled in when an event is loaded; you can change anything.">
                 <Button variant="secondary" disabled={!loaded} onClick={() => dashboard.tournamentInfo.action("load").catch(failed("load it from the tournament"))}>
-                    Load from tournament
+                    Load from Tournament
                 </Button>
                 <Button variant="outline" className="border-destructive/50 text-destructive hover:text-destructive"
                     onClick={() => window.confirm("Clear the tournament info?") && dashboard.tournamentInfo.action("clear").catch(failed("clear it"))}>
@@ -87,7 +87,7 @@ export default function TournamentInfoPage() {
                         {info.startAt ? <span className="text-xs text-muted-foreground">On the layouts: {String(info.startAt)}</span> : null}
                     </Field>
                     {text("numEntrants", "Entrants", {type: "number", min: 0, inputMode: "numeric"})}
-                    <Field label="In person or online" htmlFor="ti-locationType">
+                    <Field label="In Person or Online" htmlFor="ti-locationType">
                         <Select
                             value={String(info.locationType || "none")}
                             onValueChange={(v) => dashboard.tournamentInfo.set({locationType: v === "none" ? "" : v}).catch(failed("change it"))}
@@ -108,15 +108,15 @@ export default function TournamentInfoPage() {
                     </p>
                 </Panel>
 
-                <Panel title="Tournament icon">
+                <Panel title="Tournament Icon">
                     <div className="flex flex-col gap-3">
                         <div className="grid h-44 place-items-center rounded-lg border border-dashed bg-background">
                             <img alt="The tournament's icon" src={`${BASE_URL}/layout/logo.png?v=${iconVersion}`} className="max-h-36 max-w-[80%] object-contain"/>
                         </div>
-                        <Button variant="secondary" disabled={!loaded} onClick={icon("download-icon", "download the icon")}>Download from start.gg</Button>
-                        <Button variant="outline" onClick={icon("default-icon", "use the default icon")}>Default icon</Button>
+                        <Button variant="secondary" disabled={!loaded} onClick={icon("download-icon", "download the icon")}>Download from Start.GG</Button>
+                        <Button variant="outline" onClick={icon("default-icon", "use the default icon")}>Default Icon</Button>
                         <p className="text-xs text-muted-foreground">
-                            To use an image of yours, use Load local file in HyperDrive's Tournament Info. The logo and banner from start.gg also go to the layouts.
+                            To use an image of yours, use Load local file in HyperDrive's Tournament Info. The logo and banner from Start.GG also go to the layouts.
                         </p>
                     </div>
                 </Panel>

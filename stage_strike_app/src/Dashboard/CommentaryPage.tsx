@@ -22,7 +22,7 @@ function Commentators() {
             {options && (
                 <OptionsBar>
                     <Stepper label="Commentators" value={options.commentators} min={1} max={8} onChange={(v) => change({commentators: v})}/>
-                    <Stepper label="Characters per commentator" value={options.characters} min={0} max={4} onChange={(v) => change({characters: v})}/>
+                    <Stepper label="Characters per Commentator" value={options.characters} min={0} max={4} onChange={(v) => change({characters: v})}/>
                 </OptionsBar>
             )}
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
@@ -74,7 +74,7 @@ export default function CommentaryPage() {
         <>
             <PageBody className={view === "desk" ? "pb-0" : undefined}>
                 <PageHeader title="Commentary" description={view === "desk" ? "What the commentators see: the players, their stats and what's up next." : undefined}>
-                    <div role="tablist" aria-label="Commentary views" className="flex rounded-lg border bg-card p-0.5">
+                    <div role="tablist" aria-label="Commentary Views" className="flex rounded-lg border bg-card p-0.5">
                         {tab("commentators", "Commentators")}
                         {tab("desk", "Desk view")}
                     </div>

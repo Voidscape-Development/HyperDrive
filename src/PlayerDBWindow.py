@@ -436,7 +436,7 @@ class PlayersTab(QWidget):
             text = QApplication.translate(
                 "app", "Delete {0} players from the player database?"
             ).format(len(tags))
-        answer = QMessageBox.question(self, QApplication.translate("app", "Delete players"), text)
+        answer = QMessageBox.question(self, QApplication.translate("app", "Delete Players"), text)
         if answer != QMessageBox.StandardButton.Yes:
             return
         if self.editingTag in tags:
@@ -649,7 +649,7 @@ class PlayersTab(QWidget):
             return True
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Unsaved changes"),
+            QApplication.translate("app", "Unsaved Changes"),
             QApplication.translate("app", "Discard the changes made to this player?"),
         )
         return answer == QMessageBox.StandardButton.Yes
@@ -913,7 +913,7 @@ class SeedsTab(QWidget):
             return
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Clear seeds"),
+            QApplication.translate("app", "Clear Seeds"),
             QApplication.translate("app", "Drop all {0} seeds set by hand?").format(
                 len(SeedManager.overrides)
             ),
@@ -954,7 +954,7 @@ class PlayerDBWindow(QDialog):
         self.tabs.addTab(
             self.mediaTab,
             ThemedIcon("./assets/icons/person.svg"),
-            QApplication.translate("app", "Player media"),
+            QApplication.translate("app", "Player Media"),
         )
 
         self.sponsorLogosTab = SponsorLogosTab()

@@ -411,6 +411,16 @@ class SettingsWindow(QDialog):
                     "Ask for the next game's characters after each game",
                 ),
             ),
+            Setting(
+                "general.stage_strike_gentlemans",
+                TYPE_TOGGLE,
+                True,
+                _tr("settings.stage_strike_gentlemans", "Allow Gentleman's Pick"),
+                _tr(
+                    "settings.stage_strike_gentlemans",
+                    "Lets players agree on any stage instead of striking.",
+                ),
+            ),
         )
         self.Rows(
             page.AddGroup(_tr("settings", "Player Info")),
@@ -558,7 +568,7 @@ class SettingsWindow(QDialog):
         self.AddPage("api-keys", _tr("settings", "API Keys"), "assets/icons/key.svg", page)
 
         page = SettingsPage(
-            _tr("settings", "Start.GG reporting"),
+            _tr("settings", "Start.GG Reporting"),
             _tr(
                 "settings",
                 "Reporting sets to Start.GG from the scoreboard's Games window. Needs the Start.GG token of API keys.",
@@ -594,7 +604,7 @@ class SettingsWindow(QDialog):
         )
         self.AddPage(
             "startgg-reporting",
-            _tr("settings", "Start.GG reporting"),
+            _tr("settings", "Start.GG Reporting"),
             "assets/icons/startgg.svg",
             page,
         )
@@ -693,7 +703,7 @@ class SettingsWindow(QDialog):
             "api_keys.startgg",
             TYPE_PASSWORD,
             "",
-            _tr("settings.api_keys", "Start.GG token"),
+            _tr("settings.api_keys", "Start.GG Token"),
             _tr(
                 "settings.api_keys",
                 "For reporting sets, calling them and assigning streams. Create one at Start.GG > Developer Settings, with an account that's an admin of the tournament.",

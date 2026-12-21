@@ -16,7 +16,7 @@ from a fresh install to a scoreboard on stream in a few minutes.
 | Know what each part of the window does | [The main window](main-window.md) |
 | Update scores, players and characters during a set | [Scoreboard](scoreboard.md) |
 | Load the next set on stream automatically | [Stream queue](stream-queue.md) |
-| Report sets to start.gg from HyperDrive | [Games and reporting](games-and-reporting.md) |
+| Report sets to Start.GG from HyperDrive | [Games and reporting](games-and-reporting.md) |
 | Let players strike stages from their phone | [Stage strike](stage-strike.md) |
 | Show a bracket or a top 8 | [Bracket](bracket.md), [Player list](player-list.md) |
 | Change the colors and fonts of every layout | [Layout themes](layout-themes.md) |

@@ -15,10 +15,10 @@ packs you want and click **Download**. See [Game assets](game-assets.md) for mor
 ## 2. Load your tournament (optional)
 
 HyperDrive works without a tournament: you can type players and scores by hand. Loading
-one from start.gg fills in players, sets, seeds and brackets for you.
+one from Start.GG fills in players, sets, seeds and brackets for you.
 
 1. Click [Load tournament](hyperdrive://open/set-tournament) in the top bar.
-2. Paste the tournament's link, a start.gg short link or its slug, and click **OK**.
+2. Paste the tournament's link, a Start.GG short link or its slug, and click **OK**.
 3. Pick the event (e.g. *Ultimate Singles*) in the list.
 
 The game is picked for you from the event. See [Tournaments](tournaments.md) for the

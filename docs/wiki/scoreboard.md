@@ -10,11 +10,11 @@ change shows up on the layouts right away.
 | - | - |
 | **Phase** | Where in the event the set is, e.g. *Pool A*, *Bracket*, *Top 8* |
 | **Match** | The round, e.g. *Winners Finals*, *Losers Semis* |
-| **Best of** | How many games the set lasts. **3**, **5**, **7** and **9** set it in one click (click the one in use to clear it); type any other in the box |
+| **Best Of** | How many games the set lasts. **3**, **5**, **7** and **9** set it in one click (click the one in use to clear it); type any other in the box |
 | **Score** | Each team's score. Use the arrows, or type it |
 | **Swap teams** | Switches the left and right teams |
 | **Reset score** | Sets both scores to 0 |
-| **Clear all** | Clears the players, scores, phase and match, and unlinks the loaded set |
+| **Clear All** | Clears the players, scores, phase and match, and unlinks the loaded set |
 
 The squares under the score are the set's games: click one to open it, right-click it to
 set who won it. **Games** shows every game at once (see
@@ -40,7 +40,7 @@ tournament's entrants or your [Player database](player-database.md).
 
 On each card:
 
-- **Save new player** / **Update player** saves the card to the player database.
+- **Save New Player** / **Update Player** saves the card to the player database.
 - **Media…** opens the player's avatar, sponsor logos and custom data.
 - **Clear** empties the card.
 - **Show details** / **Hide details** shows the fields hidden by compact cards.
@@ -50,11 +50,11 @@ On each card:
 
 Above the teams:
 
-- **Characters per player**: how many characters each player can pick (e.g. 2 for a
+- **Characters per Player**: how many characters each player can pick (e.g. 2 for a
   team game or a secondary).
-- **Players per team**: 1 for singles, 2 for doubles, and so on.
+- **Players per Team**: 1 for singles, 2 for doubles, and so on.
 - The 👁 menu hides fields you don't use (real name, socials, seed, birthday, location,
-  characters, pronouns, additional information), and **Compact player cards** shows only
+  characters, pronouns, additional information), and **Compact Player Cards** shows only
   the tag, sponsor and characters. The defaults are in
   [Settings › Player cards](hyperdrive://open/settings/display-options).
 
@@ -62,16 +62,16 @@ Above the teams:
 
 With a [tournament](tournaments.md) loaded:
 
-- **Load a set...** lists the event's sets: filter them by status (**Not finished**,
-  **In progress**, **Completed**, **All**), stream, station or phase, or search them.
-  Double-click one (or select it and **Load set**) to load its players, characters, phase,
+- **Load a set...** lists the event's sets: filter them by status (**Not Finished**,
+  **In Progress**, **Completed**, **All**), stream, station or phase, or search them.
+  Double-click one (or select it and **Load Set**) to load its players, characters, phase,
   match and best of.
-- **Track a stream or station...** follows a start.gg stream or station: whenever its set
-  changes, the new set is loaded. The next set waits a few seconds first (**Load now**
+- **Track a stream or station...** follows a Start.GG stream or station: whenever its set
+  changes, the new set is loaded. The next set waits a few seconds first (**Load Now**
   loads it at once, **Hold** keeps the current set until you do).
 
-After loading, the scoreboard keeps itself up to date from start.gg (the score and the
-characters reported there) while **Keep scores updated** is checked in the set list. A bar
+After loading, the scoreboard keeps itself up to date from Start.GG (the score and the
+characters reported there) while **Keep Scores Updated** is checked in the set list. A bar
 above the buttons says what's being followed and when it checks again: **Change** picks
 another set, stream or station, and **Stop** stops the updates. You can turn this off, or
 change how often it updates, in
@@ -97,11 +97,11 @@ section of the [web dashboard](web-pages.md#the-dashboard).
 - Tap a side to give it a point. Each side has **−** below it to take one away, and every
   score change shows a toast with **Undo**.
 - The line above the score says where the set stands (game 4, match point, final game).
-  Once a side wins, **Load next set** takes you to the list of sets.
+  Once a side wins, **Load Next Set** takes you to the list of sets.
 - The person button below a side opens its players: tag (pick one from the player
   database to fill in the rest), sponsor, characters and costumes, plus the side's name
   and color.
-- On a phone, **Live** and **Up next** at the bottom switch between the score and the
+- On a phone, **Live** and **Up Next** at the bottom switch between the score and the
   sets. On a wider screen the sets are always on the right, and the keyboard works too:
   **Q** / **P** add a point to the left / right side, **Shift+Q** / **Shift+P** take one
   away and **S** swaps the sides.
@@ -110,12 +110,13 @@ section of the [web dashboard](web-pages.md#the-dashboard).
 
 In [Settings › Scoreboard](hyperdrive://open/settings/scoreboard):
 
-- **Update the loaded set automatically** (and how often, **Check every**) / **Update the
-  score automatically**: the start.gg updates. Turn them off to stop them.
-- **Default best-of for start.gg sets**: for sets start.gg doesn't give one.
+- **Update the Loaded Set Automatically** (and how often, **Check Every**) / **Update the
+  score automatically**: the Start.GG updates. Turn them off to stop them.
+- **Default Best-of for Start.GG Sets**: for sets Start.GG doesn't give one.
 - **Fill in characters when a set loads**: off, the characters you set stay.
 - **Wait before loading a tracked stream's next set**: 0 loads it at once.
-- **Players can change the score**: players report game winners from the
+- **Players Can Change the Score**: players report game winners from the
   [stage strike](stage-strike.md) page.
+- **Allow Gentleman's Pick**: off, the stage strike page has no Gentleman's Pick button.
 - **Use the local player database for socials, pronouns and location**: takes them from your
-  player database instead of start.gg.
+  player database instead of Start.GG.

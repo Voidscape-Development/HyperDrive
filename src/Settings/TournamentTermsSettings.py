@@ -183,7 +183,7 @@ class TournamentTermsSettings(QWidget):
         bottom = QHBoxLayout()
         bottom.addStretch()
         resetButton = QPushButton(
-            QApplication.translate("settings.tournament_terms", "Reset all to default")
+            QApplication.translate("settings.tournament_terms", "Reset All to Default")
         )
         resetButton.clicked.connect(self.ResetAll)
         bottom.addWidget(resetButton)
@@ -220,7 +220,7 @@ class TournamentTermsSettings(QWidget):
     def ResetAll(self):
         answer = QMessageBox.question(
             self,
-            QApplication.translate("settings.tournament_terms", "Reset all to default"),
+            QApplication.translate("settings.tournament_terms", "Reset All to Default"),
             QApplication.translate(
                 "settings.tournament_terms",
                 "Remove all of your custom match and phase names?",

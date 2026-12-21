@@ -98,7 +98,7 @@ function useSetActions(data: SetsData | null, onChanged: (set: ReportingSet) => 
         call: (set: ReportingSet) => run(set, "call", {}, `Called: ${setTitle(set)}`),
         start: (set: ReportingSet) => run(set, "start", {}, `In progress: ${setTitle(set)}`),
         reset: (set: ReportingSet) => window.confirm(
-            `Reset ${setTitle(set)} on start.gg? Its result and games are cleared, and sets that depend on it are reset too.`,
+            `Reset ${setTitle(set)} on Start.GG? Its result and games are cleared, and sets that depend on it are reset too.`,
         ) && run(set, "reset", {}, `Reset: ${setTitle(set)}`),
         assignStation: (set: ReportingSet, stationId: string) => {
             const station = data?.stations.find((s) => s.id === stationId);
@@ -149,12 +149,12 @@ function SetMenu({set, data, actions, onReport}: {
                         {item(set.state === COMPLETED ? "Change the result…" : "Report or update score…", Send, () => onReport(set, "games"), !ready)}
                         {item("Report a DQ…", UserX, () => onReport(set, "dq"), !ready)}
                         <button type="button" className={MENU_ITEM} disabled={!data.stations.length} onClick={() => setPicking("station")}>
-                            <LayoutGrid/>Assign to a station…
+                            <LayoutGrid/>Assign to a Station…
                         </button>
                         <button type="button" className={MENU_ITEM} disabled={!data.streams.length} onClick={() => setPicking("stream")}>
-                            <Tv/>Assign to a stream…
+                            <Tv/>Assign to a Stream…
                         </button>
-                        {item("Reset on start.gg…", RotateCcw, () => actions.reset(set), set.state === NOT_STARTED && !set.scores?.some((s) => s != null), "text-destructive")}
+                        {item("Reset on Start.GG…", RotateCcw, () => actions.reset(set), set.state === NOT_STARTED && !set.scores?.some((s) => s != null), "text-destructive")}
                     </>
                 ) : (
                     <div className="flex max-h-72 flex-col overflow-y-auto">
@@ -361,7 +361,7 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
                 description={data ? [
                     `${counts.inProgress} in progress · ${counts.called} called · ${counts.ready} ready · ${counts.completed} completed`,
                     data.updatedAt ? `updated ${timeAgo(data.updatedAt)}` : null,
-                ].filter(Boolean).join(" · ") : "The event's sets on start.gg"}
+                ].filter(Boolean).join(" · ") : "The event's sets on Start.GG"}
             >
                 <div role="radiogroup" aria-label="View" className="flex rounded-lg border p-0.5">
                     {([["list", "List", List], ["stations", "Stations", LayoutGrid]] as const).map(([value, label, Icon]) => (
@@ -370,8 +370,8 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
                         </Button>
                     ))}
                 </div>
-                <Button variant="secondary" disabled={loading} onClick={() => reload(true).then(() => toast.success("Sets updated from start.gg"))}>
-                    {loading ? <Spinner/> : <RefreshCw/>}Update from start.gg
+                <Button variant="secondary" disabled={loading} onClick={() => reload(true).then(() => toast.success("Sets updated from Start.GG"))}>
+                    {loading ? <Spinner/> : <RefreshCw/>}Update from Start.GG
                 </Button>
             </PageHeader>
 
@@ -385,7 +385,7 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
                             <Input value={search} onChange={(e) => {
                                 setSearch(e.target.value);
                                 setLimit(PAGE_SIZE);
-                            }} placeholder="Player or set (e.g. A1 C)" aria-label="Search sets" className="pl-8 text-foreground"/>
+                            }} placeholder="Player or set (e.g. A1 C)" aria-label="Search Sets" className="pl-8 text-foreground"/>
                         </label>
                         {view === "list" && (
                             <Select value={String(stateFilter)} onValueChange={(v) => setStateFilter((/^\d+$/.test(v) ? Number(v) : v) as StateFilter)}>
@@ -399,7 +399,7 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
                             <Select value={phase} onValueChange={setPhase}>
                                 <SelectTrigger aria-label="Phase" className="w-44 text-foreground"><SelectValue/></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="all">Every phase</SelectItem>
+                                    <SelectItem value="all">Every Phase</SelectItem>
                                     {phases.map((p) => <SelectItem key={p} value={p}>{p}</SelectItem>)}
                                 </SelectContent>
                             </Select>
@@ -408,8 +408,8 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
                             <Select value={station} onValueChange={setStation}>
                                 <SelectTrigger aria-label="Station" className="w-40 text-foreground"><SelectValue/></SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="all">Every station</SelectItem>
-                                    <SelectItem value="none">No station</SelectItem>
+                                    <SelectItem value="all">Every Station</SelectItem>
+                                    <SelectItem value="none">No Station</SelectItem>
                                     {data.stations.map((s) => <SelectItem key={s.id} value={s.id}>Station {s.number}</SelectItem>)}
                                 </SelectContent>
                             </Select>
@@ -418,7 +418,7 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
 
                     {view === "list" ? (
                         filtered.length === 0 ? (
-                            <EmptyState>No sets match. {sets.length === 0 ? "start.gg has no sets for this event yet." : "Try another filter."}</EmptyState>
+                            <EmptyState>No sets match. {sets.length === 0 ? "Start.GG has no sets for this event yet." : "Try another filter."}</EmptyState>
                         ) : (
                             <div className="rounded-xl border bg-card">
                                 {filtered.slice(0, limit).map((s) => (
@@ -434,7 +434,7 @@ export default function AdminPage({approvalPath = "/dashboard/reporting-approval
                             </div>
                         )
                     ) : data.stations.length === 0 ? (
-                        <EmptyState>This event has no stations on start.gg. Add them in the event's Stations settings on start.gg to see them here.</EmptyState>
+                        <EmptyState>This event has no stations on Start.GG. Add them in the event's Stations settings on Start.GG to see them here.</EmptyState>
                     ) : (
                         <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_22rem]">
                             <div className="grid content-start gap-3 sm:grid-cols-2 2xl:grid-cols-3">

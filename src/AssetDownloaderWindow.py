@@ -1443,7 +1443,7 @@ class AssetDownloaderWindow(QDialog):
         name = PackName(self.catalog, game, pack)
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Remove pack"),
+            QApplication.translate("app", "Remove Pack"),
             QApplication.translate(
                 "app", "Remove {0} from {1}? You can download it again at any time."
             ).format(name, info.get("name", game)),
@@ -1456,7 +1456,7 @@ class AssetDownloaderWindow(QDialog):
             logger.error(traceback.format_exc())
             QMessageBox.warning(
                 self,
-                QApplication.translate("app", "Remove pack"),
+                QApplication.translate("app", "Remove Pack"),
                 QApplication.translate("app", "Couldn't remove {0}:").format(name) + f"\n{e}",
             )
 

@@ -52,12 +52,12 @@ an option means it isn't at its default; ↶ next to it puts the default back.
 | Animations | Whether changes animate, and how fast |
 | Teams | Each team's color and score text color |
 | Player chips | What the boxes with a player's name show (pronouns, seed, socials, flags, avatar, the losers [L] badge) and their colors |
-| Bracket | What the bracket layouts show: avatars, characters, flags, seeds, round names, set letters, and the bracket focus layout's highlight, dimming, zoom and caption. The **Focus glow** table turns the outline and glow around the sets in focus on or off for each focus mode (Ctrl+click selection, round mode, winners/losers side, player's run, followed set, tour), and its **Color** is the **Focus highlight** or that mode's **Own color** |
+| Bracket | What the bracket layouts show: avatars, characters, flags, seeds, round names, set letters, and the bracket focus layout's highlight, dimming, zoom and caption. The **Focus Glow** table turns the outline and glow around the sets in focus on or off for each focus mode (Ctrl+click selection, round mode, winners/losers side, player's run, followed set, tour), and its **Color** is the **Focus Highlight** or that mode's **Own Color** |
 | Standings | The standings' columns (game difference, points, Buchholz) and how many players at the top are highlighted |
 | Stage strike, Stream queue | Those layouts' options |
 | Versus | Custom sponsor colors on versus screens |
 
-**Layout default** (e.g. for the font or text case) means each layout keeps its own.
+**Layout Default** (e.g. for the font or text case) means each layout keeps its own.
 
 A background that can be a gradient (**Gradient** checked) takes a second color, a direction
 and a **%**: where the two colors meet, from the first color's side. 50% is an even blend;

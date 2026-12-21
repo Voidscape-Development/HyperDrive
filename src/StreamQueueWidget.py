@@ -389,7 +389,7 @@ class StreamQueueTab(QWidget):
         if (
             QMessageBox.question(
                 self,
-                QApplication.translate("app", "Reset queue"),
+                QApplication.translate("app", "Reset Queue"),
                 QApplication.translate("app", "Undo the changes made to {0}'s queue?").format(
                     self.name
                 ),
@@ -872,7 +872,7 @@ class StreamQueueWidget(QDockWidget):
         if (
             QMessageBox.question(
                 self,
-                QApplication.translate("app", "Remove stream"),
+                QApplication.translate("app", "Remove Stream"),
                 QApplication.translate(
                     "app", "Remove {0}? Start.GG's streams can be added back with +."
                 ).format(tab.name),
@@ -965,7 +965,7 @@ class StreamQueueWidget(QDockWidget):
         if ask:
             answer = QMessageBox.question(
                 self,
-                QApplication.translate("app", "Next set"),
+                QApplication.translate("app", "Next Set"),
                 QApplication.translate("app", "Load {0} into {1}?").format(
                     SetTitle(entry.get("set")),
                     ScoreboardManager.instance.GetTabName(config.scoreboard),

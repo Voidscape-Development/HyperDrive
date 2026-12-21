@@ -1240,7 +1240,7 @@
     <message>
         <location filename="../AssetDownloaderWindow.py" line="1446"/>
         <location filename="../AssetDownloaderWindow.py" line="1459"/>
-        <source>Remove pack</source>
+        <source>Remove Pack</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1946,7 +1946,7 @@
     <message>
         <location filename="../GameReportController.py" line="269"/>
         <location filename="../GamesPopup.py" line="799"/>
-        <source>Clear games</source>
+        <source>Clear Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2121,7 +2121,7 @@
         <location filename="../GameReportController.py" line="466"/>
         <location filename="../GameReportController.py" line="472"/>
         <location filename="../GameReportController.py" line="480"/>
-        <source>Report set</source>
+        <source>Report Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2142,7 +2142,7 @@
     <message>
         <location filename="../GameReportController.py" line="499"/>
         <location filename="../GameReportController.py" line="503"/>
-        <source>Reset set</source>
+        <source>Reset Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2154,7 +2154,7 @@
         <location filename="../GameReportController.py" line="532"/>
         <location filename="../GameReportController.py" line="543"/>
         <location filename="../GameReportController.py" line="556"/>
-        <source>Start.GG API token</source>
+        <source>Start.GG API Token</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2654,7 +2654,7 @@
     </message>
     <message>
         <location filename="../PlayerDBWindow.py" line="439"/>
-        <source>Delete players</source>
+        <source>Delete Players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2671,7 +2671,7 @@
         <location filename="../ScoreboardStageWidget.py" line="207"/>
         <location filename="../PlayerDBWindow.py" line="652"/>
         <location filename="../PlayerMediaTabs.py" line="755"/>
-        <source>Unsaved changes</source>
+        <source>Unsaved Changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2757,7 +2757,7 @@
     </message>
     <message>
         <location filename="../PlayerDBWindow.py" line="916"/>
-        <source>Clear seeds</source>
+        <source>Clear Seeds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2773,7 +2773,7 @@
     <message>
         <location filename="../PlayerDBWindow.py" line="957"/>
         <location filename="../PlayerMediaTabs.py" line="35"/>
-        <source>Player media</source>
+        <source>Player Media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3637,7 +3637,7 @@
     <message>
         <location filename="../BracketWidget.py" line="727"/>
         <location filename="../BracketWidget.py" line="1401"/>
-        <source>Rebuild bracket</source>
+        <source>Rebuild Bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3688,7 +3688,7 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="1030"/>
-        <source>Remove phase</source>
+        <source>Remove Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3738,7 +3738,7 @@
     <message>
         <location filename="../BracketWidget.py" line="1285"/>
         <location filename="../BracketWidget.py" line="1291"/>
-        <source>Take from phases</source>
+        <source>Take from Phases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4000,7 +4000,7 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="392"/>
-        <source>Reset queue</source>
+        <source>Reset Queue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4158,7 +4158,7 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="875"/>
-        <source>Remove stream</source>
+        <source>Remove Stream</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4178,7 +4178,7 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="968"/>
-        <source>Next set</source>
+        <source>Next Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4225,7 +4225,7 @@
     <message>
         <location filename="../BracketWidget.py" line="1573"/>
         <location filename="../BracketFocusBar.py" line="362"/>
-        <source>Remove channel</source>
+        <source>Remove Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4424,7 +4424,7 @@
     </message>
     <message>
         <location filename="../PlayerMediaTabs.py" line="43"/>
-        <source>Replace file</source>
+        <source>Replace File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5551,7 +5551,7 @@ Drop an image here.</source>
     <message>
         <location filename="../Settings/TournamentTermsSettings.py" line="186"/>
         <location filename="../Settings/TournamentTermsSettings.py" line="223"/>
-        <source>Reset all to default</source>
+        <source>Reset All to Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

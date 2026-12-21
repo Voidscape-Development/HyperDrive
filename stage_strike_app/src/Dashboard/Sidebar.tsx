@@ -24,8 +24,8 @@ function Brand({collapsed, onToggle}: {collapsed: boolean; onToggle?: () => void
                     variant="ghost"
                     size="icon"
                     className="text-muted-foreground"
-                    aria-label={collapsed ? "Expand the sidebar" : "Collapse the sidebar"}
-                    title={collapsed ? "Expand the sidebar" : "Collapse the sidebar"}
+                    aria-label={collapsed ? "Expand the Sidebar" : "Collapse the Sidebar"}
+                    title={collapsed ? "Expand the Sidebar" : "Collapse the Sidebar"}
                     onClick={onToggle}
                 >
                     {collapsed ? <PanelLeftOpen/> : <PanelLeftClose/>}
@@ -50,13 +50,13 @@ function Footer({collapsed}: {collapsed: boolean}) {
                 className={cn(NAV_ITEM, "flex-none hover:bg-accent", collapsed && "justify-center px-0")}
             >
                 <Database/>
-                {!collapsed && <><span className="flex-1">Player database</span><span className="text-xs text-muted-foreground">↗</span></>}
+                {!collapsed && <><span className="flex-1">Player Database</span><span className="text-xs text-muted-foreground">↗</span></>}
             </a>
             <div className={cn("flex min-h-9 items-center gap-2 pl-2.5 text-xs text-muted-foreground", collapsed && "justify-center pl-0")}>
                 <span aria-hidden className={cn("size-2 shrink-0 rounded-full", connected ? "bg-live" : "bg-warning")}/>
                 {collapsed ? <span className="sr-only">{connection}</span> : <span className="flex-1">{connection}</span>}
                 {pinSet && !collapsed && (
-                    <Button variant="ghost" size="icon-sm" aria-label="Lock this browser" title="Lock this browser (asks for the PIN again)" onClick={lock}>
+                    <Button variant="ghost" size="icon-sm" aria-label="Lock This Browser" title="Lock This Browser (asks for the PIN again)" onClick={lock}>
                         <Lock/>
                     </Button>
                 )}
@@ -169,7 +169,7 @@ interface SidebarProps {
 export function Sidebar({collapsed = false, onToggle, onNavigate, className}: SidebarProps) {
     return (
         <aside
-            aria-label="HyperDrive dashboard"
+            aria-label="HyperDrive Dashboard"
             className={cn(
                 "flex h-full flex-col overflow-y-auto border-r bg-card text-card-foreground",
                 collapsed ? "w-17" : "w-68",

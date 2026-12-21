@@ -5,9 +5,9 @@ import {CALLED, COMPLETED, IN_PROGRESS, NOT_STARTED, type Game, type ReportingSe
  */
 
 export const STATE_INFO: Record<number, {label: string; className: string}> = {
-    [NOT_STARTED]: {label: "Not started", className: "text-muted-foreground"},
+    [NOT_STARTED]: {label: "Not Started", className: "text-muted-foreground"},
     [CALLED]: {label: "Called", className: "text-sky-400"},
-    [IN_PROGRESS]: {label: "In progress", className: "text-live"},
+    [IN_PROGRESS]: {label: "In Progress", className: "text-live"},
     [COMPLETED]: {label: "Completed", className: "text-muted-foreground"},
 };
 

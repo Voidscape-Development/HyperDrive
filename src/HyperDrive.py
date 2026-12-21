@@ -933,6 +933,7 @@ class Window(QMainWindow):
         self.gameSelect.model().setParent(proxyModel)
         self.gameSelect.setModel(proxyModel)
         self.gameSelect.setFont(self.font_small)
+        self.gameSelect.lineEdit().installEventFilter(self)
         self.gameSelect.activated.connect(
             lambda x: GameAssetManager.instance.LoadGameAssets(self.gameSelect.currentData())
         )
@@ -1106,6 +1107,12 @@ class Window(QMainWindow):
             # The start of a name too long to fit, not its end
             self.gameSelect.lineEdit().setCursorPosition(0)
             self.signals.GameChanged.emit()
+
+    def eventFilter(self, obj, event):
+        # A click on the game's name opens its list, as the arrow does
+        if obj is self.gameSelect.lineEdit() and event.type() == QEvent.Type.MouseButtonRelease:
+            self.gameSelect.showPopup()
+        return super().eventFilter(obj, event)
 
     def Signal_GameChange(self, url):
         if url == "":

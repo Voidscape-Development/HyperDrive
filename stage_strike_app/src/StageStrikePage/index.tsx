@@ -169,7 +169,8 @@ export default function StageStrikePage() {
         />
       }
 
-      <div>
+      {/* The gap under the players while there's no prompt (it collapses with the prompt's) */}
+      <div className="mt-4">
         {showCounterpicks && <SectionTitle>{i18n.t("starters")}</SectionTitle>}
         <StageGrid>{stageList(ruleset.neutralStages)}</StageGrid>
         {showCounterpicks && <>
@@ -198,6 +199,7 @@ export default function StageStrikePage() {
         canUndo={state.canUndo && (!teamMode || state.lastActor === team)}
         canRedo={state.canRedo && (!teamMode || state.nextActor === team)}
         isGentlemans={state.gentlemans}
+        allowGentlemans={(data.allow_gentlemans ?? true) || state.gentlemans}
         onCharacters={openCharacters}
         missingCharacters={missingCharacters || waitingForMe}
       />

@@ -724,7 +724,7 @@ class BracketWidget(QDockWidget):
         self.btSeedFromList.clicked.connect(self.SeedFromPlayerList)
         seedButtons.addWidget(self.btSeedFromList)
 
-        self.btRebuild = QPushButton(QApplication.translate("app", "Rebuild bracket"))
+        self.btRebuild = QPushButton(QApplication.translate("app", "Rebuild Bracket"))
         self.btRebuild.setToolTip(
             QApplication.translate(
                 "app", "Builds the bracket again from the seeds, clearing its results"
@@ -1027,7 +1027,7 @@ class BracketWidget(QDockWidget):
                 "app", "These channels show it too, and will show another phase: {0}"
             ).format(", ".join(others))
         if (
-            QMessageBox.question(self, QApplication.translate("app", "Remove phase"), text)
+            QMessageBox.question(self, QApplication.translate("app", "Remove Phase"), text)
             != QMessageBox.StandardButton.Yes
         ):
             return
@@ -1282,13 +1282,13 @@ class BracketWidget(QDockWidget):
         if not others:
             QMessageBox.information(
                 self,
-                QApplication.translate("app", "Take from phases"),
+                QApplication.translate("app", "Take from Phases"),
                 QApplication.translate("app", "Add other phases (e.g. pools) first."),
             )
             return
 
         dialog = QDialog(self)
-        dialog.setWindowTitle(QApplication.translate("app", "Take from phases"))
+        dialog.setWindowTitle(QApplication.translate("app", "Take from Phases"))
         dialog.setLayout(QVBoxLayout())
         dialog.layout().addWidget(
             QLabel(QApplication.translate("app", "Phases to Take Players From:"))
@@ -1398,7 +1398,7 @@ class BracketWidget(QDockWidget):
         if ask and hasResults:
             answer = QMessageBox.question(
                 self,
-                QApplication.translate("app", "Rebuild bracket"),
+                QApplication.translate("app", "Rebuild Bracket"),
                 QApplication.translate(
                     "app", "This builds {0} again and clears its results. Continue?"
                 ).format(phase.name),
@@ -1570,7 +1570,7 @@ class BracketWidget(QDockWidget):
             QApplication.translate("app", "Rename channel..."), self.focusBar.RenameChannel
         )
         remove = menu.addAction(
-            QApplication.translate("app", "Remove channel"), self.focusBar.RemoveChannel
+            QApplication.translate("app", "Remove Channel"), self.focusBar.RemoveChannel
         )
         rename.setEnabled(name != MAIN_CHANNEL)
         remove.setEnabled(name != MAIN_CHANNEL)

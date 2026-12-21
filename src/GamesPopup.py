@@ -796,7 +796,7 @@ class GamesSheetPopup(_Popup):
         )
         menu.addSeparator()
         action = menu.addAction(
-            QApplication.translate("app", "Clear games"),
+            QApplication.translate("app", "Clear Games"),
             lambda: self.CloseThen(controller.ClearGames),
         )
         action.setEnabled(controller.report.HasResults())

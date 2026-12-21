@@ -38,13 +38,13 @@ const POLL_MS = 5000;
 function conflictText(conflict: Conflict, current: ReportingSet | null | undefined) {
     switch (conflict) {
         case "completed":
-            return `Already completed on start.gg${current && startggScore(current) ? ` (${startggScore(current)})` : ""}. Approving resets it first.`;
+            return `Already completed on Start.GG${current && startggScore(current) ? ` (${startggScore(current)})` : ""}. Approving resets it first.`;
         case "entrants_changed":
-            return "The set's players changed on start.gg since. It can only be rejected.";
+            return "The set's players changed on Start.GG since. It can only be rejected.";
         case "duplicate":
             return "Another result was sent for this set. Approving one drops the others.";
         case "updated":
-            return "The set changed on start.gg since this was sent.";
+            return "The set changed on Start.GG since this was sent.";
         case "missing":
             return "This set isn't in the loaded event anymore.";
     }
@@ -108,7 +108,7 @@ function RejectButton({onReject, disabled}: {onReject: (reason: string) => void;
                         Why (optional, kept in the log)
                         <Input autoFocus value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)}/>
                     </label>
-                    <Button type="submit" variant="destructive">Reject this result</Button>
+                    <Button type="submit" variant="destructive">Reject This Result</Button>
                 </form>
             </PopoverContent>
         </Popover>
@@ -134,7 +134,7 @@ function EditDialog({submission, onClose, onApprove}: {
         <Dialog open onOpenChange={(open) => !open && !busy && onClose()}>
             <DialogContent className="max-h-[92dvh] overflow-y-auto sm:max-w-2xl">
                 <DialogHeader>
-                    <DialogTitle>Edit, then approve</DialogTitle>
+                    <DialogTitle>Edit, Then Approve</DialogTitle>
                     <DialogDescription>{setTitle(set)} · {setPlace(set)}</DialogDescription>
                 </DialogHeader>
                 <GameEditor set={set} games={games} onChange={setGames}/>
@@ -304,8 +304,8 @@ export default function ApprovalPage() {
                 if (e instanceof ReportingError && e.code === "SET_COMPLETED" && !force) {
                     const current = submission.current;
                     if (window.confirm(
-                        `${setTitle(submission.set)} is already completed on start.gg${current?.state === COMPLETED && startggScore(current) ? ` (${startggScore(current)})` : ""}. ` +
-                        "Reset it and report this result instead? Sets that depend on it are reset on start.gg too.",
+                        `${setTitle(submission.set)} is already completed on Start.GG${current?.state === COMPLETED && startggScore(current) ? ` (${startggScore(current)})` : ""}. ` +
+                        "Reset it and report this result instead? Sets that depend on it are reset on Start.GG too.",
                     )) {
                         return approve(submission, games, true);
                     }
@@ -330,7 +330,7 @@ export default function ApprovalPage() {
 
     return (
         <PageBody>
-            <PageHeader title="Approval" description="Results sent from the players' reporting stations. They're reported to start.gg once approved.">
+            <PageHeader title="Approval" description="Results sent from the players' reporting stations. They're reported to Start.GG once approved.">
                 <Button variant="secondary" onClick={load}><RefreshCw/>Refresh</Button>
             </PageHeader>
 

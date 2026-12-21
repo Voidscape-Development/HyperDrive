@@ -59,7 +59,7 @@ function StationSettings({open, onOpenChange, stations}: {
                     onOpenChange(false);
                 }}>
                     <DialogHeader>
-                        <DialogTitle>This reporting station</DialogTitle>
+                        <DialogTitle>This Reporting Station</DialogTitle>
                         <DialogDescription>
                             Kept in this browser. A link like /report?station=5&amp;name=Station%205 sets it up too.
                         </DialogDescription>
@@ -69,7 +69,7 @@ function StationSettings({open, onOpenChange, stations}: {
                         <Input value={name} maxLength={40} placeholder="e.g. TO desk" onChange={(e) => setName(e.target.value)}/>
                     </label>
                     <label className="flex flex-col gap-1.5 text-xs font-semibold text-muted-foreground">
-                        start.gg station number, whose sets are shown first (empty: none)
+                        Start.GG station number, whose sets are shown first (empty: none)
                         <Input inputMode="numeric" value={number} onChange={(e) => setNumber(e.target.value.replace(/\D/g, ""))}
                             list="reporting-stations"/>
                         <datalist id="reporting-stations">
@@ -143,9 +143,9 @@ function PickSet({data, onPick}: {data: StationSets; onPick: (set: ReportingSet)
         <div className="flex flex-col gap-5">
             <SearchBox value={search} onChange={setSearch}/>
             {config.number && <SetList title={`At station ${config.number}`} sets={here} onPick={onPick} empty="No set at this station right now. Search for yours above."/>}
-            <SetList title="Being played" sets={others} onPick={onPick}/>
+            <SetList title="Being Played" sets={others} onPick={onPick}/>
             {all ? (
-                <SetList title="Ready to play" sets={rest} onPick={onPick}/>
+                <SetList title="Ready to Play" sets={rest} onPick={onPick}/>
             ) : rest.length > 0 && (
                 <Button variant="outline" size="lg" onClick={() => setAll(true)}>Show {rest.length} more set{rest.length === 1 ? "" : "s"} ready to play</Button>
             )}
@@ -162,7 +162,7 @@ function SearchBox({value, onChange}: {value: string; onChange: (value: string) 
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Your name, or the set's code (e.g. A1 C)"
-                aria-label="Find your set"
+                aria-label="Find Your Set"
                 className="h-14 pl-11 text-lg md:text-lg"
                 autoComplete="off"
             />
@@ -195,7 +195,7 @@ function ReportSet({set, api, onBack, onSent}: {
     return (
         <div className="flex flex-col gap-5">
             <div className="flex items-start gap-3">
-                <Button variant="ghost" size="icon-lg" aria-label="Back to the sets" onClick={onBack}><ArrowLeft/></Button>
+                <Button variant="ghost" size="icon-lg" aria-label="Back to the Sets" onClick={onBack}><ArrowLeft/></Button>
                 <div className="min-w-0 flex-1">
                     <h2 className="text-xl font-bold">{setTitle(set)}</h2>
                     <p className="text-sm text-muted-foreground">{setPlace(set)}</p>
@@ -216,7 +216,7 @@ function ReportSet({set, api, onBack, onSent}: {
                 {busy && <Spinner/>}
                 {winner ? `Send · ${entrantName(set, winner)} wins ${Math.max(...gamesScore(games))}–${Math.min(...gamesScore(games))}` : "Who won? Set the score above"}
             </Button>
-            <p className="text-center text-xs text-muted-foreground">A tournament organizer checks it before it's reported on start.gg.</p>
+            <p className="text-center text-xs text-muted-foreground">A tournament organizer checks it before it's reported on Start.GG.</p>
         </div>
     );
 }
@@ -229,12 +229,12 @@ function Sent({set, score, onDone}: {set: ReportingSet; score: [number, number];
     return (
         <div className="flex flex-col items-center gap-4 py-10 text-center">
             <CheckCircle2 className="size-16 text-live"/>
-            <h2 className="text-2xl font-bold">Result sent</h2>
+            <h2 className="text-2xl font-bold">Result Sent</h2>
             <p className="text-muted-foreground">
                 {entrantName(set, 1)} {score[0]} – {score[1]} {entrantName(set, 2)}
-                <br/>A tournament organizer will check it and report it on start.gg.
+                <br/>A tournament organizer will check it and report it on Start.GG.
             </p>
-            <Button size="lg" onClick={onDone}>Report another set</Button>
+            <Button size="lg" onClick={onDone}>Report Another Set</Button>
         </div>
     );
 }
@@ -290,7 +290,7 @@ function StationPin() {
                 })
                 .finally(() => setBusy(false));
         }}>
-            <h1 className="text-lg font-bold">Set up this reporting station</h1>
+            <h1 className="text-lg font-bold">Set Up This Reporting Station</h1>
             <p className="text-sm text-muted-foreground">
                 A tournament organizer enters the station PIN (HyperDrive's Settings › Web Reporting) once. This browser remembers it.
             </p>
@@ -312,7 +312,7 @@ export default function StationPage() {
     const [stations, setStations] = React.useState<StationSets["stations"]>([]);
 
     React.useEffect(() => {
-        document.title = "Report a set · HyperDrive";
+        document.title = "Report a Set";
         websocketInit();
         stationSession.session()
             .then(({pinRequired, unlocked}) => setStationLocked(pinRequired && !unlocked))
@@ -329,20 +329,20 @@ export default function StationPage() {
             <header className="flex items-center gap-3 border-b bg-card px-4 py-2.5">
                 <img alt="" src={`${BASE_URL}/assets/icons/icon.png`} className="size-8"/>
                 <span className="flex-1 font-semibold">
-                    Report a set
+                    Report a Set
                     {(config.name || config.number) && (
                         <span className="font-normal text-muted-foreground"> · {config.name || `Station ${config.number}`}</span>
                     )}
                 </span>
                 {locked === false && (
-                    <Button variant="ghost" size="icon" aria-label="Set up this station" title="Set up this station" onClick={() => setSettings(true)}>
+                    <Button variant="ghost" size="icon" aria-label="Set Up This Station" title="Set Up This Station" onClick={() => setSettings(true)}>
                         <Settings2/>
                     </Button>
                 )}
             </header>
             <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-4 p-4 pb-16">
                 {failed ? (
-                    <p className="text-center text-muted-foreground">HyperDrive didn't answer. Is it running? Reload the page to try again.</p>
+                    <p className="text-center text-muted-foreground">No connection to production. Reload the page to try again, or notify a tournament organizer.</p>
                 ) : locked === "unknown" ? (
                     <Spinner/>
                 ) : locked ? (

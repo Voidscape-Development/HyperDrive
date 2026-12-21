@@ -359,7 +359,7 @@ class BracketFocusBar(QWidget):
             return
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Remove channel"),
+            QApplication.translate("app", "Remove Channel"),
             QApplication.translate(
                 "app", 'Remove the channel "{0}"? Layouts showing it will show nothing.'
             ).format(name),

@@ -10,13 +10,13 @@ Open it from ☰ › [Player database](hyperdrive://open/player-database). It ha
 
 Search, add, edit and delete players.
 
-- **New player** adds one; select a player to edit their sponsor, tag, real name,
+- **New Player** adds one; select a player to edit their sponsor, tag, real name,
   pronouns, socials, country, state and custom text, then **Save** (or **Revert**).
-- **Characters**: the player's mains for the selected game. **Add character** adds one.
+- **Characters**: the player's mains for the selected game. **Add Character** adds one.
 - **Import JSON** / **Export JSON** read and write the `local_players.json` format of older
   versions, e.g. to share a database.
 
-Players are also saved from the scoreboard with **Save new player** / **Update player** on a
+Players are also saved from the scoreboard with **Save New Player** / **Update Player** on a
 player card. To keep the database from being changed by sets you load, turn on *Keep values
 already in the player database* in
 [Settings › Scoreboard](hyperdrive://open/settings/scoreboard).
@@ -31,8 +31,8 @@ Seeds come with the entrants when an event is loaded. Seeds set here replace the
 scoreboards, and are kept until a different event is loaded. With no event loaded, players
 can be seeded by hand.
 
-- Type a **Player tag** and a **Seed**, then **Set seed**.
-- **Use imported seed** drops the seeds set by hand for the selected players; **Clear seeds
+- Type a **Player tag** and a **Seed**, then **Set Seed**.
+- **Use Imported Seed** drops the seeds set by hand for the selected players; **Clear seeds
   set by hand** drops them all.
 
 ## Player media
@@ -41,9 +41,9 @@ A player's **avatar**, **sponsor logos** and **custom data**: pick a player on t
 type a sponsor and tag for someone who isn't in the database.
 
 - **Avatar**: drop an image, or **Choose image…**.
-- **Custom data**: any files for the layouts, e.g. `bio.txt`, a stats `.json` or an image.
+- **Custom Data**: any files for the layouts, e.g. `bio.txt`, a stats `.json` or an image.
   Each file reaches the layouts by its name: `bio.txt` becomes `custom.bio`. **New text…**
-  writes one here; **Add files…** copies files in; **Open folder** opens the player's folder.
+  writes one here; **Add files…** copies files in; **Open Folder** opens the player's folder.
 
 Changes show up on stream within a second. The scoreboard's **Media…** button opens this tab
 for a player.
@@ -54,13 +54,13 @@ layout side is described in `docs/layout-data.md`, under *Custom player data*.
 
 ## Logos
 
-- **Sponsor logos**: a player gets the logo of the sponsor typed for them, e.g. `HD`. With
+- **Sponsor Logos**: a player gets the logo of the sponsor typed for them, e.g. `HD`. With
   more than one sponsor (`HD | GG`), the logo of all of them if there is one, otherwise each
   one's.
-- **Team logos**: a team on the scoreboard gets the logo named after its team name.
+- **Team Logos**: a team on the scoreboard gets the logo named after its team name.
 
 Drop images on either tab (or **Add...**) to add them; **Rename...**, **Delete** and
-**Open folder** manage the rest.
+**Open Folder** manage the rest.
 
 ## Where the files are
 

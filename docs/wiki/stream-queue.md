@@ -4,13 +4,13 @@ The [Stream Queue](hyperdrive://open/stream-queue) tab lists the sets coming up 
 stream, shows when each one should start, and can load the next one onto the scoreboard
 when a set ends.
 
-It needs a start.gg event (see [Tournaments](tournaments.md)).
+It needs a Start.GG event (see [Tournaments](tournaments.md)).
 
 ## Streams
 
-Streams in start.gg's stream queue are added automatically (turn off **Add start.gg's
+Streams in Start.GG's stream queue are added automatically (turn off **Add Start.GG's
 streams automatically**, in the ⚙ menu, to pick them yourself). **+** adds a stream by hand:
-type its name, e.g. the Twitch channel. A stream with the same name as one in start.gg's
+type its name, e.g. the Twitch channel. A stream with the same name as one in Start.GG's
 stream queue gets its queue. A tab's ✕ removes its stream.
 
 For each stream:
@@ -18,10 +18,10 @@ For each stream:
 | Option | What it does |
 | - | - |
 | **Scoreboard** | The scoreboard showing this stream's sets |
-| **Load next set** | Loads the queue's next set into that scoreboard now |
+| **Load Next Set** | Loads the queue's next set into that scoreboard now |
 
-**After a set**, at the top, is what happens when the set on a stream's scoreboard is over
-(reported, or finished on start.gg): *Do nothing*, *Ask to load the next set* (the default)
+**After a Set**, at the top, is what happens when the set on a stream's scoreboard is over
+(reported, or finished on Start.GG): *Do nothing*, *Ask to load the next set* (the default)
 or *Load the next set*.
 
 ## The queue
@@ -34,30 +34,30 @@ The buttons under the queue:
 
 | Button | What it does |
 | - | - |
-| **Load into scoreboard** | Loads the selected set into the stream's scoreboard |
+| **Load into Scoreboard** | Loads the selected set into the stream's scoreboard |
 | **▲**, **▼** | Moves the set up or down |
-| **Remove** | Takes the set out of this queue (start.gg's queue isn't changed) |
+| **Remove** | Takes the set out of this queue (Start.GG's queue isn't changed) |
 | **Add set…** | Adds a set of the event |
-| **Add custom…** | Adds a set that isn't on start.gg, e.g. an exhibition |
-| **Reset** | Back to start.gg's queue, undoing the changes made here |
+| **Add custom…** | Adds a set that isn't on Start.GG, e.g. an exhibition |
+| **Reset** | Back to Start.GG's queue, undoing the changes made here |
 
-Right-click a set for **Load into scoreboard**, **Move to the top** and **Remove**.
+Right-click a set for **Load into Scoreboard**, **Move to the Top** and **Remove**.
 
-Changes made here only change HyperDrive's queue, not start.gg's.
+Changes made here only change HyperDrive's queue, not Start.GG's.
 
-### Calling sets and assigning streams on start.gg
+### Calling sets and assigning streams on Start.GG
 
-With a start.gg API token from an admin of the tournament (in
+With a Start.GG API token from an admin of the tournament (in
 [Settings › API keys](hyperdrive://open/settings/api-keys)), right-click a set and open
-**On start.gg** to:
+**On Start.GG** to:
 
-- **Call the set**, which notifies the players.
-- **Assign to** the stream, or **Assign to station**.
-- **Update the streams and stations** from start.gg.
+- **Call the Set**, which notifies the players.
+- **Assign to** the stream, or **Assign to Station**.
+- **Update the Streams and Stations** from Start.GG.
 
 ## Updating
 
-The queues update by themselves; **Update every** sets how often (15 seconds by default).
+The queues update by themselves; **Update Every** sets how often (15 seconds by default).
 The button before it, **Update the queues now**, updates them immediately.
 
 ## Layouts
