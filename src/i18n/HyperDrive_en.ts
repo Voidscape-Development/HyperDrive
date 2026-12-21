@@ -3618,7 +3618,7 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="1310"/>
-        <source>Runners-Up Start in Losers</source>
+        <source>Lower Placements Start in Losers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
