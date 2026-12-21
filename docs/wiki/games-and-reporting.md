@@ -65,7 +65,7 @@ In [Settings › Start.GG reporting](hyperdrive://open/settings/startgg-reportin
 
 - **Send Each Game to Start.GG as It's Played**: viewers can follow the set on Start.GG.
   Otherwise the games are sent when the set is reported.
-- **Mark sets as in progress when they're loaded on a scoreboard**.
+- **Mark Loaded Sets as In Progress**: when they're loaded on a scoreboard.
 - **Ask Before Reporting a Set**.
 
 > The token is saved in plain text in `user_data/settings.json`. Don't share that file.

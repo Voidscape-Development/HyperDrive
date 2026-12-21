@@ -1306,9 +1306,10 @@ class BracketWidget(QDockWidget):
         perPhase.setValue(2)
         row.addWidget(perPhase)
         dialog.layout().addLayout(row)
-        losers = QCheckBox(
+        losers = QCheckBox(QApplication.translate("app", "Runners-Up Start in Losers"))
+        losers.setToolTip(
             QApplication.translate(
-                "app", "Players after the first place of each phase start in losers"
+                "app", "Players after the first place of each phase start in the losers side."
             )
         )
         losers.setVisible(phase.type == TYPE_DOUBLE_ELIMINATION)

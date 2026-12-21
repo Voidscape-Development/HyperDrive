@@ -3618,7 +3618,7 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="1310"/>
-        <source>Players after the first place of each phase start in losers</source>
+        <source>Runners-Up Start in Losers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

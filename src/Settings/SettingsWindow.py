@@ -406,9 +406,10 @@ class SettingsWindow(QDialog):
                 "general.stage_strike_ask_characters",
                 TYPE_TOGGLE,
                 True,
+                _tr("settings.stage_strike_ask_characters", "Ask for Characters After Each Game"),
                 _tr(
                     "settings.stage_strike_ask_characters",
-                    "Ask for the next game's characters after each game",
+                    "The stage strike page asks for the next game's characters once a game's winner is reported.",
                 ),
             ),
             Setting(
@@ -428,13 +429,10 @@ class SettingsWindow(QDialog):
                 "general.local_player_data",
                 TYPE_TOGGLE,
                 False,
+                _tr("settings.local_player_data", "Use Local Player Database Info"),
                 _tr(
                     "settings.local_player_data",
-                    "Use the local player database for socials, pronouns and location",
-                ),
-                _tr(
-                    "settings.local_player_data",
-                    "Sets, the stream queue and station sets load without them. Players not in the database yet are looked up once and saved to it.",
+                    "Takes socials, pronouns and location from your player database: sets, the stream queue and station sets load without them. Players not in the database yet are looked up once and saved to it.",
                 ),
             ),
             Setting(
@@ -590,9 +588,10 @@ class SettingsWindow(QDialog):
                 "startgg_reporting.mark_in_progress",
                 TYPE_TOGGLE,
                 True,
+                _tr("settings.startgg_reporting", "Mark Loaded Sets as In Progress"),
                 _tr(
                     "settings.startgg_reporting",
-                    "Mark sets as in progress when they're loaded on a scoreboard",
+                    "A set is marked as in progress on Start.GG when it's loaded on a scoreboard.",
                 ),
             ),
             Setting(

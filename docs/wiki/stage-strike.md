@@ -54,8 +54,7 @@ The **Characters Only** link (`/character-select`) lets players pick their chara
 without striking stages.
 
 After each game, the page asks for the next game's characters. Turn this off in
-[Settings › Scoreboard](hyperdrive://open/settings/scoreboard) (*Ask for the next game's
-characters after each game*); the **Characters** button still
+[Settings › Scoreboard](hyperdrive://open/settings/scoreboard) (*Ask for Characters After Each Game*); the **Characters** button still
 opens it.
 
 A link with `?scoreboard=<n>`, like the one in the Stage tab, only works on that

@@ -118,5 +118,5 @@ In [Settings › Scoreboard](hyperdrive://open/settings/scoreboard):
 - **Players Can Change the Score**: players report game winners from the
   [stage strike](stage-strike.md) page.
 - **Allow Gentleman's Pick**: off, the stage strike page has no Gentleman's Pick button.
-- **Use the local player database for socials, pronouns and location**: takes them from your
-  player database instead of Start.GG.
+- **Use Local Player Database Info**: takes socials, pronouns and location from
+  your player database instead of Start.GG.
