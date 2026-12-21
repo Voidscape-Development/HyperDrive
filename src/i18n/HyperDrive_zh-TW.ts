@@ -3285,12 +3285,12 @@
     <message>
         <location filename="../PlayerDBWindow.py" line="839"/>
         <location filename="../PlayerMediaTabs.py" line="373"/>
-        <source>Not in the player database</source>
+        <source>Not in the Player Database</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../PlayerDBWindow.py" line="856"/>
-        <source>Set by hand</source>
+        <source>Set by Hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6140,7 +6140,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../Settings/Controls.py" line="83"/>
-        <source>Changed from the default</source>
+        <source>Changed from the Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6150,7 +6150,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../Settings/Controls.py" line="106"/>
-        <source>Takes effect after HyperDrive restarts</source>
+        <source>Takes Effect After HyperDrive Restarts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

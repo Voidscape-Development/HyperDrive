@@ -80,7 +80,7 @@ class ChangedDot(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFixedSize(6, 6)
-        self.setToolTip(QApplication.translate("settings", "Changed from the default"))
+        self.setToolTip(QApplication.translate("settings", "Changed from the Default"))
         RetainSizeWhenHidden(self)
 
     def paintEvent(self, event):
@@ -103,7 +103,7 @@ def Badge(text):
 
 def RestartBadge():
     badge = Badge(QApplication.translate("settings", "Restart"))
-    badge.setToolTip(QApplication.translate("settings", "Takes effect after HyperDrive restarts"))
+    badge.setToolTip(QApplication.translate("settings", "Takes Effect After HyperDrive Restarts"))
     return badge
 
 

@@ -836,7 +836,7 @@ class SeedsTab(QWidget):
                 playerItem.setData(tag.lower(), Qt.ItemDataRole.UserRole)
                 if tag not in known:
                     playerItem.setToolTip(
-                        QApplication.translate("app", "Not in the player database")
+                        QApplication.translate("app", "Not in the Player Database")
                     )
                     playerItem.setForeground(QBrush(QColor("#9e9e9e")))
 
@@ -853,7 +853,7 @@ class SeedsTab(QWidget):
                     font = seedItem.font()
                     font.setBold(True)
                     seedItem.setFont(font)
-                    seedItem.setToolTip(QApplication.translate("app", "Set by hand"))
+                    seedItem.setToolTip(QApplication.translate("app", "Set by Hand"))
 
                 self.model.appendRow([playerItem, importedItem, seedItem])
 

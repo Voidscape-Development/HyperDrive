@@ -370,7 +370,7 @@ class PlayerMediaTab(QWidget):
                 item.setIcon(QIcon(avatar))
             notes = []
             if not inDB:
-                notes.append(QApplication.translate("app", "Not in the player database"))
+                notes.append(QApplication.translate("app", "Not in the Player Database"))
             if hasFolder:
                 notes.append(QApplication.translate("app", "Has custom data"))
             item.setToolTip("\n".join(notes))
