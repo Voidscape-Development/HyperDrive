@@ -194,7 +194,7 @@ def TestQueueAddsBaseFilesFirst():
         ("ggst", "chibi"),
         ("ssbu", "webm"),
     ]
-    assert downloader.jobs[0].packName == "Base files"
+    assert downloader.jobs[0].packName == "Base Files"
     # Queuing what's already queued adds nothing
     downloader.Enqueue([("ggst", "chibi")])
     assert len(downloader.jobs) == 3

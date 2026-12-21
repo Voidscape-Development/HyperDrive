@@ -402,10 +402,10 @@ class TournamentDataManager(QObject):
                 + "\n"
                 + QApplication.translate(
                     "app",
-                    "A tournament link, start.gg short link or tournament slug lets you pick one of its events. Its other events are listed in the tournament's menu in the top bar, to switch to one later.",
+                    "A tournament link, Start.GG short link or tournament slug lets you pick one of its events. Its other events are listed in the tournament's menu in the top bar, to switch to one later.",
                 )
                 + "\n"
-                + QApplication.translate("app", "Supported providers:")
+                + QApplication.translate("app", "Supported Providers:")
                 + " "
                 + ", ".join(get_supported_providers())
             )
@@ -425,7 +425,7 @@ class TournamentDataManager(QObject):
         okButton.setDisabled(True)
         inp.layout().addWidget(okButton)
 
-        inp.setWindowTitle(QApplication.translate("app", "Set tournament URL"))
+        inp.setWindowTitle(QApplication.translate("app", "Set Tournament URL"))
         inp.resize(600, 10)
 
         if inp.exec_() == QDialog.Accepted:
@@ -453,7 +453,7 @@ class TournamentDataManager(QObject):
 
     def SetTwitchUsername(self, window):
         input_dialog = QInputDialog(window)
-        input_dialog.setWindowTitle(QApplication.translate("app", "Set Twitch username"))
+        input_dialog.setWindowTitle(QApplication.translate("app", "Set Twitch Username"))
         input_dialog.setLabelText(QApplication.translate("app", "Twitch Username:") + " ")
         input_dialog.setCancelButtonText(QApplication.translate("app", "Cancel"))
         input_dialog.setOkButtonText(QApplication.translate("app", "OK"))

@@ -46,8 +46,8 @@ def KindLabels():
     return [
         (KIND_SCOREBOARD, _tr("Scoreboard")),
         (KIND_BRACKET, _tr("Bracket")),
-        (KIND_STAGE_STRIKE, _tr("Stage strike")),
-        (KIND_STREAM_QUEUE, _tr("Stream queue")),
+        (KIND_STAGE_STRIKE, _tr("Stage Strike")),
+        (KIND_STREAM_QUEUE, _tr("Stream Queue")),
         (KIND_STANDINGS, _tr("Standings")),
         (KIND_VERSUS, _tr("Versus")),
     ]
@@ -122,7 +122,7 @@ class LayoutThemePreview(QWidget):
         else:
             self.setMinimumSize(240, 135)
             self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.setAccessibleName(_tr("Preview of the theme"))
+        self.setAccessibleName(_tr("Preview of the Theme"))
 
     def SetSelected(self, selected):
         self.selected = selected
@@ -631,7 +631,7 @@ class LayoutThemePreview(QWidget):
         primary = self.C("general", "primary_color")
         text = self.C("chip", "text_color")
         self.Text(
-            p, QRectF(24, 14, 200, 26), _tr("Up next"), primary, 18, Qt.AlignmentFlag.AlignLeft
+            p, QRectF(24, 14, 200, 26), _tr("Up Next"), primary, 18, Qt.AlignmentFlag.AlignLeft
         )
         self.Mark(QRectF(24, 14, 100, 26), "general.primary_color", *TEXT_KEYS)
         sets = [

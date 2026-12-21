@@ -1,4 +1,4 @@
-# Checks the "Track a stream or station" window: streams with what's on
+# Checks the "Track a Stream or Station" window: streams with what's on
 # them now and next, stations with whether they're in use, the search, the
 # selected one's sets, and starting to track one, now or from its next set.
 # Run from the repository root: python test/test_select_station_window.py
@@ -213,8 +213,8 @@ def TestCards():
     stations = Cards(window.stationGrid)
     assert [c["number"] for c in stations] == ["1", "2", "4", "10"]
     assert [c["use"] for c in stations] == [USE_IN_USE, USE_FREE, USE_IN_USE, USE_FREE]
-    assert stations[2]["set"] == "Corr vs Pim" and stations[2]["where"] == "Off stream"
-    assert stations[1]["set"] == "No set" and stations[1]["where"] == "On sidestage"
+    assert stations[2]["set"] == "Corr vs Pim" and stations[2]["where"] == "Off Stream"
+    assert stations[1]["set"] == "No Set" and stations[1]["where"] == "On sidestage"
     assert window.showButtonsByKey[SHOW_STATIONS].text() == "Stations · 4"
 
     # The first card is selected, with its queue
@@ -224,7 +224,7 @@ def TestCards():
         "NEXT",
         "3",
     ]
-    assert window.details.startButton.text() == "Start tracking mainstage"
+    assert window.details.startButton.text() == "Start Tracking mainstage"
     window.close()
 
 

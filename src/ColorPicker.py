@@ -62,7 +62,7 @@ def GameColorSwatchGroups():
             )
         swatches.append(Swatch("#" + data["value"], data.get("display_name") or "", row, tooltip))
     game = GameAssetManager.instance.selectedGame.get("name")
-    title = QApplication.translate("app", "Game colors")
+    title = QApplication.translate("app", "Game Colors")
     return [(f"{title} ({game})" if game else title, swatches)]
 
 
@@ -149,7 +149,7 @@ class ColorPicker(QFrame):
                 grid.addWidget(button, i // COLUMNS, i % COLUMNS)
             layout.addLayout(grid)
 
-        layout.addWidget(self.Title(QApplication.translate("app", "Custom colors")))
+        layout.addWidget(self.Title(QApplication.translate("app", "Custom Colors")))
         self.customGrid = self.Grid()
         layout.addLayout(self.customGrid)
         self.FillCustomColors()
@@ -193,7 +193,7 @@ class ColorPicker(QFrame):
         colors = CustomColors()
         for i, name in enumerate(colors):
             button = self.Swatch(QColor(name))
-            button.setToolTip(name + "\n" + QApplication.translate("app", "Right-click to remove"))
+            button.setToolTip(name + "\n" + QApplication.translate("app", "Right-click to Remove"))
             button.clicked.connect(lambda _=False, c=name: self.Pick(QColor(c), None))
             button.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
             button.customContextMenuRequested.connect(
@@ -204,7 +204,7 @@ class ColorPicker(QFrame):
             add = QToolButton(self)
             add.setText("+")
             add.setFixedSize(SWATCH_SIZE, SWATCH_SIZE)
-            add.setToolTip(QApplication.translate("app", "Save the current color"))
+            add.setToolTip(QApplication.translate("app", "Save the Current Color"))
             add.setEnabled(self.current.isValid())
             add.clicked.connect(self.AddCustomColor)
             n = len(colors)

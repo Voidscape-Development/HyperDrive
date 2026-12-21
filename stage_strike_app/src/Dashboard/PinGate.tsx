@@ -39,7 +39,7 @@ function PinScreen() {
                 <span className="font-black tracking-wide italic">HYPERDRIVE</span>
             </div>
             <form onSubmit={submit} className="flex w-full max-w-80 flex-col gap-3.5 rounded-2xl border bg-card p-5">
-                <h1 className="text-lg font-bold">Enter the dashboard PIN</h1>
+                <h1 className="text-lg font-bold">Enter the Dashboard PIN</h1>
                 <p className="text-sm text-muted-foreground">
                     It's in HyperDrive's Settings › General on the streaming computer. This browser will remember it.
                 </p>

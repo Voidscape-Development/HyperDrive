@@ -12,7 +12,7 @@ can help run the stream. Open these at `http://<HyperDrive's address>:5500`:
 | `/bracket-focus-app` | What the bracket focus layout zooms to (see [Bracket](bracket.md#bracket-focus)) |
 | `/commentary-dashboard` | For the commentators: the players, their stats and what's up next (see [Commentary](commentary.md#commentary-dashboard)) |
 | `/report` | A reporting station: players send their sets' results (see [Web reporting](web-reporting.md)) |
-| `/report-admin`, `/report-approval` | Reporting sets to start.gg, and approving the players' results (see [Web reporting](web-reporting.md)) |
+| `/report-admin`, `/report-approval` | Reporting sets to Start.GG, and approving the players' results (see [Web reporting](web-reporting.md)) |
 | `/admin` | Player database editor (see [Player database](player-database.md)) |
 | `/wiki` | This guide |
 | `/api/docs` | Every endpoint of the web server, for developers |
@@ -26,16 +26,16 @@ laptop, a tablet or a phone. It looks like HyperDrive, in the theme picked in
 The sidebar on the left has:
 
 - **Event**: the tournament (click it to switch events, repull the entrants, load another
-  tournament or unload it), the game, and the completed sets (**Auto pull** and ⟳ to pull
+  tournament or unload it), the game, and the completed sets (**Auto Pull** and ⟳ to pull
   now). Changes show up in HyperDrive right away.
 - **Overview**: the set on stream with its score, what's up next, which layouts are shown,
   the latest results, the commentators and the tournament.
 - A section for each of HyperDrive's tabs: Scoreboard, Stage strike, Character select,
   Commentary, Display Controls, Crew/Team Battle, Stream Queue, Bracket, Bracket focus, Player
   List and Tournament Info.
-- **start.gg reporting**: Reporting, Approval and Player reporting (see
+- **Start.GG reporting**: Reporting, Approval and Player reporting (see
   [Web reporting](web-reporting.md)).
-- At the bottom, **Player database** opens `/admin` in a new tab.
+- At the bottom, **Player Database** opens `/admin` in a new tab.
 
 The eye next to a section hides it in this browser only, e.g. so a commentator's tablet
 shows just Commentary. **Ctrl+B** collapses the sidebar to icons. On a phone, ☰ opens it.
@@ -49,7 +49,7 @@ players' media files, and workspaces.
 
 ### Locking the dashboard
 
-Anyone on your network can open the dashboard. To lock it, set a **Web dashboard PIN** in
+Anyone on your network can open the dashboard. To lock it, set a **Web Dashboard PIN** in
 [Settings › Web pages & PIN](hyperdrive://open/settings/web-pages): each browser then asks for it
 once and remembers it, until the PIN changes or someone clicks the lock at the bottom of
 the sidebar. After five wrong PINs, a device has to wait 30 seconds.

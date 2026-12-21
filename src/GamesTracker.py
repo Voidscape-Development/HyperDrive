@@ -207,7 +207,7 @@ class GamesTracker(QWidget):
             (1, QApplication.translate("app", "Won by {0}").format(self.teamName(1))),
             (2, QApplication.translate("app", "Won by {0}").format(self.teamName(2))),
             (DRAW, QApplication.translate("app", "Draw")),
-            (UNDECIDED, QApplication.translate("app", "Not played")),
+            (UNDECIDED, QApplication.translate("app", "Not Played")),
         ]:
             action = menu.addAction(text)
             action.setCheckable(True)
@@ -215,7 +215,7 @@ class GamesTracker(QWidget):
             action.triggered.connect(lambda _c=False, v=value: self.winnerPicked.emit(index, v))
         menu.addSeparator()
         menu.addAction(
-            QApplication.translate("app", "Open this game"),
+            QApplication.translate("app", "Open This Game"),
             lambda: self.gameClicked.emit(index),
         )
         menu.exec(event.globalPos())

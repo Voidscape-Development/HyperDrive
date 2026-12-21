@@ -111,7 +111,7 @@ export function ScoreboardSection() {
                     {scoreboards.find((s) => s.number === number)?.name}
                 </h1>
                 <SaveStatus/>
-                <Button variant="secondary" onClick={() => setLoadOpen(true)}><ListPlus/>Load a set…</Button>
+                <Button variant="secondary" onClick={() => setLoadOpen(true)}><ListPlus/>Load a Set…</Button>
                 <Button variant="secondary" title={i18n.t("load_stream_set")} onClick={() => api.pullStreamSet(number).catch(() => {})}>
                     <Tv/>{i18n.t("stream_set_short")}
                 </Button>
@@ -135,7 +135,7 @@ export function ScoreboardSection() {
             <Sheet open={loadOpen} onOpenChange={setLoadOpen}>
                 <SheetContent side="right" className="w-full gap-0 sm:max-w-md">
                     <SheetHeader className="border-b">
-                        <SheetTitle>Load a set</SheetTitle>
+                        <SheetTitle>Load a Set</SheetTitle>
                         <SheetDescription>Into {scoreboards.find((s) => s.number === number)?.name}</SheetDescription>
                     </SheetHeader>
                     <div className="min-h-0 flex-1 overflow-y-auto p-4">

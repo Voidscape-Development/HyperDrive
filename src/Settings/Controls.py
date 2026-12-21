@@ -70,7 +70,7 @@ class ResetButton(QToolButton):
         self.setIconSize(QSize(14, 14))
         self.setAutoRaise(True)
         self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
-        self.setToolTip(tooltip or QApplication.translate("settings", "Reset to default"))
+        self.setToolTip(tooltip or QApplication.translate("settings", "Reset to Default"))
         RetainSizeWhenHidden(self)
 
 
@@ -80,7 +80,7 @@ class ChangedDot(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setFixedSize(6, 6)
-        self.setToolTip(QApplication.translate("settings", "Changed from the default"))
+        self.setToolTip(QApplication.translate("settings", "Changed from the Default"))
         RetainSizeWhenHidden(self)
 
     def paintEvent(self, event):
@@ -103,7 +103,7 @@ def Badge(text):
 
 def RestartBadge():
     badge = Badge(QApplication.translate("settings", "Restart"))
-    badge.setToolTip(QApplication.translate("settings", "Takes effect after HyperDrive restarts"))
+    badge.setToolTip(QApplication.translate("settings", "Takes Effect After HyperDrive Restarts"))
     return badge
 
 
@@ -181,7 +181,7 @@ class SettingRow(QWidget):
         self.resetButton = None
         if reset:
             self.resetButton = ResetButton(
-                QApplication.translate("settings", 'Reset "{0}" to default').format(title)
+                QApplication.translate("settings", 'Reset "{0}" to Default').format(title)
             )
             self.resetButton.hide()
             self.resetButton.clicked.connect(self.resetClicked)

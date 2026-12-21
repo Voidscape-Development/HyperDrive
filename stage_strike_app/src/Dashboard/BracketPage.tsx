@@ -60,7 +60,7 @@ function SetBox({set, focused}: {set: ExportSet; focused: boolean}) {
 /** The bracket as it goes to the layouts, a column per round */
 function BracketView({bracket, focus}: {bracket?: ExportBracket; focus: string[]}) {
     if (!bracket?.sides || !bracket.sets) {
-        return <EmptyState>This channel has no bracket yet. Load one from start.gg, or build one in HyperDrive's Bracket tab.</EmptyState>;
+        return <EmptyState>This channel has no bracket yet. Load one from Start.GG, or build one in HyperDrive's Bracket tab.</EmptyState>;
     }
     return (
         <div className="flex min-w-max flex-col gap-6">
@@ -99,7 +99,7 @@ function LoadDialog({options, open, onOpenChange}: {options: BracketOptions; ope
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent>
                 <DialogHeader>
-                    <DialogTitle>Load a bracket from start.gg</DialogTitle>
+                    <DialogTitle>Load a Bracket from Start.GG</DialogTitle>
                     <DialogDescription>Its players and sets are loaded, and shown on the channel open in HyperDrive's Bracket tab. Loading it again reloads it.</DialogDescription>
                 </DialogHeader>
                 {options.sources.length === 0 ? (
@@ -113,7 +113,7 @@ function LoadDialog({options, open, onOpenChange}: {options: BracketOptions; ope
                             </SelectContent>
                         </Select>
                         <Select value={group} onValueChange={setGroup} disabled={groups.length === 0}>
-                            <SelectTrigger aria-label="Phase group" className="w-full"><SelectValue placeholder="Phase group"/></SelectTrigger>
+                            <SelectTrigger aria-label="Phase Group" className="w-full"><SelectValue placeholder="Phase Group"/></SelectTrigger>
                             <SelectContent>
                                 {groups.map((g) => <SelectItem key={g.index} value={String(g.index)}>{g.name || "Bracket"}</SelectItem>)}
                             </SelectContent>
@@ -164,7 +164,7 @@ export default function BracketPage() {
         <PageBody>
             <PageHeader title="Bracket" description="What the bracket layouts show, by channel. Build brackets by hand in HyperDrive's Bracket tab.">
                 <Button variant="secondary" disabled={!loaded || !options} onClick={() => setLoadOpen(true)}>
-                    <Download/>Load from start.gg
+                    <Download/>Load from Start.GG
                 </Button>
                 <Button variant="ghost" asChild>
                     <Link to="/dashboard/bracket-focus"><Crosshair/>Focus</Link>
@@ -189,15 +189,15 @@ export default function BracketPage() {
                         <Select value={current.phase ?? undefined} onValueChange={(phase) => setChannelOption({phase})}>
                             <SelectTrigger aria-label="Phase" className="w-48 text-foreground"><SelectValue placeholder="No phase"/></SelectTrigger>
                             <SelectContent>
-                                {options.phases.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}{p.fromProvider ? " · start.gg" : ""}</SelectItem>)}
+                                {options.phases.map((p) => <SelectItem key={p.id} value={p.id}>{p.name}{p.fromProvider ? " · Start.GG" : ""}</SelectItem>)}
                             </SelectContent>
                         </Select>
                     </span>
                 )}
                 <span className="flex items-center gap-2">
-                    On stream
+                    On Stream
                     <Select value={current.limit ? String(current.limit) : "all"} onValueChange={(v) => setChannelOption({limit: v === "all" ? null : Number(v)})}>
-                        <SelectTrigger aria-label="Players on stream" className="w-32 text-foreground"><SelectValue/></SelectTrigger>
+                        <SelectTrigger aria-label="Players on Stream" className="w-32 text-foreground"><SelectValue/></SelectTrigger>
                         <SelectContent>
                             <SelectItem value="all">Everyone</SelectItem>
                             {[4, 6, 8, 12, 16, 24, 32, 48, 64].map((n) => <SelectItem key={n} value={String(n)}>Top {n}</SelectItem>)}

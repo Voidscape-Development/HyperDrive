@@ -270,7 +270,7 @@ class TeamBattleWidget(QDockWidget):
                 ]
             )
 
-        self.autoAdvance = QCheckBox(QApplication.translate("app", "Auto advance"))
+        self.autoAdvance = QCheckBox(QApplication.translate("app", "Auto Advance"))
         self.autoAdvance.setToolTip(
             QApplication.translate(
                 "app",
@@ -284,7 +284,7 @@ class TeamBattleWidget(QDockWidget):
 
         # Limited Plays modes only. Off, or in the other modes, nobody plays
         # after a reset until each team picks their player
-        self.firstPlayerStarts = QCheckBox(QApplication.translate("app", "First player starts"))
+        self.firstPlayerStarts = QCheckBox(QApplication.translate("app", "First Player Starts"))
         self.firstPlayerStarts.setToolTip(
             QApplication.translate(
                 "app",

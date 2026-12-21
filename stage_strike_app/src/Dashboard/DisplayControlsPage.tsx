@@ -66,7 +66,7 @@ function Row({kind, name, shown: serverShown, detail}: {kind: "folder" | "group"
                         size="icon-sm"
                         className="text-muted-foreground"
                         aria-label={`Remove group ${name}`}
-                        title="Remove group"
+                        title="Remove Group"
                         onClick={() => dashboard.display.removeGroup(name).catch(() => toast.error("Couldn't remove it."))}
                     >
                         <X/>
@@ -103,10 +103,10 @@ export default function DisplayControlsPage() {
             <PageHeader title="Display Controls" description="Turn layouts on and off. Off plays the layout's hide animation.">
                 <label className="relative">
                     <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"/>
-                    <Input aria-label="Filter layouts and groups" placeholder="Filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="w-56 pl-9"/>
+                    <Input aria-label="Filter Layouts and Groups" placeholder="Filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="w-56 pl-9"/>
                 </label>
-                <Button variant="secondary" onClick={() => dashboard.display.all("show").catch(() => {})}>Show all</Button>
-                <Button variant="secondary" onClick={() => dashboard.display.all("hide").catch(() => {})}>Hide all</Button>
+                <Button variant="secondary" onClick={() => dashboard.display.all("show").catch(() => {})}>Show All</Button>
+                <Button variant="secondary" onClick={() => dashboard.display.all("hide").catch(() => {})}>Hide All</Button>
             </PageHeader>
 
             <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-[3fr_2fr]">
@@ -115,7 +115,7 @@ export default function DisplayControlsPage() {
                     bodyClassName="p-0"
                     action={
                         <Button variant="outline" size="sm" onClick={() => dashboard.display.refreshFolders().catch(() => {})}>
-                            <RefreshCw/>Look for new layout folders
+                            <RefreshCw/>Look for New Layout Folders
                         </Button>
                     }
                 >
@@ -130,8 +130,8 @@ export default function DisplayControlsPage() {
                     </p>
                     {groups.map(([name, shown]) => <Row key={name} kind="group" name={name} shown={shown}/>)}
                     <form onSubmit={addGroup} className="flex gap-2 p-4">
-                        <Input aria-label="New group name" placeholder="New group" value={newGroup} onChange={(e) => setNewGroup(e.target.value)}/>
-                        <Button type="submit" variant="secondary" disabled={!newGroup.trim()}>Add group</Button>
+                        <Input aria-label="New Group Name" placeholder="New group" value={newGroup} onChange={(e) => setNewGroup(e.target.value)}/>
+                        <Button type="submit" variant="secondary" disabled={!newGroup.trim()}>Add Group</Button>
                     </form>
                 </Panel>
             </div>

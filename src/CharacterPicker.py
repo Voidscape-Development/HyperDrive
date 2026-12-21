@@ -298,7 +298,7 @@ class CharacterPickerPopup(QFrame):
         layout.addLayout(header)
         self.backButton = QToolButton()
         self.backButton.setIcon(ThemedIcon("assets/icons/arrow_left.svg"))
-        self.backButton.setToolTip(QApplication.translate("app", "Back to the characters"))
+        self.backButton.setToolTip(QApplication.translate("app", "Back to the Characters"))
         self.backButton.setAutoRaise(True)
         self.backButton.clicked.connect(self.ShowCharacters)
         header.addWidget(self.backButton)
@@ -329,7 +329,7 @@ class CharacterPickerPopup(QFrame):
         for name in [
             QApplication.translate("app", "Mains"),
             QApplication.translate("app", "Recent"),
-            QApplication.translate("app", "All characters"),
+            QApplication.translate("app", "All Characters"),
         ]:
             label = QLabel(name.upper())
             small = label.font()

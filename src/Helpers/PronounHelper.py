@@ -128,6 +128,6 @@ class PronounHelper:
             ThemedIcon("./assets/icons/chevron_down.svg"),
             QLineEdit.ActionPosition.TrailingPosition,
         )
-        action.setToolTip(QApplication.translate("app", "Show all pronouns"))
+        action.setToolTip(QApplication.translate("app", "Show All Pronouns"))
         action.triggered.connect(ShowAll)
         return completer

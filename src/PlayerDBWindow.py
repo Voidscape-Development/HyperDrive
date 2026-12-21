@@ -83,7 +83,7 @@ class MainRow(QWidget):
 
         removeBt = QPushButton()
         removeBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
-        removeBt.setToolTip(QApplication.translate("app", "Remove character"))
+        removeBt.setToolTip(QApplication.translate("app", "Remove Character"))
         removeBt.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         removeBt.clicked.connect(lambda: self.removed.emit(self))
         self.layout().addWidget(removeBt)
@@ -194,7 +194,7 @@ class PlayersTab(QWidget):
         self.exportBt.clicked.connect(self.ExportJSON)
         bottom.addWidget(self.exportBt)
 
-        self.newBt = QPushButton(QApplication.translate("app", "New player"))
+        self.newBt = QPushButton(QApplication.translate("app", "New Player"))
         self.newBt.setIcon(ThemedIcon("./assets/icons/add_user.svg"))
         self.newBt.clicked.connect(self.NewPlayer)
         bottom.addWidget(self.newBt)
@@ -250,7 +250,7 @@ class PlayersTab(QWidget):
 
         self.customText = QPlainTextEdit()
         self.customText.setMaximumHeight(70)
-        form.addRow(QApplication.translate("app", "Custom text"), self.customText)
+        form.addRow(QApplication.translate("app", "Custom Text"), self.customText)
 
         self.mainsLabel = QLabel()
         formWidget.layout().addWidget(self.mainsLabel)
@@ -258,7 +258,7 @@ class PlayersTab(QWidget):
         self.mainsLayout = QVBoxLayout()
         formWidget.layout().addLayout(self.mainsLayout)
 
-        self.addMainBt = QPushButton(QApplication.translate("app", "Add character"))
+        self.addMainBt = QPushButton(QApplication.translate("app", "Add Character"))
         self.addMainBt.setIcon(ThemedIcon("./assets/icons/add_user.svg"))
         self.addMainBt.clicked.connect(lambda: [self.AddMainRow(), self.SetDirty()])
         formWidget.layout().addWidget(self.addMainBt)
@@ -436,7 +436,7 @@ class PlayersTab(QWidget):
             text = QApplication.translate(
                 "app", "Delete {0} players from the player database?"
             ).format(len(tags))
-        answer = QMessageBox.question(self, QApplication.translate("app", "Delete players"), text)
+        answer = QMessageBox.question(self, QApplication.translate("app", "Delete Players"), text)
         if answer != QMessageBox.StandardButton.Yes:
             return
         if self.editingTag in tags:
@@ -452,7 +452,7 @@ class PlayersTab(QWidget):
             self,
             QApplication.translate("app", "Import JSON"),
             "./user_data",
-            "JSON (*.json *.json.bak);;" + QApplication.translate("app", "All files") + " (*)",
+            "JSON (*.json *.json.bak);;" + QApplication.translate("app", "All Files") + " (*)",
         )
         if not path:
             return
@@ -640,7 +640,7 @@ class PlayersTab(QWidget):
         self.saveBt.setEnabled(self.dirty or self.editingTag is None)
         self.revertBt.setEnabled(self.dirty)
         if self.editingTag is None:
-            self.formTitle.setText(QApplication.translate("app", "New player"))
+            self.formTitle.setText(QApplication.translate("app", "New Player"))
         else:
             self.formTitle.setText(self.editingTag + (" *" if self.dirty else ""))
 
@@ -649,7 +649,7 @@ class PlayersTab(QWidget):
             return True
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Unsaved changes"),
+            QApplication.translate("app", "Unsaved Changes"),
             QApplication.translate("app", "Discard the changes made to this player?"),
         )
         return answer == QMessageBox.StandardButton.Yes
@@ -726,7 +726,7 @@ class SeedsTab(QWidget):
         self.addSeed.setRange(1, 100000)
         self.addSeed.setPrefix(QApplication.translate("app", "Seed") + " ")
         addRow.addWidget(self.addSeed, 1)
-        self.addBt = QPushButton(QApplication.translate("app", "Set seed"))
+        self.addBt = QPushButton(QApplication.translate("app", "Set Seed"))
         self.addBt.setIcon(ThemedIcon("./assets/icons/list.svg"))
         self.addBt.clicked.connect(self.AddSeed)
         self.addTag.returnPressed.connect(self.AddSeed)
@@ -738,7 +738,7 @@ class SeedsTab(QWidget):
         self.search.setPlaceholderText(QApplication.translate("app", "Search players..."))
         self.search.setClearButtonEnabled(True)
         filterRow.addWidget(self.search)
-        self.onlySeeded = QCheckBox(QApplication.translate("app", "Only seeded players"))
+        self.onlySeeded = QCheckBox(QApplication.translate("app", "Only Seeded Players"))
         self.onlySeeded.setChecked(True)
         self.onlySeeded.toggled.connect(lambda _: self.RefreshList())
         filterRow.addWidget(self.onlySeeded)
@@ -773,7 +773,7 @@ class SeedsTab(QWidget):
         bottom.addWidget(self.countLabel)
         bottom.addStretch()
 
-        self.resetBt = QPushButton(QApplication.translate("app", "Use imported seed"))
+        self.resetBt = QPushButton(QApplication.translate("app", "Use Imported Seed"))
         self.resetBt.setIcon(ThemedIcon("./assets/icons/undo.svg"))
         self.resetBt.setToolTip(
             QApplication.translate("app", "Drop the seeds set by hand for the selected players")
@@ -781,7 +781,7 @@ class SeedsTab(QWidget):
         self.resetBt.clicked.connect(self.ResetSelected)
         bottom.addWidget(self.resetBt)
 
-        self.clearBt = QPushButton(QApplication.translate("app", "Clear seeds set by hand"))
+        self.clearBt = QPushButton(QApplication.translate("app", "Clear Seeds Set by Hand"))
         self.clearBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
         self.clearBt.clicked.connect(self.ClearAll)
         bottom.addWidget(self.clearBt)
@@ -812,7 +812,7 @@ class SeedsTab(QWidget):
             self.model.setHorizontalHeaderLabels(
                 [
                     QApplication.translate("app", "Player"),
-                    QApplication.translate("app", "Imported seed"),
+                    QApplication.translate("app", "Imported Seed"),
                     QApplication.translate("app", "Seed"),
                 ]
             )
@@ -836,7 +836,7 @@ class SeedsTab(QWidget):
                 playerItem.setData(tag.lower(), Qt.ItemDataRole.UserRole)
                 if tag not in known:
                     playerItem.setToolTip(
-                        QApplication.translate("app", "Not in the player database")
+                        QApplication.translate("app", "Not in the Player Database")
                     )
                     playerItem.setForeground(QBrush(QColor("#9e9e9e")))
 
@@ -853,7 +853,7 @@ class SeedsTab(QWidget):
                     font = seedItem.font()
                     font.setBold(True)
                     seedItem.setFont(font)
-                    seedItem.setToolTip(QApplication.translate("app", "Set by hand"))
+                    seedItem.setToolTip(QApplication.translate("app", "Set by Hand"))
 
                 self.model.appendRow([playerItem, importedItem, seedItem])
 
@@ -913,7 +913,7 @@ class SeedsTab(QWidget):
             return
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Clear seeds"),
+            QApplication.translate("app", "Clear Seeds"),
             QApplication.translate("app", "Drop all {0} seeds set by hand?").format(
                 len(SeedManager.overrides)
             ),
@@ -954,21 +954,21 @@ class PlayerDBWindow(QDialog):
         self.tabs.addTab(
             self.mediaTab,
             ThemedIcon("./assets/icons/person.svg"),
-            QApplication.translate("app", "Player media"),
+            QApplication.translate("app", "Player Media"),
         )
 
         self.sponsorLogosTab = SponsorLogosTab()
         self.tabs.addTab(
             self.sponsorLogosTab,
             ThemedIcon("./assets/icons/eye.svg"),
-            QApplication.translate("app", "Sponsor logos"),
+            QApplication.translate("app", "Sponsor Logos"),
         )
 
         self.teamLogosTab = TeamLogosTab()
         self.tabs.addTab(
             self.teamLogosTab,
             ThemedIcon("./assets/icons/people.svg"),
-            QApplication.translate("app", "Team logos"),
+            QApplication.translate("app", "Team Logos"),
         )
 
     def Open(self, tab=0):

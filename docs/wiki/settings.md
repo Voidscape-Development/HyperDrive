@@ -15,22 +15,22 @@ HyperDrive restarts: a banner offers to restart it for you.
 | Setting | |
 | - | - |
 | Profanity filter | Masks offensive words in the tags, sponsors, names and handles of players loaded from a tournament |
-| Pull completed sets every | How often **Auto pull** pulls completed sets |
-| Update the bracket every | How often the [bracket](bracket.md)'s **Auto update** runs |
+| Pull completed sets every | How often **Auto Pull** pulls completed sets |
+| Update the bracket every | How often the [bracket](bracket.md)'s **Auto Update** runs |
 
 ### [Appearance](hyperdrive://open/settings/appearance)
 
-HyperDrive's own look. Pick a theme from the cards: **Dark**, **Light**, **Follow system**,
+HyperDrive's own look. Pick a theme from the cards: **Dark**, **Light**, **Follow System**,
 then the ready-made themes, **Midnight**, **Graphite** and **OLED Black** (dark),
 **Synthwave** and **Forest** (colorful dark), **Paper** and **Soft Blue** (light), and **High
 Contrast Dark** and **High Contrast Light**, then your own themes.
 
-- **Accent color** (Dark, Light and Follow system): pick one of the swatches or any color.
-- **Interface size** (on restart).
-- **New from current** makes your own theme from the one in use, with your own colors,
+- **Accent Color** (Dark, Light and Follow system): pick one of the swatches or any color.
+- **Interface Size** (on restart).
+- **New from Current** makes your own theme from the one in use, with your own colors,
   corner roundness, spacing and font. Right-click your theme's card to rename or delete it.
   **Import…** and **Export…** share themes as files.
-- **Team colors for new sets**: the scoreboard's starting team colors.
+- **Team Colors for New Sets**: the scoreboard's starting team colors.
 
 ### [Web pages & PIN](hyperdrive://open/settings/web-pages)
 
@@ -43,8 +43,8 @@ Contrast Dark** and **High Contrast Light**, then your own themes.
 
 ### [Scoreboard](hyperdrive://open/settings/scoreboard)
 
-How the [scoreboard](scoreboard.md) follows start.gg: automatic set and score updates and how
-often they run, the best-of given to start.gg sets that have none, filling in characters
+How the [scoreboard](scoreboard.md) follows Start.GG: automatic set and score updates and how
+often they run, the best-of given to Start.GG sets that have none, filling in characters
 when a set loads, the wait before a tracked stream's next set, what players can do from the
 stage strike page, and using your local player database for player info.
 
@@ -66,7 +66,7 @@ The starting stocks (Stock Pool) and games to win a matchup (First To) of new
 ### [Match & phase names](hyperdrive://open/settings/match-names)
 
 Rename the match and phase names in the scoreboard's dropdowns and in sets loaded from
-start.gg, e.g. *Grand Finals* to *GF*, and add extra names. `{0}` is replaced with a number
+Start.GG, e.g. *Grand Finals* to *GF*, and add extra names. `{0}` is replaced with a number
 or letter, like the round number.
 
 ### [Pronouns](hyperdrive://open/settings/pronouns)
@@ -80,12 +80,12 @@ automatically.
 
 | Key | Needed for |
 | - | - |
-| start.gg token | [Reporting sets](games-and-reporting.md), calling sets and assigning streams. From an admin of the tournament |
+| Start.GG token | [Reporting sets](games-and-reporting.md), calling sets and assigning streams. From an admin of the tournament |
 
-Each shows **Set** or **Not set**; the eye button shows what you typed. Keys are stored in
+Each shows **Set** or **Not Set**; the eye button shows what you typed. Keys are stored in
 plain text in `user_data/settings.json`. Don't share that file.
 
-### [start.gg reporting](hyperdrive://open/settings/startgg-reporting)
+### [Start.GG reporting](hyperdrive://open/settings/startgg-reporting)
 
 See [Games and reporting](games-and-reporting.md#reporting-settings).
 

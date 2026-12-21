@@ -204,7 +204,7 @@ class GameReportController(QObject):
         elif winner == DRAW:
             result = QApplication.translate("app", "Draw")
         else:
-            result = QApplication.translate("app", "Not played")
+            result = QApplication.translate("app", "Not Played")
         lines = [f"<b>{QApplication.translate('app', 'Game {0}').format(index + 1)}</b>: {result}"]
         if game.get("stage"):
             lines.append(
@@ -266,7 +266,7 @@ class GameReportController(QObject):
             self.report.HasResults()
             and QMessageBox.question(
                 parent or self.scoreboard,
-                QApplication.translate("app", "Clear games"),
+                QApplication.translate("app", "Clear Games"),
                 QApplication.translate(
                     "app", "Clear the results, stages and characters of every game?"
                 ),
@@ -383,17 +383,17 @@ class GameReportController(QObject):
         """(True, "") or (False, why not)."""
         if not HasToken():
             return False, QApplication.translate(
-                "app", "Set a start.gg API token in Settings > API Keys to report sets"
+                "app", "Set a Start.GG API token in Settings > API Keys to report sets"
             )
         if self.setId is None:
-            return False, QApplication.translate("app", "Load a set from start.gg to report it")
+            return False, QApplication.translate("app", "Load a set from Start.GG to report it")
         if not IsReportableSetId(self.setId):
             return False, QApplication.translate(
-                "app", "This set's bracket hasn't started on start.gg yet"
+                "app", "This set's bracket hasn't started on Start.GG yet"
             )
         if not self.entrantIds:
             return False, QApplication.translate(
-                "app", "Waiting for the set's players from start.gg"
+                "app", "Waiting for the set's players from Start.GG"
             )
         return True, ""
 
@@ -463,13 +463,13 @@ class GameReportController(QObject):
         parent = parent or self.scoreboard
         ok, why = self.CanSend()
         if not ok:
-            QMessageBox.warning(parent, QApplication.translate("app", "Report set"), why)
+            QMessageBox.warning(parent, QApplication.translate("app", "Report Set"), why)
             return
         variables = self.Variables(final=True)
         if variables.get("winnerId") is None:
             QMessageBox.warning(
                 parent,
-                QApplication.translate("app", "Report set"),
+                QApplication.translate("app", "Report Set"),
                 QApplication.translate("app", "The set has no winner yet: the score is tied."),
             )
             return
@@ -477,8 +477,8 @@ class GameReportController(QObject):
         if ConfirmReport():
             answer = QMessageBox.question(
                 parent,
-                QApplication.translate("app", "Report set"),
-                QApplication.translate("app", "Report {0} {1} - {2} {3} to start.gg?").format(
+                QApplication.translate("app", "Report Set"),
+                QApplication.translate("app", "Report {0} {1} - {2} {3} to Start.GG?").format(
                     self.TeamName(1), t1, t2, self.TeamName(2)
                 )
                 + "\n"
@@ -496,14 +496,14 @@ class GameReportController(QObject):
         parent = parent or self.scoreboard
         ok, why = self.CanSend()
         if not ok:
-            QMessageBox.warning(parent, QApplication.translate("app", "Reset set"), why)
+            QMessageBox.warning(parent, QApplication.translate("app", "Reset Set"), why)
             return
         answer = QMessageBox.question(
             parent,
-            QApplication.translate("app", "Reset set"),
+            QApplication.translate("app", "Reset Set"),
             QApplication.translate(
                 "app",
-                "Reset this set on start.gg? Its result and games there are cleared (sets that depend on it too). The games here are kept.",
+                "Reset this set on Start.GG? Its result and games there are cleared (sets that depend on it too). The games here are kept.",
             ),
         )
         if answer != QMessageBox.StandardButton.Yes:
@@ -529,9 +529,9 @@ class GameReportController(QObject):
         if not HasToken():
             QMessageBox.warning(
                 parent,
-                QApplication.translate("app", "start.gg API token"),
+                QApplication.translate("app", "Start.GG API Token"),
                 QApplication.translate(
-                    "app", "Set a start.gg API token in Settings > API Keys to report sets"
+                    "app", "Set a Start.GG API token in Settings > API Keys to report sets"
                 ),
             )
             return
@@ -540,7 +540,7 @@ class GameReportController(QObject):
             if ok:
                 QMessageBox.information(
                     parent,
-                    QApplication.translate("app", "start.gg API token"),
+                    QApplication.translate("app", "Start.GG API Token"),
                     QApplication.translate("app", "The token works. It belongs to {0}.").format(
                         message
                     )
@@ -553,7 +553,7 @@ class GameReportController(QObject):
             else:
                 QMessageBox.warning(
                     parent,
-                    QApplication.translate("app", "start.gg API token"),
+                    QApplication.translate("app", "Start.GG API Token"),
                     QApplication.translate("app", "The token doesn't work: {0}").format(message),
                 )
 
@@ -591,11 +591,11 @@ class GameReportController(QObject):
         state = status.get("state")
         texts = {
             STATUS_PENDING: QApplication.translate("app", "Waiting to send..."),
-            STATUS_SENDING: QApplication.translate("app", "Sending to start.gg..."),
-            STATUS_SYNCED: QApplication.translate("app", "Games sent to start.gg"),
-            STATUS_REPORTED: QApplication.translate("app", "Reported to start.gg"),
-            STATUS_RETRYING: QApplication.translate("app", "Couldn't reach start.gg."),
-            STATUS_ERROR: QApplication.translate("app", "start.gg error:"),
+            STATUS_SENDING: QApplication.translate("app", "Sending to Start.GG..."),
+            STATUS_SYNCED: QApplication.translate("app", "Games sent to Start.GG"),
+            STATUS_REPORTED: QApplication.translate("app", "Reported to Start.GG"),
+            STATUS_RETRYING: QApplication.translate("app", "Couldn't reach Start.GG."),
+            STATUS_ERROR: QApplication.translate("app", "Start.GG error:"),
         }
         if not ok:
             return why, STATUS_KIND_MUTED
@@ -609,14 +609,14 @@ class GameReportController(QObject):
                 return text, STATUS_KIND_OK
             return text, STATUS_KIND_NONE
         if self.setState == 3:
-            return QApplication.translate("app", "This set is finished on start.gg"), STATUS_KIND_OK
+            return QApplication.translate("app", "This set is finished on Start.GG"), STATUS_KIND_OK
         if self.dirty and not LiveUpdates():
             return (
                 QApplication.translate("app", "Games are sent when the set is reported"),
                 STATUS_KIND_MUTED,
             )
         if LiveUpdates():
-            return QApplication.translate("app", "Live on start.gg"), STATUS_KIND_OK
+            return QApplication.translate("app", "Live on Start.GG"), STATUS_KIND_OK
         return status.get("message") or "", STATUS_KIND_NONE
 
     # =====================================================

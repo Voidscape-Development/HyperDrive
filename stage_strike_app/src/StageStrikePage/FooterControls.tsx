@@ -41,6 +41,7 @@ interface FooterControlsProps {
   target: StrikeTarget;
   teamMode: boolean;
   isGentlemans: boolean;
+  allowGentlemans: boolean;
   canToggleGentlemans?: boolean;
   canUndo: boolean;
   canRedo: boolean;
@@ -52,6 +53,7 @@ export function FooterControls({
   target,
   teamMode,
   isGentlemans,
+  allowGentlemans,
   canToggleGentlemans = true,
   canUndo,
   canRedo,
@@ -60,7 +62,7 @@ export function FooterControls({
 }: FooterControlsProps) {
   return <div className={cn(
     "mx-auto grid w-full max-w-[1500px] gap-1 sm:gap-2",
-    teamMode ? "grid-cols-4" : "grid-cols-5",
+    ["grid-cols-3", "grid-cols-4", "grid-cols-5"][Number(!teamMode) + Number(allowGentlemans)],
   )}>
     <FooterButton
       icon={<Undo2 />}
@@ -74,14 +76,16 @@ export function FooterControls({
       disabled={!canRedo}
       onClick={() => Redo(target)}
     />
-    <FooterButton
-      icon={<Handshake />}
-      label={i18n.t("gentlemans_pick")}
-      active={isGentlemans}
-      aria-pressed={isGentlemans}
-      disabled={!canToggleGentlemans}
-      onClick={() => SetGentlemans(target, !isGentlemans)}
-    />
+    {allowGentlemans &&
+      <FooterButton
+        icon={<Handshake />}
+        label={i18n.t("gentlemans_pick")}
+        active={isGentlemans}
+        aria-pressed={isGentlemans}
+        disabled={!canToggleGentlemans}
+        onClick={() => SetGentlemans(target, !isGentlemans)}
+      />
+    }
     <FooterButton
       icon={<span className="relative">
         <Users className="size-4" />

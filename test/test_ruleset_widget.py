@@ -302,7 +302,7 @@ check("won on" in widget.clauseHelp.text(), "MDSR explained")
 # Saving it as a new ruleset
 widget.rulesetName.setText("My ruleset")
 widget.rulesetName.textEdited.emit("My ruleset")
-check(widget.btSave.text() == "Save new", "a new name saves a new ruleset")
+check(widget.btSave.text() == "Save New", "a new name saves a new ruleset")
 widget.btSave.click()
 saved = json.load(open("./user_data/rulesets.json", encoding="utf-8"))
 check(len(saved) == 1 and saved[0]["name"] == "My ruleset", "ruleset saved")

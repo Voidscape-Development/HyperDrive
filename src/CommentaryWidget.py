@@ -48,14 +48,14 @@ class CommentaryWidget(QDockWidget):
         row = QWidget()
         row.setLayout(QHBoxLayout())
         row.layout().setContentsMargins(0, 0, 0, 0)
-        commsNumber = QLabel(QApplication.translate("app", "Number of commentators"))
+        commsNumber = QLabel(QApplication.translate("app", "Number of Commentators"))
         commsNumber.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
         row.layout().addWidget(commsNumber)
         row.layout().addWidget(self.commentatorNumber)
         self.commentatorNumber.valueChanged.connect(lambda val: self.SetCommentatorNumber(val))
 
         self.characterNumber = QSpinBox()
-        charNumber = QLabel(QApplication.translate("app", "Characters per player"))
+        charNumber = QLabel(QApplication.translate("app", "Characters per Player"))
         charNumber.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
         row.layout().addWidget(charNumber)
         row.layout().addWidget(self.characterNumber)
@@ -106,7 +106,7 @@ class CommentaryWidget(QDockWidget):
         # Commentator cards with only the tag, sponsor and characters; each
         # card can still show its other fields
         menu.addSeparator()
-        self.compactAction = menu.addAction(QApplication.translate("app", "Compact player cards"))
+        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
         self.compactAction.setCheckable(True)
         self.compactAction.setChecked(
             SettingsManager.Get("display_options.compact_commentators", False)

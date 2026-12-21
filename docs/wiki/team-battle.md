@@ -24,9 +24,9 @@ in [Settings › Crew battles](hyperdrive://open/settings/crew-battles).
 3. During the battle, set each player's stocks or games won. The active player is marked
    **Active**, and players who are out **Eliminated**.
 
-**Auto advance** makes a team's next player active when the active player is eliminated.
+**Auto Advance** makes a team's next player active when the active player is eliminated.
 After a reset, nobody is playing until each team picks their player (in the Limited Plays
-modes, **First player starts** makes each team's first player active instead).
+modes, **First Player Starts** makes each team's first player active instead).
 **Reset Player Mode Values** resets every player's stocks or wins, and **Reset Battle
 Mode** resets the whole battle.
 

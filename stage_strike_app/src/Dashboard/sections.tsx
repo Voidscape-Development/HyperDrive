@@ -38,25 +38,25 @@ export const OVERVIEW = {id: "overview", label: "Overview", path: "/", icon: Hom
 
 export const SECTIONS: Section[] = [
     {id: "scoreboard", label: "Scoreboard", path: "/dashboard/scoreboard", icon: List, group: "on_air"},
-    {id: "stage-strike", label: "Stage strike", path: "/dashboard/stage-strike", icon: Flag, group: "on_air"},
-    {id: "character-select", label: "Character select", path: "/dashboard/character-select", icon: UserRound, group: "on_air"},
+    {id: "stage-strike", label: "Stage Strike", path: "/dashboard/stage-strike", icon: Flag, group: "on_air"},
+    {id: "character-select", label: "Character Select", path: "/dashboard/character-select", icon: UserRound, group: "on_air"},
     {id: "commentary", label: "Commentary", path: "/dashboard/commentary", icon: Mic, group: "on_air"},
     {id: "display-controls", label: "Display Controls", path: "/dashboard/display-controls", icon: Eye, group: "on_air"},
     {id: "team-battle", label: "Crew/Team Battle", path: "/dashboard/team-battle", icon: UsersRound, group: "on_air"},
     {id: "stream-queue", label: "Stream Queue", path: "/dashboard/stream-queue", icon: ListVideo, group: "tournament_data"},
     {id: "bracket", label: "Bracket", path: "/dashboard/bracket", icon: Network, group: "tournament_data"},
-    {id: "bracket-focus", label: "Bracket focus", path: "/dashboard/bracket-focus", icon: Crosshair, group: "tournament_data"},
+    {id: "bracket-focus", label: "Bracket Focus", path: "/dashboard/bracket-focus", icon: Crosshair, group: "tournament_data"},
     {id: "player-list", label: "Player List", path: "/dashboard/player-list", icon: ListOrdered, group: "tournament_data"},
     {id: "tournament-info", label: "Tournament Info", path: "/dashboard/tournament-info", icon: Info, group: "tournament_data"},
     {id: "reporting", label: "Reporting", path: "/dashboard/reporting", icon: ClipboardList, group: "reporting"},
     {id: "reporting-approval", label: "Approval", path: "/dashboard/reporting-approval", icon: ClipboardCheck, group: "reporting"},
-    {id: "player-reporting", label: "Player reporting", path: "/dashboard/player-reporting", icon: Send, group: "reporting"},
+    {id: "player-reporting", label: "Player Reporting", path: "/dashboard/player-reporting", icon: Send, group: "reporting"},
 ];
 
 export const GROUP_LABELS: Record<SectionGroup, string> = {
-    on_air: "On air",
-    tournament_data: "Tournament data",
-    reporting: "start.gg reporting",
+    on_air: "On Air",
+    tournament_data: "Tournament Data",
+    reporting: "Start.GG Reporting",
 };
 
 const HIDDEN_KEY = "hyperdrive-dashboard-hidden";

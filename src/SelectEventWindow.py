@@ -39,7 +39,7 @@ def LocationNames():
     return {
         "online": QApplication.translate("app", "Online"),
         "offline": QApplication.translate("app", "Offline"),
-        "hybrid": QApplication.translate("app", "Hybrid (online and offline)"),
+        "hybrid": QApplication.translate("app", "Hybrid (Online and Offline)"),
     }
 
 
@@ -105,7 +105,7 @@ def LocationBadge(kind, colors, size):
 def StatusStyle(state):
     # Label and color of each event state. Dark enough for white text.
     if state == STATE_ACTIVE:
-        return QApplication.translate("app", "In progress"), QColor("#1e8449")
+        return QApplication.translate("app", "In Progress"), QColor("#1e8449")
     if state == STATE_COMPLETED:
         return QApplication.translate("app", "Completed"), QColor("#6b7280")
     return QApplication.translate("app", "Upcoming"), QColor("#2563eb")
@@ -238,7 +238,7 @@ class SelectEventWindow(QDialog):
         self.provider = None
         self.selectedEventUrl = None
 
-        self.setWindowTitle(QApplication.translate("app", "Select an event"))
+        self.setWindowTitle(QApplication.translate("app", "Select an Event"))
         self.setWindowModality(Qt.WindowModal)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
 

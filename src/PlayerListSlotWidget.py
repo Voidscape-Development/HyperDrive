@@ -108,9 +108,9 @@ class PlayerListSlotWidget(QGroupBox):
             )
         )
         self.collapseButton.setToolTip(
-            QApplication.translate("app", "Show players")
+            QApplication.translate("app", "Show Players")
             if self.collapsed
-            else QApplication.translate("app", "Hide players")
+            else QApplication.translate("app", "Hide Players")
         )
 
     def UpdatePlaceholder(self):

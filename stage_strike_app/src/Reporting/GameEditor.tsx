@@ -71,7 +71,7 @@ function CharacterPicker({value, label, onChange, large}: {
                 </button>
             </PopoverTrigger>
             <PopoverContent className="w-80 p-2" align="start">
-                <Input autoFocus placeholder="Search characters" aria-label="Search characters" value={search} onChange={(e) => setSearch(e.target.value)} className="mb-2"/>
+                <Input autoFocus placeholder="Search Characters" aria-label="Search Characters" value={search} onChange={(e) => setSearch(e.target.value)} className="mb-2"/>
                 <div className="grid max-h-72 grid-cols-5 gap-1 overflow-y-auto">
                     {list.map((c) => {
                         const src = characterIcon(c);
@@ -95,13 +95,13 @@ function CharacterPicker({value, label, onChange, large}: {
                         );
                     })}
                 </div>
-                {list.length === 0 && <p className="p-3 text-center text-sm text-muted-foreground">No character found</p>}
+                {list.length === 0 && <p className="p-3 text-center text-sm text-muted-foreground">No Character Found</p>}
                 {value && (
                     <Button variant="ghost" size="sm" className="mt-2 w-full" onClick={() => {
                         onChange(null);
                         setOpen(false);
                     }}>
-                        <X/>No character
+                        <X/>No Character
                     </Button>
                 )}
             </PopoverContent>
@@ -181,7 +181,7 @@ export function GameEditor({set, games, onChange, large}: GameEditorProps) {
     return (
         <div className="flex flex-col gap-3">
             <div className="flex flex-col gap-1.5">
-                <span className="text-xs font-semibold text-muted-foreground">Final score</span>
+                <span className="text-xs font-semibold text-muted-foreground">Final Score</span>
                 <div className="flex flex-wrap gap-1.5">
                     {finalScores(set.bestOf).map(([a, b]) => {
                         const current = score1 === a && score2 === b;
@@ -212,7 +212,7 @@ export function GameEditor({set, games, onChange, large}: GameEditorProps) {
                             {teamButton(i, game, 1)}
                             {teamButton(i, game, 2)}
                             {decided && i === rows.length - 1 && (
-                                <Button type="button" variant="ghost" size="icon-sm" aria-label={`Remove game ${i + 1}`} title="Remove this game"
+                                <Button type="button" variant="ghost" size="icon-sm" aria-label={`Remove game ${i + 1}`} title="Remove This Game"
                                     onClick={() => onChange(trim(rows.slice(0, i)))}>
                                     <X/>
                                 </Button>
@@ -236,7 +236,7 @@ export function GameEditor({set, games, onChange, large}: GameEditorProps) {
                                             <SelectValue/>
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="none">No stage</SelectItem>
+                                            <SelectItem value="none">No Stage</SelectItem>
                                             {stages.map((s) => <SelectItem key={s.codename} value={s.codename}>{stageName(s)}</SelectItem>)}
                                         </SelectContent>
                                     </Select>
@@ -249,7 +249,7 @@ export function GameEditor({set, games, onChange, large}: GameEditorProps) {
 
             {decided && rows.length < 15 && (
                 <Button type="button" variant="ghost" size="sm" className="self-start" onClick={() => onChange([...trim(rows), emptyGame()])}>
-                    <Plus/>Another game
+                    <Plus/>Another Game
                 </Button>
             )}
 

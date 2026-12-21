@@ -11,22 +11,22 @@ about the event itself:
 | **Entrants** | How many entrants |
 | **Location** | Where: the venue's address |
 | **City, State** | Just the city and state (e.g. *Springfield, IL*), for layouts that don't show the whole address. Filled in from the tournament; layouts get it as `tournamentInfo.cityState` |
-| **In person or online** | Whether the event is in person, online or hybrid |
+| **In Person or Online** | Whether the event is in person, online or hybrid |
 | **Attendees** | Everyone at the tournament, in every event |
 | **Time Zone** | The tournament's, e.g. *America/New_York*, for layouts to show its local times |
-| **Hashtag**, **Discord** | The tournament's hashtag (without the #) and Discord link, from start.gg |
-| **Short Link** | e.g. the start.gg short link for viewers. The button at its end copies it |
-| **Logo** | The tile next to the names. Its buttons load an image of yours, download the tournament's from start.gg, or go back to the default. You can also drop an image on it |
-| **Banner** | The tournament's banner from start.gg, for layouts that show one. The button next to it removes it, **Restore** brings it back |
+| **Hashtag**, **Discord** | The tournament's hashtag (without the #) and Discord link, from Start.GG |
+| **Short Link** | e.g. the Start.GG short link for viewers. The button at its end copies it |
+| **Logo** | The tile next to the names. Its buttons load an image of yours, download the tournament's from Start.GG, or go back to the default. You can also drop an image on it |
+| **Banner** | The tournament's banner from Start.GG, for layouts that show one. The button next to it removes it, **Restore** brings it back |
 
-The top of the tab says where the info comes from. **Load from start.gg** fills
+The top of the tab says where the info comes from. **Load from Start.GG** fills
 it all in from the loaded [tournament](tournaments.md). It's filled in when an event is loaded,
 and you can change anything afterwards: a field you changed says **Edited**, and its
-**Revert** button gives it the tournament's value back. **Clear all** empties it, the tagline
+**Revert** button gives it the tournament's value back. **Clear All** empties it, the tagline
 and images too.
 
-On the side, **On stream** gives a rough idea of how layouts use these fields, and
-**Sent to layouts** lists what they get (`tournamentInfo.*`), changed fields marked with a dot.
+On the side, **On Stream** gives a rough idea of how layouts use these fields, and
+**Sent to Layouts** lists what they get (`tournamentInfo.*`), changed fields marked with a dot.
 
-The tournament's logo and banner from start.gg are sent to the layouts as
+The tournament's logo and banner from Start.GG are sent to the layouts as
 `tournamentInfo.logo` and `tournamentInfo.banner`.

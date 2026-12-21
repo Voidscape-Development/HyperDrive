@@ -46,7 +46,7 @@ function TeamCard({number, team, mode, total}: {number: 1 | 2; team?: Team; mode
                 <Button onClick={() => dashboard.teamBattle.scoreUp(number).catch(failed("score"))}>
                     {stockPool ? "Took a stock" : "Won a game"}
                 </Button>
-                <Button variant="ghost" aria-label="Undo the last point" title="Undo the last point" onClick={() => dashboard.teamBattle.scoreDown(number).catch(failed("undo"))}>
+                <Button variant="ghost" aria-label="Undo the Last Point" title="Undo the Last Point" onClick={() => dashboard.teamBattle.scoreDown(number).catch(failed("undo"))}>
                     <Undo2/>Undo
                 </Button>
                 <div className="flex-1"/>
@@ -73,12 +73,12 @@ function TeamCard({number, team, mode, total}: {number: 1 | 2; team?: Team; mode
                                 "rounded-full px-2 py-0.5 text-[11px] font-bold",
                                 p.active ? "bg-brand text-primary-foreground" : out ? "bg-destructive/20 text-destructive" : "border text-muted-foreground",
                             )}>{status}</span>
-                            <span className="w-14 text-right text-sm tabular-nums" title={stockPool ? "Stocks left" : "Games won"}>
+                            <span className="w-14 text-right text-sm tabular-nums" title={stockPool ? "Stocks Left" : "Games Won"}>
                                 <b>{String(p.dynamicSpinner ?? 0)}</b> <span className="text-xs text-muted-foreground">{stockPool ? "stk" : "W"}</span>
                             </span>
                             {!p.active && !out && (
                                 <Button variant="outline" size="sm" onClick={() => dashboard.teamBattle.setActive(number, Number(key)).catch(failed("change the active player"))}>
-                                    Make active
+                                    Make Active
                                 </Button>
                             )}
                         </div>
@@ -119,11 +119,11 @@ export default function TeamBattlePage() {
         <PageBody>
             <PageHeader title="Crew/Team Battle" description={[battle?.phase, battle?.match].filter(Boolean).join(" · ") || "Two teams, one matchup at a time, until a team runs out"}>
                 <Button variant="outline" onClick={() => window.confirm("Reset every player's stocks or wins?") && dashboard.teamBattle.resetStocks().catch(failed("reset"))}>
-                    Reset player values
+                    Reset Player Values
                 </Button>
                 <Button variant="outline" className="border-destructive/50 text-destructive hover:text-destructive"
                     onClick={() => window.confirm("Reset the whole battle?") && dashboard.teamBattle.reset().catch(failed("reset"))}>
-                    Reset battle
+                    Reset Battle
                 </Button>
             </PageHeader>
 
@@ -144,11 +144,11 @@ export default function TeamBattlePage() {
                     <label className="flex items-center gap-2">
                         <Switch checked={options.limited} onCheckedChange={(on) => change({limited: on}).then(reload)}/>Limited plays
                     </label>
-                    <Stepper label="Players per team" value={options.players} min={1} max={16} onChange={(v) => change({players: v}).then(reload)}/>
+                    <Stepper label="Players per Team" value={options.players} min={1} max={16} onChange={(v) => change({players: v}).then(reload)}/>
                     {options.limited && (
                         <Stepper label="Plays" value={options.plays} min={1} max={options.players} onChange={(v) => change({plays: v})}/>
                     )}
-                    <Stepper label={mode === "STOCK_POOL" ? "Starting stocks" : "Games to win"} value={options.battleValue} min={1} max={99} onChange={(v) => change({battleValue: v})}/>
+                    <Stepper label={mode === "STOCK_POOL" ? "Starting Stocks" : "Games to Win"} value={options.battleValue} min={1} max={99} onChange={(v) => change({battleValue: v})}/>
                     <Stepper label="Characters" value={options.characters} min={0} max={4} onChange={(v) => change({characters: v})}/>
                     <label className="flex items-center gap-2">
                         <Switch checked={options.autoAdvance} onCheckedChange={(on) => change({autoAdvance: on})}/>Auto advance

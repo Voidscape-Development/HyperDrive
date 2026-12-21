@@ -411,25 +411,25 @@ class Window(QMainWindow):
         self.dockWidgets = []
 
         bracket = BracketWidget()
-        bracket.setWindowIcon(ThemedIcon("assets/icons/info.svg"))
+        bracket.setWindowIcon(ThemedIcon("assets/icons/tabs/bracket.svg"))
         bracket.setObjectName(QApplication.translate("app", "Bracket"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, bracket)
         self.dockWidgets.append(bracket)
 
         tournamentInfo = TournamentInfoWidget()
-        tournamentInfo.setWindowIcon(ThemedIcon("assets/icons/info.svg"))
+        tournamentInfo.setWindowIcon(ThemedIcon("assets/icons/tabs/tournament_info.svg"))
         tournamentInfo.setObjectName(QApplication.translate("app", "Tournament Info"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, tournamentInfo)
         self.dockWidgets.append(tournamentInfo)
 
         teamBattle = TeamBattleWidget()
-        teamBattle.setWindowIcon(ThemedIcon("assets/icons/info.svg"))
+        teamBattle.setWindowIcon(ThemedIcon("assets/icons/tabs/team_battle.svg"))
         teamBattle.setObjectName(QApplication.translate("app", "Crew/Team Battle"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, teamBattle)
         self.dockWidgets.append(teamBattle)
 
         self.scoreboard = ScoreboardManager.instance
-        self.scoreboard.setWindowIcon(ThemedIcon("assets/icons/list.svg"))
+        self.scoreboard.setWindowIcon(ThemedIcon("assets/icons/tabs/scoreboard.svg"))
         self.scoreboard.setObjectName(QApplication.translate("app", "Scoreboard Manager"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.scoreboard)
         self.dockWidgets.append(self.scoreboard)
@@ -438,25 +438,26 @@ class Window(QMainWindow):
         )
 
         self.stageWidget = ScoreboardStageWidget()
+        self.stageWidget.setWindowIcon(ThemedIcon("assets/icons/tabs/ruleset.svg"))
         self.stageWidget.setObjectName(QApplication.translate("app", "Stage"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.stageWidget)
         self.dockWidgets.append(self.stageWidget)
 
         streamQueue = StreamQueueWidget()
-        streamQueue.setWindowIcon(ThemedIcon("assets/icons/list.svg"))
+        streamQueue.setWindowIcon(ThemedIcon("assets/icons/tabs/stream_queue.svg"))
         streamQueue.setObjectName(QApplication.translate("app", "Stream Queue"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, streamQueue)
         self.dockWidgets.append(streamQueue)
 
         commentary = CommentaryWidget()
-        commentary.setWindowIcon(ThemedIcon("assets/icons/mic.svg"))
+        commentary.setWindowIcon(ThemedIcon("assets/icons/tabs/commentary.svg"))
         commentary.setObjectName(QApplication.translate("app", "Commentary"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, commentary)
         self.dockWidgets.append(commentary)
 
         DisplayControls()
         displayControls = DisplayControlsWidget()
-        displayControls.setWindowIcon(ThemedIcon("assets/icons/eye.svg"))
+        displayControls.setWindowIcon(ThemedIcon("assets/icons/tabs/display_controls.svg"))
         displayControls.setObjectName(QApplication.translate("app", "Display Controls"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, displayControls)
         self.dockWidgets.append(displayControls)
@@ -474,7 +475,7 @@ class Window(QMainWindow):
         )
 
         playerList = PlayerListWidget()
-        playerList.setWindowIcon(ThemedIcon("assets/icons/list.svg"))
+        playerList.setWindowIcon(ThemedIcon("assets/icons/tabs/player_list.svg"))
         playerList.setObjectName(QApplication.translate("app", "Player List"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, playerList)
         self.dockWidgets.append(playerList)
@@ -522,7 +523,7 @@ class Window(QMainWindow):
         # For entrants who registered after the event was loaded
         self.repullEntrantsAction = self.tournamentMenu.addAction(
             ThemedIcon("./assets/icons/people.svg"),
-            QApplication.translate("app", "Repull entrants"),
+            QApplication.translate("app", "Repull Entrants"),
         )
         self.repullEntrantsAction.setToolTip(
             QApplication.translate(
@@ -540,7 +541,7 @@ class Window(QMainWindow):
         action.triggered.connect(lambda: TournamentDataManager.instance.SetStartggEventSlug(self))
         action = self.tournamentMenu.addAction(
             ThemedIcon("./assets/icons/cancel.svg"),
-            QApplication.translate("app", "Unload tournament"),
+            QApplication.translate("app", "Unload Tournament"),
         )
         action.triggered.connect(lambda: TournamentDataManager.instance.SetTournament(None))
 
@@ -548,7 +549,7 @@ class Window(QMainWindow):
         # once per tournament (FillEventsMenu).
         self.tournamentMenu.addSeparator()
         self.eventsHeader = self.tournamentMenu.addAction(
-            QApplication.translate("app", "Events in this tournament")
+            QApplication.translate("app", "Events in This Tournament")
         )
         self.eventsHeader.setEnabled(False)
         self.eventActions = QActionGroup(self.tournamentMenu)
@@ -569,7 +570,7 @@ class Window(QMainWindow):
 
         # Completed Sets Feature
         self.completedSetsPill = self.commandBar.AddWidget(
-            StatusPill(QApplication.translate("app", "Completed sets"))
+            StatusPill(QApplication.translate("app", "Completed Sets"))
         )
         self.completedSetsPill.setToolTip(
             QApplication.translate(
@@ -581,7 +582,7 @@ class Window(QMainWindow):
         self.completedSetsPill.setMenu(completedSetsMenu)
 
         self.autoPullCompletedSetsAction = completedSetsMenu.addAction(
-            QApplication.translate("app", "Auto pull")
+            QApplication.translate("app", "Auto Pull")
         )
         self.autoPullCompletedSetsAction.setCheckable(True)
         self.autoPullCompletedSetsAction.setToolTip(
@@ -701,7 +702,7 @@ class Window(QMainWindow):
         self.playerDBBt = self.commandBar.AddWidget(
             BarButton(
                 ThemedIcon("assets/icons/db.svg"),
-                QApplication.translate("app", "Player database"),
+                QApplication.translate("app", "Player Database"),
             )
         )
         self.playerDBBt.clicked.connect(lambda: self.playerDBWindow.Open(0))
@@ -724,23 +725,23 @@ class Window(QMainWindow):
 
         menu.addSeparator()
 
-        action = menu.addAction(QApplication.translate("app", "Always on top"))
+        action = menu.addAction(QApplication.translate("app", "Always on Top"))
         action.setCheckable(True)
         action.toggled.connect(self.ToggleAlwaysOnTop)
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Check for updates"))
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Check for Updates"))
         self.updateAction = action
         action.setIcon(ThemedIcon("assets/icons/undo.svg"))
         action.triggered.connect(self.CheckForUpdates)
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Download assets"))
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Download Assets"))
         action.setIcon(ThemedIcon("assets/icons/download.svg"))
         action.triggered.connect(lambda: AssetDownloader.instance.DownloadAssets(self))
         self.downloadAssetsAction = action
 
         self.playerDBWindow = PlayerDBWindow(self)
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Player database"))
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Player Database"))
         action.setIcon(ThemedIcon("assets/icons/db.svg"))
         action.triggered.connect(lambda: self.playerDBWindow.Open(0))
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Seed editor"))
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Seed Editor"))
         action.setIcon(ThemedIcon("assets/icons/list.svg"))
         action.triggered.connect(lambda: self.playerDBWindow.Open(1))
 
@@ -752,7 +753,7 @@ class Window(QMainWindow):
         self.layoutThemes = None
 
         action = self.optionsBt.menu().addAction(
-            QApplication.translate("layout_themes", "Layout themes")
+            QApplication.translate("layout_themes", "Layout Themes")
         )
         action.setIcon(ThemedIcon("assets/icons/settings.svg"))
         action.triggered.connect(self.OpenLayoutThemes)
@@ -771,7 +772,7 @@ class Window(QMainWindow):
             QApplication.translate("app", "Program language changed successfully.")
         )
 
-        action = languageSelect.addAction(QApplication.translate("app", "System language"))
+        action = languageSelect.addAction(QApplication.translate("app", "System Language"))
         languageSelectGroup.addAction(action)
         action.setCheckable(True)
         action.setChecked(True)
@@ -808,7 +809,7 @@ class Window(QMainWindow):
             QApplication.translate("app", "Game Asset Language changed successfully.")
         )
 
-        action = languageSelect.addAction(QApplication.translate("app", "Same as program language"))
+        action = languageSelect.addAction(QApplication.translate("app", "Same as Program Language"))
         languageSelectGroup.addAction(action)
         action.setCheckable(True)
         action.setChecked(True)
@@ -833,7 +834,7 @@ class Window(QMainWindow):
                 action.setChecked(True)
 
         languageSelect = QMenu(
-            QApplication.translate("app", "Tournament term language") + menu_margin,
+            QApplication.translate("app", "Tournament Term Language") + menu_margin,
             self.optionsBt.menu(),
         )
         self.optionsBt.menu().addMenu(languageSelect)
@@ -845,7 +846,7 @@ class Window(QMainWindow):
             QApplication.translate("app", "Tournament term language changed successfully.")
         )
 
-        action = languageSelect.addAction(QApplication.translate("app", "Same as program language"))
+        action = languageSelect.addAction(QApplication.translate("app", "Same as Program Language"))
         languageSelectGroup.addAction(action)
         action.setCheckable(True)
         action.setChecked(True)
@@ -880,7 +881,7 @@ class Window(QMainWindow):
             )
         )
 
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Report a bug"))
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Report a Bug"))
         issues_url = f"{PROJECT_URL}/issues"
         action.triggered.connect(
             lambda x=None: [QDesktopServices.openUrl(QUrl(issues_url)), help_messagebox.exec()]
@@ -932,6 +933,7 @@ class Window(QMainWindow):
         self.gameSelect.model().setParent(proxyModel)
         self.gameSelect.setModel(proxyModel)
         self.gameSelect.setFont(self.font_small)
+        self.gameSelect.lineEdit().installEventFilter(self)
         self.gameSelect.activated.connect(
             lambda x: GameAssetManager.instance.LoadGameAssets(self.gameSelect.currentData())
         )
@@ -949,19 +951,19 @@ class Window(QMainWindow):
         # assets
         self.gameOptionsBt = BarButton(
             ThemedIcon("assets/icons/chevron_down.svg"),
-            QApplication.translate("app", "Game options"),
+            QApplication.translate("app", "Game Options"),
         )
         gameMenu = QMenu(self.gameOptionsBt)
         self.gameOptionsBt.setMenu(gameMenu)
 
         self.gameReloadAction = gameMenu.addAction(
             ThemedIcon("assets/icons/refresh.svg"),
-            QApplication.translate("app", "Reload game assets"),
+            QApplication.translate("app", "Reload Game Assets"),
         )
 
         # Modded content UI: only for games with modded characters
         self.moddedContentCheck = gameMenu.addAction(
-            QApplication.translate("app", "Modded content")
+            QApplication.translate("app", "Modded Content")
         )
         self.moddedContentCheck.setCheckable(True)
         self.moddedContentCheck.setVisible(False)
@@ -969,7 +971,7 @@ class Window(QMainWindow):
 
         action = gameMenu.addAction(
             ThemedIcon("assets/icons/download.svg"),
-            QApplication.translate("app", "Download assets"),
+            QApplication.translate("app", "Download Assets"),
         )
         action.triggered.connect(lambda: AssetDownloader.instance.DownloadAssets(self))
 
@@ -1105,6 +1107,12 @@ class Window(QMainWindow):
             # The start of a name too long to fit, not its end
             self.gameSelect.lineEdit().setCursorPosition(0)
             self.signals.GameChanged.emit()
+
+    def eventFilter(self, obj, event):
+        # A click on the game's name opens its list, as the arrow does
+        if obj is self.gameSelect.lineEdit() and event.type() == QEvent.Type.MouseButtonRelease:
+            self.gameSelect.showPopup()
+        return super().eventFilter(obj, event)
 
     def Signal_GameChange(self, url):
         if url == "":
@@ -1264,7 +1272,7 @@ class Window(QMainWindow):
         if provider is None:
             chip.SetIcon(QIcon())
             chip.SetCaption("")
-            chip.SetTitle(QApplication.translate("app", "Load tournament"))
+            chip.SetTitle(QApplication.translate("app", "Load Tournament"))
         else:
             chip.SetIcon(
                 ThemedIcon(provider.ICON) if provider.ICON_THEMED else QIcon(provider.ICON)
@@ -1340,7 +1348,7 @@ class Window(QMainWindow):
             self.eventsHeader.setText(QApplication.translate("app", "Loading events..."))
             return
         if not events:
-            self.eventsHeader.setText(QApplication.translate("app", "Events in this tournament"))
+            self.eventsHeader.setText(QApplication.translate("app", "Events in This Tournament"))
             action = self.tournamentMenu.addAction(
                 ThemedIcon("./assets/icons/swap.svg"),
                 QApplication.translate("app", "Select event..."),
@@ -1349,7 +1357,7 @@ class Window(QMainWindow):
             self.eventActions.addAction(action)
             return
 
-        self.eventsHeader.setText(QApplication.translate("app", "Events in this tournament"))
+        self.eventsHeader.setText(QApplication.translate("app", "Events in This Tournament"))
         for event in events:
             action = self.tournamentMenu.addAction(event.get("name") or event.get("url", ""))
             action.setCheckable(True)
@@ -1475,7 +1483,7 @@ class Window(QMainWindow):
 
                     buttonReply.layout().addWidget(
                         QLabel(
-                            QApplication.translate("app", "New version available:")
+                            QApplication.translate("app", "New Version Available:")
                             + " "
                             + myVersion
                             + " → "
@@ -1526,7 +1534,7 @@ class Window(QMainWindow):
                         )
                     )
                     self.updateAction.setText(
-                        QApplication.translate("app", "Check for updates")
+                        QApplication.translate("app", "Check for Updates")
                         + " "
                         + QApplication.translate("punctuation", "[")
                         + QApplication.translate("app", "Update available!")
@@ -1570,7 +1578,7 @@ class Window(QMainWindow):
         self.removeScoreboardBt = QToolButton()
         self.removeScoreboardBt.setText("−")
         self.removeScoreboardBt.setToolTip(
-            QApplication.translate("app", "Remove the last scoreboard")
+            QApplication.translate("app", "Remove the Last Scoreboard")
         )
         self.removeScoreboardBt.clicked.connect(
             lambda: self.SetScoreboardAmount(ScoreboardManager.instance.GetTabAmount() - 1)
@@ -1632,7 +1640,7 @@ class Window(QMainWindow):
         name, ok = QInputDialog.getText(
             self,
             QApplication.translate("app", "Change Tab Title"),
-            QApplication.translate("app", "Name of scoreboard {0}:").format(index + 1)
+            QApplication.translate("app", "Name of Scoreboard {0}:").format(index + 1)
             + "\n"
             + QApplication.translate("app", "Leave it empty for the default name."),
             text=ScoreboardManager.instance.GetTabName(index + 1),

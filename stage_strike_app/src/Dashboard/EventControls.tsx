@@ -85,15 +85,15 @@ export function LoadTournamentDialog({open, onOpenChange}: {open: boolean; onOpe
         <Dialog open={open} onOpenChange={onOpenChange}>
             <DialogContent className="sm:max-w-lg">
                 <DialogHeader>
-                    <DialogTitle>Load a tournament</DialogTitle>
+                    <DialogTitle>Load a Tournament</DialogTitle>
                     <DialogDescription>
-                        Paste a start.gg tournament or event link, a start.gg short link, or the tournament's slug.
+                        Paste a Start.GG tournament or event link, a Start.GG short link, or the tournament's slug.
                     </DialogDescription>
                 </DialogHeader>
                 <form onSubmit={find} className="flex gap-2">
                     <Input
                         autoFocus
-                        aria-label="Tournament link"
+                        aria-label="Tournament Link"
                         placeholder="https://www.start.gg/tournament/..."
                         value={url}
                         onChange={(e) => setUrl(e.target.value)}
@@ -136,7 +136,7 @@ function TournamentCard() {
         return (
             <>
                 <Button className="h-11 w-full justify-start gap-2.5 font-bold" onClick={() => setLoadOpen(true)}>
-                    <Trophy/>Load tournament
+                    <Trophy/>Load Tournament
                 </Button>
                 <LoadTournamentDialog open={loadOpen} onOpenChange={setLoadOpen}/>
             </>
@@ -182,16 +182,16 @@ function TournamentCard() {
                     )}
                     <div className="mx-1 my-2 h-px bg-border"/>
                     <button type="button" className={MENU_ITEM} onClick={act(dashboard.tournament.repull, "Pulling the entrants again", "repull the entrants")}>
-                        <UsersRound/>Repull entrants
+                        <UsersRound/>Repull Entrants
                     </button>
                     <button type="button" className={MENU_ITEM} onClick={() => {
                         setOpen(false);
                         setLoadOpen(true);
                     }}>
-                        <ArrowLeftRight/>Load a different tournament…
+                        <ArrowLeftRight/>Load a Different Tournament…
                     </button>
                     <button type="button" className={cn(MENU_ITEM, "text-destructive")} onClick={act(dashboard.tournament.unload, "Tournament unloaded", "unload the tournament")}>
-                        <X/>Unload tournament
+                        <X/>Unload Tournament
                     </button>
                 </PopoverContent>
             </Popover>
@@ -243,12 +243,12 @@ function GameCard() {
                     <div className="flex flex-col gap-1 border-t p-2">
                         {modded.has && (
                             <label className={cn(MENU_ITEM, "justify-between")}>
-                                Modded content
+                                Modded Content
                                 <Switch checked={modded.on} onCheckedChange={(on) => pick(game.codename!, on)}/>
                             </label>
                         )}
                         <button type="button" className={MENU_ITEM} onClick={() => pick(game.codename!, modded.on)}>
-                            <RefreshCw/>Reload game assets
+                            <RefreshCw/>Reload Game Assets
                         </button>
                     </div>
                 )}
@@ -290,20 +290,20 @@ function CompletedSetsRow() {
         <div className="flex items-center gap-2.5 rounded-lg bg-background/60 py-1.5 pr-1.5 pl-3">
             <span aria-hidden className={cn("size-2 shrink-0 rounded-full", DOT_CLASS[dot])}/>
             <span className="flex min-w-0 flex-1 flex-col leading-snug">
-                <span className="text-[13px] font-semibold">Completed sets</span>
+                <span className="text-[13px] font-semibold">Completed Sets</span>
                 <span className="truncate text-xs text-muted-foreground">{text}</span>
             </span>
             <Switch
-                aria-label="Auto pull completed sets"
-                title="Auto pull completed sets"
+                aria-label="Auto Pull Completed Sets"
+                title="Auto Pull Completed Sets"
                 checked={!!job?.autoPull}
                 onCheckedChange={(on) => dashboard.completedSets.auto(on).then(refreshStatus).catch(failed("change auto pull"))}
             />
             <Button
                 variant="ghost"
                 size="icon-sm"
-                aria-label="Pull completed sets now"
-                title="Pull completed sets now"
+                aria-label="Pull Completed Sets Now"
+                title="Pull Completed Sets Now"
                 disabled={!job?.supported || job?.running}
                 onClick={() => dashboard.completedSets.pull().then(refreshStatus).catch(failed("pull the completed sets"))}
             >

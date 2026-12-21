@@ -22,9 +22,9 @@ class AboutWidget(QDialog):
         self.findChild(QLabel, "icon").setPixmap(icon)
 
         links = [
-            (QApplication.translate("About", "Source code"), PROJECT_URL),
+            (QApplication.translate("About", "Source Code"), PROJECT_URL),
             (QApplication.translate("About", "Releases"), f"{PROJECT_URL}/releases"),
-            (QApplication.translate("About", "Report an issue"), f"{PROJECT_URL}/issues"),
+            (QApplication.translate("About", "Report an Issue"), f"{PROJECT_URL}/issues"),
         ]
         self.findChild(QLabel, "links").setText(
             " · ".join(f'<a href="{url}">{text}</a>' for text, url in links)

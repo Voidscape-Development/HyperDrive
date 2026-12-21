@@ -21,10 +21,10 @@ with their progress and time left. Cancel one with ✕, or try a failed one agai
 window.
 
 A pack with a newer version shows **Update available** and an **Update** button.
-**Review updates** lists every update with its size, to untick any you'd rather skip
+**Review Updates** lists every update with its size, to untick any you'd rather skip
 before updating. ⋯ on an installed pack opens its folder or removes it.
 
-When a pack you have has an update, ☰ › **Download assets** gets a badge.
+When a pack you have has an update, ☰ › **Download Assets** gets a badge.
 Without a connection, the window shows the packs you already have.
 
 Packs go in `user_data/games/<game>/`. The assets come from the community
@@ -34,9 +34,9 @@ game or fix a character, contribute there (☰ › **Contribute to the Asset Dat
 ## Picking the game
 
 The game dropdown at the top of the window picks the game; it's set for you when a
-start.gg event is loaded. Type to filter it. The ⌄ button next to it (*Game options*) has
-**Reload game assets** (e.g. after adding files by hand), **Download assets**, and for
-games with modded characters, **Modded content** to include them.
+Start.GG event is loaded. Type to filter it. The ⌄ button next to it (*Game options*) has
+**Reload Game Assets** (e.g. after adding files by hand), **Download Assets**, and for
+games with modded characters, **Modded Content** to include them.
 
 ## Languages
 

@@ -62,7 +62,7 @@ class DisplayOptionsButton(QToolButton):
         self.elements = PlayerDisplayElements()
 
         self.setIcon(ThemedIcon("assets/icons/eye.svg"))
-        self.setToolTip(QApplication.translate("app", "Display options"))
+        self.setToolTip(QApplication.translate("app", "Display Options"))
         self.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
         self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu = QMenu(self)

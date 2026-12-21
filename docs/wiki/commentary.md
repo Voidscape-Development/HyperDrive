@@ -3,16 +3,16 @@
 The [Commentary](hyperdrive://open/commentary) tab holds the commentators shown by the
 `commentators` layouts.
 
-- **Number of commentators**: how many cards to show.
-- **Characters per player**: for commentators who are also players and want their mains
+- **Number of Commentators**: how many cards to show.
+- **Characters per Player**: for commentators who are also players and want their mains
   shown.
 - Each card works like a [scoreboard](scoreboard.md) player card: type a tag and pick the
   person in the popup to fill in their real name, pronouns and socials from your
-  [Player database](player-database.md). **Save new player** adds a commentator to it.
+  [Player database](player-database.md). **Save New Player** adds a commentator to it.
   Drag a card by its grip to reorder the commentators.
-- The 👁 menu hides fields you don't use, and **Compact player cards** shows only the
+- The 👁 menu hides fields you don't use, and **Compact Player Cards** shows only the
   tag, sponsor and characters (each card's arrow still shows the rest). Its default is
-  **Compact commentator cards** in
+  **Compact Commentator Cards** in
   [Settings › Player cards](hyperdrive://open/settings/display-options).
 
 ## Commentary dashboard
@@ -25,14 +25,14 @@ Commentary tab has the link). It follows the scoreboard live and shows:
   and characters, with their notes: *Additional information* from the
   [Player database](player-database.md) and their custom data (a bio, a stats file...,
   see [Player database](player-database.md)).
-- **Their stats**, for 1v1 sets from start.gg: their head-to-head, their sets
+- **Their stats**, for 1v1 sets from Start.GG: their head-to-head, their sets
   in this event and their results at past events, with how they did against their seed.
   *Refresh stats* asks for them again.
 - **The set**: the score, the upset it would be, each game's stage, characters and
   winner, and what's at stake: where the winner and the loser go in the bracket, and the
   placement the loser gets. That needs the event's bracket loaded in the
   [Bracket](bracket.md) window.
-- **Up next**: the sets of the [Stream queue](stream-queue.md), with when they should
+- **Up Next**: the sets of the [Stream queue](stream-queue.md), with when they should
   start. Click one to see its players, with their stats.
 - **Recent results**: the event's last completed sets, upsets marked.
 

@@ -117,7 +117,7 @@ def ReportButtonState(controller):
     if not controller.Reporting():
         return False, "", False, ""
     if controller.Reported():
-        return True, QApplication.translate("app", "Reported to start.gg"), False, ""
+        return True, QApplication.translate("app", "Reported to Start.GG"), False, ""
     winner = controller.SetDecided()
     if controller.report.bestOf <= 0:
         winner = controller.report.SetWinnerTeam()
@@ -170,7 +170,7 @@ class IconCharacterCombo(CharacterCombo):
     def SetShown(self, dimmed):
         self.dimmed = dimmed
         name = self.currentText()
-        self.setToolTip(name or QApplication.translate("app", "No character"))
+        self.setToolTip(name or QApplication.translate("app", "No Character"))
         self.update()
 
     def sizeHint(self):
@@ -336,7 +336,7 @@ class GamePopup(_Popup):
         layout.addLayout(header)
         self.previousButton = QToolButton()
         self.previousButton.setIcon(ThemedIcon("assets/icons/arrow_left.svg"))
-        self.previousButton.setToolTip(QApplication.translate("app", "Previous game"))
+        self.previousButton.setToolTip(QApplication.translate("app", "Previous Game"))
         self.previousButton.setAutoRaise(True)
         self.previousButton.clicked.connect(lambda: self.Go(-1))
         header.addWidget(self.previousButton)
@@ -349,7 +349,7 @@ class GamePopup(_Popup):
         header.addWidget(self.scoreLabel)
         self.nextButton = QToolButton()
         self.nextButton.setIcon(ThemedIcon("assets/icons/arrow_right.svg"))
-        self.nextButton.setToolTip(QApplication.translate("app", "Next game"))
+        self.nextButton.setToolTip(QApplication.translate("app", "Next Game"))
         self.nextButton.setAutoRaise(True)
         self.nextButton.clicked.connect(lambda: self.Go(1))
         header.addWidget(self.nextButton)
@@ -407,7 +407,7 @@ class GamePopup(_Popup):
         self.setOverButtons = QWidget()
         buttons = QHBoxLayout(self.setOverButtons)
         buttons.setContentsMargins(0, 0, 0, 0)
-        self.reportButton = QPushButton(QApplication.translate("app", "Report to start.gg"))
+        self.reportButton = QPushButton(QApplication.translate("app", "Report to Start.GG"))
         self.reportButton.setStyleSheet(
             f"QPushButton {{ background: {colors['accent'].name()};"
             f" color: {colors['onAccent'].name()}; border: none;"
@@ -787,21 +787,21 @@ class GamesSheetPopup(_Popup):
             menu.addAction(QApplication.translate("app", "Retry"), controller.RetryLast)
         if not LiveUpdates():
             action = menu.addAction(
-                QApplication.translate("app", "Send games now"), controller.SendLiveUpdate
+                QApplication.translate("app", "Send Games Now"), controller.SendLiveUpdate
             )
             action.setEnabled(ok and not busy)
         menu.addAction(
-            QApplication.translate("app", "Check start.gg token"),
+            QApplication.translate("app", "Check Start.GG Token"),
             lambda: self.CloseThen(controller.CheckToken),
         )
         menu.addSeparator()
         action = menu.addAction(
-            QApplication.translate("app", "Clear games"),
+            QApplication.translate("app", "Clear Games"),
             lambda: self.CloseThen(controller.ClearGames),
         )
         action.setEnabled(controller.report.HasResults())
         action = menu.addAction(
-            QApplication.translate("app", "Reset set on start.gg..."),
+            QApplication.translate("app", "Reset set on Start.GG..."),
             lambda: self.CloseThen(controller.ResetSet),
         )
         action.setEnabled(ok and not busy)

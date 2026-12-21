@@ -143,7 +143,7 @@ def Button(text=""):
 def PackName(catalog, game, pack):
     # The catalog names base files after the game
     if pack == BASE_FILES:
-        return QApplication.translate("app", "Base files")
+        return QApplication.translate("app", "Base Files")
     return str(catalog[game]["assets"][pack].get("name", pack))
 
 
@@ -310,9 +310,9 @@ class PackRow(QFrame):
         tags = QHBoxLayout()
         tags.setSpacing(6)
         if info.get("has_stage_data"):
-            tags.addWidget(Pill(QApplication.translate("app", "Stage data"), colors))
+            tags.addWidget(Pill(QApplication.translate("app", "Stage Data"), colors))
         if info.get("has_eyesight_data"):
-            tags.addWidget(Pill(QApplication.translate("app", "Eyesight data"), colors))
+            tags.addWidget(Pill(QApplication.translate("app", "Eyesight Data"), colors))
         tags.addStretch()
         tagsBox = QWidget()
         tagsBox.setFixedWidth(TAGS_WIDTH)
@@ -351,13 +351,13 @@ class PackRow(QFrame):
         self.moreButton = QToolButton()
         self.moreButton.setText("⋯")
         self.moreButton.setAccessibleName(
-            QApplication.translate("app", "More actions for {0}").format(name)
+            QApplication.translate("app", "More Actions for {0}").format(name)
         )
         self.moreButton.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.moreButton.setStyleSheet("QToolButton::menu-indicator { image: none; }")
         menu = QMenu(self.moreButton)
         menu.addAction(
-            QApplication.translate("app", "Open folder"), lambda: window.OpenFolder(game, pack)
+            QApplication.translate("app", "Open Folder"), lambda: window.OpenFolder(game, pack)
         )
         if pack != BASE_FILES:
             menu.addAction(
@@ -572,17 +572,17 @@ class DownloadsPanel(QFrame):
             scale=0.9,
         )
         header.addWidget(self.hint)
-        self.clearButton = Button(QApplication.translate("app", "Clear finished"))
+        self.clearButton = Button(QApplication.translate("app", "Clear Finished"))
         self.clearButton.clicked.connect(downloader.ClearFinished)
         header.addWidget(self.clearButton)
-        self.cancelAllButton = Button(QApplication.translate("app", "Cancel all"))
+        self.cancelAllButton = Button(QApplication.translate("app", "Cancel All"))
         self.cancelAllButton.clicked.connect(downloader.CancelAll)
         header.addWidget(self.cancelAllButton)
         self.collapseButton = QToolButton()
         self.collapseButton.setCheckable(True)
         self.collapseButton.setArrowType(Qt.ArrowType.DownArrow)
         self.collapseButton.setAccessibleName(
-            QApplication.translate("app", "Show or hide the downloads")
+            QApplication.translate("app", "Show or Hide the Downloads")
         )
         self.collapseButton.toggled.connect(self.SetCollapsed)
         header.addWidget(self.collapseButton)
@@ -664,7 +664,7 @@ class UpdatesDialog(QDialog):
         self.window = window
         colors = window.colors
         catalog = window.catalog
-        self.setWindowTitle(QApplication.translate("app", "Review updates"))
+        self.setWindowTitle(QApplication.translate("app", "Review Updates"))
         self.setMinimumWidth(640)
         self.checks = []
 
@@ -673,7 +673,7 @@ class UpdatesDialog(QDialog):
         layout.setSpacing(12)
         layout.addWidget(
             Label(
-                QApplication.translate("app", "Review {0} updates").format(len(updates)),
+                QApplication.translate("app", "Review {0} Updates").format(len(updates)),
                 scale=1.4,
                 bold=True,
             )
@@ -778,7 +778,7 @@ class AssetDownloaderWindow(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.downloader = AssetDownloader.instance
-        self.setWindowTitle(QApplication.translate("app", "Download assets"))
+        self.setWindowTitle(QApplication.translate("app", "Download Assets"))
         # Its own window: the rest of HyperDrive stays usable while it's open
         self.setWindowFlags(
             Qt.WindowType.Window
@@ -831,7 +831,7 @@ class AssetDownloaderWindow(QDialog):
         self.search = QLineEdit()
         self.search.setClearButtonEnabled(True)
         self.search.setMinimumWidth(340)
-        self.search.setAccessibleName(QApplication.translate("app", "Search games and packs"))
+        self.search.setAccessibleName(QApplication.translate("app", "Search Games and Packs"))
         self.search.textChanged.connect(self.ApplyFilter)
         topLayout.addWidget(self.search)
 
@@ -875,7 +875,7 @@ class AssetDownloaderWindow(QDialog):
         self.bannerBody = Label("", colors["muted"], wrap=True)
         bannerText.addWidget(self.bannerBody)
         bannerLayout.addLayout(bannerText, 1)
-        self.retryButton = Button(QApplication.translate("app", "Try again"))
+        self.retryButton = Button(QApplication.translate("app", "Try Again"))
         self.retryButton.clicked.connect(lambda: self.downloader.LoadCatalog(force=True))
         bannerLayout.addWidget(self.retryButton)
         root.addWidget(self.banner)
@@ -920,7 +920,7 @@ class AssetDownloaderWindow(QDialog):
         self.headerMeta = Label("", colors["muted"])
         headerText.addWidget(self.headerMeta)
         header.addLayout(headerText, 1)
-        self.openFolderButton = Button(QApplication.translate("app", "Open folder"))
+        self.openFolderButton = Button(QApplication.translate("app", "Open Folder"))
         self.openFolderButton.clicked.connect(lambda: self.OpenFolder(self.currentGame))
         header.addWidget(self.openFolderButton)
         self.headerWidget = QWidget()
@@ -1118,7 +1118,7 @@ class AssetDownloaderWindow(QDialog):
             FILTER_UPDATES: len({g for g, _ in self.updates}),
         }
         names = {
-            FILTER_ALL: QApplication.translate("app", "All games"),
+            FILTER_ALL: QApplication.translate("app", "All Games"),
             FILTER_INSTALLED: QApplication.translate("app", "Installed"),
             FILTER_UPDATES: QApplication.translate("app", "Updates"),
         }
@@ -1134,9 +1134,9 @@ class AssetDownloaderWindow(QDialog):
             )
         )
         self.reviewButton.setText(
-            QApplication.translate("app", "Review {0} updates").format(len(self.updates))
+            QApplication.translate("app", "Review {0} Updates").format(len(self.updates))
             if len(self.updates) != 1
-            else QApplication.translate("app", "Review 1 update")
+            else QApplication.translate("app", "Review 1 Update")
         )
         self.reviewButton.setVisible(bool(self.updates))
         self.refreshButton.setEnabled(not self.downloader.catalogLoading)
@@ -1443,7 +1443,7 @@ class AssetDownloaderWindow(QDialog):
         name = PackName(self.catalog, game, pack)
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Remove pack"),
+            QApplication.translate("app", "Remove Pack"),
             QApplication.translate(
                 "app", "Remove {0} from {1}? You can download it again at any time."
             ).format(name, info.get("name", game)),
@@ -1456,7 +1456,7 @@ class AssetDownloaderWindow(QDialog):
             logger.error(traceback.format_exc())
             QMessageBox.warning(
                 self,
-                QApplication.translate("app", "Remove pack"),
+                QApplication.translate("app", "Remove Pack"),
                 QApplication.translate("app", "Couldn't remove {0}:").format(name) + f"\n{e}",
             )
 

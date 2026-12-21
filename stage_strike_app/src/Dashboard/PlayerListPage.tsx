@@ -135,9 +135,9 @@ function ResultsTextPanel() {
     );
 
     return (
-        <Panel title="Results text">
+        <Panel title="Results Text">
             <div className="flex flex-col gap-3">
-                <div role="tablist" aria-label="Results text" className="flex w-fit rounded-lg border p-0.5">
+                <div role="tablist" aria-label="Results Text" className="flex w-fit rounded-lg border p-0.5">
                     {(["simple", "template"] as const).map((m) => (
                         <button key={m} type="button" role="tab" aria-selected={mode === m} onClick={() => setMode(m)}
                             className={cn("min-h-8 cursor-pointer rounded-md px-3 text-[13px]", mode === m ? "bg-accent font-semibold" : "text-muted-foreground")}>
@@ -168,7 +168,7 @@ function ResultsTextPanel() {
                             setResults(null);
                             load();
                         })}>
-                            Reset templates
+                            Reset Templates
                         </Button>
                     </div>
                 )}
@@ -179,7 +179,7 @@ function ResultsTextPanel() {
                     disabled={!results?.text}
                     onClick={() => navigator.clipboard.writeText(results?.text ?? "").then(() => toast.success("Copied")).catch(() => toast.error("Couldn't copy. Select the text instead."))}
                 >
-                    <Copy/>Copy text
+                    <Copy/>Copy Text
                 </Button>
             </div>
         </Panel>
@@ -211,15 +211,15 @@ export default function PlayerListPage() {
         <PageBody>
             <PageHeader title="Player List" description="For the top_8, top_8_single_elim and top_n_list layouts">
                 <Button disabled={!loaded} onClick={() => dashboard.playerList.loadStandings().then(() => toast.success("Loading the standings")).catch(() => toast.error("Couldn't load the standings."))}>
-                    Load tournament standings
+                    Load Tournament Standings
                 </Button>
             </PageHeader>
 
             {options && (
                 <OptionsBar>
                     <Stepper label="Slots" value={options.slots} min={1} max={64} onChange={(v) => change({slots: v})}/>
-                    <Stepper label="Players per slot" value={options.playersPerSlot} min={1} max={8} onChange={(v) => change({playersPerSlot: v})}/>
-                    <Stepper label="Characters per player" value={options.charactersPerPlayer} min={0} max={8} onChange={(v) => change({charactersPerPlayer: v})}/>
+                    <Stepper label="Players per Slot" value={options.playersPerSlot} min={1} max={8} onChange={(v) => change({playersPerSlot: v})}/>
+                    <Stepper label="Characters per Player" value={options.charactersPerPlayer} min={0} max={8} onChange={(v) => change({charactersPerPlayer: v})}/>
                     <label className="flex items-center gap-2">
                         <Switch checked={options.showScores} onCheckedChange={(on) => change({showScores: on})}/>Show scores
                     </label>
@@ -232,8 +232,8 @@ export default function PlayerListPage() {
                     bodyClassName="p-0"
                     action={
                         <div className="flex gap-1.5">
-                            <Button variant="outline" size="sm" onClick={() => setOpen(new Set())}>Collapse all</Button>
-                            <Button variant="outline" size="sm" onClick={() => setOpen(new Set(numbers))}>Expand all</Button>
+                            <Button variant="outline" size="sm" onClick={() => setOpen(new Set())}>Collapse All</Button>
+                            <Button variant="outline" size="sm" onClick={() => setOpen(new Set(numbers))}>Expand All</Button>
                         </div>
                     }
                 >

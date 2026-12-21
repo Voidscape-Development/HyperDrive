@@ -187,14 +187,14 @@ class ScoreboardWidget(QWidget):
         # Both counts on one line, to keep the options short
         self.charNumber = QSpinBox()
         topOptions.layout().addWidget(
-            QLabel(QApplication.translate("app", "Characters per player"))
+            QLabel(QApplication.translate("app", "Characters per Player"))
         )
         topOptions.layout().addWidget(self.charNumber)
         self.charNumber.valueChanged.connect(self.SetCharacterNumber)
 
         topOptions.layout().addSpacing(12)
         self.playerNumber = QSpinBox()
-        topOptions.layout().addWidget(QLabel(QApplication.translate("app", "Players per team")))
+        topOptions.layout().addWidget(QLabel(QApplication.translate("app", "Players per Team")))
         topOptions.layout().addWidget(self.playerNumber)
         self.playerNumber.valueChanged.connect(self.SetPlayersPerTeam)
         topOptions.layout().addStretch()
@@ -252,7 +252,7 @@ class ScoreboardWidget(QWidget):
         # Player cards with only the tag, sponsor and characters; each card
         # can still show its other fields
         menu.addSeparator()
-        self.compactAction = menu.addAction(QApplication.translate("app", "Compact player cards"))
+        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
         self.compactAction.setCheckable(True)
         self.compactAction.setChecked(SettingsManager.Get("display_options.compact_players", False))
         self.compactAction.toggled.connect(self.SetCompactPlayers)
@@ -509,8 +509,20 @@ class ScoreboardWidget(QWidget):
         self.colorButton2.colorChanged.connect(lambda _: self.UpdateGamesTracker())
         self.UpdateGamesTracker()
 
-        self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.connect(self.ExportBestOf)
-        self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.emit(0)
+        bestOf = self.scoreColumn.findChild(QSpinBox, "best_of")
+        bestOf.valueChanged.connect(self.ExportBestOf)
+        # The usual lengths, one click away: the spinner is for any other.
+        # Clicking the one in use clears the best of.
+        bestOfRow = self.scoreColumn.findChild(QHBoxLayout, "horizontalLayout")
+        for i, games in enumerate((3, 5, 7, 9)):
+            button = QPushButton(str(games))
+            button.setCheckable(True)
+            button.setFixedWidth(32)  # the column stays as wide as it was
+            button.setToolTip(LocaleHelper.matchNames.get("best_of").format(games))
+            button.clicked.connect(lambda checked, g=games: bestOf.setValue(g if checked else 0))
+            bestOf.valueChanged.connect(lambda value, b=button, g=games: b.setChecked(value == g))
+            bestOfRow.insertWidget(i, button)
+        bestOf.valueChanged.emit(0)
 
         self.scoreColumn.findChild(QSpinBox, "score_left").valueChanged.connect(
             lambda value: [
@@ -639,7 +651,7 @@ class ScoreboardWidget(QWidget):
     def UpdateBottomButtons(self):
         if TournamentDataManager.instance.provider and TournamentDataManager.instance.provider.url:
             self.btSelectSet.setToolTip(
-                QApplication.translate("app", "Load set from {0}").format(
+                QApplication.translate("app", "Load Set from {0}").format(
                     TournamentDataManager.instance.provider.url
                 )
             )

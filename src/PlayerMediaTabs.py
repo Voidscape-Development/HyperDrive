@@ -32,7 +32,7 @@ def OpenFolder(folder: str):
 
 
 def ShowError(parent, message: str):
-    QMessageBox.warning(parent, QApplication.translate("app", "Player media"), message)
+    QMessageBox.warning(parent, QApplication.translate("app", "Player Media"), message)
 
 
 def ConfirmOverwrite(parent, path: str) -> bool:
@@ -40,7 +40,7 @@ def ConfirmOverwrite(parent, path: str) -> bool:
         return True
     answer = QMessageBox.question(
         parent,
-        QApplication.translate("app", "Replace file"),
+        QApplication.translate("app", "Replace File"),
         QApplication.translate("app", "{0} already exists. Replace it?").format(
             os.path.basename(path)
         ),
@@ -139,7 +139,7 @@ class PlayerMediaTab(QWidget):
         self.search.setClearButtonEnabled(True)
         listWidget.layout().addWidget(self.search)
 
-        self.onlyWithFiles = QCheckBox(QApplication.translate("app", "Only people with files"))
+        self.onlyWithFiles = QCheckBox(QApplication.translate("app", "Only People with Files"))
         listWidget.layout().addWidget(self.onlyWithFiles)
 
         self.model = QStandardItemModel()
@@ -218,7 +218,7 @@ class PlayerMediaTab(QWidget):
         avatarSide.addStretch()
 
         # Sponsor logos
-        sponsorBox = QGroupBox(QApplication.translate("app", "Sponsor logos"))
+        sponsorBox = QGroupBox(QApplication.translate("app", "Sponsor Logos"))
         sponsorBox.setLayout(QVBoxLayout())
         right.layout().addWidget(sponsorBox)
         self.sponsorLogos = QHBoxLayout()
@@ -231,7 +231,7 @@ class PlayerMediaTab(QWidget):
         sponsorBox.layout().addWidget(self.sponsorAddBt, 0, Qt.AlignmentFlag.AlignLeft)
 
         # Custom data
-        customBox = QGroupBox(QApplication.translate("app", "Custom data"))
+        customBox = QGroupBox(QApplication.translate("app", "Custom Data"))
         customBox.setLayout(QVBoxLayout())
         right.layout().addWidget(customBox)
         self.customLabel = QLabel()
@@ -261,7 +261,7 @@ class PlayerMediaTab(QWidget):
         self.deleteBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.DeleteFile)
         fileButtons.addWidget(self.deleteBt)
-        self.openFolderBt = QPushButton(QApplication.translate("app", "Open folder"))
+        self.openFolderBt = QPushButton(QApplication.translate("app", "Open Folder"))
         self.openFolderBt.clicked.connect(lambda: OpenFolder(self.CustomFolder()))
         fileButtons.addWidget(self.openFolderBt)
 
@@ -370,7 +370,7 @@ class PlayerMediaTab(QWidget):
                 item.setIcon(QIcon(avatar))
             notes = []
             if not inDB:
-                notes.append(QApplication.translate("app", "Not in the player database"))
+                notes.append(QApplication.translate("app", "Not in the Player Database"))
             if hasFolder:
                 notes.append(QApplication.translate("app", "Has custom data"))
             item.setToolTip("\n".join(notes))
@@ -482,7 +482,7 @@ class PlayerMediaTab(QWidget):
     # Avatar
     def ChooseAvatar(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, QApplication.translate("app", "Choose an avatar"), "", MediaHelper.ImageFilter()
+            self, QApplication.translate("app", "Choose an Avatar"), "", MediaHelper.ImageFilter()
         )
         if path:
             self.SetAvatar(path)
@@ -516,7 +516,7 @@ class PlayerMediaTab(QWidget):
             return
         path, _ = QFileDialog.getOpenFileName(
             self,
-            QApplication.translate("app", "Choose the logo of {0}").format(team),
+            QApplication.translate("app", "Choose the Logo of {0}").format(team),
             "",
             MediaHelper.ImageFilter(),
         )
@@ -623,7 +623,7 @@ class PlayerMediaTab(QWidget):
 
     def NewTextFile(self):
         folder = self.CustomFolder()
-        name = self.AskFileName(QApplication.translate("app", "New text"), "bio.txt")
+        name = self.AskFileName(QApplication.translate("app", "New Text"), "bio.txt")
         if not folder or not name:
             return
         if not os.path.splitext(name)[1]:
@@ -641,7 +641,7 @@ class PlayerMediaTab(QWidget):
         self.textEdit.setFocus()
 
     def ChooseFiles(self):
-        paths, _ = QFileDialog.getOpenFileNames(self, QApplication.translate("app", "Add files"))
+        paths, _ = QFileDialog.getOpenFileNames(self, QApplication.translate("app", "Add Files"))
         if paths:
             self.AddFiles(paths)
 
@@ -752,7 +752,7 @@ class PlayerMediaTab(QWidget):
             return True
         answer = QMessageBox.question(
             self,
-            QApplication.translate("app", "Unsaved changes"),
+            QApplication.translate("app", "Unsaved Changes"),
             QApplication.translate("app", "Save the changes to {0}?").format(
                 os.path.basename(self.editingFile)
             ),
@@ -819,7 +819,7 @@ class LogoGridTab(QWidget):
         self.deleteBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.Delete)
         buttons.addWidget(self.deleteBt)
-        openBt = QPushButton(QApplication.translate("app", "Open folder"))
+        openBt = QPushButton(QApplication.translate("app", "Open Folder"))
         openBt.clicked.connect(lambda: OpenFolder(self.folder))
         buttons.addWidget(openBt)
 
@@ -871,7 +871,7 @@ class LogoGridTab(QWidget):
 
     def ChooseImages(self):
         paths, _ = QFileDialog.getOpenFileNames(
-            self, QApplication.translate("app", "Add logos"), "", MediaHelper.ImageFilter()
+            self, QApplication.translate("app", "Add Logos"), "", MediaHelper.ImageFilter()
         )
         if paths:
             self.AddImages(paths)
@@ -880,7 +880,7 @@ class LogoGridTab(QWidget):
         added = []
         for source in paths:
             default = os.path.splitext(os.path.basename(source))[0]
-            name = self.AskName(QApplication.translate("app", "Add logo"), default)
+            name = self.AskName(QApplication.translate("app", "Add Logo"), default)
             if not name:
                 continue
             destination = self.pathFor(name)
@@ -902,7 +902,7 @@ class LogoGridTab(QWidget):
             return
         path = selected[0].data(PathRole)
         oldName = selected[0].text()
-        name = self.AskName(QApplication.translate("app", "Rename logo"), oldName)
+        name = self.AskName(QApplication.translate("app", "Rename Logo"), oldName)
         if not name:
             return
         destination = self.pathFor(name)

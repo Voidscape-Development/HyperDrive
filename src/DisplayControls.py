@@ -178,15 +178,15 @@ class DisplayControlsWidget(QDockWidget):
 
         top = QHBoxLayout()
         contents.layout().addLayout(top)
-        self.btShowAll = QPushButton(QApplication.translate("app", "Show all"))
+        self.btShowAll = QPushButton(QApplication.translate("app", "Show All"))
         self.btShowAll.clicked.connect(lambda: DisplayControls.instance.SetAll(ACTION_SHOW))
         top.addWidget(self.btShowAll)
-        self.btHideAll = QPushButton(QApplication.translate("app", "Hide all"))
+        self.btHideAll = QPushButton(QApplication.translate("app", "Hide All"))
         self.btHideAll.clicked.connect(lambda: DisplayControls.instance.SetAll(ACTION_HIDE))
         top.addWidget(self.btHideAll)
         self.btRefresh = QPushButton()
         self.btRefresh.setIcon(ThemedIcon("./assets/icons/undo.svg"))
-        self.btRefresh.setToolTip(QApplication.translate("app", "Look for new layout folders"))
+        self.btRefresh.setToolTip(QApplication.translate("app", "Look for New Layout Folders"))
         self.btRefresh.clicked.connect(lambda: DisplayControls.instance.RefreshFolders())
         top.addWidget(self.btRefresh)
 
@@ -231,7 +231,7 @@ class DisplayControlsWidget(QDockWidget):
         self.groupName.setPlaceholderText(QApplication.translate("app", "New group"))
         self.groupName.returnPressed.connect(self.AddGroup)
         addGroup.addWidget(self.groupName)
-        self.btAddGroup = QPushButton(QApplication.translate("app", "Add group"))
+        self.btAddGroup = QPushButton(QApplication.translate("app", "Add Group"))
         self.btAddGroup.clicked.connect(self.AddGroup)
         addGroup.addWidget(self.btAddGroup)
 
@@ -309,9 +309,9 @@ class DisplayControlsWidget(QDockWidget):
         else:
             base = "/display/all"
         for action, label in (
-            (ACTION_TOGGLE, QApplication.translate("app", "Copy toggle link")),
-            (ACTION_SHOW, QApplication.translate("app", "Copy show link")),
-            (ACTION_HIDE, QApplication.translate("app", "Copy hide link")),
+            (ACTION_TOGGLE, QApplication.translate("app", "Copy Toggle Link")),
+            (ACTION_SHOW, QApplication.translate("app", "Copy Show Link")),
+            (ACTION_HIDE, QApplication.translate("app", "Copy Hide Link")),
         ):
             menu.addAction(
                 label,
@@ -319,17 +319,17 @@ class DisplayControlsWidget(QDockWidget):
             )
         if kind in (KIND_FOLDER, KIND_GROUP):
             menu.addAction(
-                QApplication.translate("app", "Copy state link"),
+                QApplication.translate("app", "Copy State Link"),
                 lambda url=DisplayURL(base): QApplication.clipboard().setText(url),
             )
         if kind == KIND_GROUP:
             menu.addSeparator()
             menu.addAction(
-                QApplication.translate("app", "Copy layout URL parameter"),
+                QApplication.translate("app", "Copy Layout URL Parameter"),
                 lambda: QApplication.clipboard().setText(f"?display={item.text(0)}"),
             )
             menu.addAction(
-                QApplication.translate("app", "Remove group"),
+                QApplication.translate("app", "Remove Group"),
                 lambda: DisplayControls.instance.RemoveGroup(item.text(0)),
             )
         menu.exec(self.tree.viewport().mapToGlobal(pos))

@@ -354,7 +354,7 @@ class Workspaces(QObject):
     def AskSave(self):
         name, ok = QInputDialog.getText(
             self.window,
-            QApplication.translate("app", "Save workspace"),
+            QApplication.translate("app", "Save Workspace"),
             QApplication.translate("app", "Name of this arrangement of the widgets:"),
             text=self.Current(),
         )
@@ -377,9 +377,9 @@ class Workspaces(QObject):
         action = menu.addAction(QApplication.translate("app", "Save current arrangement..."))
         action.triggered.connect(self.AskSave)
         if saved:
-            deleteMenu = menu.addMenu(QApplication.translate("app", "Delete workspace"))
+            deleteMenu = menu.addMenu(QApplication.translate("app", "Delete Workspace"))
             for name in sorted(saved, key=str.lower):
                 action = deleteMenu.addAction(name)
                 action.triggered.connect(lambda checked=False, n=name: self.Delete(n))
-        action = menu.addAction(QApplication.translate("app", "Reset to default arrangement"))
+        action = menu.addAction(QApplication.translate("app", "Reset to Default Arrangement"))
         action.triggered.connect(self.Reset)

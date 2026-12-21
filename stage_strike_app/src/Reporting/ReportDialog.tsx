@@ -39,7 +39,7 @@ export function ReportDialog({set, open, onOpenChange, onDone, initialTab = "gam
                 setDetail(fresh);
                 setGames(playedGames(fresh.games ?? []));
             })
-            .catch((e) => toast.error(`Couldn't get the set's games from start.gg: ${errorMessage(e)}`))
+            .catch((e) => toast.error(`Couldn't get the set's games from Start.GG: ${errorMessage(e)}`))
             .finally(() => setLoading(false));
     }, [open, set, initialTab]);
 
@@ -52,8 +52,8 @@ export function ReportDialog({set, open, onOpenChange, onDone, initialTab = "gam
 
     const send = (action: "report" | "update" | "dq", data: object, what: string) => {
         if (completed && action !== "update" && !window.confirm(
-            `${setTitle(current)} is already completed on start.gg (${startggScore(current) || "reported"}). ` +
-            "Reset it and report this instead? Sets that depend on it are reset on start.gg too.",
+            `${setTitle(current)} is already completed on Start.GG (${startggScore(current) || "reported"}). ` +
+            "Reset it and report this instead? Sets that depend on it are reset on Start.GG too.",
         )) {
             return;
         }
@@ -66,7 +66,7 @@ export function ReportDialog({set, open, onOpenChange, onDone, initialTab = "gam
             })
             .catch((e) => {
                 const message = errorMessage(e);
-                toast.error(e instanceof ReportingError && e.code === "STARTGG_REFUSED" ? `start.gg refused: ${message}` : message);
+                toast.error(e instanceof ReportingError && e.code === "STARTGG_REFUSED" ? `Start.GG refused: ${message}` : message);
             })
             .finally(() => setBusy(false));
     };
@@ -78,7 +78,7 @@ export function ReportDialog({set, open, onOpenChange, onDone, initialTab = "gam
                     <DialogTitle>{setTitle(current)}</DialogTitle>
                     <DialogDescription>
                         {setPlace(current)}
-                        {completed && ` · Completed on start.gg${startggScore(current) ? ` (${startggScore(current)})` : ""}`}
+                        {completed && ` · Completed on Start.GG${startggScore(current) ? ` (${startggScore(current)})` : ""}`}
                     </DialogDescription>
                 </DialogHeader>
 
@@ -89,7 +89,7 @@ export function ReportDialog({set, open, onOpenChange, onDone, initialTab = "gam
                     </TabsList>
                     <TabsContent value="games" className="pt-3">
                         {loading ? (
-                            <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground"><Spinner/>Getting the games from start.gg…</div>
+                            <div className="flex items-center gap-2 py-6 text-sm text-muted-foreground"><Spinner/>Getting the games from Start.GG…</div>
                         ) : (
                             <GameEditor set={current} games={games} onChange={setGames}/>
                         )}
@@ -97,15 +97,15 @@ export function ReportDialog({set, open, onOpenChange, onDone, initialTab = "gam
                             {!completed && (
                                 <Button variant="secondary" disabled={busy || loading || !games.some((g) => g.winner)}
                                     title="Sends the games so far, without ending the set"
-                                    onClick={() => send("update", {games}, "Score updated on start.gg")}>
-                                    Send as update
+                                    onClick={() => send("update", {games}, "Score updated on Start.GG")}>
+                                    Send as Update
                                 </Button>
                             )}
                             <Button disabled={busy || loading || !winner}
                                 title={winner ? undefined : "The score is tied: who won the set?"}
                                 onClick={() => send("report", {games}, `Reported: ${entrantName(current, winner!)} wins`)}>
                                 {busy && <Spinner/>}
-                                {completed ? "Reset and report" : winner ? `Report · ${entrantName(current, winner)} wins` : "Report"}
+                                {completed ? "Reset and Report" : winner ? `Report · ${entrantName(current, winner)} wins` : "Report"}
                             </Button>
                         </DialogFooter>
                     </TabsContent>

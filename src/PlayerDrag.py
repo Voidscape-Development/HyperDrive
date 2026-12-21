@@ -41,7 +41,7 @@ class _Grip(QLabel):
         self.player = weakref.ref(player)
         self.board = board
         self.pressPos = None
-        SetLabelIcon(self, "assets/icons/grip.svg", QApplication.translate("app", "Drag to move"))
+        SetLabelIcon(self, "assets/icons/grip.svg", QApplication.translate("app", "Drag to Move"))
         self.setCursor(Qt.CursorShape.OpenHandCursor)
 
     def mousePressEvent(self, event):

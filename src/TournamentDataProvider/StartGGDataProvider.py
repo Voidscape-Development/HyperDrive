@@ -34,7 +34,7 @@ YOUTUBE_CHANNEL_ID = re.compile(r"^UC[\w-]{22}$")
 
 class StartGGDataProvider(TournamentDataProvider):
     NAME = "StartGG"
-    HOST = "start.gg"
+    HOST = "Start.GG"
     GAME_ID_KIND = "startgg"
     ICON = "./assets/icons/startgg.svg"
     ICON_THEMED = True
@@ -135,11 +135,11 @@ class StartGGDataProvider(TournamentDataProvider):
         )
         # No answer at all is a failed request, not an empty result
         if not isinstance(data, dict) or not data:
-            raise TransientError(f"start.gg didn't answer {operationName}")
+            raise TransientError(f"Start.GG didn't answer {operationName}")
         if require and deep_get(data, require) is None:
             if data.get("errors"):
-                raise TransientError(f"start.gg refused {operationName}: {data.get('errors')}")
-            raise NotFoundError(f"start.gg has no {require.split('.')[-1]} for {operationName}")
+                raise TransientError(f"Start.GG refused {operationName}: {data.get('errors')}")
+            raise NotFoundError(f"Start.GG has no {require.split('.')[-1]} for {operationName}")
         return data
 
     def _FetchAllPages(self, fetchPage, totalPagesPath, cancel_event=None):
@@ -162,7 +162,7 @@ class StartGGDataProvider(TournamentDataProvider):
             data = fetchPage(number)
             if deep_get(data, path) is None:
                 raise TransientError(
-                    f"start.gg sent no {what} (page {number}): {as_dict(data).get('errors')}"
+                    f"Start.GG sent no {what} (page {number}): {as_dict(data).get('errors')}"
                 )
             if onPage:
                 with lock:

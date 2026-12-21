@@ -62,7 +62,7 @@ SUMMARY_KEYS = [
     "banner",
 ]
 
-PROVIDER_NAMES = {"StartGG": "start.gg"}
+PROVIDER_NAMES = {"StartGG": "Start.GG"}
 
 # Below this width, the side column goes under the form
 NARROW_WIDTH = 820
@@ -274,7 +274,7 @@ class TournamentInfoWidget(QDockWidget):
         text.addWidget(self.headerDetail)
         row.addLayout(text, 1)
 
-        self.btClearInfo = QPushButton(QApplication.translate("app", "Clear all"))
+        self.btClearInfo = QPushButton(QApplication.translate("app", "Clear All"))
         self.btClearInfo.setObjectName("btClearInfo")
         self.btClearInfo.setToolTip(
             QApplication.translate("app", "Empty every field, including the tournament's images")
@@ -324,19 +324,19 @@ class TournamentInfoWidget(QDockWidget):
             (
                 "btLoadIconFile",
                 "upload.svg",
-                QApplication.translate("app", "Load local file"),
+                QApplication.translate("app", "Load Local File"),
                 self.LoadIcon,
             ),
             (
                 "btDownloadIcon",
                 "download.svg",
-                QApplication.translate("app", "Download tournament icon"),
+                QApplication.translate("app", "Download Tournament Icon"),
                 self.DownloadIcon,
             ),
             (
                 "btClearIcon",
                 "undo.svg",
-                QApplication.translate("app", "Go back to the default icon"),
+                QApplication.translate("app", "Go Back to the Default Icon"),
                 self.SetDefaultIcon,
             ),
         ]:
@@ -447,8 +447,8 @@ class TournamentInfoWidget(QDockWidget):
         locationType = QComboBox()
         locationType.setObjectName("locationType")
         for label, value in [
-            (QApplication.translate("app", "Not set"), ""),
-            (QApplication.translate("app", "In person"), "offline"),
+            (QApplication.translate("app", "Not Set"), ""),
+            (QApplication.translate("app", "In Person"), "offline"),
             (QApplication.translate("app", "Online"), "online"),
             (QApplication.translate("app", "Hybrid"), "hybrid"),
         ]:
@@ -456,7 +456,7 @@ class TournamentInfoWidget(QDockWidget):
         self.fields["locationType"] = locationType
         grid.addWidget(
             self.Field(
-                QApplication.translate("app", "In person or online"), ["locationType"], locationType
+                QApplication.translate("app", "In Person or Online"), ["locationType"], locationType
             ),
             2,
             0,
@@ -566,7 +566,7 @@ class TournamentInfoWidget(QDockWidget):
         self.btRemoveBanner = QToolButton()
         self.btRemoveBanner.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         self.btRemoveBanner.setIconSize(QSize(16, 16))
-        self.btRemoveBanner.setToolTip(QApplication.translate("app", "Remove the banner"))
+        self.btRemoveBanner.setToolTip(QApplication.translate("app", "Remove the Banner"))
         self.btRemoveBanner.setAccessibleName(self.btRemoveBanner.toolTip())
         self.btRemoveBanner.clicked.connect(lambda: self.SetBanner(""))
         row.addWidget(self.btRemoveBanner, 0, Qt.AlignmentFlag.AlignTop)
@@ -574,7 +574,7 @@ class TournamentInfoWidget(QDockWidget):
         return card
 
     def BuildPreviewCard(self):
-        card, layout, _ = self.Card(QApplication.translate("app", "On stream"))
+        card, layout, _ = self.Card(QApplication.translate("app", "On Stream"))
         self.preview = QFrame()
         self.preview.setObjectName("preview")
         self.preview.setFixedHeight(124)
@@ -625,7 +625,7 @@ class TournamentInfoWidget(QDockWidget):
 
     def BuildSummaryCard(self):
         card, layout, _ = self.Card(
-            QApplication.translate("app", "Sent to layouts"), "tournamentInfo.*"
+            QApplication.translate("app", "Sent to Layouts"), "tournamentInfo.*"
         )
         grid = QGridLayout()
         grid.setHorizontalSpacing(12)
@@ -804,7 +804,7 @@ class TournamentInfoWidget(QDockWidget):
             )
         else:
             self.btLoadInfoFromTournament.setText(
-                QApplication.translate("app", "Load from tournament")
+                QApplication.translate("app", "Load from Tournament")
             )
         self.btLoadInfoFromTournament.setEnabled(provider is not None)
         self.btDownloadIcon.setEnabled(provider is not None)
@@ -1059,7 +1059,7 @@ class TournamentInfoWidget(QDockWidget):
             self.bannerReply = None
         self.bannerPixmap = None
         if not url:
-            self.bannerView.setText(QApplication.translate("app", "No banner"))
+            self.bannerView.setText(QApplication.translate("app", "No Banner"))
             self.bannerView.setPixmap(QPixmap())
             return
         self.bannerView.setText(QApplication.translate("app", "Loading the banner…"))

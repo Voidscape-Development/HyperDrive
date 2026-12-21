@@ -72,7 +72,7 @@ class PhasesWindow(QWidget):
 
     def __init__(self, parent):
         super().__init__(parent, Qt.WindowType.Tool)
-        self.setWindowTitle(QApplication.translate("app", "Phases and players"))
+        self.setWindowTitle(QApplication.translate("app", "Phases and Players"))
         self.setLayout(QVBoxLayout())
         self.layout().setContentsMargins(4, 4, 4, 4)
         self.resize(380, 640)
@@ -244,7 +244,7 @@ class BracketWidget(QDockWidget):
         tabsRow.addWidget(btAddChannel)
         self.btChannelList = QToolButton()
         self.btChannelList.setIcon(ThemedIcon("./assets/icons/chevron_down.svg"))
-        self.btChannelList.setToolTip(QApplication.translate("app", "All channels"))
+        self.btChannelList.setToolTip(QApplication.translate("app", "All Channels"))
         self.btChannelList.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.btChannelList.setStyleSheet("QToolButton::menu-indicator { image: none; }")
         self.channelMenu = QMenu(self)
@@ -303,7 +303,7 @@ class BracketWidget(QDockWidget):
         self.btSource = QToolButton()
         self.btSource.setObjectName("sourceChip")
         self.btSource.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        self.btSource.setToolTip(QApplication.translate("app", "Load a phase group from start.gg"))
+        self.btSource.setToolTip(QApplication.translate("app", "Load a phase group from Start.GG"))
         self.btSource.clicked.connect(lambda: self.sourcePopup.ShowUnder(self.btSource))
         tabsRow.addWidget(self.btSource)
 
@@ -323,7 +323,7 @@ class BracketWidget(QDockWidget):
         self.phaseSelection.currentIndexChanged.connect(self.UpdatePhaseGroups)
         self.btRefreshPhase = QPushButton()
         self.btRefreshPhase.setIcon(ThemedIcon("./assets/icons/undo.svg"))
-        self.btRefreshPhase.setToolTip(QApplication.translate("app", "Reload the phases"))
+        self.btRefreshPhase.setToolTip(QApplication.translate("app", "Reload the Phases"))
         self.btRefreshPhase.clicked.connect(
             lambda: (
                 TournamentDataManager.instance.GetTournamentPhases()
@@ -353,7 +353,7 @@ class BracketWidget(QDockWidget):
         self.sourceNote = QLabel(
             QApplication.translate(
                 "app",
-                "Results come from start.gg. Changes made here only affect what's shown on stream.",
+                "Results come from Start.GG. Changes made here only affect what's shown on stream.",
             )
         )
         self.sourceNote.setWordWrap(True)
@@ -362,7 +362,7 @@ class BracketWidget(QDockWidget):
         # Updating the loaded phase groups' sets: over the bracket, next to
         # the zoom (see below), as it's asked for often during a bracket
         self.btRefreshSets = QToolButton()
-        self.btRefreshSets.setText(QApplication.translate("app", "Update sets"))
+        self.btRefreshSets.setText(QApplication.translate("app", "Update Sets"))
         self.btRefreshSets.setIcon(ThemedIcon("./assets/icons/undo.svg"))
         self.btRefreshSets.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.btRefreshSets.setAutoRaise(True)
@@ -373,18 +373,18 @@ class BracketWidget(QDockWidget):
             )
         )
         self.btRefreshSets.clicked.connect(lambda: self.RefreshSets())
-        self.cbAutoUpdateSets = QCheckBox(QApplication.translate("app", "Auto update"))
+        self.cbAutoUpdateSets = QCheckBox(QApplication.translate("app", "Auto Update"))
         self.cbAutoUpdateSets.setToolTip(
             QApplication.translate(
                 "app",
                 "Update the set results of the loaded phase groups periodically. The interval can be changed in Settings > General.",
             )
         )
-        self.cbSetCharacters = QCheckBox(QApplication.translate("app", "Set characters"))
+        self.cbSetCharacters = QCheckBox(QApplication.translate("app", "Set Characters"))
         self.cbSetCharacters.setToolTip(
             QApplication.translate(
                 "app",
-                "Show the characters played in each set, as reported on start.gg, instead of the players' characters. Updates take longer.",
+                "Show the characters played in each set, as reported on Start.GG, instead of the players' characters. Updates take longer.",
             )
         )
         self.labelAutoUpdateTimer = QLabel()
@@ -442,7 +442,7 @@ class BracketWidget(QDockWidget):
         self.projectedExport.setToolTip(
             QApplication.translate(
                 "app",
-                "Sets not played yet show the players projected by seeding, like start.gg's projected bracket",
+                "Sets not played yet show the players projected by seeding, like Start.GG's projected bracket",
             )
         )
         self.projectedExport.toggled.connect(lambda on: self.Ch().SetProjected(on))
@@ -497,7 +497,7 @@ class BracketWidget(QDockWidget):
         zoomLayout.setSpacing(2)
         btZoomOut = QToolButton()
         btZoomOut.setText("−")
-        btZoomOut.setToolTip(QApplication.translate("app", "Zoom out"))
+        btZoomOut.setToolTip(QApplication.translate("app", "Zoom Out"))
         btZoomOut.setAutoRaise(True)
         btZoomOut.clicked.connect(lambda: self.view.ZoomBy(1 / 1.25))
         self.zoomLabel = QLabel()
@@ -505,12 +505,12 @@ class BracketWidget(QDockWidget):
         self.zoomLabel.setMinimumWidth(self.zoomLabel.fontMetrics().horizontalAdvance("000%") + 8)
         btZoomIn = QToolButton()
         btZoomIn.setText("+")
-        btZoomIn.setToolTip(QApplication.translate("app", "Zoom in"))
+        btZoomIn.setToolTip(QApplication.translate("app", "Zoom In"))
         btZoomIn.setAutoRaise(True)
         btZoomIn.clicked.connect(lambda: self.view.ZoomBy(1.25))
         btFit = QToolButton()
         btFit.setText(QApplication.translate("app", "Fit"))
-        btFit.setToolTip(QApplication.translate("app", "Zoom to the whole bracket"))
+        btFit.setToolTip(QApplication.translate("app", "Zoom to the Whole Bracket"))
         btFit.setAutoRaise(True)
         btFit.clicked.connect(lambda: self.view.FitInView())
         for widget in (btZoomOut, self.zoomLabel, btZoomIn, btFit):
@@ -526,7 +526,7 @@ class BracketWidget(QDockWidget):
         )
         noticeLayout.addWidget(self.editsNoticeLabel)
         self.btClearEdits = QToolButton()
-        self.btClearEdits.setText(QApplication.translate("app", "Clear manual changes"))
+        self.btClearEdits.setText(QApplication.translate("app", "Clear Manual Changes"))
         self.btClearEdits.setToolTip(
             QApplication.translate(
                 "app",
@@ -605,7 +605,7 @@ class BracketWidget(QDockWidget):
 
         buttons = QHBoxLayout()
         tab.layout().addLayout(buttons)
-        btAdd = QPushButton(QApplication.translate("app", "New phase"))
+        btAdd = QPushButton(QApplication.translate("app", "New Phase"))
         btAdd.clicked.connect(self.NewPhase)
         buttons.addWidget(btAdd)
         self.btRemovePhase = QPushButton(QApplication.translate("app", "Remove"))
@@ -641,11 +641,11 @@ class BracketWidget(QDockWidget):
             )
         )
         self.losersSeedCount.valueChanged.connect(self.StructureChanged)
-        form.addRow(QApplication.translate("app", "Starting in losers"), self.losersSeedCount)
+        form.addRow(QApplication.translate("app", "Starting in Losers"), self.losersSeedCount)
 
         self.grandFinalReset = QCheckBox()
         self.grandFinalReset.toggled.connect(self.StructureChanged)
-        form.addRow(QApplication.translate("app", "Grand final reset"), self.grandFinalReset)
+        form.addRow(QApplication.translate("app", "Grand Final Reset"), self.grandFinalReset)
 
         self.thirdPlace = QCheckBox()
         self.thirdPlace.toggled.connect(self.StructureChanged)
@@ -660,14 +660,14 @@ class BracketWidget(QDockWidget):
             )
         )
         self.progressionsOut.valueChanged.connect(self.StructureChanged)
-        form.addRow(QApplication.translate("app", "Players going on"), self.progressionsOut)
+        form.addRow(QApplication.translate("app", "Players Going On"), self.progressionsOut)
 
         swiss = QHBoxLayout()
         self.swissRounds = QSpinBox()
         self.swissRounds.setRange(1, 99)
         self.swissRounds.valueChanged.connect(self.SwissRoundsChanged)
         swiss.addWidget(self.swissRounds)
-        self.btPairNext = QPushButton(QApplication.translate("app", "Pair next round"))
+        self.btPairNext = QPushButton(QApplication.translate("app", "Pair Next Round"))
         self.btPairNext.setToolTip(
             QApplication.translate(
                 "app",
@@ -676,13 +676,13 @@ class BracketWidget(QDockWidget):
         )
         self.btPairNext.clicked.connect(self.PairNextRound)
         swiss.addWidget(self.btPairNext)
-        self.btUnpairLast = QPushButton(QApplication.translate("app", "Remove last round"))
+        self.btUnpairLast = QPushButton(QApplication.translate("app", "Remove Last Round"))
         self.btUnpairLast.clicked.connect(self.UnpairLastRound)
         swiss.addWidget(self.btUnpairLast)
         self.swissRow = QWidget()
         self.swissRow.setLayout(swiss)
         swiss.setContentsMargins(0, 0, 0, 0)
-        form.addRow(QApplication.translate("app", "Swiss rounds"), self.swissRow)
+        form.addRow(QApplication.translate("app", "Swiss Rounds"), self.swissRow)
 
         seedsLabel = QLabel(QApplication.translate("app", "Seeds"))
         font = seedsLabel.font()
@@ -701,11 +701,11 @@ class BracketWidget(QDockWidget):
         seedButtons = QHBoxLayout()
         tab.layout().addLayout(seedButtons)
         self.btSeedUp = QPushButton("▲")
-        self.btSeedUp.setToolTip(QApplication.translate("app", "Move the seed up"))
+        self.btSeedUp.setToolTip(QApplication.translate("app", "Move the Seed Up"))
         self.btSeedUp.clicked.connect(lambda: self.MoveSeed(-1))
         seedButtons.addWidget(self.btSeedUp)
         self.btSeedDown = QPushButton("▼")
-        self.btSeedDown.setToolTip(QApplication.translate("app", "Move the seed down"))
+        self.btSeedDown.setToolTip(QApplication.translate("app", "Move the Seed Down"))
         self.btSeedDown.clicked.connect(lambda: self.MoveSeed(1))
         seedButtons.addWidget(self.btSeedDown)
         self.btSeedFromPhases = QPushButton(QApplication.translate("app", "Take from phases..."))
@@ -717,14 +717,14 @@ class BracketWidget(QDockWidget):
         )
         self.btSeedFromPhases.clicked.connect(self.SeedFromPhases)
         seedButtons.addWidget(self.btSeedFromPhases)
-        self.btSeedFromList = QPushButton(QApplication.translate("app", "Player list order"))
+        self.btSeedFromList = QPushButton(QApplication.translate("app", "Player List Order"))
         self.btSeedFromList.setToolTip(
             QApplication.translate("app", "Seeds this phase with the player list, in its order")
         )
         self.btSeedFromList.clicked.connect(self.SeedFromPlayerList)
         seedButtons.addWidget(self.btSeedFromList)
 
-        self.btRebuild = QPushButton(QApplication.translate("app", "Rebuild bracket"))
+        self.btRebuild = QPushButton(QApplication.translate("app", "Rebuild Bracket"))
         self.btRebuild.setToolTip(
             QApplication.translate(
                 "app", "Builds the bracket again from the seeds, clearing its results"
@@ -736,7 +736,7 @@ class BracketWidget(QDockWidget):
         self.providerNotice = QLabel(
             QApplication.translate(
                 "app",
-                "Loaded from start.gg: results come from start.gg. Changes made here only affect what's shown on stream.",
+                "Loaded from Start.GG: results come from Start.GG. Changes made here only affect what's shown on stream.",
             )
         )
         self.providerNotice.setWordWrap(True)
@@ -766,15 +766,15 @@ class BracketWidget(QDockWidget):
             return spin
 
         self.slotNumber = Spin(
-            QApplication.translate("app", "Number of slots"), 2, self.RosterSizeChanged
+            QApplication.translate("app", "Number of Slots"), 2, self.RosterSizeChanged
         )
         self.playerPerTeam = Spin(
-            QApplication.translate("app", "Players per slot"),
+            QApplication.translate("app", "Players per Slot"),
             1,
             lambda val: self.playerList.SetPlayersPerTeam(val),
         )
         self.charNumber = Spin(
-            QApplication.translate("app", "Characters per player"),
+            QApplication.translate("app", "Characters per Player"),
             0,
             self.CharactersPerPlayerChanged,
         )
@@ -933,13 +933,13 @@ class BracketWidget(QDockWidget):
         for phase in self.tournament.phases:
             text = f"{phase.name} ({TypeName(phase.type)})"
             if phase.providerPhaseGroupId is not None:
-                text += " · start.gg"
+                text += " · Start.GG"
             action = self.phaseMenu.addAction(text)
             action.setCheckable(True)
             action.setChecked(phase.id == current)
             action.triggered.connect(lambda _checked=False, id=phase.id: self.Ch().SetPhase(id))
         self.phaseMenu.addSeparator()
-        self.phaseMenu.addAction(QApplication.translate("app", "New phase"), self.NewPhase)
+        self.phaseMenu.addAction(QApplication.translate("app", "New Phase"), self.NewPhase)
         self.phaseMenu.addAction(
             QApplication.translate("app", "Phases and players..."),
             lambda: self.btToggleSide.setChecked(True),
@@ -947,7 +947,7 @@ class BracketWidget(QDockWidget):
 
     def UpdateHeader(self):
         phase = self.CurrentPhase()
-        name = phase.name if phase else QApplication.translate("app", "No phase")
+        name = phase.name if phase else QApplication.translate("app", "No Phase")
         metrics = self.phaseButton.fontMetrics()
         self.phaseButton.setText(metrics.elidedText(name, Qt.TextElideMode.ElideRight, 260))
         self.phaseTypeLabel.setText(TypeName(phase.type) if phase else "")
@@ -957,7 +957,7 @@ class BracketWidget(QDockWidget):
     def UpdateSourceChip(self):
         """The source button: where the channel's phase comes from."""
         provider = TournamentDataManager.instance.provider
-        source = {"StartGG": "start.gg"}.get(getattr(provider, "NAME", ""), "start.gg")
+        source = {"StartGG": "Start.GG"}.get(getattr(provider, "NAME", ""), "Start.GG")
         phase = self.CurrentPhase()
         loaded = self.ProviderPhases()
         if provider is None:
@@ -1027,7 +1027,7 @@ class BracketWidget(QDockWidget):
                 "app", "These channels show it too, and will show another phase: {0}"
             ).format(", ".join(others))
         if (
-            QMessageBox.question(self, QApplication.translate("app", "Remove phase"), text)
+            QMessageBox.question(self, QApplication.translate("app", "Remove Phase"), text)
             != QMessageBox.StandardButton.Yes
         ):
             return
@@ -1051,7 +1051,7 @@ class BracketWidget(QDockWidget):
         for phase in self.tournament.phases:
             text = f"{phase.name} ({TypeName(phase.type)})"
             if phase.providerPhaseGroupId is not None:
-                text += " · start.gg"
+                text += " · Start.GG"
             channels = BracketFocus.instance.ChannelsOn(phase.id)
             if channels:
                 text += "  ◀ " + ", ".join(channels)
@@ -1282,16 +1282,16 @@ class BracketWidget(QDockWidget):
         if not others:
             QMessageBox.information(
                 self,
-                QApplication.translate("app", "Take from phases"),
+                QApplication.translate("app", "Take from Phases"),
                 QApplication.translate("app", "Add other phases (e.g. pools) first."),
             )
             return
 
         dialog = QDialog(self)
-        dialog.setWindowTitle(QApplication.translate("app", "Take from phases"))
+        dialog.setWindowTitle(QApplication.translate("app", "Take from Phases"))
         dialog.setLayout(QVBoxLayout())
         dialog.layout().addWidget(
-            QLabel(QApplication.translate("app", "Phases to take players from:"))
+            QLabel(QApplication.translate("app", "Phases to Take Players From:"))
         )
         checks = []
         for other in others:
@@ -1300,15 +1300,16 @@ class BracketWidget(QDockWidget):
             dialog.layout().addWidget(check)
             checks.append((check, other))
         row = QHBoxLayout()
-        row.addWidget(QLabel(QApplication.translate("app", "Players from each phase")))
+        row.addWidget(QLabel(QApplication.translate("app", "Players from Each Phase")))
         perPhase = QSpinBox()
         perPhase.setRange(1, 256)
         perPhase.setValue(2)
         row.addWidget(perPhase)
         dialog.layout().addLayout(row)
-        losers = QCheckBox(
+        losers = QCheckBox(QApplication.translate("app", "Lower Placements Start in Losers"))
+        losers.setToolTip(
             QApplication.translate(
-                "app", "Players after the first place of each phase start in losers"
+                "app", "Players after the first place of each phase start in the losers side."
             )
         )
         losers.setVisible(phase.type == TYPE_DOUBLE_ELIMINATION)
@@ -1398,7 +1399,7 @@ class BracketWidget(QDockWidget):
         if ask and hasResults:
             answer = QMessageBox.question(
                 self,
-                QApplication.translate("app", "Rebuild bracket"),
+                QApplication.translate("app", "Rebuild Bracket"),
                 QApplication.translate(
                     "app", "This builds {0} again and clears its results. Continue?"
                 ).format(phase.name),
@@ -1570,7 +1571,7 @@ class BracketWidget(QDockWidget):
             QApplication.translate("app", "Rename channel..."), self.focusBar.RenameChannel
         )
         remove = menu.addAction(
-            QApplication.translate("app", "Remove channel"), self.focusBar.RemoveChannel
+            QApplication.translate("app", "Remove Channel"), self.focusBar.RemoveChannel
         )
         rename.setEnabled(name != MAIN_CHANNEL)
         remove.setEnabled(name != MAIN_CHANNEL)
@@ -1940,7 +1941,7 @@ class BracketWidget(QDockWidget):
                 name = " - ".join(n for n in (info.get("phase"), info.get("group")) if n)
                 phase = BracketPhase(
                     self.tournament.NewPhaseId(),
-                    name or QApplication.translate("app", "start.gg"),
+                    name or QApplication.translate("app", "Start.GG"),
                     bracket.type,
                 )
                 phase.providerPhaseGroupId = id
@@ -1951,7 +1952,7 @@ class BracketWidget(QDockWidget):
                 {"type": "player", "player": p} for p in range(1, len(entrants) + 1)
             ]
             roster.title.setText(
-                QApplication.translate("app", "{0}: its players, from start.gg").format(phase.name)
+                QApplication.translate("app", "{0}: its players, from Start.GG").format(phase.name)
             )
 
             # Loaded from here: shown on this channel
@@ -2194,7 +2195,7 @@ class BracketWidget(QDockWidget):
                     groupRoster = self.GroupRoster(key)
                     groupRoster.LoadFromStandings(roster, enrichBlocking=False)
                     groupRoster.title.setText(
-                        QApplication.translate("app", "{0}: its players, from start.gg").format(
+                        QApplication.translate("app", "{0}: its players, from Start.GG").format(
                             phase.name
                         )
                     )

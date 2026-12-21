@@ -62,6 +62,8 @@ export interface StrikeData {
   // Whether to open the character select once a game's winner is reported
   // (HyperDrive's Settings › Scoreboard)
   ask_characters?: boolean;
+  // Whether the Gentleman's Pick button is shown (same settings page)
+  allow_gentlemans?: boolean;
 }
 
 function readStoredScoreboard() {

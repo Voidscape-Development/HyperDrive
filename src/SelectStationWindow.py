@@ -147,7 +147,7 @@ def SortedStations(entries):
 
 def UseNames():
     return {
-        USE_IN_USE: QApplication.translate("app", "In use"),
+        USE_IN_USE: QApplication.translate("app", "In Use"),
         USE_CALLED: QApplication.translate("app", "Called"),
         USE_FREE: QApplication.translate("app", "Free"),
     }
@@ -425,13 +425,13 @@ class TrackDetails(QFrame):
         startLayout = QVBoxLayout(self.startGroup)
         startLayout.setContentsMargins(0, 0, 0, 0)
         startLayout.setSpacing(6)
-        self.startTitle = QLabel(QApplication.translate("app", "When tracking starts"))
+        self.startTitle = QLabel(QApplication.translate("app", "When Tracking Starts"))
         self.startTitle.setFont(ScaledFont(self.font(), 0.92, bold=True))
         startLayout.addWidget(self.startTitle)
-        self.loadNow = QRadioButton(QApplication.translate("app", "Load the current set now"))
+        self.loadNow = QRadioButton(QApplication.translate("app", "Load the Current Set Now"))
         self.loadNow.setChecked(True)
         startLayout.addWidget(self.loadNow)
-        self.waitForNext = QRadioButton(QApplication.translate("app", "Wait for the next set"))
+        self.waitForNext = QRadioButton(QApplication.translate("app", "Wait for the Next Set"))
         startLayout.addWidget(self.waitForNext)
         layout.addWidget(self.startGroup)
         self.noAutoUpdate = QLabel(
@@ -515,7 +515,7 @@ class TrackDetails(QFrame):
 
         isStream = entry.get("type") == TYPE_STREAM
         kind = (
-            QApplication.translate("app", "Stream queue")
+            QApplication.translate("app", "Stream Queue")
             if isStream
             else QApplication.translate("app", "Station")
         )
@@ -526,7 +526,7 @@ class TrackDetails(QFrame):
             else QApplication.translate("app", "Station {0}").format(StationNumber(entry))
         )
         self.nameLabel.setText(name)
-        self.startButton.setText(QApplication.translate("app", "Start tracking {0}").format(name))
+        self.startButton.setText(QApplication.translate("app", "Start Tracking {0}").format(name))
 
         badgeFont = ScaledFont(self.font(), 0.8, bold=True)
         badgeWidth = max(
@@ -583,7 +583,7 @@ class SelectStationWindow(QDialog):
     def __init__(self, parent: QWidget) -> None:
         super().__init__(parent)
 
-        self.setWindowTitle(QApplication.translate("app", "Track a stream or station"))
+        self.setWindowTitle(QApplication.translate("app", "Track a Stream or Station"))
         self.setWindowModality(Qt.WindowModal)
 
         # The streams and stations, as the provider's GetStations gives them
@@ -607,7 +607,7 @@ class SelectStationWindow(QDialog):
         header = QHBoxLayout()
         titles = QVBoxLayout()
         titles.setSpacing(0)
-        title = QLabel(QApplication.translate("app", "Track a stream or station"))
+        title = QLabel(QApplication.translate("app", "Track a Stream or Station"))
         title.setFont(ScaledFont(self.font(), 1.4, bold=True))
         titles.addWidget(title)
         self.descriptionLabel = QLabel(
@@ -920,7 +920,7 @@ class SelectStationWindow(QDialog):
         elif use is None:
             setText = QApplication.translate("app", "Checking...")
         else:
-            setText = QApplication.translate("app", "No set")
+            setText = QApplication.translate("app", "No Set")
         return {
             "entry": entry,
             "number": number,
@@ -929,7 +929,7 @@ class SelectStationWindow(QDialog):
             "hasSet": current is not None,
             "where": QApplication.translate("app", "On {0}").format(stream)
             if stream
-            else QApplication.translate("app", "Off stream"),
+            else QApplication.translate("app", "Off Stream"),
             "search": [number, str(stream or "")]
             + [SetTitle(s) for s in StationSets(number, self.sets)],
         }

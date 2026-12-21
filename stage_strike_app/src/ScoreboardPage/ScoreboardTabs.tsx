@@ -93,7 +93,7 @@ export function ScoreboardTabs({scoreboards, selected, onSelect}: ScoreboardTabs
                                 type="button"
                                 role="tab"
                                 aria-selected={active}
-                                title="Double-click to rename"
+                                title="Double-click to Rename"
                                 onClick={() => onSelect(number)}
                                 onDoubleClick={() => setRenaming(number)}
                                 className={cn(
@@ -123,7 +123,7 @@ export function ScoreboardTabs({scoreboards, selected, onSelect}: ScoreboardTabs
             <div className="flex-1"/>
             <AlertDialog>
                 <AlertDialogTrigger asChild>
-                    <Button variant="ghost" size="sm" disabled={scoreboards.length <= 1} title="Remove the last scoreboard" aria-label="Remove the last scoreboard">
+                    <Button variant="ghost" size="sm" disabled={scoreboards.length <= 1} title="Remove the Last Scoreboard" aria-label="Remove the Last Scoreboard">
                         <Minus/>
                     </Button>
                 </AlertDialogTrigger>

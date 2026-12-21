@@ -22,9 +22,9 @@ const STATUS: Record<number, [string, string]> = {
 };
 
 const AFTER_SET = [
-    ["nothing", "Do nothing"],
-    ["ask", "Ask to load the next set"],
-    ["load_next", "Load the next set"],
+    ["nothing", "Do Nothing"],
+    ["ask", "Ask to Load the Next Set"],
+    ["load_next", "Load the Next Set"],
 ] as const;
 
 const failed = (what: string) => () => toast.error(`Couldn't ${what}.`);
@@ -53,11 +53,11 @@ function AddStreamDialog({open, onOpenChange}: {open: boolean; onOpenChange: (op
             <DialogContent>
                 <form onSubmit={submit} className="flex flex-col gap-4">
                     <DialogHeader>
-                        <DialogTitle>Add stream</DialogTitle>
-                        <DialogDescription>Its name, e.g. the Twitch channel. A stream in start.gg's stream queue gets its queue.</DialogDescription>
+                        <DialogTitle>Add Stream</DialogTitle>
+                        <DialogDescription>Its name, e.g. the Twitch channel. A stream in Start.GG's stream queue gets its queue.</DialogDescription>
                     </DialogHeader>
-                    <Input autoFocus aria-label="Stream name" value={name} onChange={(e) => setName(e.target.value)}/>
-                    <DialogFooter><Button type="submit" disabled={!name.trim()}>Add stream</Button></DialogFooter>
+                    <Input autoFocus aria-label="Stream Name" value={name} onChange={(e) => setName(e.target.value)}/>
+                    <DialogFooter><Button type="submit" disabled={!name.trim()}>Add Stream</Button></DialogFooter>
                 </form>
             </DialogContent>
         </Dialog>
@@ -84,13 +84,13 @@ function AddCustomDialog({stream, open, onOpenChange}: {stream: string; open: bo
             <DialogContent>
                 <form onSubmit={submit} className="flex flex-col gap-4">
                     <DialogHeader>
-                        <DialogTitle>Add custom set</DialogTitle>
-                        <DialogDescription>A set that isn't on start.gg, e.g. an exhibition. Added to {stream}'s queue only.</DialogDescription>
+                        <DialogTitle>Add Custom Set</DialogTitle>
+                        <DialogDescription>A set that isn't on Start.GG, e.g. an exhibition. Added to {stream}'s queue only.</DialogDescription>
                     </DialogHeader>
                     {field("team1", "Player/Team 1")}
                     {field("team2", "Player/Team 2")}
                     {field("match", "Match")}
-                    <DialogFooter><Button type="submit" disabled={!values.team1.trim() && !values.team2.trim()}>Add set</Button></DialogFooter>
+                    <DialogFooter><Button type="submit" disabled={!values.team1.trim() && !values.team2.trim()}>Add Set</Button></DialogFooter>
                 </form>
             </DialogContent>
         </Dialog>
@@ -115,28 +115,28 @@ function QueueRow({stream, set, index}: {stream: string; set: QueueSet; index: n
             <span className="truncate text-muted-foreground">{set.phase}</span>
             <span className={cn("text-xs font-semibold", color)}>{label}</span>
             <span className="flex justify-end">
-                <Button variant="ghost" size="icon-sm" aria-label={`Load ${queueSetName(set)} into the scoreboard`} title="Load into scoreboard"
+                <Button variant="ghost" size="icon-sm" aria-label={`Load ${queueSetName(set)} into the scoreboard`} title="Load into Scoreboard"
                     onClick={() => edit("load", {}, "load the set").then(() => toast.success(`Loading ${queueSetName(set)}`))}>
                     <Download/>
                 </Button>
-                <Button variant="ghost" size="icon-sm" aria-label="Move up" disabled={index === 0} onClick={() => edit("move", {offset: -1}, "move the set")}>
+                <Button variant="ghost" size="icon-sm" aria-label="Move Up" disabled={index === 0} onClick={() => edit("move", {offset: -1}, "move the set")}>
                     <ArrowUp/>
                 </Button>
-                <Button variant="ghost" size="icon-sm" aria-label="Move down" onClick={() => edit("move", {offset: 1}, "move the set")}>
+                <Button variant="ghost" size="icon-sm" aria-label="Move Down" onClick={() => edit("move", {offset: 1}, "move the set")}>
                     <ArrowDown/>
                 </Button>
                 <Popover>
                     <PopoverTrigger asChild>
-                        <Button variant="ghost" size="icon-sm" aria-label="More actions"><MoreHorizontal/></Button>
+                        <Button variant="ghost" size="icon-sm" aria-label="More Actions"><MoreHorizontal/></Button>
                     </PopoverTrigger>
                     <PopoverContent align="end" className="w-56 p-1">
                         <button type="button" className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm hover:bg-accent [&_svg]:size-4"
                             onClick={() => edit("move-to", {index: 0}, "move the set")}>
-                            <ChevronsUp/>Move to the top
+                            <ChevronsUp/>Move to the Top
                         </button>
                         <button type="button" className="flex min-h-9 w-full cursor-pointer items-center gap-2 rounded-md px-2.5 text-sm text-destructive hover:bg-accent [&_svg]:size-4"
                             onClick={() => edit("remove", {}, "remove the set")}>
-                            <X/>Remove from this queue
+                            <X/>Remove from This Queue
                         </button>
                     </PopoverContent>
                 </Popover>
@@ -172,7 +172,7 @@ export default function StreamQueuePage() {
                 ].filter(Boolean).join(" · ")}
             >
                 <Button variant="secondary" disabled={!status?.tournament.loaded} onClick={() => dashboard.streamQueue.refresh().then(reload).catch(failed("update the queues"))}>
-                    <RefreshCw/>Update the queues now
+                    <RefreshCw/>Update the Queues Now
                 </Button>
             </PageHeader>
 
@@ -184,12 +184,12 @@ export default function StreamQueuePage() {
                     </label>
                     <label className="flex items-center gap-2">
                         <Switch checked={options.autoAdd} onCheckedChange={(on) => change({autoAdd: on})}/>
-                        Add start.gg's streams automatically
+                        Add Start.GG's Streams Automatically
                     </label>
                     <span className="flex items-center gap-2">
-                        After a set
+                        After a Set
                         <Select value={options.afterSet} onValueChange={(v) => change({afterSet: v as StreamQueueOptions["afterSet"]})}>
-                            <SelectTrigger aria-label="After a set" className="w-56 text-foreground"><SelectValue/></SelectTrigger>
+                            <SelectTrigger aria-label="After a Set" className="w-56 text-foreground"><SelectValue/></SelectTrigger>
                             <SelectContent>
                                 {AFTER_SET.map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
                             </SelectContent>
@@ -214,11 +214,11 @@ export default function StreamQueuePage() {
                         {s.name}<span className="text-muted-foreground">{s.sets.length}</span>
                     </button>
                 ))}
-                <Button variant="outline" size="sm" className="border-dashed" onClick={() => setAddStream(true)}><Plus/>Add stream</Button>
+                <Button variant="outline" size="sm" className="border-dashed" onClick={() => setAddStream(true)}><Plus/>Add Stream</Button>
             </div>
 
             {!stream ? (
-                <EmptyState>No streams yet. Streams in start.gg's stream queue show up here, or add one with Add stream.</EmptyState>
+                <EmptyState>No streams yet. Streams in Start.GG's stream queue show up here, or add one with Add stream.</EmptyState>
             ) : (
                 <>
                     <div className="flex flex-wrap items-center gap-3 rounded-xl border bg-card px-4 py-3 text-[13px] text-muted-foreground">
@@ -241,17 +241,17 @@ export default function StreamQueuePage() {
                         <Button
                             variant="ghost"
                             className="text-destructive"
-                            onClick={() => window.confirm(`Remove ${stream.name}? start.gg's streams can be added back.`)
+                            onClick={() => window.confirm(`Remove ${stream.name}? Start.GG's streams can be added back.`)
                                 && dashboard.streamQueue.removeStream(stream.name).catch(failed("remove the stream"))}
                         >
-                            Remove stream
+                            Remove Stream
                         </Button>
                         <Button
                             disabled={!stream.scoreboard}
-                            title={stream.scoreboard ? undefined : "Pick its scoreboard first"}
+                            title={stream.scoreboard ? undefined : "Pick Its Scoreboard First"}
                             onClick={() => dashboard.streamQueue.edit(stream.name, "load-next").then(() => toast.success("Loading the next set")).catch(failed("load the next set"))}
                         >
-                            Load next set
+                            Load Next Set
                         </Button>
                     </div>
 
@@ -267,11 +267,11 @@ export default function StreamQueuePage() {
                     </Panel>
 
                     <div className="flex flex-wrap gap-2">
-                        <Button variant="secondary" onClick={() => setAddCustom(true)}>Add custom…</Button>
+                        <Button variant="secondary" onClick={() => setAddCustom(true)}>Add Custom…</Button>
                         <div className="flex-1"/>
                         <Button variant="outline" onClick={() => window.confirm(`Undo the changes made to ${stream.name}'s queue?`)
                             && dashboard.streamQueue.edit(stream.name, "reset").catch(failed("reset the queue"))}>
-                            Reset to start.gg's queue
+                            Reset to Start.GG's Queue
                         </Button>
                     </div>
                     <AddCustomDialog stream={stream.name} open={addCustom} onOpenChange={setAddCustom}/>

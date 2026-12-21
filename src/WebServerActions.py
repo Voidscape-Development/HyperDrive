@@ -174,6 +174,7 @@ class WebServerActions(QObject):
         data["game"] = StateManager.Get("game.codename")
         # Whether the page opens the character select once a game's winner is reported
         data["ask_characters"] = SettingsManager.Get("general.stage_strike_ask_characters", True)
+        data["allow_gentlemans"] = SettingsManager.Get("general.stage_strike_gentlemans", True)
 
         sb = self._get_scoreboard(n)
         data["characters_per_player"] = sb.charNumber.value()
@@ -350,6 +351,9 @@ class WebServerActions(QObject):
         # other team's turn
         if self._not_your_turn(scoreboard, team):
             return "NOT_YOUR_TURN", 409
+        # Turning one off still works after the setting is turned off
+        if value and not SettingsManager.Get("general.stage_strike_gentlemans", True):
+            return "GENTLEMANS_DISABLED", 403
         self._act(scoreboard, team, lambda logic: logic.SetGentlemans(value))
         return "OK"
 
