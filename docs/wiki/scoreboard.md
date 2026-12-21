@@ -10,7 +10,7 @@ change shows up on the layouts right away.
 | - | - |
 | **Phase** | Where in the event the set is, e.g. *Pool A*, *Bracket*, *Top 8* |
 | **Match** | The round, e.g. *Winners Finals*, *Losers Semis* |
-| **Best of** | How many games the set lasts |
+| **Best of** | How many games the set lasts. **3**, **5**, **7** and **9** set it in one click (click the one in use to clear it); type any other in the box |
 | **Score** | Each team's score. Use the arrows, or type it |
 | **Swap teams** | Switches the left and right teams |
 | **Reset score** | Sets both scores to 0 |

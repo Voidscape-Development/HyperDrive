@@ -509,8 +509,20 @@ class ScoreboardWidget(QWidget):
         self.colorButton2.colorChanged.connect(lambda _: self.UpdateGamesTracker())
         self.UpdateGamesTracker()
 
-        self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.connect(self.ExportBestOf)
-        self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.emit(0)
+        bestOf = self.scoreColumn.findChild(QSpinBox, "best_of")
+        bestOf.valueChanged.connect(self.ExportBestOf)
+        # The usual lengths, one click away: the spinner is for any other.
+        # Clicking the one in use clears the best of.
+        bestOfRow = self.scoreColumn.findChild(QHBoxLayout, "horizontalLayout")
+        for i, games in enumerate((3, 5, 7, 9)):
+            button = QPushButton(str(games))
+            button.setCheckable(True)
+            button.setFixedWidth(32)  # the column stays as wide as it was
+            button.setToolTip(LocaleHelper.matchNames.get("best_of").format(games))
+            button.clicked.connect(lambda checked, g=games: bestOf.setValue(g if checked else 0))
+            bestOf.valueChanged.connect(lambda value, b=button, g=games: b.setChecked(value == g))
+            bestOfRow.insertWidget(i, button)
+        bestOf.valueChanged.emit(0)
 
         self.scoreColumn.findChild(QSpinBox, "score_left").valueChanged.connect(
             lambda value: [

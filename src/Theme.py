@@ -595,6 +595,7 @@ def ApplyUIScale():
 class Theme:
     _systemSignalConnected = False
     _defaultFont = None
+    _colors = {}
 
     # =====================================================
     # CUSTOM THEMES
@@ -700,6 +701,14 @@ class Theme:
         """The theme's colors, for widgets that paint or style themselves.
         Each is a QColor."""
         theme = theme or Theme.Current()
+        # Every themed icon asks for these when a theme is applied
+        key = tuple(theme["colors"].items())
+        if key not in Theme._colors:
+            Theme._colors = {key: Theme._Colors(theme)}
+        return dict(Theme._colors[key])
+
+    @staticmethod
+    def _Colors(theme):
         colors = {k: QColor(v) for k, v in theme["colors"].items()}
         dark = colors["window"].lightnessF() < 0.5
         colors["raisedHover"] = Blend(colors["raised"], colors["text"], 0.08)
@@ -730,18 +739,25 @@ class Theme:
     @staticmethod
     def Apply():
         app = QApplication.instance()
-        app.setStyle("Fusion")
+        # Setting the style again styles every widget again
+        if Theme._defaultFont is None:
+            app.setStyle("Fusion")
+            Theme._defaultFont = QFont(app.font())
         theme = Theme.Current()
         colors = Theme.Colors(theme)
         app.setPalette(Theme.Palette(colors))
 
-        if Theme._defaultFont is None:
-            Theme._defaultFont = QFont(app.font())
         font = QFont(Theme._defaultFont)
         if theme["font"]:
             font.setFamily(theme["font"])
         app.setFont(font)
 
+        # A list lays out every row again when its style changes, even while
+        # hidden: with uniform sizes it only measures the first. Each player
+        # has a list of every country and character.
+        for widget in app.allWidgets():
+            if isinstance(widget, QComboBox) and isinstance(widget.view(), QListView):
+                widget.view().setUniformItemSizes(True)
         app.setStyleSheet(Theme.StyleSheet(colors, theme))
         Theme.RefreshLinks()
 
