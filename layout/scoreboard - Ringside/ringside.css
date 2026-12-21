@@ -23,10 +23,10 @@
   mask-image:
     radial-gradient(circle var(--rs-hole) at var(--rs-a), #0000 97%, #000),
     radial-gradient(circle var(--rs-hole) at var(--rs-b), #0000 97%, #000);
-  background: var(--rs-paper);
+  background: var(--rs-paper) !important;
   color: var(--rs-ink);
-  border: 2px solid var(--rs-ink);
-  border-radius: 0;
+  border: 2px solid var(--rs-ink) !important;
+  border-radius: 0 !important;
   mask-composite: intersect;
 }
 
@@ -67,7 +67,7 @@
 .ringside .hd_character { background-color: var(--rs-shade); border-radius: 0; }
 
 /* Score stub */
-.ringside .score {
+.ringside .player .score {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -93,7 +93,7 @@
 
 /* ── Chips: typed labels ─────────────────────────────────── */
 .ringside .chip,
-.ringside .chip .text:not(.text_empty) { border-radius: 0; }
+.ringside .chip .text:not(.text_empty) { border-radius: 0 !important; }
 .ringside .chip .text:not(.text_empty) {
   background: var(--rs-paper);
   color: var(--rs-ink);
@@ -101,7 +101,7 @@
   text-transform: uppercase;
   padding: 0 8px;
 }
-.ringside .chip [class$="_logo"] { background: var(--rs-ink); }
+.ringside [class$="_logo"] { background: var(--rs-ink); }
 
 /* ── Logo: a stamped medallion ───────────────────────────── */
 .ringside .logo {
@@ -150,7 +150,6 @@
 .ringside.ssbu .info.container.bottom {
   top: 14px;
   height: 92px;
-  border: 2px solid var(--rs-ink);
 }
 .ringside.ssbu .info.container.bottom { padding: 0 12px; }
 .ringside.ssbu .info_header {
@@ -171,9 +170,23 @@
 .ringside.fgc .info.container.bottom {
   width: 400px;
   height: 76px;
-  border-bottom: none;
 }
-.ringside.fgc .name_twitter { justify-content: center; }
+.ringside.fgc .name_twitter { justify-content: center; gap: 12px; }
 .ringside.fgc .chips { top: 78px; width: 652px; }
 .ringside.fgc .p1.chips { left: 154px; justify-content: left; }
 .ringside.fgc .p2.chips { left: unset; right: 154px; justify-content: right; }
+
+/* ── Per-game ────────────────────────────────────────────── */
+/* Short bars: no room for the stub's label */
+.ringside:is(.thin, .mk1, .pokken, .sf6, .tekken8, .tokon) .player .score { font-size: 32px; }
+.ringside:is(.thin, .mk1, .pokken, .sf6, .tekken8, .tokon) .score::before { display: none; }
+.ringside.thin .name_twitter .name { font-size: 30px; }
+.ringside.arms .logo { width: 108px; }
+/* The match between the players, in a shorter ticket */
+.ringside.fgc .info.top .match { height: 100%; font-size: 26px; }
+.ringside [class*="_bg_"] { display: none; }
+/* Tickets are never slanted. Repeating the class outweighs the per-game
+   skews without !important, which would also stop the intro animations */
+.ringside.ringside.ringside.ringside :is(.player.container, .player.container > div, .name_twitter, .score > .text, .chips, .chip, .chip .text) {
+  transform: none;
+}
