@@ -49,7 +49,7 @@ Changes show up on stream within a second. The scoreboard's **Media…** button 
 for a player.
 
 Custom data can be turned off in
-[Settings › Data & file export](hyperdrive://open/settings/data) (*Send custom player data to the layouts*). The
+[Settings › Data & file export](hyperdrive://open/settings/data) (*Send Custom Player Data to the Layouts*). The
 layout side is described in `docs/layout-data.md`, under *Custom player data*.
 
 ## Logos

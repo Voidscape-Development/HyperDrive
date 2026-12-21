@@ -507,7 +507,7 @@ class LayoutThemeWindow(QDialog):
             kind="accent",
         )
         colors.layout().insertWidget(0, editor.widget, 0, Qt.AlignmentFlag.AlignVCenter)
-        editor.widget.setAccessibleName(_tr("Use this theme's colors in layouts"))
+        editor.widget.setAccessibleName(_tr("Use This Theme's Colors in Layouts"))
         layout.addWidget(colors)
 
         self.search = QLineEdit()
@@ -611,7 +611,7 @@ class LayoutThemeWindow(QDialog):
     def BuildGlowTable(self, page, section, fields):
         """The focus glow fields, one row per focus mode: the glow, and its
         color (the focus highlight, or its own)"""
-        group = page.AddGroup(_tr("Focus Glow"), _tr("Bracket focus layout, per focus mode"))
+        group = page.AddGroup(_tr("Focus Glow"), _tr("Bracket Focus Layout, per Focus Mode"))
         table = QWidget()
         grid = QGridLayout(table)
         grid.setContentsMargins(16, 4, 8, 10)
@@ -698,7 +698,7 @@ class LayoutThemeWindow(QDialog):
         layout.addLayout(thumbnails)
         self.PreviewKindChanged()
         layout.addSpacing(4)
-        self.highlightCheck = QCheckBox(_tr("Point at what an option changes"))
+        self.highlightCheck = QCheckBox(_tr("Point at What an Option Changes"))
         self.highlightCheck.setToolTip(
             _tr(
                 "Hovering an option, or tabbing to it, outlines what it changes in the preview and dims the rest"

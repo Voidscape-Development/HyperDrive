@@ -183,7 +183,7 @@ class BracketFocusBar(QWidget):
             (
                 SIDE_WINNERS,
                 QApplication.translate("app", "Winners"),
-                QApplication.translate("app", "The winners side and the grand final"),
+                QApplication.translate("app", "The Winners Side and the Grand Final"),
             ),
             (
                 SIDE_LOSERS,

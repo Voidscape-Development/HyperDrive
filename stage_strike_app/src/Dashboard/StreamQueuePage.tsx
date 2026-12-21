@@ -22,9 +22,9 @@ const STATUS: Record<number, [string, string]> = {
 };
 
 const AFTER_SET = [
-    ["nothing", "Do nothing"],
-    ["ask", "Ask to load the next set"],
-    ["load_next", "Load the next set"],
+    ["nothing", "Do Nothing"],
+    ["ask", "Ask to Load the Next Set"],
+    ["load_next", "Load the Next Set"],
 ] as const;
 
 const failed = (what: string) => () => toast.error(`Couldn't ${what}.`);

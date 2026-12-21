@@ -590,7 +590,7 @@ class StreamQueueWidget(QDockWidget):
         self.afterSet = QComboBox()
         self.afterSet.addItem(QApplication.translate("app", "Do Nothing"), AFTER_SET_NOTHING)
         self.afterSet.addItem(
-            QApplication.translate("app", "Ask to load the next set"), AFTER_SET_ASK
+            QApplication.translate("app", "Ask to Load the Next Set"), AFTER_SET_ASK
         )
         self.afterSet.addItem(
             QApplication.translate("app", "Load the Next Set"), AFTER_SET_LOAD_NEXT

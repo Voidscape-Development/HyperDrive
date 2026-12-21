@@ -21,7 +21,7 @@ For each stream:
 | **Load Next Set** | Loads the queue's next set into that scoreboard now |
 
 **After a Set**, at the top, is what happens when the set on a stream's scoreboard is over
-(reported, or finished on Start.GG): *Do nothing*, *Ask to load the next set* (the default)
+(reported, or finished on Start.GG): *Do nothing*, *Ask to Load the Next Set* (the default)
 or *Load the next set*.
 
 ## The queue

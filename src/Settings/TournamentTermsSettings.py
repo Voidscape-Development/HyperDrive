@@ -46,7 +46,7 @@ class TermsEditor(QWidget):
         layout.addWidget(
             QLabel(
                 QApplication.translate(
-                    "settings.tournament_terms", "Extra names to list in the dropdowns"
+                    "settings.tournament_terms", "Extra Names to List in the Dropdowns"
                 )
             )
         )

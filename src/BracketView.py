@@ -748,7 +748,7 @@ class BracketView(QGraphicsView):
     def RoundMenu(self, key, screenPos):
         menu = QMenu(self)
         menu.addAction(
-            QApplication.translate("app", "Focus the layout on this round"),
+            QApplication.translate("app", "Focus the Layout on This Round"),
             lambda: self.signals.focusRounds.emit([key]),
         )
         menu.addAction(
@@ -764,7 +764,7 @@ class BracketView(QGraphicsView):
         menu.addAction(QApplication.translate("app", "Edit..."), lambda: self.EditMatch(m))
         menu.addSeparator()
         menu.addAction(
-            QApplication.translate("app", "Focus the layout on this set"),
+            QApplication.translate("app", "Focus the Layout on This Set"),
             lambda: self.signals.focusSets.emit([m.id]),
         )
         menu.addAction(
@@ -776,7 +776,7 @@ class BracketView(QGraphicsView):
         if row is not None and m.players[row] > 0:
             player = m.players[row]
             menu.addAction(
-                QApplication.translate("app", "Focus the layout on {0}'s run").format(
+                QApplication.translate("app", "Focus the Layout on {0}'s Run").format(
                     self.PlayerName(player) or player
                 ),
                 lambda: self.signals.focusPlayer.emit(player),

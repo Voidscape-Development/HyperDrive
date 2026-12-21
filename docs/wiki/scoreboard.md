@@ -113,8 +113,8 @@ In [Settings › Scoreboard](hyperdrive://open/settings/scoreboard):
 - **Update the Loaded Set Automatically** (and how often, **Check Every**) / **Update the
   score automatically**: the Start.GG updates. Turn them off to stop them.
 - **Default Best-of for Start.GG Sets**: for sets Start.GG doesn't give one.
-- **Fill in characters when a set loads**: off, the characters you set stay.
-- **Wait before loading a tracked stream's next set**: 0 loads it at once.
+- **Fill in Characters When a Set Loads**: off, the characters you set stay.
+- **Wait Before Loading a Tracked Stream's Next Set**: 0 loads it at once.
 - **Players Can Change the Score**: players report game winners from the
   [stage strike](stage-strike.md) page.
 - **Allow Gentleman's Pick**: off, the stage strike page has no Gentleman's Pick button.

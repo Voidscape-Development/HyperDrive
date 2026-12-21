@@ -336,7 +336,7 @@ class TournamentInfoWidget(QDockWidget):
             (
                 "btClearIcon",
                 "undo.svg",
-                QApplication.translate("app", "Go back to the default icon"),
+                QApplication.translate("app", "Go Back to the Default Icon"),
                 self.SetDefaultIcon,
             ),
         ]:

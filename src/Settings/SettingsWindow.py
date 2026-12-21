@@ -369,7 +369,7 @@ class SettingsWindow(QDialog):
                 False,
                 _tr(
                     "settings.force_no_mains_on_new_set_loads",
-                    "Fill in characters when a set loads",
+                    "Fill in Characters When a Set Loads",
                 ),
                 _tr(
                     "settings.force_no_mains_on_new_set_loads",
@@ -383,7 +383,7 @@ class SettingsWindow(QDialog):
                 TRACKING_NEXT_SET_DEFAULT_DELAY_SECS,
                 _tr(
                     "settings.tracking_next_set_delay",
-                    "Wait before loading a tracked stream's next set",
+                    "Wait Before Loading a Tracked Stream's Next Set",
                 ),
                 _tr(
                     "settings.tracking_next_set_delay",
@@ -441,7 +441,7 @@ class SettingsWindow(QDialog):
                 "general.disable_overwrite",
                 TYPE_TOGGLE,
                 False,
-                _tr("settings.disable_overwrite", "Keep values already in the player database"),
+                _tr("settings.disable_overwrite", "Keep Values Already in the Player Database"),
                 _tr(
                     "settings.disable_overwrite",
                     "Off: loading a set updates saved players with the newest info",
@@ -580,7 +580,7 @@ class SettingsWindow(QDialog):
                 "startgg_reporting.live_updates",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.startgg_reporting", "Send each game to Start.GG as it's played"),
+                _tr("settings.startgg_reporting", "Send Each Game to Start.GG as It's Played"),
                 _tr(
                     "settings.startgg_reporting",
                     "Lets viewers follow the set on Start.GG. Off: games are sent when the set is reported. Uses one request per change.",
@@ -621,7 +621,7 @@ class SettingsWindow(QDialog):
             "web_reporting.stations_enabled",
             TYPE_TOGGLE,
             True,
-            _tr("settings.web_reporting", "Accept results from player reporting stations"),
+            _tr("settings.web_reporting", "Accept Results from Player Reporting Stations"),
             _tr(
                 "settings.web_reporting",
                 "Players' results wait on the Approval page until an admin approves them.",
@@ -646,7 +646,7 @@ class SettingsWindow(QDialog):
                 "web_reporting.refresh_interval",
                 TYPE_NUMBER,
                 30,
-                _tr("settings.web_reporting", "Get the sets from Start.GG every"),
+                _tr("settings.web_reporting", "Get the Sets from Start.GG Every"),
                 _tr("settings.web_reporting", "While a reporting page is open"),
                 minimum=10,
                 suffix="s",
@@ -669,7 +669,7 @@ class SettingsWindow(QDialog):
                 "general.custom_player_export",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.custom_player_export", "Send custom player data to the layouts"),
+                _tr("settings.custom_player_export", "Send Custom Player Data to the Layouts"),
                 _tr(
                     "settings.custom_player_export",
                     "The files in user_data/custom_player_export, in a folder named after a player's tag (or sponsor and tag). Changes show up on stream within a second.",
@@ -680,7 +680,7 @@ class SettingsWindow(QDialog):
                 "general.disable_export",
                 TYPE_TOGGLE,
                 False,
-                _tr("settings.disable_export", "Write the layouts' data to the out folder"),
+                _tr("settings.disable_export", "Write the Layouts' Data to the Out Folder"),
                 _tr(
                     "settings.disable_export",
                     "For other software that reads HyperDrive's files. The layouts don't need it.",
@@ -691,7 +691,7 @@ class SettingsWindow(QDialog):
                 "general.statemanager_logging",
                 TYPE_TOGGLE,
                 False,
-                _tr("settings.general", "Log every change of the layouts' data"),
+                _tr("settings.general", "Log Every Change of the Layouts' Data"),
                 _tr("settings.general", "For troubleshooting. Makes the log much longer."),
             ),
         )

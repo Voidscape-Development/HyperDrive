@@ -2311,7 +2311,7 @@
     </message>
     <message>
         <location filename="../SelectSetWindow.py" line="754"/>
-        <source>Hide sets with an empty slot</source>
+        <source>Hide Sets with an Empty Slot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3112,7 +3112,7 @@
     </message>
     <message>
         <location filename="../BracketView.py" line="751"/>
-        <source>Focus the layout on this round</source>
+        <source>Focus the Layout on This Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3132,7 +3132,7 @@
     </message>
     <message>
         <location filename="../BracketView.py" line="767"/>
-        <source>Focus the layout on this set</source>
+        <source>Focus the Layout on This Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3147,7 +3147,7 @@
     </message>
     <message>
         <location filename="../BracketView.py" line="779"/>
-        <source>Focus the layout on {0}&apos;s run</source>
+        <source>Focus the Layout on {0}&apos;s Run</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3458,7 +3458,7 @@
     </message>
     <message>
         <location filename="../TournamentInfoWidget.py" line="339"/>
-        <source>Go back to the default icon</source>
+        <source>Go Back to the Default Icon</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4704,7 +4704,7 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="593"/>
-        <source>Ask to load the next set</source>
+        <source>Ask to Load the Next Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4910,7 +4910,7 @@
     </message>
     <message>
         <location filename="../BracketFocusBar.py" line="186"/>
-        <source>The winners side and the grand final</source>
+        <source>The Winners Side and the Grand Final</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6584,7 +6584,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../Settings/TournamentTermsSettings.py" line="48"/>
-        <source>Extra names to list in the dropdowns</source>
+        <source>Extra Names to List in the Dropdowns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

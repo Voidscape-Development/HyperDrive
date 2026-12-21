@@ -751,7 +751,7 @@ class SelectSetWindow(QDialog):
         self.stationFilter = self.AddFilter(filters, QApplication.translate("app", "Station"))
         self.phaseFilter = self.AddFilter(filters, QApplication.translate("app", "Phase"))
         self.hideEmptySlots = QCheckBox(
-            QApplication.translate("app", "Hide sets with an empty slot")
+            QApplication.translate("app", "Hide Sets with an Empty Slot")
         )
         self.hideEmptySlots.toggled.connect(lambda checked: self.Rebuild())
         filters.addWidget(self.hideEmptySlots)

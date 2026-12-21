@@ -175,7 +175,7 @@ def LayoutThemeSchema():
             [
                 Field(
                     "apply_colors",
-                    _tr("Use this theme's colors in layouts"),
+                    _tr("Use This Theme's Colors in Layouts"),
                     FIELD_CHECKBOX,
                     False,
                     tooltip=_tr(
@@ -324,7 +324,7 @@ def LayoutThemeSchema():
                     True,
                     tooltip=_tr('Shows e.g. "Winner of C" in sets still waiting for a player'),
                 ),
-                Field("dim_losers", _tr("Dim players who lost the set"), FIELD_CHECKBOX, True),
+                Field("dim_losers", _tr("Dim Players Who Lost the Set"), FIELD_CHECKBOX, True),
                 Field(
                     "score_background",
                     _tr("Score Background"),
@@ -350,7 +350,7 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "focus_dim",
-                    _tr("Opacity of sets out of focus"),
+                    _tr("Opacity of Sets Out of Focus"),
                     FIELD_NUMBER,
                     30,
                     minimum=0,
@@ -449,7 +449,7 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "first_set_display",
-                    _tr("Display the first set of the queue"),
+                    _tr("Display the First Set of the Queue"),
                     FIELD_CHECKBOX,
                     True,
                     tooltip=_tr("Off: skips the set being played, which stays first in the queue"),
