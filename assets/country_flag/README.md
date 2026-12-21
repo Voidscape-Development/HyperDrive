@@ -4,6 +4,10 @@ The `.svg` flags come from [hampusborgos/country-flags](https://github.com/hampu
 (commit `c09927e`), which draws each flag to its country's official specification and
 proportions. Flags are public domain.
 
+`om.svg` is the exception: upstream still has the pre-2004 2:1 flag, so it comes from
+[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg) (28 Nov 2026
+revision, 7:4, per Royal Decree 99/2026) with the same changes applied.
+
 Changes from upstream:
 
 - File names are lowercased (`GB-ENG.svg` → `gb-eng.svg`) to match the codes HyperDrive uses.
