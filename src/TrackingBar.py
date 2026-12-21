@@ -180,9 +180,9 @@ class TrackingBar(QFrame):
         self.mode = mode
         self.titleLabel.setText(TrackingTitle(mode, name))
         self.changeButton.setToolTip(
-            QApplication.translate("app", "Track another stream or station")
+            QApplication.translate("app", "Track Another Stream or Station")
             if mode in (MODE_STREAM, MODE_STATION)
-            else QApplication.translate("app", "Load another set")
+            else QApplication.translate("app", "Load Another Set")
         )
         self.stopButton.setToolTip(
             QApplication.translate("app", "Stop updating the scoreboard from the bracket")

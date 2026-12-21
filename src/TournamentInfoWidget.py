@@ -566,7 +566,7 @@ class TournamentInfoWidget(QDockWidget):
         self.btRemoveBanner = QToolButton()
         self.btRemoveBanner.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         self.btRemoveBanner.setIconSize(QSize(16, 16))
-        self.btRemoveBanner.setToolTip(QApplication.translate("app", "Remove the banner"))
+        self.btRemoveBanner.setToolTip(QApplication.translate("app", "Remove the Banner"))
         self.btRemoveBanner.setAccessibleName(self.btRemoveBanner.toolTip())
         self.btRemoveBanner.clicked.connect(lambda: self.SetBanner(""))
         row.addWidget(self.btRemoveBanner, 0, Qt.AlignmentFlag.AlignTop)

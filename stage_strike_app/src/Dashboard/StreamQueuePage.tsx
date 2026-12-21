@@ -248,7 +248,7 @@ export default function StreamQueuePage() {
                         </Button>
                         <Button
                             disabled={!stream.scoreboard}
-                            title={stream.scoreboard ? undefined : "Pick its scoreboard first"}
+                            title={stream.scoreboard ? undefined : "Pick Its Scoreboard First"}
                             onClick={() => dashboard.streamQueue.edit(stream.name, "load-next").then(() => toast.success("Loading the next set")).catch(failed("load the next set"))}
                         >
                             Load Next Set

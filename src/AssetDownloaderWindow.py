@@ -351,7 +351,7 @@ class PackRow(QFrame):
         self.moreButton = QToolButton()
         self.moreButton.setText("⋯")
         self.moreButton.setAccessibleName(
-            QApplication.translate("app", "More actions for {0}").format(name)
+            QApplication.translate("app", "More Actions for {0}").format(name)
         )
         self.moreButton.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.moreButton.setStyleSheet("QToolButton::menu-indicator { image: none; }")
@@ -582,7 +582,7 @@ class DownloadsPanel(QFrame):
         self.collapseButton.setCheckable(True)
         self.collapseButton.setArrowType(Qt.ArrowType.DownArrow)
         self.collapseButton.setAccessibleName(
-            QApplication.translate("app", "Show or hide the downloads")
+            QApplication.translate("app", "Show or Hide the Downloads")
         )
         self.collapseButton.toggled.connect(self.SetCollapsed)
         header.addWidget(self.collapseButton)
@@ -831,7 +831,7 @@ class AssetDownloaderWindow(QDialog):
         self.search = QLineEdit()
         self.search.setClearButtonEnabled(True)
         self.search.setMinimumWidth(340)
-        self.search.setAccessibleName(QApplication.translate("app", "Search games and packs"))
+        self.search.setAccessibleName(QApplication.translate("app", "Search Games and Packs"))
         self.search.textChanged.connect(self.ApplyFilter)
         topLayout.addWidget(self.search)
 

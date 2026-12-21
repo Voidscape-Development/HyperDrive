@@ -147,7 +147,7 @@ class PlayerListWidget(QDockWidget):
 
         self.expandAllBt = QPushButton(QApplication.translate("app", "Expand All"))
         self.expandAllBt.setIcon(ThemedIcon("assets/icons/arrow_down.svg"))
-        self.expandAllBt.setToolTip(QApplication.translate("app", "Show every slot's players"))
+        self.expandAllBt.setToolTip(QApplication.translate("app", "Show Every Slot's Players"))
         self.expandAllBt.clicked.connect(lambda: self.playerList.SetAllCollapsed(False))
         row.layout().addWidget(self.expandAllBt)
 

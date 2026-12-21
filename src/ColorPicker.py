@@ -193,7 +193,7 @@ class ColorPicker(QFrame):
         colors = CustomColors()
         for i, name in enumerate(colors):
             button = self.Swatch(QColor(name))
-            button.setToolTip(name + "\n" + QApplication.translate("app", "Right-click to remove"))
+            button.setToolTip(name + "\n" + QApplication.translate("app", "Right-click to Remove"))
             button.clicked.connect(lambda _=False, c=name: self.Pick(QColor(c), None))
             button.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
             button.customContextMenuRequested.connect(
@@ -204,7 +204,7 @@ class ColorPicker(QFrame):
             add = QToolButton(self)
             add.setText("+")
             add.setFixedSize(SWATCH_SIZE, SWATCH_SIZE)
-            add.setToolTip(QApplication.translate("app", "Save the current color"))
+            add.setToolTip(QApplication.translate("app", "Save the Current Color"))
             add.setEnabled(self.current.isValid())
             add.clicked.connect(self.AddCustomColor)
             n = len(colors)

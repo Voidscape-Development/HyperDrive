@@ -1578,7 +1578,7 @@ class Window(QMainWindow):
         self.removeScoreboardBt = QToolButton()
         self.removeScoreboardBt.setText("−")
         self.removeScoreboardBt.setToolTip(
-            QApplication.translate("app", "Remove the last scoreboard")
+            QApplication.translate("app", "Remove the Last Scoreboard")
         )
         self.removeScoreboardBt.clicked.connect(
             lambda: self.SetScoreboardAmount(ScoreboardManager.instance.GetTabAmount() - 1)

@@ -957,7 +957,7 @@
     </message>
     <message>
         <location filename="../HyperDrive.py" line="1573"/>
-        <source>Remove the last scoreboard</source>
+        <source>Remove the Last Scoreboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1314,7 +1314,7 @@
     </message>
     <message>
         <location filename="../AssetDownloaderWindow.py" line="354"/>
-        <source>More actions for {0}</source>
+        <source>More Actions for {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1424,7 +1424,7 @@
     </message>
     <message>
         <location filename="../AssetDownloaderWindow.py" line="585"/>
-        <source>Show or hide the downloads</source>
+        <source>Show or Hide the Downloads</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1460,7 +1460,7 @@
     </message>
     <message>
         <location filename="../AssetDownloaderWindow.py" line="834"/>
-        <source>Search games and packs</source>
+        <source>Search Games and Packs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1750,7 +1750,7 @@
     </message>
     <message>
         <location filename="../PlayerListWidget.py" line="150"/>
-        <source>Show every slot&apos;s players</source>
+        <source>Show Every Slot&apos;s Players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1892,12 +1892,12 @@
     </message>
     <message>
         <location filename="../ScoreboardPlayerWidget.py" line="428"/>
-        <source>Hide details</source>
+        <source>Hide Details</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ScoreboardPlayerWidget.py" line="430"/>
-        <source>Show details</source>
+        <source>Show Details</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1928,7 +1928,7 @@
     </message>
     <message>
         <location filename="../ScoreboardStageWidget.py" line="222"/>
-        <source>Delete the saved ruleset</source>
+        <source>Delete the Saved Ruleset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2018,7 +2018,7 @@
     </message>
     <message>
         <location filename="../ScoreboardStageWidget.py" line="358"/>
-        <source>Copy the link</source>
+        <source>Copy the Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2414,7 +2414,7 @@
     </message>
     <message>
         <location filename="../GamesPopup.py" line="339"/>
-        <source>Previous game</source>
+        <source>Previous Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2424,7 +2424,7 @@
     </message>
     <message>
         <location filename="../GamesPopup.py" line="352"/>
-        <source>Next game</source>
+        <source>Next Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2723,7 +2723,7 @@
     </message>
     <message>
         <location filename="../ScoreboardWidget.py" line="642"/>
-        <source>Load set from {0}</source>
+        <source>Load Set from {0}</source>
         <translation>從{0}中加載對局</translation>
     </message>
     <message>
@@ -2887,7 +2887,7 @@
     </message>
     <message>
         <location filename="../PlayerDBWindow.py" line="86"/>
-        <source>Remove character</source>
+        <source>Remove Character</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3332,7 +3332,7 @@
     </message>
     <message>
         <location filename="../DisplayOptions.py" line="65"/>
-        <source>Display options</source>
+        <source>Display Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3615,7 +3615,7 @@
     </message>
     <message>
         <location filename="../TournamentInfoWidget.py" line="569"/>
-        <source>Remove the banner</source>
+        <source>Remove the Banner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3834,12 +3834,12 @@
     </message>
     <message>
         <location filename="../PlayerListSlotWidget.py" line="111"/>
-        <source>Show players</source>
+        <source>Show Players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../PlayerListSlotWidget.py" line="113"/>
-        <source>Hide players</source>
+        <source>Hide Players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4054,7 +4054,7 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="247"/>
-        <source>All channels</source>
+        <source>All Channels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4074,7 +4074,7 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="326"/>
-        <source>Reload the phases</source>
+        <source>Reload the Phases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4139,17 +4139,17 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="500"/>
-        <source>Zoom out</source>
+        <source>Zoom Out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../BracketWidget.py" line="508"/>
-        <source>Zoom in</source>
+        <source>Zoom In</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../BracketWidget.py" line="513"/>
-        <source>Zoom to the whole bracket</source>
+        <source>Zoom to the Whole Bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4208,12 +4208,12 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="704"/>
-        <source>Move the seed up</source>
+        <source>Move the Seed Up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../BracketWidget.py" line="708"/>
-        <source>Move the seed down</source>
+        <source>Move the Seed Down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4544,12 +4544,12 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="235"/>
-        <source>Move up</source>
+        <source>Move Up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="239"/>
-        <source>Move down</source>
+        <source>Move Down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4678,7 +4678,7 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="570"/>
-        <source>Update the queues now</source>
+        <source>Update the Queues Now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4729,7 +4729,7 @@
     </message>
     <message>
         <location filename="../StreamQueueWidget.py" line="629"/>
-        <source>Add a stream by hand</source>
+        <source>Add a Stream by Hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4848,7 +4848,7 @@
     <message>
         <location filename="../BracketFocusBar.py" line="167"/>
         <location filename="../BracketFocusBar.py" line="494"/>
-        <source>Previous round</source>
+        <source>Previous Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4900,7 +4900,7 @@
     <message>
         <location filename="../BracketFocusBar.py" line="171"/>
         <location filename="../BracketFocusBar.py" line="499"/>
-        <source>Next round</source>
+        <source>Next Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4936,7 +4936,7 @@
     </message>
     <message>
         <location filename="../BracketFocusBar.py" line="215"/>
-        <source>Scoreboard to follow</source>
+        <source>Scoreboard to Follow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4996,12 +4996,12 @@
     </message>
     <message>
         <location filename="../BracketFocusBar.py" line="492"/>
-        <source>Previous step</source>
+        <source>Previous Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../BracketFocusBar.py" line="497"/>
-        <source>Next step</source>
+        <source>Next Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5273,7 +5273,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../CharacterPicker.py" line="301"/>
-        <source>Back to the characters</source>
+        <source>Back to the Characters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5313,7 +5313,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../SocialsWidget.py" line="195"/>
-        <source>Other socials (Twitch, YouTube, Instagram...)</source>
+        <source>Other Socials (Twitch, YouTube, Instagram...)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5338,17 +5338,17 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../ColorPicker.py" line="196"/>
-        <source>Right-click to remove</source>
+        <source>Right-click to Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ColorPicker.py" line="207"/>
-        <source>Save the current color</source>
+        <source>Save the Current Color</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Helpers/PronounHelper.py" line="131"/>
-        <source>Show all pronouns</source>
+        <source>Show All Pronouns</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5369,7 +5369,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../DisplayControls.py" line="189"/>
-        <source>Look for new layout folders</source>
+        <source>Look for New Layout Folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5683,12 +5683,12 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../TrackingBar.py" line="183"/>
-        <source>Track another stream or station</source>
+        <source>Track Another Stream or Station</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../TrackingBar.py" line="185"/>
-        <source>Load another set</source>
+        <source>Load Another Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5793,7 +5793,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../RulesetEditor.py" line="332"/>
-        <source>Remove this step</source>
+        <source>Remove This Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5855,7 +5855,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../RulesetEditor.py" line="519"/>
-        <source>Remove this best-of</source>
+        <source>Remove This Best-of</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

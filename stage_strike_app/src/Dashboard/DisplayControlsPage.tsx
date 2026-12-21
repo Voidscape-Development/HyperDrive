@@ -103,7 +103,7 @@ export default function DisplayControlsPage() {
             <PageHeader title="Display Controls" description="Turn layouts on and off. Off plays the layout's hide animation.">
                 <label className="relative">
                     <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"/>
-                    <Input aria-label="Filter layouts and groups" placeholder="Filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="w-56 pl-9"/>
+                    <Input aria-label="Filter Layouts and Groups" placeholder="Filter" value={filter} onChange={(e) => setFilter(e.target.value)} className="w-56 pl-9"/>
                 </label>
                 <Button variant="secondary" onClick={() => dashboard.display.all("show").catch(() => {})}>Show All</Button>
                 <Button variant="secondary" onClick={() => dashboard.display.all("hide").catch(() => {})}>Hide All</Button>

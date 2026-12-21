@@ -172,7 +172,7 @@ class AppearanceSettings(SettingsPage):
             color=SettingsManager.Get("appearance.accent_color", DEFAULT_ACCENT),
             disable_right_click=True,
         )
-        self.accentButton.setToolTip(_tr("Pick any color"))
+        self.accentButton.setToolTip(_tr("Pick Any Color"))
         self.accentButton.colorChanged.connect(self.AccentChanged)
         accentLayout.addWidget(self.accentButton)
         self.accentRow = group.AddRow(

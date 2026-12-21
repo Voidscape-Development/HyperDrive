@@ -83,7 +83,7 @@ class MainRow(QWidget):
 
         removeBt = QPushButton()
         removeBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
-        removeBt.setToolTip(QApplication.translate("app", "Remove character"))
+        removeBt.setToolTip(QApplication.translate("app", "Remove Character"))
         removeBt.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         removeBt.clicked.connect(lambda: self.removed.emit(self))
         self.layout().addWidget(removeBt)

@@ -186,7 +186,7 @@ class DisplayControlsWidget(QDockWidget):
         top.addWidget(self.btHideAll)
         self.btRefresh = QPushButton()
         self.btRefresh.setIcon(ThemedIcon("./assets/icons/undo.svg"))
-        self.btRefresh.setToolTip(QApplication.translate("app", "Look for new layout folders"))
+        self.btRefresh.setToolTip(QApplication.translate("app", "Look for New Layout Folders"))
         self.btRefresh.clicked.connect(lambda: DisplayControls.instance.RefreshFolders())
         top.addWidget(self.btRefresh)
 

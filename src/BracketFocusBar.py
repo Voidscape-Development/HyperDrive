@@ -164,11 +164,11 @@ class BracketFocusBar(QWidget):
         # The setting of the mode in use
         self.btPrevious = QToolButton()
         self.btPrevious.setText("◀")
-        self.btPrevious.setToolTip(QApplication.translate("app", "Previous round"))
+        self.btPrevious.setToolTip(QApplication.translate("app", "Previous Round"))
         self.btPrevious.clicked.connect(lambda: self.Ch().MoveRound(-1))
         self.btNext = QToolButton()
         self.btNext.setText("▶")
-        self.btNext.setToolTip(QApplication.translate("app", "Next round"))
+        self.btNext.setToolTip(QApplication.translate("app", "Next Round"))
         self.btNext.clicked.connect(lambda: self.Ch().MoveRound(1))
 
         # Side mode: which side, a segmented control of its own. Not a button
@@ -212,7 +212,7 @@ class BracketFocusBar(QWidget):
         self.scoreboard = QSpinBox()
         self.scoreboard.setMinimum(1)
         self.scoreboard.setMaximum(99)
-        self.scoreboard.setToolTip(QApplication.translate("app", "Scoreboard to follow"))
+        self.scoreboard.setToolTip(QApplication.translate("app", "Scoreboard to Follow"))
         self.scoreboard.valueChanged.connect(
             lambda value: (
                 self.Ch().Follow(value) if self.Ch().request.get("mode") == MODE_FOLLOW else None
@@ -489,14 +489,14 @@ class BracketFocusBar(QWidget):
         self.btPrevious.setVisible(mode in (MODE_ROUNDS, MODE_TOUR))
         self.btNext.setVisible(mode in (MODE_ROUNDS, MODE_TOUR))
         self.btPrevious.setToolTip(
-            QApplication.translate("app", "Previous step")
+            QApplication.translate("app", "Previous Step")
             if mode == MODE_TOUR
-            else QApplication.translate("app", "Previous round")
+            else QApplication.translate("app", "Previous Round")
         )
         self.btNext.setToolTip(
-            QApplication.translate("app", "Next step")
+            QApplication.translate("app", "Next Step")
             if mode == MODE_TOUR
-            else QApplication.translate("app", "Next round")
+            else QApplication.translate("app", "Next Round")
         )
         self.sides.setVisible(mode == MODE_SIDE)
         self.player.setVisible(mode == MODE_PLAYER)

@@ -58,7 +58,7 @@ With a Start.GG API token from an admin of the tournament (in
 ## Updating
 
 The queues update by themselves; **Update Every** sets how often (15 seconds by default).
-The button before it, **Update the queues now**, updates them immediately.
+The button before it, **Update the Queues Now**, updates them immediately.
 
 ## Layouts
 

@@ -121,7 +121,7 @@ export default function CommentaryDashboardPage() {
     return <div className="min-h-dvh bg-background text-foreground fit:flex fit:h-dvh fit:flex-col fit:overflow-hidden">
         <header className="sticky top-0 z-10 flex shrink-0 flex-wrap items-center gap-x-6 gap-y-2 border-b bg-card/95 px-4 py-2 backdrop-blur">
             <div className="flex items-center gap-3">
-                <img alt="HyperDrive logo" src={`${BASE_URL}/assets/icons/icon.png`} className="size-8"/>
+                <img alt="HyperDrive Logo" src={`${BASE_URL}/assets/icons/icon.png`} className="size-8"/>
                 <h1 className="font-semibold tracking-tight whitespace-nowrap">{i18n.t("commentary_dashboard")}</h1>
             </div>
             <div className="min-w-0 truncate text-sm">

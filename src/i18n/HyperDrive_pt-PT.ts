@@ -1703,7 +1703,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../ScoreboardWidget.py" line="720"/>
-        <source>Load set from {0}</source>
+        <source>Load Set from {0}</source>
         <translation>Carregar set do {0}</translation>
     </message>
     <message>

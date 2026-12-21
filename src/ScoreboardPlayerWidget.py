@@ -425,9 +425,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             )
         )
         self.detailsButton.setToolTip(
-            QApplication.translate("app", "Hide details")
+            QApplication.translate("app", "Hide Details")
             if self.detailsShown
-            else QApplication.translate("app", "Show details")
+            else QApplication.translate("app", "Show Details")
         )
 
     def UpdateVisibility(self):

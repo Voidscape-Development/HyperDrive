@@ -651,7 +651,7 @@ class ScoreboardWidget(QWidget):
     def UpdateBottomButtons(self):
         if TournamentDataManager.instance.provider and TournamentDataManager.instance.provider.url:
             self.btSelectSet.setToolTip(
-                QApplication.translate("app", "Load set from {0}").format(
+                QApplication.translate("app", "Load Set from {0}").format(
                     TournamentDataManager.instance.provider.url
                 )
             )

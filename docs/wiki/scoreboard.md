@@ -43,7 +43,7 @@ On each card:
 - **Save New Player** / **Update Player** saves the card to the player database.
 - **Media…** opens the player's avatar, sponsor logos and custom data.
 - **Clear** empties the card.
-- **Show details** / **Hide details** shows the fields hidden by compact cards.
+- **Show Details** / **Hide Details** shows the fields hidden by compact cards.
 - Drag a card by its grip to reorder the players or move one to the other team.
 
 ## What's on the cards

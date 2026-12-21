@@ -46,7 +46,7 @@ function Footer({collapsed}: {collapsed: boolean}) {
                 href="/admin/"
                 target="_blank"
                 rel="noreferrer"
-                title="Player database (opens in a new tab)"
+                title="Player Database (opens in a new tab)"
                 className={cn(NAV_ITEM, "flex-none hover:bg-accent", collapsed && "justify-center px-0")}
             >
                 <Database/>

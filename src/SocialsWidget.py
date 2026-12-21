@@ -192,5 +192,5 @@ class SocialsButton(QToolButton):
     def UpdateText(self):
         self.setText(f"+{len(self.others)}" if self.others else "+")
         lines = [f"{SocialsHelper.Label(p)}: {handle}" for p, handle in self.Socials().items()]
-        tip = QApplication.translate("app", "Other socials (Twitch, YouTube, Instagram...)")
+        tip = QApplication.translate("app", "Other Socials (Twitch, YouTube, Instagram...)")
         self.setToolTip("\n".join([tip] + lines))

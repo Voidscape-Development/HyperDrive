@@ -122,7 +122,7 @@ class LayoutThemePreview(QWidget):
         else:
             self.setMinimumSize(240, 135)
             self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
-        self.setAccessibleName(_tr("Preview of the theme"))
+        self.setAccessibleName(_tr("Preview of the Theme"))
 
     def SetSelected(self, selected):
         self.selected = selected
