@@ -190,3 +190,6 @@
 .ringside.ringside.ringside.ringside :is(.player.container, .player.container > div, .name_twitter, .score > .text, .chips, .chip, .chip .text) {
   transform: none;
 }
+/* These bars start lower and reach under the match ticket: keep it above them */
+.ringside:is(.pbrave, .tekken8) .info.container.top { top: 0; height: 28px; }
+.ringside:is(.pbrave, .tekken8) .info.top .match { font-size: 20px; }
