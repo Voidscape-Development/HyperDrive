@@ -68,7 +68,7 @@ class PlayerListWidget(QDockWidget):
         col = QWidget()
         col.setLayout(QVBoxLayout())
         self.slotNumber = QSpinBox()
-        col.layout().addWidget(QLabel(QApplication.translate("app", "Number of slots")))
+        col.layout().addWidget(QLabel(QApplication.translate("app", "Number of Slots")))
         col.layout().addWidget(self.slotNumber)
         self.slotNumber.valueChanged.connect(lambda val: self.playerList.SetSlotNumber(val))
         row.layout().addWidget(col)
@@ -76,7 +76,7 @@ class PlayerListWidget(QDockWidget):
         col = QWidget()
         col.setLayout(QVBoxLayout())
         self.playerPerTeam = QSpinBox()
-        col.layout().addWidget(QLabel(QApplication.translate("app", "Players per slot")))
+        col.layout().addWidget(QLabel(QApplication.translate("app", "Players per Slot")))
         col.layout().addWidget(self.playerPerTeam)
         self.playerPerTeam.valueChanged.connect(self.playerList.SetPlayersPerTeam)
         row.layout().addWidget(col)
@@ -84,7 +84,7 @@ class PlayerListWidget(QDockWidget):
         col = QWidget()
         col.setLayout(QVBoxLayout())
         self.charNumber = QSpinBox()
-        col.layout().addWidget(QLabel(QApplication.translate("app", "Characters per player")))
+        col.layout().addWidget(QLabel(QApplication.translate("app", "Characters per Player")))
         col.layout().addWidget(self.charNumber)
         self.charNumber.valueChanged.connect(self.playerList.SetCharactersPerPlayer)
         row.layout().addWidget(col)
@@ -97,7 +97,7 @@ class PlayerListWidget(QDockWidget):
         showScoresWidget.setLayout(QVBoxLayout())
         self.showScoresCheckbox = QCheckBox()
         self.showScoresCheckbox.setChecked(False)
-        showScoresWidget.layout().addWidget(QLabel(QApplication.translate("app", "Show scores")))
+        showScoresWidget.layout().addWidget(QLabel(QApplication.translate("app", "Show Scores")))
         showScoresWidget.layout().addWidget(self.showScoresCheckbox)
         self.showScoresCheckbox.checkStateChanged.connect(self.playerList.SetScoresVisible)
         row.layout().addWidget(showScoresWidget)
@@ -114,7 +114,7 @@ class PlayerListWidget(QDockWidget):
             )
         )
         startCollapsedWidget.layout().addWidget(
-            QLabel(QApplication.translate("app", "Start slots collapsed"))
+            QLabel(QApplication.translate("app", "Start Slots Collapsed"))
         )
         startCollapsedWidget.layout().addWidget(self.startCollapsedCheckbox)
         self.startCollapsedCheckbox.toggled.connect(self.playerList.SetStartCollapsed)
@@ -131,13 +131,13 @@ class PlayerListWidget(QDockWidget):
             )
         )
         compactPlayersWidget.layout().addWidget(
-            QLabel(QApplication.translate("app", "Compact players"))
+            QLabel(QApplication.translate("app", "Compact Players"))
         )
         compactPlayersWidget.layout().addWidget(self.compactPlayersCheckbox)
         self.compactPlayersCheckbox.toggled.connect(self.playerList.SetCompactPlayers)
         row.layout().addWidget(compactPlayersWidget)
 
-        self.collapseAllBt = QPushButton(QApplication.translate("app", "Collapse all"))
+        self.collapseAllBt = QPushButton(QApplication.translate("app", "Collapse All"))
         self.collapseAllBt.setIcon(ThemedIcon("assets/icons/arrow_right.svg"))
         self.collapseAllBt.setToolTip(
             QApplication.translate("app", "Collapse every slot to its title")
@@ -145,14 +145,14 @@ class PlayerListWidget(QDockWidget):
         self.collapseAllBt.clicked.connect(lambda: self.playerList.SetAllCollapsed(True))
         row.layout().addWidget(self.collapseAllBt)
 
-        self.expandAllBt = QPushButton(QApplication.translate("app", "Expand all"))
+        self.expandAllBt = QPushButton(QApplication.translate("app", "Expand All"))
         self.expandAllBt.setIcon(ThemedIcon("assets/icons/arrow_down.svg"))
         self.expandAllBt.setToolTip(QApplication.translate("app", "Show every slot's players"))
         self.expandAllBt.clicked.connect(lambda: self.playerList.SetAllCollapsed(False))
         row.layout().addWidget(self.expandAllBt)
 
         self.loadFromStandingsBt = QPushButton(
-            QApplication.translate("app", "Load tournament standings")
+            QApplication.translate("app", "Load Tournament Standings")
         )
         self.loadFromStandingsBt.clicked.connect(self.LoadFromStandingsClicked)
         row.layout().addWidget(self.loadFromStandingsBt)
@@ -240,7 +240,7 @@ class PlayerListWidget(QDockWidget):
 
     def StandingsFinished(self):
         self.loadFromStandingsBt.setEnabled(True)
-        self.loadFromStandingsBt.setText(QApplication.translate("app", "Load tournament standings"))
+        self.loadFromStandingsBt.setText(QApplication.translate("app", "Load Tournament Standings"))
 
     # =====================================================
     # ALT TEXT
@@ -267,7 +267,7 @@ class PlayerListWidget(QDockWidget):
         textbox = QPlainTextEdit()
         textbox.setReadOnly(True)
         right.addWidget(textbox)
-        copyTextButton = QPushButton(QApplication.translate("app", "Copy text"))
+        copyTextButton = QPushButton(QApplication.translate("app", "Copy Text"))
         copyTextButton.clicked.connect(
             lambda: QApplication.clipboard().setText(textbox.toPlainText())
         )
@@ -294,11 +294,11 @@ class PlayerListWidget(QDockWidget):
         checkboxes = [
             ("show_date", QApplication.translate("app", "Date")),
             ("show_game", QApplication.translate("app", "Game")),
-            ("show_bracket_link", QApplication.translate("app", "Bracket link")),
+            ("show_bracket_link", QApplication.translate("app", "Bracket Link")),
             ("show_seed", QApplication.translate("app", "Seed")),
             ("show_country", QApplication.translate("app", "Country")),
             ("show_characters", QApplication.translate("app", "Characters")),
-            ("show_variants", QApplication.translate("app", "Character variants")),
+            ("show_variants", QApplication.translate("app", "Character Variants")),
             ("show_twitter", QApplication.translate("app", "Twitter")),
             ("show_pronoun", QApplication.translate("app", "Pronouns")),
             ("show_commentators", QApplication.translate("app", "Commentators")),
@@ -312,9 +312,9 @@ class PlayerListWidget(QDockWidget):
                 lambda checked, key=key: [options.__setitem__(key, checked), refresh()]
             )
             grid.addWidget(checkbox, i // 2, i % 2)
-        simple.layout().addWidget(QLabel(QApplication.translate("app", "Text at the top")))
+        simple.layout().addWidget(QLabel(QApplication.translate("app", "Text at the Top")))
         simple.layout().addWidget(textEdit("header_text"))
-        simple.layout().addWidget(QLabel(QApplication.translate("app", "Text at the bottom")))
+        simple.layout().addWidget(QLabel(QApplication.translate("app", "Text at the Bottom")))
         simple.layout().addWidget(textEdit("footer_text"))
         simple.layout().addStretch()
         tabs.addTab(simple, QApplication.translate("app", "Simple"))
@@ -335,8 +335,8 @@ class PlayerListWidget(QDockWidget):
         template.layout().addWidget(helpLabel)
         templateParts = [
             ("header", QApplication.translate("app", "Header")),
-            ("entry", QApplication.translate("app", "Each placement")),
-            ("player", QApplication.translate("app", "Each player")),
+            ("entry", QApplication.translate("app", "Each Placement")),
+            ("player", QApplication.translate("app", "Each Player")),
             ("footer", QApplication.translate("app", "Footer")),
         ]
         templateEdits = {}
@@ -356,7 +356,7 @@ class PlayerListWidget(QDockWidget):
             for part, text in default_templates().items():
                 templateEdits[part].setPlainText(text)
 
-        resetButton = QPushButton(QApplication.translate("app", "Reset templates"))
+        resetButton = QPushButton(QApplication.translate("app", "Reset Templates"))
         resetButton.clicked.connect(resetTemplates)
         template.layout().addWidget(resetButton)
         template.layout().addStretch()

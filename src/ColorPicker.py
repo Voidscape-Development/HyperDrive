@@ -62,7 +62,7 @@ def GameColorSwatchGroups():
             )
         swatches.append(Swatch("#" + data["value"], data.get("display_name") or "", row, tooltip))
     game = GameAssetManager.instance.selectedGame.get("name")
-    title = QApplication.translate("app", "Game colors")
+    title = QApplication.translate("app", "Game Colors")
     return [(f"{title} ({game})" if game else title, swatches)]
 
 
@@ -149,7 +149,7 @@ class ColorPicker(QFrame):
                 grid.addWidget(button, i // COLUMNS, i % COLUMNS)
             layout.addLayout(grid)
 
-        layout.addWidget(self.Title(QApplication.translate("app", "Custom colors")))
+        layout.addWidget(self.Title(QApplication.translate("app", "Custom Colors")))
         self.customGrid = self.Grid()
         layout.addLayout(self.customGrid)
         self.FillCustomColors()

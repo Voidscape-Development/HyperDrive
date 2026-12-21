@@ -50,7 +50,7 @@ class PronounSettings(QWidget):
         buttons.addWidget(sortButton)
         buttons.addStretch()
         defaultsButton = QPushButton(
-            QApplication.translate("settings.pronouns", "Add default pronouns")
+            QApplication.translate("settings.pronouns", "Add Default Pronouns")
         )
         defaultsButton.setToolTip(", ".join(DEFAULT_PRONOUNS))
         defaultsButton.clicked.connect(self.AddDefaults)

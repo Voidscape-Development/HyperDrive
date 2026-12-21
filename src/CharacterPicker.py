@@ -329,7 +329,7 @@ class CharacterPickerPopup(QFrame):
         for name in [
             QApplication.translate("app", "Mains"),
             QApplication.translate("app", "Recent"),
-            QApplication.translate("app", "All characters"),
+            QApplication.translate("app", "All Characters"),
         ]:
             label = QLabel(name.upper())
             small = label.font()

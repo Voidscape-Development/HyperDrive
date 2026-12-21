@@ -66,31 +66,31 @@ def _tr(text):
 def OtherTitles():
     """The title of the group of a section's options that aren't colors or
     what's shown, for the sections that need one"""
-    return {"general": _tr("Text and corners"), "bracket": _tr("Bracket focus layout")}
+    return {"general": _tr("Text and Corners"), "bracket": _tr("Bracket Focus Layout")}
 
 
 def ShortLabels():
     """The labels of what layouts show, in the "Show" grid of each section"""
     return {
         "pronouns_display": _tr("Pronouns"),
-        "seed_display": _tr("Seed number"),
-        "social_media_display": _tr("Social media"),
-        "country_flag_display": _tr("Country flag"),
-        "state_flag_display": _tr("State flag"),
+        "seed_display": _tr("Seed Number"),
+        "social_media_display": _tr("Social Media"),
+        "country_flag_display": _tr("Country Flag"),
+        "state_flag_display": _tr("State Flag"),
         "avatar_display": _tr("Avatar"),
-        "losers_display": _tr("Losers [L] badge"),
+        "losers_display": _tr("Losers [L] Badge"),
         "character_display": _tr("Character"),
-        "round_names_display": _tr("Round names"),
-        "identifier_display": _tr("Set letters (A, B...)"),
-        "pending_display": _tr("Where players come from"),
-        "dim_losers": _tr("Dim set losers"),
-        "game_diff_display": _tr("Game difference"),
+        "round_names_display": _tr("Round Names"),
+        "identifier_display": _tr("Set Letters (A, B...)"),
+        "pending_display": _tr("Where Players Come From"),
+        "dim_losers": _tr("Dim Set Losers"),
+        "game_diff_display": _tr("Game Difference"),
         "points_display": _tr("Points"),
-        "buchholz_display": _tr("Buchholz (swiss)"),
-        "stage_names_display": _tr("Stage names"),
-        "striker_display": _tr("Who struck or picked"),
-        "first_set_display": _tr("The set being played"),
-        "eta_display": _tr("When sets should start"),
+        "buchholz_display": _tr("Buchholz (Swiss)"),
+        "stage_names_display": _tr("Stage Names"),
+        "striker_display": _tr("Who Struck or Picked"),
+        "first_set_display": _tr("The Set Being Played"),
+        "eta_display": _tr("When Sets Should Start"),
         "station_display": _tr("Stations"),
     }
 
@@ -248,7 +248,7 @@ class FieldEditor:
         elif type == FIELD_FONT:
             self.widget = QComboBox()
             self.widget.setMaxVisibleItems(20)
-            self.widget.addItem(_tr("Layout default"), "")
+            self.widget.addItem(_tr("Layout Default"), "")
             for family in QFontDatabase.families():
                 self.widget.addItem(family, family)
             self.widget.currentIndexChanged.connect(lambda i: onChange())
@@ -399,7 +399,7 @@ class LayoutThemeWindow(QDialog):
 
         header = QHBoxLayout()
         header.setContentsMargins(6, 0, 0, 4)
-        header.addWidget(self.Heading(_tr("Your themes")), 1)
+        header.addWidget(self.Heading(_tr("Your Themes")), 1)
         importButton = QToolButton()
         importButton.setIcon(ThemedIcon("assets/icons/download.svg"))
         importButton.setToolTip(_tr("Import a theme file..."))
@@ -483,7 +483,7 @@ class LayoutThemeWindow(QDialog):
             _tr("Change any option and HyperDrive makes it your own copy, and switches to it."),
             icon="assets/icons/lock.svg",
         )
-        self.builtinBanner.AddButton(_tr("Customize a copy"), primary=True).clicked.connect(
+        self.builtinBanner.AddButton(_tr("Customize a Copy"), primary=True).clicked.connect(
             lambda: self.CopyBuiltin()
         )
         layout.addWidget(self.builtinBanner)
@@ -611,7 +611,7 @@ class LayoutThemeWindow(QDialog):
     def BuildGlowTable(self, page, section, fields):
         """The focus glow fields, one row per focus mode: the glow, and its
         color (the focus highlight, or its own)"""
-        group = page.AddGroup(_tr("Focus glow"), _tr("Bracket focus layout, per focus mode"))
+        group = page.AddGroup(_tr("Focus Glow"), _tr("Bracket focus layout, per focus mode"))
         table = QWidget()
         grid = QGridLayout(table)
         grid.setContentsMargins(16, 4, 8, 10)
@@ -639,7 +639,7 @@ class LayoutThemeWindow(QDialog):
                 customField,
                 lambda f=customField: self.Edited(section.key, f),
                 style="choice",
-                choices=(_tr("Focus highlight"), _tr("Own color")),
+                choices=(_tr("Focus Highlight"), _tr("Own Color")),
             )
             color = FieldEditor(colorField, lambda f=colorField: self.Edited(section.key, f))
             cell = QHBoxLayout()
@@ -647,7 +647,7 @@ class LayoutThemeWindow(QDialog):
             cell.addWidget(color.widget)
             cell.addStretch()
             grid.addLayout(cell, row, 3)
-            reset = ResetButton(_tr('Reset "{0}" to default').format(title))
+            reset = ResetButton(_tr('Reset "{0}" to Default').format(title))
             reset.hide()
             reset.clicked.connect(lambda checked=False, f=modeFields: self.Reset(section.key, f))
             grid.addWidget(reset, row, 4)
@@ -655,7 +655,7 @@ class LayoutThemeWindow(QDialog):
                 self.editors[(section.key, field.key)] = editor
             self.glowRows.append((section.key, dot, reset, modeFields, label))
             for widget in (dot, label, glow.widget, custom.widget, color.widget, reset):
-                page.Searchable(widget, group, title, name, _tr("Focus glow"))
+                page.Searchable(widget, group, title, name, _tr("Focus Glow"))
             for widget in (label, glow.widget, custom.widget, color.widget):
                 self.hover.Watch(widget, section.key, modeFields)
         grid.setColumnStretch(3, 1)
@@ -681,7 +681,7 @@ class LayoutThemeWindow(QDialog):
 
         # The other kinds, small: clicking one shows it above
         layout.addSpacing(6)
-        layout.addWidget(self.Heading(_tr("Also shown")))
+        layout.addWidget(self.Heading(_tr("Also Shown")))
         thumbnails = QGridLayout()
         thumbnails.setSpacing(8)
         self.thumbnails = []
@@ -817,7 +817,7 @@ class LayoutThemeWindow(QDialog):
             widget.deleteLater()
         self.cardWidgets = []
         active = LayoutThemes.ActiveName()
-        inUse = _tr("● In use")
+        inUse = _tr("● In Use")
 
         def Add(name, theme, subtitle=""):
             card = ThemeCard(
@@ -853,7 +853,7 @@ class LayoutThemeWindow(QDialog):
             Add(
                 name,
                 LayoutThemes.BuiltinTheme(name),
-                _tr("Each layout's own look") if name == DEFAULT_THEME else "",
+                _tr("Each Layout's Own Look") if name == DEFAULT_THEME else "",
             )
         stretch = QWidget()
         stretch.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Expanding)
@@ -1028,7 +1028,7 @@ class LayoutThemeWindow(QDialog):
     # =====================================================
     def AskName(self, title, name):
         name, ok = QInputDialog.getText(
-            self, title, _tr("Theme name"), QLineEdit.EchoMode.Normal, name
+            self, title, _tr("Theme Name"), QLineEdit.EchoMode.Normal, name
         )
         name = name.strip()
         return name if ok and name else None
@@ -1037,7 +1037,7 @@ class LayoutThemeWindow(QDialog):
         self.SaveEdits()
         current = LayoutThemes.Active()
         name = self.AskName(
-            _tr("New theme"),
+            _tr("New Theme"),
             LayoutThemes.UniqueName(
                 _tr("{0} (custom)").format(LayoutThemes.DisplayName(current["name"]))
             ),
@@ -1054,7 +1054,7 @@ class LayoutThemeWindow(QDialog):
             return
         self.SaveEdits()
         oldName = self.editing["name"]
-        name = self.AskName(_tr("Rename theme"), oldName)
+        name = self.AskName(_tr("Rename Theme"), oldName)
         if not name or name == oldName:
             return
         theme = LayoutThemes.SaveTheme(
@@ -1084,7 +1084,7 @@ class LayoutThemeWindow(QDialog):
     def Import(self):
         self.SaveEdits()
         path, _ = QFileDialog.getOpenFileName(
-            self, _tr("Import theme"), "", _tr("HyperDrive layout theme") + " (*.json)"
+            self, _tr("Import theme"), "", _tr("HyperDrive Layout Theme") + " (*.json)"
         )
         if not path:
             return
@@ -1108,7 +1108,7 @@ class LayoutThemeWindow(QDialog):
             self,
             _tr("Export theme"),
             f"{theme['name']}.json",
-            _tr("HyperDrive layout theme") + " (*.json)",
+            _tr("HyperDrive Layout Theme") + " (*.json)",
         )
         if not path:
             return

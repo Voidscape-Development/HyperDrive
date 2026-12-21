@@ -31,7 +31,7 @@ DEFAULT_BEST_OF = [3, 5]
 
 def StateLabel(state):
     return {
-        STAGE_OFF: QApplication.translate("app", "Not used"),
+        STAGE_OFF: QApplication.translate("app", "Not Used"),
         STAGE_NEUTRAL: QApplication.translate("app", "Neutral"),
         STAGE_COUNTERPICK: QApplication.translate("app", "Counterpick"),
     }[state]
@@ -273,7 +273,7 @@ class StrikeOrderEditor(QWidget):
         layout.addLayout(self.rowsLayout)
         self.rows = []
 
-        self.btAddStep = QPushButton(QApplication.translate("app", "+ Add a step"))
+        self.btAddStep = QPushButton(QApplication.translate("app", "+ Add a Step"))
         self.btAddStep.setObjectName("dashedButton")
         self.btAddStep.setAutoDefault(False)
         self.btAddStep.clicked.connect(self.AddStep)
@@ -319,7 +319,7 @@ class StrikeOrderEditor(QWidget):
             chip.setFixedSize(22, 22)
             chip.setAlignment(Qt.AlignmentFlag.AlignCenter)
             rowLayout.addWidget(chip)
-            label = QLabel(QApplication.translate("app", "Player {0} strikes").format(striker))
+            label = QLabel(QApplication.translate("app", "Player {0} Strikes").format(striker))
             rowLayout.addWidget(label, 1)
             stepper = Stepper(1, 20, label.text())
             stepper.SetValue(count)
@@ -417,8 +417,8 @@ class BanEditor(QWidget):
 
         self.mode = SegmentedControl(
             [
-                ("fixed", QApplication.translate("app", "Same every set")),
-                ("bestOf", QApplication.translate("app", "Depends on best-of")),
+                ("fixed", QApplication.translate("app", "Same Every Set")),
+                ("bestOf", QApplication.translate("app", "Depends on Best-of")),
             ]
         )
         self.mode.changed.connect(self.ModePicked)
@@ -427,8 +427,8 @@ class BanEditor(QWidget):
         self.fixedRow = QWidget()
         fixed = QHBoxLayout(self.fixedRow)
         fixed.setContentsMargins(0, 0, 0, 0)
-        fixed.addWidget(QLabel(QApplication.translate("app", "Winner bans")), 1)
-        self.banCount = Stepper(0, 20, QApplication.translate("app", "Banned stages"))
+        fixed.addWidget(QLabel(QApplication.translate("app", "Winner Bans")), 1)
+        self.banCount = Stepper(0, 20, QApplication.translate("app", "Banned Stages"))
         self.banCount.valueChanged.connect(lambda _: self.changed.emit())
         fixed.addWidget(self.banCount)
         fixed.addWidget(self.Unit())
@@ -441,7 +441,7 @@ class BanEditor(QWidget):
         self.bestOfLayout = QVBoxLayout()
         self.bestOfLayout.setSpacing(6)
         bestOf.addLayout(self.bestOfLayout)
-        self.btAddBestOf = QPushButton(QApplication.translate("app", "+ Add a best-of"))
+        self.btAddBestOf = QPushButton(QApplication.translate("app", "+ Add a Best-of"))
         self.btAddBestOf.setObjectName("dashedButton")
         self.btAddBestOf.setAutoDefault(False)
         self.btAddBestOf.clicked.connect(self.AddBestOf)
@@ -499,15 +499,15 @@ class BanEditor(QWidget):
         layout = QHBoxLayout(row)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
-        layout.addWidget(QLabel(QApplication.translate("app", "Best of")))
+        layout.addWidget(QLabel(QApplication.translate("app", "Best Of")))
         gamesBox = QSpinBox()
         gamesBox.setRange(1, 99)
         gamesBox.setValue(games)
-        gamesBox.setAccessibleName(QApplication.translate("app", "Best of"))
+        gamesBox.setAccessibleName(QApplication.translate("app", "Best Of"))
         gamesBox.valueChanged.connect(lambda _: self.changed.emit())
         layout.addWidget(gamesBox)
         layout.addStretch(1)
-        bansBox = Stepper(0, 20, QApplication.translate("app", "Banned stages"))
+        bansBox = Stepper(0, 20, QApplication.translate("app", "Banned Stages"))
         bansBox.SetValue(bans)
         bansBox.valueChanged.connect(lambda _: self.changed.emit())
         layout.addWidget(bansBox)

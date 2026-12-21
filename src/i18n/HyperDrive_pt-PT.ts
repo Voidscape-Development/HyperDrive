@@ -54,7 +54,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../layout/TournamentInfo.ui" line="133"/>
-        <source>Load from tournament</source>
+        <source>Load from Tournament</source>
         <translation>Carregar do torneio</translation>
     </message>
     <message>
@@ -69,12 +69,12 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../layout/TournamentInfo.ui" line="183"/>
-        <source>Load local file</source>
+        <source>Load Local File</source>
         <translation>Carregar ficheiro local</translation>
     </message>
     <message>
         <location filename="../layout/TournamentInfo.ui" line="190"/>
-        <source>Download tournament icon</source>
+        <source>Download Tournament Icon</source>
         <translation>Transferir ícone do torneio</translation>
     </message>
     <message>
@@ -180,7 +180,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../layout/ScoreboardStage.ui" line="65"/>
-        <source>All stages</source>
+        <source>All Stages</source>
         <translation>Todos os stages</translation>
     </message>
     <message>
@@ -865,19 +865,19 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../HyperDrive.py" line="584"/>
-        <source>Always on top</source>
+        <source>Always on Top</source>
         <translation>Permanecer no topo</translation>
     </message>
     <message>
         <location filename="../HyperDrive.py" line="588"/>
         <location filename="../HyperDrive.py" line="1227"/>
-        <source>Check for updates</source>
+        <source>Check for Updates</source>
         <translation>Verificar atualizações</translation>
     </message>
     <message>
         <location filename="../AssetDownloader.py" line="79"/>
         <location filename="../HyperDrive.py" line="593"/>
-        <source>Download assets</source>
+        <source>Download Assets</source>
         <translation>Transferir conteúdo de jogos</translation>
     </message>
     <message>
@@ -962,7 +962,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../HyperDrive.py" line="1185"/>
-        <source>New version available:</source>
+        <source>New Version Available:</source>
         <translation>Nova versão disponível:</translation>
     </message>
     <message>
@@ -1020,7 +1020,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../HyperDrive.py" line="644"/>
-        <source>System language</source>
+        <source>System Language</source>
         <translation>Idioma do sistema</translation>
     </message>
     <message>
@@ -1043,7 +1043,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../HyperDrive.py" line="675"/>
         <location filename="../HyperDrive.py" line="706"/>
-        <source>Same as program language</source>
+        <source>Same as Program Language</source>
         <translation>Igual ao idioma do programa</translation>
     </message>
     <message>
@@ -1066,7 +1066,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../HyperDrive.py" line="695"/>
-        <source>Tournament term language</source>
+        <source>Tournament Term Language</source>
         <translation>Idioma dos termos de torneio</translation>
     </message>
     <message>
@@ -1096,7 +1096,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../HyperDrive.py" line="755"/>
-        <source>Report a bug</source>
+        <source>Report a Bug</source>
         <translation>Reportar um erro</translation>
     </message>
     <message>
@@ -1111,12 +1111,12 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../HyperDrive.py" line="839"/>
-        <source>Modded content</source>
+        <source>Modded Content</source>
         <translation>Conteúdo modificado</translation>
     </message>
     <message>
         <location filename="../HyperDrive.py" line="865"/>
-        <source>Reload game assets</source>
+        <source>Reload Game Assets</source>
         <translation>Recarregar assets do jogo</translation>
     </message>
     <message>
@@ -1260,12 +1260,12 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../AssetDownloader.py" line="197"/>
-        <source>Stage data</source>
+        <source>Stage Data</source>
         <translation>Dados de stages</translation>
     </message>
     <message>
         <location filename="../AssetDownloader.py" line="198"/>
-        <source>Eyesight data</source>
+        <source>Eyesight Data</source>
         <translation>Posição dos olhos</translation>
     </message>
     <message>
@@ -1310,7 +1310,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../CommentaryWidget.py" line="44"/>
-        <source>Number of commentators</source>
+        <source>Number of Commentators</source>
         <translation>Número de comentadores</translation>
     </message>
     <message>
@@ -1320,13 +1320,13 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../PlayerListWidget.py" line="55"/>
         <location filename="../BracketWidget.py" line="74"/>
-        <source>Number of slots</source>
+        <source>Number of Slots</source>
         <translation>Número de grupos</translation>
     </message>
     <message>
         <location filename="../PlayerListWidget.py" line="64"/>
         <location filename="../BracketWidget.py" line="85"/>
-        <source>Players per slot</source>
+        <source>Players per Slot</source>
         <translation>Jogadores por grupo</translation>
     </message>
     <message>
@@ -1334,17 +1334,17 @@ p, li { white-space: pre-wrap; }
         <location filename="../ScoreboardWidget.py" line="171"/>
         <location filename="../PlayerListWidget.py" line="73"/>
         <location filename="../BracketWidget.py" line="94"/>
-        <source>Characters per player</source>
+        <source>Characters per Player</source>
         <translation>Personagens por jogador</translation>
     </message>
     <message>
         <location filename="../PlayerListWidget.py" line="87"/>
-        <source>Show scores</source>
+        <source>Show Scores</source>
         <translation>Mostrar pontuações</translation>
     </message>
     <message>
         <location filename="../PlayerListWidget.py" line="94"/>
-        <source>Load tournament standings</source>
+        <source>Load Tournament Standings</source>
         <translation>Carregar classificação do torneio</translation>
     </message>
     <message>
@@ -1359,7 +1359,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../PlayerListWidget.py" line="146"/>
-        <source>Copy text</source>
+        <source>Copy Text</source>
         <translation>Copiar texto</translation>
     </message>
     <message>
@@ -1372,7 +1372,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../ScoreboardPlayerWidget.py" line="88"/>
         <location filename="../ScoreboardPlayerWidget.py" line="1028"/>
-        <source>Save new player</source>
+        <source>Save New Player</source>
         <translation>Guardar novo jogador</translation>
     </message>
     <message>
@@ -1396,7 +1396,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../ScoreboardPlayerWidget.py" line="1025"/>
-        <source>Update player</source>
+        <source>Update Player</source>
         <translation>Atualizar jogador</translation>
     </message>
     <message>
@@ -1411,7 +1411,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../ScoreboardStageWidget.py" line="242"/>
-        <source>Save new</source>
+        <source>Save New</source>
         <translation>Guardar como novo</translation>
     </message>
     <message>
@@ -1451,7 +1451,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../TournamentDataManager.py" line="162"/>
-        <source>Supported providers:</source>
+        <source>Supported Providers:</source>
         <translation>Fornecedores suportados:</translation>
     </message>
     <message>
@@ -1463,12 +1463,12 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../TournamentDataManager.py" line="191"/>
-        <source>Set tournament URL</source>
+        <source>Set Tournament URL</source>
         <translation>Definir a URL do torneio</translation>
     </message>
     <message>
         <location filename="../TournamentDataManager.py" line="224"/>
-        <source>Set Twitch username</source>
+        <source>Set Twitch Username</source>
         <translation>Definir o nome de utilizador do Twitch</translation>
     </message>
     <message>
@@ -1624,7 +1624,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../ScoreboardWidget.py" line="180"/>
-        <source>Players per team</source>
+        <source>Players per Team</source>
         <translation>Jogadores por equipa</translation>
     </message>
     <message>
@@ -1676,7 +1676,7 @@ p, li { white-space: pre-wrap; }
     <message>
         <location filename="../ScoreboardWidget.py" line="275"/>
         <location filename="../ScoreboardWidget.py" line="733"/>
-        <source>Load set</source>
+        <source>Load Set</source>
         <translation>Carregar set</translation>
     </message>
     <message>
@@ -1795,7 +1795,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../ScoreboardWidget.py" line="969"/>
-        <source>Auto update</source>
+        <source>Auto Update</source>
         <translation>Atualização automática</translation>
     </message>
     <message>
@@ -1815,7 +1815,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../AlertNotification.py" line="82"/>
-        <source>Remind later</source>
+        <source>Remind Later</source>
         <translation>Lembrar mais tarde</translation>
     </message>
     <message>
@@ -2444,7 +2444,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <location filename="../Settings/SettingsWindow.py" line="176"/>
-        <source>Load set</source>
+        <source>Load Set</source>
         <translation>Carregar set</translation>
     </message>
     <message>

@@ -89,7 +89,7 @@ class AlertNotification(QObject):
 
             btOk = QPushButton("OK")
             hbox.addWidget(btOk)
-            btRemindLater = QPushButton(QApplication.translate("app", "Remind later"))
+            btRemindLater = QPushButton(QApplication.translate("app", "Remind Later"))
             hbox.addWidget(btRemindLater)
 
             message.setMinimumWidth(500)

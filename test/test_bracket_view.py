@@ -121,11 +121,11 @@ def TestProgressions():
     view = BracketView()
     view.progressionTarget = lambda place: "Top 8" if place == 1 else None
     view.SetBracket(GenerateBracket(TYPE_DOUBLE_ELIMINATION, list(range(1, 9)), progressionsOut=2))
-    assert Labels(view) == ["Goes on", "To Top 8"], Labels(view)
+    assert Labels(view) == ["Goes On", "To Top 8"], Labels(view)
     assert len(view.bracket.ProgressionMatches()) == 2
 
     view.SetBracket(GenerateBracket(TYPE_SINGLE_ELIMINATION, list(range(1, 9)), progressionsOut=4))
-    assert Labels(view) == ["Goes on"] * 3 + ["To Top 8"], Labels(view)
+    assert Labels(view) == ["Goes On"] * 3 + ["To Top 8"], Labels(view)
 
     # The layouts get where each one goes with its set
     from src.BracketExport import ExportBracket

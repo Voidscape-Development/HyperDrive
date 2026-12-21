@@ -64,7 +64,7 @@ def SetStatus(s):
 
 def StatusNames():
     return {
-        STATUS_IN_PROGRESS: QApplication.translate("app", "In progress"),
+        STATUS_IN_PROGRESS: QApplication.translate("app", "In Progress"),
         STATUS_CALLED: QApplication.translate("app", "Called"),
         STATUS_UPCOMING: QApplication.translate("app", "Upcoming"),
         STATUS_COMPLETED: QApplication.translate("app", "Completed"),
@@ -410,7 +410,7 @@ class SetRowDelegate(QStyledItemDelegate):
             self.DrawText(
                 painter,
                 whereColumn,
-                QApplication.translate("app", "Not assigned"),
+                QApplication.translate("app", "Not Assigned"),
                 mutedFont,
                 colors["muted"],
             )
@@ -524,7 +524,7 @@ class SetDetails(QFrame):
         layout.setContentsMargins(16, 16, 16, 16)
         layout.setSpacing(10)
 
-        self.title = QLabel(QApplication.translate("app", "Selected set").upper())
+        self.title = QLabel(QApplication.translate("app", "Selected Set").upper())
         self.title.setFont(ScaledFont(self.font(), 0.85, bold=True))
         layout.addWidget(self.title)
 
@@ -590,7 +590,7 @@ class SetDetails(QFrame):
 
         # For this set only; starts as the setting says each time the window
         # opens (see SelectSetWindow.showEvent)
-        self.keepUpdated = QCheckBox(QApplication.translate("app", "Keep scores updated"))
+        self.keepUpdated = QCheckBox(QApplication.translate("app", "Keep Scores Updated"))
         self.keepUpdated.setFont(ScaledFont(self.font(), bold=True))
         layout.addWidget(self.keepUpdated)
         self.keepUpdatedHint = QLabel(
@@ -601,7 +601,7 @@ class SetDetails(QFrame):
         self.keepUpdatedHint.setWordWrap(True)
         layout.addWidget(self.keepUpdatedHint)
 
-        self.loadButton = QPushButton(QApplication.translate("app", "Load set"))
+        self.loadButton = QPushButton(QApplication.translate("app", "Load Set"))
         # The theme draws the default button in the accent color
         self.loadButton.setDefault(True)
         self.loadButton.setMinimumHeight(40)
@@ -679,7 +679,7 @@ class SelectSetWindow(QDialog):
     def __init__(self, parent: QWidget) -> None:
         super().__init__(parent)
 
-        self.setWindowTitle(QApplication.translate("app", "Load a set"))
+        self.setWindowTitle(QApplication.translate("app", "Load a Set"))
         self.setWindowModality(Qt.WindowModality.ApplicationModal)
 
         self.sets = []
@@ -698,7 +698,7 @@ class SelectSetWindow(QDialog):
         header = QHBoxLayout()
         titles = QVBoxLayout()
         titles.setSpacing(0)
-        title = QLabel(QApplication.translate("app", "Load a set"))
+        title = QLabel(QApplication.translate("app", "Load a Set"))
         title.setFont(ScaledFont(self.font(), 1.4, bold=True))
         titles.addWidget(title)
         self.eventLabel = QLabel()
@@ -727,8 +727,8 @@ class SelectSetWindow(QDialog):
         statusButtons = QHBoxLayout()
         statusButtons.setSpacing(2)
         for key, label in [
-            (SHOW_NOT_FINISHED, QApplication.translate("app", "Not finished")),
-            (SHOW_IN_PROGRESS, QApplication.translate("app", "In progress")),
+            (SHOW_NOT_FINISHED, QApplication.translate("app", "Not Finished")),
+            (SHOW_IN_PROGRESS, QApplication.translate("app", "In Progress")),
             (SHOW_COMPLETED, QApplication.translate("app", "Completed")),
             (SHOW_ALL, QApplication.translate("app", "All")),
         ]:

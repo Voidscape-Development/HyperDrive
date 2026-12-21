@@ -261,7 +261,7 @@ def TestLateReportOfThePreviousSet():
 
     # Set 100's report says nothing about set 200
     assert not controller.Reported(), "set 200 looks reported"
-    assert controller.Status()[0] != "Reported to start.gg", controller.Status()
+    assert controller.Status()[0] != "Reported to Start.GG", controller.Status()
     assert not controller.dirty
 
     # ...and its games are still sent

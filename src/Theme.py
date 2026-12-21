@@ -211,11 +211,11 @@ _PRESETS = {
 def ColorLabels():
     return {
         "window": QApplication.translate("settings.appearance", "Background"),
-        "surface": QApplication.translate("settings.appearance", "Panels and inputs"),
+        "surface": QApplication.translate("settings.appearance", "Panels and Inputs"),
         "raised": QApplication.translate("settings.appearance", "Buttons"),
         "border": QApplication.translate("settings.appearance", "Borders"),
         "text": QApplication.translate("settings.appearance", "Text"),
-        "muted": QApplication.translate("settings.appearance", "Secondary text"),
+        "muted": QApplication.translate("settings.appearance", "Secondary Text"),
         "accent": QApplication.translate("settings.appearance", "Accent"),
     }
 
@@ -632,7 +632,7 @@ class Theme:
 
     @staticmethod
     def UniqueName(name):
-        name = (name or "").strip() or QApplication.translate("settings.appearance", "Custom theme")
+        name = (name or "").strip() or QApplication.translate("settings.appearance", "Custom Theme")
         existing = Theme.CustomThemes()
         if name not in existing:
             return name

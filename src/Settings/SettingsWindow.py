@@ -136,7 +136,7 @@ class SettingsWindow(QDialog):
         self.restartBanner.AddButton(_tr("settings", "Later")).clicked.connect(
             self.restartBanner.hide
         )
-        self.restartBanner.AddButton(_tr("settings", "Restart now"), primary=True).clicked.connect(
+        self.restartBanner.AddButton(_tr("settings", "Restart Now"), primary=True).clicked.connect(
             Restart
         )
         self.restartBanner.hide()
@@ -204,12 +204,12 @@ class SettingsWindow(QDialog):
             _tr("settings", "Tournament data and how often HyperDrive gets it."),
         )
         self.Rows(
-            page.AddGroup(_tr("settings", "Tournament data")),
+            page.AddGroup(_tr("settings", "Tournament Data")),
             Setting(
                 "general.profanity_filter",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.general", "Profanity filter"),
+                _tr("settings.general", "Profanity Filter"),
                 _tr(
                     "settings.general",
                     "Masks offensive words in the tags, sponsors, names and handles of players loaded from a tournament",
@@ -219,7 +219,7 @@ class SettingsWindow(QDialog):
                 "general.completed_sets_pull_interval",
                 TYPE_NUMBER,
                 COMPLETED_SETS_DEFAULT_INTERVAL_SECS,
-                _tr("settings.completed_sets_pull_interval", "Pull completed sets every"),
+                _tr("settings.completed_sets_pull_interval", "Pull Completed Sets Every"),
                 _tr("settings.completed_sets_pull_interval", "While Auto pull is on"),
                 lambda: Scheduler.instance.SetInterval(
                     "completed_sets",
@@ -235,7 +235,7 @@ class SettingsWindow(QDialog):
                 "general.bracket_auto_update_interval",
                 TYPE_NUMBER,
                 BRACKET_AUTO_UPDATE_DEFAULT_INTERVAL_SECS,
-                _tr("settings.bracket_auto_update_interval", "Update the bracket every"),
+                _tr("settings.bracket_auto_update_interval", "Update the Bracket Every"),
                 _tr(
                     "settings.bracket_auto_update_interval", "While the bracket's Auto update is on"
                 ),
@@ -260,7 +260,7 @@ class SettingsWindow(QDialog):
         )
 
         page = SettingsPage(
-            _tr("settings", "Web pages & PIN"),
+            _tr("settings", "Web Pages & PIN"),
             _tr(
                 "settings",
                 "HyperDrive's web pages, for your phone or a second screen: the remote scoreboard, the dashboard and the players' pages.",
@@ -272,7 +272,7 @@ class SettingsWindow(QDialog):
                 "general.webserver_port",
                 TYPE_NUMBER,
                 5500,
-                _tr("settings.general", "Web server port"),
+                _tr("settings.general", "Web Server Port"),
                 _tr("settings.general", "The pages are at http://<this computer>:<port>"),
                 minimum=1,
                 maximum=65535,
@@ -282,7 +282,7 @@ class SettingsWindow(QDialog):
                 "general.dashboard_pin",
                 TYPE_PASSWORD,
                 "",
-                _tr("settings.general", "Web dashboard PIN"),
+                _tr("settings.general", "Web Dashboard PIN"),
                 _tr(
                     "settings.general",
                     "Each browser asks for it once. Empty: no PIN. The players' pages never ask.",
@@ -291,11 +291,11 @@ class SettingsWindow(QDialog):
             ),
         )
         self.AddPage(
-            "web-pages", _tr("settings", "Web pages & PIN"), "assets/icons/globe.svg", page
+            "web-pages", _tr("settings", "Web Pages & PIN"), "assets/icons/globe.svg", page
         )
 
         # ---------------- On stream ----------------
-        self.Heading(_tr("settings", "On stream"))
+        self.Heading(_tr("settings", "On Stream"))
 
         # Scoreboard settings are stored under general, where they were
         # before they got their own page
@@ -306,15 +306,15 @@ class SettingsWindow(QDialog):
                 "How sets load onto the scoreboards and stay up to date while they're played.",
             ),
         )
-        group = page.AddGroup(_tr("settings", "Set updates"))
+        group = page.AddGroup(_tr("settings", "Set Updates"))
         autoUpdate = Setting(
             "general.disable_autoupdate",
             TYPE_TOGGLE,
             False,
-            _tr("settings.disable_autoupdate", "Update the loaded set automatically"),
+            _tr("settings.disable_autoupdate", "Update the Loaded Set Automatically"),
             _tr(
                 "settings.disable_autoupdate",
-                "Games, characters and stages from start.gg while the set is played",
+                "Games, characters and stages from Start.GG while the set is played",
             ),
             invert=True,
         )
@@ -322,7 +322,7 @@ class SettingsWindow(QDialog):
             "general.scoreboard_auto_update_interval",
             TYPE_NUMBER,
             SCOREBOARD_AUTO_UPDATE_DEFAULT_INTERVAL_SECS,
-            _tr("settings.scoreboard_auto_update_interval", "Check every"),
+            _tr("settings.scoreboard_auto_update_interval", "Check Every"),
             callback=lambda: Scheduler.instance.SetGroupInterval(
                 SCOREBOARD_AUTO_UPDATE_GROUP,
                 SettingsManager.Get(
@@ -343,7 +343,7 @@ class SettingsWindow(QDialog):
                 "general.disable_scoreupdate",
                 TYPE_TOGGLE,
                 False,
-                _tr("settings.disable_scoreupdate", "Update the score automatically"),
+                _tr("settings.disable_scoreupdate", "Update the Score Automatically"),
                 _tr(
                     "settings.disable_scoreupdate",
                     "Off: the score only changes when you or the stage striking app change it",
@@ -355,10 +355,10 @@ class SettingsWindow(QDialog):
                 "general.startgg_default_best_of",
                 TYPE_NUMBER,
                 0,
-                _tr("settings.startgg_default_best_of", "Default best-of for start.gg sets"),
+                _tr("settings.startgg_default_best_of", "Default Best-of for Start.GG Sets"),
                 _tr(
                     "settings.startgg_default_best_of",
-                    "For sets start.gg doesn't give one, like offline events' sets, so their games can be reported. 0: leave it as it is",
+                    "For sets Start.GG doesn't give one, like offline events' sets, so their games can be reported. 0: leave it as it is",
                 ),
                 minimum=0,
                 maximum=99,
@@ -394,12 +394,12 @@ class SettingsWindow(QDialog):
             ),
         )
         self.Rows(
-            page.AddGroup(_tr("settings", "Stage striking app")),
+            page.AddGroup(_tr("settings", "Stage Striking App")),
             Setting(
                 "general.control_score_from_stage_strike",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.control_score_from_stage_strike", "Players can change the score"),
+                _tr("settings.control_score_from_stage_strike", "Players Can Change the Score"),
             ),
             # Sent to the stage strike page with its data (WebServerActions.ruleset)
             Setting(
@@ -413,7 +413,7 @@ class SettingsWindow(QDialog):
             ),
         )
         self.Rows(
-            page.AddGroup(_tr("settings", "Player info")),
+            page.AddGroup(_tr("settings", "Player Info")),
             Setting(
                 "general.local_player_data",
                 TYPE_TOGGLE,
@@ -444,44 +444,44 @@ class SettingsWindow(QDialog):
         )
 
         page = SettingsPage(
-            _tr("settings", "Player cards"),
+            _tr("settings", "Player Cards"),
             _tr("settings", "What new player and commentator cards show. Each card can change it."),
         )
         shown = [
-            ("show_name", _tr("settings.show_name", "Real name")),
-            ("show_social", _tr("settings.show_social", "Social media")),
+            ("show_name", _tr("settings.show_name", "Real Name")),
+            ("show_social", _tr("settings.show_social", "Social Media")),
             ("show_seed", _tr("settings.show_seed", "Seed")),
             ("show_birthday", _tr("settings.show_birthday", "Birthday")),
             ("show_location", _tr("settings.show_location", "Location")),
             ("show_characters", _tr("settings.show_characters", "Characters")),
             ("show_pronouns", _tr("settings.show_pronouns", "Pronouns")),
-            ("show_additional", _tr("settings.show_additional", "Additional info")),
+            ("show_additional", _tr("settings.show_additional", "Additional Info")),
         ]
         self.Rows(
-            page.AddGroup(_tr("settings", "Show on new cards")),
+            page.AddGroup(_tr("settings", "Show on New Cards")),
             *[Setting("display_options." + key, TYPE_TOGGLE, True, title) for key, title in shown],
         )
         self.Rows(
-            page.AddGroup(_tr("settings", "Compact cards")),
+            page.AddGroup(_tr("settings", "Compact Cards")),
             Setting(
                 "display_options.compact_players",
                 TYPE_TOGGLE,
                 False,
-                _tr("settings.compact_players", "Compact player cards"),
+                _tr("settings.compact_players", "Compact Player Cards"),
             ),
             Setting(
                 "display_options.compact_commentators",
                 TYPE_TOGGLE,
                 False,
-                _tr("settings.compact_commentators", "Compact commentator cards"),
+                _tr("settings.compact_commentators", "Compact Commentator Cards"),
             ),
         )
         self.AddPage(
-            "display-options", _tr("settings", "Player cards"), "assets/icons/person.svg", page
+            "display-options", _tr("settings", "Player Cards"), "assets/icons/person.svg", page
         )
 
         page = SettingsPage(
-            _tr("settings", "Character select"),
+            _tr("settings", "Character Select"),
             _tr("settings", "The rows above every character in the character grid."),
         )
         self.Rows(
@@ -490,21 +490,21 @@ class SettingsWindow(QDialog):
                 "character_picker.show_mains",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.character_picker", "Show the player's mains"),
+                _tr("settings.character_picker", "Show the Player's Mains"),
             ),
             Setting(
                 "character_picker.show_recent",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.character_picker", "Show recently picked characters"),
+                _tr("settings.character_picker", "Show Recently Picked Characters"),
             ),
         )
         self.AddPage(
-            "character-select", _tr("settings", "Character select"), "assets/icons/grid.svg", page
+            "character-select", _tr("settings", "Character Select"), "assets/icons/grid.svg", page
         )
 
         page = SettingsPage(
-            _tr("settings", "Crew battles"),
+            _tr("settings", "Crew Battles"),
             _tr("settings", "What a new crew or team battle starts with."),
         )
         self.Rows(
@@ -513,31 +513,31 @@ class SettingsWindow(QDialog):
                 "general.team_battle_default_stocks",
                 TYPE_NUMBER,
                 3,
-                _tr("settings.team_battle_default_stocks", "Starting stocks per player"),
+                _tr("settings.team_battle_default_stocks", "Starting Stocks per Player"),
                 _tr("settings.team_battle_default_stocks", "Stock Pool battles"),
             ),
             Setting(
                 "general.team_battle_default_first_to",
                 TYPE_NUMBER,
                 2,
-                _tr("settings.team_battle_default_first_to", "Games to win a matchup"),
+                _tr("settings.team_battle_default_first_to", "Games to Win a Matchup"),
                 _tr("settings.team_battle_default_first_to", "First To battles"),
             ),
         )
         self.AddPage(
-            "crew-battles", _tr("settings", "Crew battles"), "assets/icons/people.svg", page
+            "crew-battles", _tr("settings", "Crew Battles"), "assets/icons/people.svg", page
         )
 
         page = SettingsPage(
-            _tr("settings", "Match & phase names"),
+            _tr("settings", "Match & Phase Names"),
             _tr(
                 "settings",
-                "Rename the match and phase names of the scoreboard's dropdowns and of sets loaded from start.gg, and add your own.",
+                "Rename the match and phase names of the scoreboard's dropdowns and of sets loaded from Start.GG, and add your own.",
             ),
         )
         page.AddWidget(Embedded(TournamentTermsSettings()), 1)
         self.AddPage(
-            "match-names", _tr("settings", "Match & phase names"), "assets/icons/list.svg", page
+            "match-names", _tr("settings", "Match & Phase Names"), "assets/icons/list.svg", page
         )
 
         page = SettingsPage(_tr("settings", "Pronouns"))
@@ -550,18 +550,18 @@ class SettingsWindow(QDialog):
         plainText = _tr(
             "settings.api_keys", "Keys are saved as plain text in user_data/settings.json."
         )
-        page = SettingsPage(_tr("settings", "API keys"), plainText)
+        page = SettingsPage(_tr("settings", "API Keys"), plainText)
         self.Rows(
             page.AddGroup(),
             self.StartggKey(),
         )
-        self.AddPage("api-keys", _tr("settings", "API keys"), "assets/icons/key.svg", page)
+        self.AddPage("api-keys", _tr("settings", "API Keys"), "assets/icons/key.svg", page)
 
         page = SettingsPage(
-            _tr("settings", "start.gg reporting"),
+            _tr("settings", "Start.GG reporting"),
             _tr(
                 "settings",
-                "Reporting sets to start.gg from the scoreboard's Games window. Needs the start.gg token of API keys.",
+                "Reporting sets to Start.GG from the scoreboard's Games window. Needs the Start.GG token of API keys.",
             ),
         )
         self.Rows(
@@ -570,10 +570,10 @@ class SettingsWindow(QDialog):
                 "startgg_reporting.live_updates",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.startgg_reporting", "Send each game to start.gg as it's played"),
+                _tr("settings.startgg_reporting", "Send each game to Start.GG as it's played"),
                 _tr(
                     "settings.startgg_reporting",
-                    "Lets viewers follow the set on start.gg. Off: games are sent when the set is reported. Uses one request per change.",
+                    "Lets viewers follow the set on Start.GG. Off: games are sent when the set is reported. Uses one request per change.",
                 ),
             ),
             Setting(
@@ -589,19 +589,19 @@ class SettingsWindow(QDialog):
                 "startgg_reporting.confirm_report",
                 TYPE_TOGGLE,
                 True,
-                _tr("settings.startgg_reporting", "Ask before reporting a set"),
+                _tr("settings.startgg_reporting", "Ask Before Reporting a Set"),
             ),
         )
         self.AddPage(
             "startgg-reporting",
-            _tr("settings", "start.gg reporting"),
+            _tr("settings", "Start.GG reporting"),
             "assets/icons/startgg.svg",
             page,
         )
 
         # Reporting sets from the web pages, see src/WebReporting.py
         page = SettingsPage(
-            _tr("settings", "Web reporting"),
+            _tr("settings", "Web Reporting"),
             _tr(
                 "settings",
                 "Players report their sets' results from /report, for an admin to approve.",
@@ -624,7 +624,7 @@ class SettingsWindow(QDialog):
                 "web_reporting.station_pin",
                 TYPE_PASSWORD,
                 "",
-                _tr("settings.web_reporting", "Reporting station PIN"),
+                _tr("settings.web_reporting", "Reporting Station PIN"),
                 _tr(
                     "settings.web_reporting",
                     "Asked once by each reporting station. Empty: no PIN. The admin pages use the web dashboard PIN.",
@@ -636,21 +636,21 @@ class SettingsWindow(QDialog):
                 "web_reporting.refresh_interval",
                 TYPE_NUMBER,
                 30,
-                _tr("settings.web_reporting", "Get the sets from start.gg every"),
+                _tr("settings.web_reporting", "Get the sets from Start.GG every"),
                 _tr("settings.web_reporting", "While a reporting page is open"),
                 minimum=10,
                 suffix="s",
             ),
         )
         self.AddPage(
-            "web-reporting", _tr("settings", "Web reporting"), "assets/icons/station.svg", page
+            "web-reporting", _tr("settings", "Web Reporting"), "assets/icons/station.svg", page
         )
 
         # ---------------- Advanced ----------------
         self.Heading(_tr("settings", "Advanced"))
 
         page = SettingsPage(
-            _tr("settings", "Data & file export"),
+            _tr("settings", "Data & File Export"),
             _tr("settings", "The data HyperDrive sends to the layouts and writes to files."),
         )
         self.Rows(
@@ -685,7 +685,7 @@ class SettingsWindow(QDialog):
                 _tr("settings.general", "For troubleshooting. Makes the log much longer."),
             ),
         )
-        self.AddPage("data", _tr("settings", "Data & file export"), "assets/icons/db.svg", page)
+        self.AddPage("data", _tr("settings", "Data & File Export"), "assets/icons/db.svg", page)
 
     # The API keys, on their page and on the pages that need them
     def StartggKey(self):
@@ -693,10 +693,10 @@ class SettingsWindow(QDialog):
             "api_keys.startgg",
             TYPE_PASSWORD,
             "",
-            _tr("settings.api_keys", "start.gg token"),
+            _tr("settings.api_keys", "Start.GG token"),
             _tr(
                 "settings.api_keys",
-                "For reporting sets, calling them and assigning streams. Create one at start.gg > Developer Settings, with an account that's an admin of the tournament.",
+                "For reporting sets, calling them and assigning streams. Create one at Start.GG > Developer Settings, with an account that's an admin of the tournament.",
             ),
             status=True,
         )

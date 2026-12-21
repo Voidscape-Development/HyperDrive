@@ -77,7 +77,7 @@ def Send(query, variables, token=None):
     """Runs a request on start.gg's API. Returns its data."""
     token = token or Token()
     if not token:
-        raise ReportError("No start.gg API token. Set one in Settings > API Keys.")
+        raise ReportError("No Start.GG API token. Set one in Settings > API Keys.")
     try:
         response = requests.post(
             API_URL,
@@ -89,20 +89,20 @@ def Send(query, variables, token=None):
         raise RetryableError(str(e))
 
     if response.status_code == 429 or response.status_code >= 500:
-        raise RetryableError(f"start.gg answered {response.status_code}")
+        raise RetryableError(f"Start.GG answered {response.status_code}")
     try:
         body = response.json()
     except ValueError:
         raise RetryableError(
-            f"start.gg answered {response.status_code} with something that isn't JSON"
+            f"Start.GG answered {response.status_code} with something that isn't JSON"
         )
     if response.status_code in (401, 403):
-        raise ReportError(body.get("message") or "The start.gg API token was refused")
+        raise ReportError(body.get("message") or "The Start.GG API token was refused")
     if body.get("errors"):
         messages = [e.get("message") or str(e) for e in body.get("errors") or []]
         raise ReportError("; ".join(messages))
     if body.get("success") is False:
-        raise ReportError(body.get("message") or "start.gg refused the request")
+        raise ReportError(body.get("message") or "Start.GG refused the request")
     return body.get("data") or {}
 
 
@@ -179,7 +179,7 @@ class StartGGReporter(QObject):
                 scoreboard,
                 STATUS_ERROR,
                 QCoreApplication.translate(
-                    "app", "This set can't be reported: its bracket hasn't started on start.gg yet"
+                    "app", "This set can't be reported: its bracket hasn't started on Start.GG yet"
                 ),
                 setId,
             )
@@ -246,7 +246,7 @@ class StartGGReporter(QObject):
                 self._SetStatus(
                     scoreboard,
                     STATUS_IDLE,
-                    QCoreApplication.translate("app", "Set reset on start.gg"),
+                    QCoreApplication.translate("app", "Set reset on Start.GG"),
                     request["setId"],
                 )
                 self.signals.set_reset.emit(scoreboard, request["setId"])
@@ -305,7 +305,7 @@ class StartGGReporter(QObject):
             callback(
                 False,
                 QCoreApplication.translate(
-                    "app", "This set can't be changed: its bracket hasn't started on start.gg yet"
+                    "app", "This set can't be changed: its bracket hasn't started on Start.GG yet"
                 ),
             )
             return

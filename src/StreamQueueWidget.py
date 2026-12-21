@@ -55,7 +55,7 @@ def SetTitle(data):
 def StateText(data):
     state = (data or {}).get("state")
     if state == 2:
-        return QApplication.translate("app", "In progress")
+        return QApplication.translate("app", "In Progress")
     if state == 6:
         return QApplication.translate("app", "Called")
     if state == STATE_COMPLETED:
@@ -78,7 +78,7 @@ class AddStartggSetDialog(QDialog):
 
     def __init__(self, parent, threadPool):
         super().__init__(parent)
-        self.setWindowTitle(QApplication.translate("app", "Add a set"))
+        self.setWindowTitle(QApplication.translate("app", "Add a Set"))
         self.resize(700, 500)
         self.setLayout(QVBoxLayout())
 
@@ -187,7 +187,7 @@ class StreamQueueTab(QWidget):
         )
         self.scoreboardSelect.currentIndexChanged.connect(self.ScoreboardChanged)
         top.addWidget(self.scoreboardSelect)
-        self.btLoadNext = QPushButton(QApplication.translate("app", "Load next set"))
+        self.btLoadNext = QPushButton(QApplication.translate("app", "Load Next Set"))
         self.btLoadNext.setIcon(ThemedIcon("./assets/icons/list.svg"))
         self.btLoadNext.clicked.connect(lambda: self.owner.LoadNext(self.name))
         top.addWidget(self.btLoadNext)
@@ -228,7 +228,7 @@ class StreamQueueTab(QWidget):
 
         buttons = QHBoxLayout()
         self.layout().addLayout(buttons)
-        self.btLoad = QPushButton(QApplication.translate("app", "Load into scoreboard"))
+        self.btLoad = QPushButton(QApplication.translate("app", "Load into Scoreboard"))
         self.btLoad.clicked.connect(self.LoadSelected)
         buttons.addWidget(self.btLoad)
         btUp = QPushButton("▲")
@@ -242,7 +242,7 @@ class StreamQueueTab(QWidget):
         btRemove = QPushButton(QApplication.translate("app", "Remove"))
         btRemove.setToolTip(
             QApplication.translate(
-                "app", "Takes the set out of this queue. start.gg's queue isn't changed."
+                "app", "Takes the set out of this queue. Start.GG's queue isn't changed."
             )
         )
         btRemove.clicked.connect(self.RemoveSelected)
@@ -253,13 +253,13 @@ class StreamQueueTab(QWidget):
         buttons.addWidget(btAdd)
         btCustom = QPushButton(QApplication.translate("app", "Add custom..."))
         btCustom.setToolTip(
-            QApplication.translate("app", "A set that isn't on start.gg, e.g. an exhibition")
+            QApplication.translate("app", "A set that isn't on Start.GG, e.g. an exhibition")
         )
         btCustom.clicked.connect(self.AddCustomSet)
         buttons.addWidget(btCustom)
         btReset = QPushButton(QApplication.translate("app", "Reset"))
         btReset.setToolTip(
-            QApplication.translate("app", "Back to start.gg's queue, undoing the changes made here")
+            QApplication.translate("app", "Back to Start.GG's queue, undoing the changes made here")
         )
         btReset.clicked.connect(self.Reset)
         buttons.addWidget(btReset)
@@ -327,13 +327,13 @@ class StreamQueueTab(QWidget):
                 item.setFlags(item.flags() & ~Qt.ItemFlag.ItemIsDropEnabled)
                 if entry["source"] != SOURCE_STARTGG:
                     item.setToolTip(
-                        2, QApplication.translate("app", "Added here, not in start.gg's queue")
+                        2, QApplication.translate("app", "Added here, not in Start.GG's queue")
                     )
                     font = item.font(2)
                     font.setItalic(True)
                     item.setFont(2, font)
                 if onStream is not None and entry["key"] == SetKey(onStream):
-                    item.setText(4, QApplication.translate("app", "On stream"))
+                    item.setText(4, QApplication.translate("app", "On Stream"))
                     font = item.font(4)
                     font.setBold(True)
                     for c in range(6):
@@ -411,7 +411,7 @@ class StreamQueueTab(QWidget):
 
     def AddCustomSet(self):
         dialog = QDialog(self)
-        dialog.setWindowTitle(QApplication.translate("app", "Add custom set"))
+        dialog.setWindowTitle(QApplication.translate("app", "Add Custom Set"))
         form = QFormLayout()
         dialog.setLayout(form)
         team1 = QLineEdit()
@@ -452,7 +452,7 @@ class StreamQueueTab(QWidget):
                 names = [ScoreboardManager.instance.GetTabName(n) for n in numbers]
                 name, ok = QInputDialog.getItem(
                     self,
-                    QApplication.translate("app", "Load into scoreboard"),
+                    QApplication.translate("app", "Load into Scoreboard"),
                     QApplication.translate("app", "Scoreboard"),
                     names,
                     0,
@@ -472,9 +472,9 @@ class StreamQueueTab(QWidget):
             return
         self.tree.setCurrentItem(item)
         menu = QMenu(self)
-        menu.addAction(QApplication.translate("app", "Load into scoreboard"), self.LoadSelected)
+        menu.addAction(QApplication.translate("app", "Load into Scoreboard"), self.LoadSelected)
         menu.addAction(
-            QApplication.translate("app", "Move to the top"),
+            QApplication.translate("app", "Move to the Top"),
             lambda: [
                 self.owner.model.MoveTo(self.name, self.SelectedKey(), 0),
                 self.owner.Changed(),
@@ -492,16 +492,16 @@ class StreamQueueTab(QWidget):
         if setId is None or provider is None or not provider.SUPPORTS_SET_ACTIONS:
             return
         menu.addSeparator()
-        startgg = menu.addMenu(QApplication.translate("app", "On start.gg"))
+        startgg = menu.addMenu(QApplication.translate("app", "On Start.GG"))
         if not IsReportableSetId(setId):
             startgg.setEnabled(False)
             startgg.setToolTip(
-                QApplication.translate("app", "Its bracket hasn't started on start.gg yet")
+                QApplication.translate("app", "Its bracket hasn't started on Start.GG yet")
             )
             return
 
         startgg.addAction(
-            QApplication.translate("app", "Call the set"),
+            QApplication.translate("app", "Call the Set"),
             lambda: self.owner.RunStartggAction(KIND_CALL, setId),
         )
         stream = self.owner.StartggStream(self.name)
@@ -514,9 +514,9 @@ class StreamQueueTab(QWidget):
         if stream is None:
             action.setEnabled(False)
             action.setToolTip(
-                QApplication.translate("app", "start.gg has no stream named {0}").format(self.name)
+                QApplication.translate("app", "Start.GG has no stream named {0}").format(self.name)
             )
-        stations = startgg.addMenu(QApplication.translate("app", "Assign to station"))
+        stations = startgg.addMenu(QApplication.translate("app", "Assign to Station"))
         for station in self.owner.streamsStations.get("stations") or []:
             label = QApplication.translate("app", "Station {0}").format(station.get("number"))
             if station.get("stream"):
@@ -531,7 +531,7 @@ class StreamQueueTab(QWidget):
             stations.setEnabled(False)
         startgg.addSeparator()
         startgg.addAction(
-            QApplication.translate("app", "Update the streams and stations"),
+            QApplication.translate("app", "Update the Streams and Stations"),
             self.owner.LoadStreamsStations,
         )
 
@@ -570,7 +570,7 @@ class StreamQueueWidget(QDockWidget):
         self.btRefresh.setToolTip(QApplication.translate("app", "Update the queues now"))
         self.btRefresh.clicked.connect(self.Refresh)
         top.addWidget(self.btRefresh)
-        self.autoRefresh = QCheckBox(QApplication.translate("app", "Update every"))
+        self.autoRefresh = QCheckBox(QApplication.translate("app", "Update Every"))
         self.autoRefresh.setChecked(SettingsManager.Get("stream_queue_options.auto_refresh", True))
         self.autoRefresh.toggled.connect(self.AutoRefreshChanged)
         top.addWidget(self.autoRefresh)
@@ -586,19 +586,19 @@ class StreamQueueWidget(QDockWidget):
         top.addWidget(self.statusLabel)
         top.addStretch()
 
-        top.addWidget(QLabel(QApplication.translate("app", "After a set")))
+        top.addWidget(QLabel(QApplication.translate("app", "After a Set")))
         self.afterSet = QComboBox()
-        self.afterSet.addItem(QApplication.translate("app", "Do nothing"), AFTER_SET_NOTHING)
+        self.afterSet.addItem(QApplication.translate("app", "Do Nothing"), AFTER_SET_NOTHING)
         self.afterSet.addItem(
             QApplication.translate("app", "Ask to load the next set"), AFTER_SET_ASK
         )
         self.afterSet.addItem(
-            QApplication.translate("app", "Load the next set"), AFTER_SET_LOAD_NEXT
+            QApplication.translate("app", "Load the Next Set"), AFTER_SET_LOAD_NEXT
         )
         self.afterSet.setToolTip(
             QApplication.translate(
                 "app",
-                "What happens when the set on a stream's scoreboard is over (reported, or finished on start.gg)",
+                "What happens when the set on a stream's scoreboard is over (reported, or finished on Start.GG)",
             )
         )
         self.afterSet.setCurrentIndex(max(0, self.afterSet.findData(self.model.afterSet)))
@@ -610,7 +610,7 @@ class StreamQueueWidget(QDockWidget):
         self.btOptions.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu = QMenu(self)
         self.autoAddAction = menu.addAction(
-            QApplication.translate("app", "Add start.gg's streams automatically")
+            QApplication.translate("app", "Add Start.GG's Streams Automatically")
         )
         self.autoAddAction.setCheckable(True)
         self.autoAddAction.setChecked(self.model.autoAddStreams)
@@ -634,7 +634,7 @@ class StreamQueueWidget(QDockWidget):
         self.emptyLabel = QLabel(
             QApplication.translate(
                 "app",
-                "No streams yet. Streams in start.gg's stream queue show up here, or add one with +.",
+                "No streams yet. Streams in Start.GG's stream queue show up here, or add one with +.",
             )
         )
         self.emptyLabel.setWordWrap(True)
@@ -805,10 +805,10 @@ class StreamQueueWidget(QDockWidget):
         if not HasToken():
             QMessageBox.warning(
                 self,
-                QApplication.translate("app", "start.gg"),
+                QApplication.translate("app", "Start.GG"),
                 QApplication.translate(
                     "app",
-                    "Set a start.gg API token in Settings > API Keys first, from an account that's an admin of the tournament.",
+                    "Set a Start.GG API token in Settings > API Keys first, from an account that's an admin of the tournament.",
                 ),
             )
             return
@@ -820,8 +820,8 @@ class StreamQueueWidget(QDockWidget):
             else:
                 QMessageBox.warning(
                     self,
-                    QApplication.translate("app", "start.gg"),
-                    QApplication.translate("app", "start.gg refused it: {0}").format(message),
+                    QApplication.translate("app", "Start.GG"),
+                    QApplication.translate("app", "Start.GG refused it: {0}").format(message),
                 )
 
         StartGGReporter.instance.RunAction(kind, setId, variables, Done)
@@ -874,7 +874,7 @@ class StreamQueueWidget(QDockWidget):
                 self,
                 QApplication.translate("app", "Remove stream"),
                 QApplication.translate(
-                    "app", "Remove {0}? start.gg's streams can be added back with +."
+                    "app", "Remove {0}? Start.GG's streams can be added back with +."
                 ).format(tab.name),
             )
             != QMessageBox.StandardButton.Yes
@@ -886,10 +886,10 @@ class StreamQueueWidget(QDockWidget):
     def AddStream(self):
         name, ok = QInputDialog.getText(
             self,
-            QApplication.translate("app", "Add stream"),
+            QApplication.translate("app", "Add Stream"),
             QApplication.translate(
                 "app",
-                "Stream name (e.g. the Twitch channel). A stream in start.gg's stream queue gets its queue.",
+                "Stream name (e.g. the Twitch channel). A stream in Start.GG's stream queue gets its queue.",
             ),
         )
         if ok and name.strip():

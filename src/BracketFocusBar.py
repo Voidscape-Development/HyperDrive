@@ -92,7 +92,7 @@ class BracketFocusBar(QWidget):
         self.title.setToolTip(
             QApplication.translate(
                 "app",
-                "What the bracket focus layout (layout/bracket_focus) zooms to. Ctrl+click sets and round names to select them.",
+                "What the bracket focus layout (layout/bracket_focus) zooms to. Ctrl+Click sets and round names to select them.",
             )
         )
 
@@ -109,13 +109,13 @@ class BracketFocusBar(QWidget):
         labels = {
             "all": (
                 QApplication.translate("app", "Whole"),
-                QApplication.translate("app", "Show the whole bracket"),
+                QApplication.translate("app", "Show the Whole Bracket"),
             ),
             "selected": (
                 QApplication.translate("app", "Selected"),
                 QApplication.translate(
                     "app",
-                    "Zoom to the sets and rounds selected with Ctrl+click, and highlight them",
+                    "Zoom to the sets and rounds selected with Ctrl+Click, and highlight them",
                 ),
             ),
             "round": (
@@ -137,7 +137,7 @@ class BracketFocusBar(QWidget):
                 QApplication.translate("app", "Follow"),
                 QApplication.translate(
                     "app",
-                    "Keep zooming to the set on a scoreboard: the one with its start.gg set, or between its two players",
+                    "Keep zooming to the set on a scoreboard: the one with its Start.GG set, or between its two players",
                 ),
             ),
             "tour": (
@@ -188,7 +188,7 @@ class BracketFocusBar(QWidget):
             (
                 SIDE_LOSERS,
                 QApplication.translate("app", "Losers"),
-                QApplication.translate("app", "The losers side"),
+                QApplication.translate("app", "The Losers Side"),
             ),
         ):
             button = QToolButton()
@@ -219,7 +219,7 @@ class BracketFocusBar(QWidget):
             )
         )
 
-        self.intervalLabel = QLabel(QApplication.translate("app", "Each step"))
+        self.intervalLabel = QLabel(QApplication.translate("app", "Each Step"))
         self.interval = QSpinBox()
         self.interval.setMinimum(MIN_INTERVAL)
         self.interval.setMaximum(MAX_INTERVAL)
@@ -247,7 +247,7 @@ class BracketFocusBar(QWidget):
         self.btClearSelection = QToolButton()
         self.btClearSelection.setText(QApplication.translate("app", "Unselect"))
         self.btClearSelection.setToolTip(
-            QApplication.translate("app", "Unselect the sets and rounds selected with Ctrl+click")
+            QApplication.translate("app", "Unselect the sets and rounds selected with Ctrl+Click")
         )
         self.btClearSelection.clicked.connect(self.view.ClearSelection)
         layout.addWidget(self.btClearSelection)
@@ -341,7 +341,7 @@ class BracketFocusBar(QWidget):
         )
 
     def AddChannel(self):
-        name = self.AskName(QApplication.translate("app", "New channel"))
+        name = self.AskName(QApplication.translate("app", "New Channel"))
         if name and self.focus.AddChannel(name) is None:
             self.NameTaken(name)
 
@@ -349,7 +349,7 @@ class BracketFocusBar(QWidget):
         old = self.focus.current
         if old == MAIN_CHANNEL:
             return
-        name = self.AskName(QApplication.translate("app", "Rename channel"), old)
+        name = self.AskName(QApplication.translate("app", "Rename Channel"), old)
         if name and name != old and self.focus.RenameChannel(old, name) is None:
             self.NameTaken(name)
 

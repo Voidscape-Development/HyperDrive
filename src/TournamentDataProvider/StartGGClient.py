@@ -246,12 +246,12 @@ class StartGGClient:
                 # Dropped/refused connections are usually transient.
                 # Timeouts aren't retried: each one already waited a while.
                 if lastAttempt or isinstance(e, requests.exceptions.Timeout):
-                    raise TransientError(f"start.gg {name}: {e.__class__.__name__}: {e}") from e
+                    raise TransientError(f"Start.GG {name}: {e.__class__.__name__}: {e}") from e
                 self.sleep(min(0.5 * 2**attempt, self.MAX_RETRY_DELAY_SECS))
                 continue
             except Exception as e:
                 # `type` is the request-method parameter here, not the builtin
-                raise TransientError(f"start.gg {name}: {e.__class__.__name__}: {e}") from e
+                raise TransientError(f"Start.GG {name}: {e.__class__.__name__}: {e}") from e
 
             if (
                 data.status_code == 200
@@ -280,16 +280,16 @@ class StartGGClient:
             body = orjson.loads(data.text)
         except Exception as e:
             if status != 200:
-                raise FromHttpStatus(status, f"start.gg {name} returned {status}") from e
-            raise TransientError(f"start.gg {name} didn't return JSON") from e
+                raise FromHttpStatus(status, f"Start.GG {name} returned {status}") from e
+            raise TransientError(f"Start.GG {name} didn't return JSON") from e
 
         # Callers read it as a dict: a null or a list (an error page, a
         # proxy) counts as a failed request
         if not isinstance(body, dict):
             logger.warning(f"start.gg {name} returned {body.__class__.__name__}")
             if status != 200:
-                raise FromHttpStatus(status, f"start.gg {name} returned {status}")
-            raise TransientError(f"start.gg {name} returned {body.__class__.__name__}")
+                raise FromHttpStatus(status, f"Start.GG {name} returned {status}")
+            raise TransientError(f"Start.GG {name} returned {body.__class__.__name__}")
 
         if status != 200 and not (status in self.GRAPHQL_ERROR_STATUS_CODES and body.get("errors")):
             retryAfter = None
@@ -297,7 +297,7 @@ class StartGGClient:
                 retryAfter = self._RetryAfter(data, None)
             message = body.get("message") or body.get("errors") or ""
             raise FromHttpStatus(
-                status, f"start.gg {name} returned {status} {message}".strip(), body, retryAfter
+                status, f"Start.GG {name} returned {status} {message}".strip(), body, retryAfter
             )
 
         # GraphQL errors (e.g. the complexity cap) come back as a 200,

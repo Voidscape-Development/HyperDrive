@@ -61,7 +61,7 @@ class MatchItem(QGraphicsObject):
         self.setToolTip(
             QApplication.translate(
                 "app",
-                "Double click to edit. Drag a player onto another slot to swap them. Ctrl+click to select it for the bracket focus layout.",
+                "Double click to edit. Drag a player onto another slot to swap them. Ctrl+Click to select it for the bracket focus layout.",
             )
         )
 
@@ -275,7 +275,7 @@ class RoundHeaderItem(QGraphicsSimpleTextItem):
         self.setToolTip(
             QApplication.translate(
                 "app",
-                "Double click to rename this round. Ctrl+click to select it for the bracket focus layout.",
+                "Double click to rename this round. Ctrl+Click to select it for the bracket focus layout.",
             )
         )
 
@@ -321,13 +321,13 @@ class MatchEditDialog(QDialog):
             select = QComboBox()
             current = match.players[slot]
             if match.override[slot] is not None:
-                auto = QApplication.translate("app", "From the bracket")
+                auto = QApplication.translate("app", "From the Bracket")
             elif current > 0:
-                auto = QApplication.translate("app", "From the bracket ({0})").format(
+                auto = QApplication.translate("app", "From the Bracket ({0})").format(
                     view.PlayerName(current)
                 )
             else:
-                auto = QApplication.translate("app", "From the bracket ({0})").format(
+                auto = QApplication.translate("app", "From the Bracket ({0})").format(
                     QApplication.translate("app", "Bye")
                     if current == BYE
                     else SourceText(bracket, match.sources[slot])
@@ -344,7 +344,7 @@ class MatchEditDialog(QDialog):
                 select.setCurrentIndex(max(index, 0))
             if bracket.fromProvider:
                 select.setToolTip(
-                    QApplication.translate("app", "Changes made here aren't sent to start.gg")
+                    QApplication.translate("app", "Changes made here aren't sent to Start.GG")
                 )
             layout.addWidget(select, slot + 1, 0)
             self.playerSelects.append(select)
@@ -359,9 +359,9 @@ class MatchEditDialog(QDialog):
 
         layout.addWidget(QLabel(QApplication.translate("app", "Winner")), 3, 0)
         self.winner = QComboBox()
-        self.winner.addItem(QApplication.translate("app", "By score"), None)
-        self.winner.addItem(QApplication.translate("app", "Top player"), 0)
-        self.winner.addItem(QApplication.translate("app", "Bottom player"), 1)
+        self.winner.addItem(QApplication.translate("app", "By Score"), None)
+        self.winner.addItem(QApplication.translate("app", "Top Player"), 0)
+        self.winner.addItem(QApplication.translate("app", "Bottom Player"), 1)
         self.winner.setCurrentIndex(max(0, self.winner.findData(match.winnerOverride)))
         layout.addWidget(self.winner, 3, 1)
 
@@ -373,7 +373,7 @@ class MatchEditDialog(QDialog):
             QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
         )
         clear = buttons.addButton(
-            QApplication.translate("app", "Clear result"), QDialogButtonBox.ButtonRole.ResetRole
+            QApplication.translate("app", "Clear Result"), QDialogButtonBox.ButtonRole.ResetRole
         )
         clear.clicked.connect(self.ClearResult)
         buttons.accepted.connect(self.accept)
@@ -676,7 +676,7 @@ class BracketView(QGraphicsView):
             text = QGraphicsSimpleTextItem(
                 QApplication.translate("app", "To {0}").format(target)
                 if target
-                else QApplication.translate("app", "Goes on")
+                else QApplication.translate("app", "Goes On")
             )
             text.setBrush(accent)
             font = text.font()
@@ -733,7 +733,7 @@ class BracketView(QGraphicsView):
         key = Bracket.RoundKey(side, column)
         name, ok = QInputDialog.getText(
             self,
-            QApplication.translate("app", "Round name"),
+            QApplication.translate("app", "Round Name"),
             QApplication.translate("app", "Name (leave empty for the default one):"),
             text=self.bracket.roundNames.get(key, ""),
         )
@@ -752,9 +752,9 @@ class BracketView(QGraphicsView):
             lambda: self.signals.focusRounds.emit([key]),
         )
         menu.addAction(
-            QApplication.translate("app", "Unselect this round")
+            QApplication.translate("app", "Unselect This Round")
             if key in self.selectedRounds
-            else QApplication.translate("app", "Select this round"),
+            else QApplication.translate("app", "Select This Round"),
             lambda: self.ToggleSelectedRound(key),
         )
         menu.exec(screenPos if isinstance(screenPos, QPoint) else screenPos.toPoint())
@@ -768,9 +768,9 @@ class BracketView(QGraphicsView):
             lambda: self.signals.focusSets.emit([m.id]),
         )
         menu.addAction(
-            QApplication.translate("app", "Unselect this set")
+            QApplication.translate("app", "Unselect This Set")
             if m.id in self.selected
-            else QApplication.translate("app", "Select this set"),
+            else QApplication.translate("app", "Select This Set"),
             lambda: self.ToggleSelected(m.id),
         )
         if row is not None and m.players[row] > 0:
@@ -783,20 +783,20 @@ class BracketView(QGraphicsView):
             )
         menu.addSeparator()
         for slot, label in (
-            (0, QApplication.translate("app", "Top player won")),
-            (1, QApplication.translate("app", "Bottom player won")),
+            (0, QApplication.translate("app", "Top Player Won")),
+            (1, QApplication.translate("app", "Bottom Player Won")),
         ):
             action = menu.addAction(
                 label, lambda slot=slot: [self.bracket.SetWinner(m.id, slot), self.Edited()]
             )
             action.setEnabled(m.players[slot] > 0)
         menu.addAction(
-            QApplication.translate("app", "Clear result"),
+            QApplication.translate("app", "Clear Result"),
             lambda: [self.bracket.ClearResult(m.id), self.Edited()],
         )
         if any(o is not None for o in m.override):
             menu.addAction(
-                QApplication.translate("app", "Use the bracket's players"),
+                QApplication.translate("app", "Use the Bracket's Players"),
                 lambda: [
                     setattr(m, "override", [None, None]),
                     self.bracket.Resolve(),

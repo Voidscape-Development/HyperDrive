@@ -137,7 +137,7 @@ class AppearanceSettings(SettingsPage):
         self.applyTimer.timeout.connect(self.SaveEdits)
 
         # ---------------- Gallery ----------------
-        self.galleryGroup = self.AddGroup(_tr("App theme"))
+        self.galleryGroup = self.AddGroup(_tr("App Theme"))
         importButton = QPushButton(_tr("Import..."))
         importButton.setIcon(ThemedIcon("assets/icons/download.svg"))
         importButton.clicked.connect(self.Import)
@@ -163,7 +163,7 @@ class AppearanceSettings(SettingsPage):
         self.swatches = []
         for color in ACCENT_SWATCHES:
             swatch = Swatch(
-                color, _tr("Default amber") if color == DEFAULT_ACCENT else QColor(color).name()
+                color, _tr("Default Amber") if color == DEFAULT_ACCENT else QColor(color).name()
             )
             swatch.clicked.connect(lambda checked=False, c=color: self.accentButton.setColor(c))
             accentLayout.addWidget(swatch)
@@ -176,7 +176,7 @@ class AppearanceSettings(SettingsPage):
         self.accentButton.colorChanged.connect(self.AccentChanged)
         accentLayout.addWidget(self.accentButton)
         self.accentRow = group.AddRow(
-            SettingRow(_tr("Accent color"), accent, _tr("Selections, switches and highlights"))
+            SettingRow(_tr("Accent Color"), accent, _tr("Selections, switches and highlights"))
         )
         self.accentRow.resetClicked.connect(lambda: self.accentButton.setColor(DEFAULT_ACCENT))
 
@@ -184,7 +184,7 @@ class AppearanceSettings(SettingsPage):
             "appearance.ui_scale",
             TYPE_DROPDOWN,
             DEFAULT_UI_SCALE,
-            _tr("Interface size"),
+            _tr("Interface Size"),
             options=[(s, f"{s}%") for s in UI_SCALES],
             restart=True,
         )
@@ -246,7 +246,7 @@ class AppearanceSettings(SettingsPage):
         )
         roundnessLayout.addWidget(self.radiusSlider)
         roundnessLayout.addWidget(self.radiusLabel)
-        self.editor.AddRow(SettingRow(_tr("Corner roundness"), roundness, reset=False))
+        self.editor.AddRow(SettingRow(_tr("Corner Roundness"), roundness, reset=False))
 
         self.spacingSelect = QComboBox()
         for value, label in SpacingLabels().items():
@@ -260,7 +260,7 @@ class AppearanceSettings(SettingsPage):
 
         self.fontSelect = QComboBox()
         self.fontSelect.setMaxVisibleItems(20)
-        self.fontSelect.addItem(_tr("System default"), "")
+        self.fontSelect.addItem(_tr("System Default"), "")
         for family in QFontDatabase.families():
             self.fontSelect.addItem(family, family)
         self.fontSelect.currentIndexChanged.connect(
@@ -272,7 +272,7 @@ class AppearanceSettings(SettingsPage):
 
         # The colors teams start with. Stored under general, where they were
         # before they moved here
-        teams = self.AddGroup(_tr("Team colors for new sets"))
+        teams = self.AddGroup(_tr("Team Colors for New Sets"))
         for key, title, default in (
             ("team_1_default_color", _tr("Team 1"), "#fe3636"),
             ("team_2_default_color", _tr("Team 2"), "#2e89ff"),
@@ -320,7 +320,7 @@ class AppearanceSettings(SettingsPage):
         light = BuiltinTheme(THEME_LIGHT, accent)["colors"]
         Add(_tr("Dark"), THEME_DARK, DrawAppTheme(dark))
         Add(_tr("Light"), THEME_LIGHT, DrawAppTheme(light))
-        Add(_tr("Follow system"), THEME_SYSTEM, DrawSystemTheme(dark, light))
+        Add(_tr("Follow System"), THEME_SYSTEM, DrawSystemTheme(dark, light))
         for key, name in PresetNames().items():
             Add(name, PRESET_PREFIX + key, DrawAppTheme(PresetTheme(key)["colors"]))
         for name, theme in sorted(Theme.CustomThemes().items(), key=lambda t: t[0].lower()):
@@ -331,7 +331,7 @@ class AppearanceSettings(SettingsPage):
                 _tr("{0} (yours). Right-click to rename or delete it.").format(name),
                 custom=name,
             )
-        new = ThemeCard(_tr("New from current"), DrawNewTheme)
+        new = ThemeCard(_tr("New from Current"), DrawNewTheme)
         new.setCheckable(False)
         new.setToolTip(_tr("Starts a custom theme from the one in use"))
         new.clicked.connect(self.NewTheme)
@@ -479,7 +479,7 @@ class AppearanceSettings(SettingsPage):
     # =====================================================
     def AskName(self, title, name):
         name, ok = QInputDialog.getText(
-            self, title, _tr("Theme name"), QLineEdit.EchoMode.Normal, name
+            self, title, _tr("Theme Name"), QLineEdit.EchoMode.Normal, name
         )
         name = name.strip()
         return name if ok and name else None
@@ -488,7 +488,7 @@ class AppearanceSettings(SettingsPage):
         self.SaveEdits()
         current = Theme.Current()
         name = self.AskName(
-            _tr("New custom theme"),
+            _tr("New Custom Theme"),
             Theme.UniqueName(_tr("{0} (custom)").format(current["name"])),
         )
         if not name:
@@ -502,7 +502,7 @@ class AppearanceSettings(SettingsPage):
             return
         self.SaveEdits()
         oldName = self.editing["name"]
-        name = self.AskName(_tr("Rename theme"), oldName)
+        name = self.AskName(_tr("Rename Theme"), oldName)
         if not name or name == oldName:
             return
         theme = dict(self.editing, name=Theme.UniqueName(name))
@@ -531,7 +531,7 @@ class AppearanceSettings(SettingsPage):
     def Import(self):
         self.SaveEdits()
         path, _ = QFileDialog.getOpenFileName(
-            self, _tr("Import theme"), "", _tr("HyperDrive theme") + " (*.json)"
+            self, _tr("Import theme"), "", _tr("HyperDrive Theme") + " (*.json)"
         )
         if not path:
             return
@@ -554,7 +554,7 @@ class AppearanceSettings(SettingsPage):
             self,
             _tr("Export theme"),
             f"{theme['name']}.json",
-            _tr("HyperDrive theme") + " (*.json)",
+            _tr("HyperDrive Theme") + " (*.json)",
         )
         if not path:
             return

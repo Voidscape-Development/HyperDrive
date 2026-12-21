@@ -159,7 +159,7 @@ class TournamentTermsSettings(QWidget):
             QApplication.translate(
                 "settings.tournament_terms",
                 "Rename the match and phase names HyperDrive uses in the scoreboard dropdowns "
-                "and for sets loaded from start.gg. Leave a custom name empty to use the "
+                "and for sets loaded from Start.GG. Leave a custom name empty to use the "
                 "default. {0} is replaced with a number or letter, like the round number.",
             )
         )
@@ -170,8 +170,8 @@ class TournamentTermsSettings(QWidget):
         layout.addWidget(self.tabs, 1)
 
         tabNames = {
-            "match": QApplication.translate("settings.tournament_terms", "Match names"),
-            "phase": QApplication.translate("settings.tournament_terms", "Phase names"),
+            "match": QApplication.translate("settings.tournament_terms", "Match Names"),
+            "phase": QApplication.translate("settings.tournament_terms", "Phase Names"),
         }
         self.editors: dict[str, TermsEditor] = {}
         for kind in TERM_KINDS:

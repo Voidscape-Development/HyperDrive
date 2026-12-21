@@ -118,7 +118,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         bottom_buttons_layout.setSpacing(4)
         self.layout().addLayout(bottom_buttons_layout, 99, 0, 1, 3)
 
-        self.save_bt = QPushButton(QApplication.translate("app", "Save new player"))
+        self.save_bt = QPushButton(QApplication.translate("app", "Save New Player"))
         self.save_bt.setFont(QFont(self.save_bt.font().family(), 9))
         # self.save_bt.setFont(self.parent.font_small)
         self.save_bt.setIcon(ThemedIcon("assets/icons/save.svg"))
@@ -819,9 +819,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         tag = self.GetCurrentPlayerTag()
 
         if tag in PlayerDB.database:
-            self.save_bt.setText(QApplication.translate("app", "Update player"))
+            self.save_bt.setText(QApplication.translate("app", "Update Player"))
         else:
-            self.save_bt.setText(QApplication.translate("app", "Save new player"))
+            self.save_bt.setText(QApplication.translate("app", "Save New Player"))
 
     # =====================================================
     # EXPORT CALLS

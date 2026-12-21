@@ -188,7 +188,7 @@ class ScoreboardStageWidget(QDockWidget):
         self.rulesetsBox.setMinimumWidth(220)
         self.rulesetsBox.setToolTip(
             QApplication.translate(
-                "app", "Load one of your saved rulesets or one of start.gg's for the game"
+                "app", "Load one of your saved rulesets or one of Start.GG's for the game"
             )
         )
         self.rulesetsBox.activated.connect(self.LoadRuleset)
@@ -221,7 +221,7 @@ class ScoreboardStageWidget(QDockWidget):
         self.btDelete.setAutoDefault(False)
         self.btDelete.setToolTip(QApplication.translate("app", "Delete the saved ruleset"))
         row.addWidget(self.btDelete)
-        self.btSave = QPushButton(QApplication.translate("app", "Save new"))
+        self.btSave = QPushButton(QApplication.translate("app", "Save New"))
         self.btSave.setObjectName("btSave")
         self.btSave.setIcon(ThemedIcon("assets/icons/save.svg"))
         self.btSave.setDefault(True)
@@ -251,7 +251,7 @@ class ScoreboardStageWidget(QDockWidget):
         rail.setSpacing(14)
 
         card, layout, _ = self.Card(
-            QApplication.translate("app", "Game 1 striking"),
+            QApplication.translate("app", "Game 1 Striking"),
             QApplication.translate("app", "strike order"),
         )
         self.strikeEditor = StrikeOrderEditor()
@@ -260,7 +260,7 @@ class ScoreboardStageWidget(QDockWidget):
         rail.addWidget(card)
 
         card, layout, _ = self.Card(
-            QApplication.translate("app", "Bans after each game"),
+            QApplication.translate("app", "Bans After Each Game"),
             QApplication.translate("app", "by the game's winner"),
         )
         self.banEditor = BanEditor()
@@ -268,7 +268,7 @@ class ScoreboardStageWidget(QDockWidget):
         layout.addWidget(self.banEditor)
         rail.addWidget(card)
 
-        card, layout, _ = self.Card(QApplication.translate("app", "Stage clause"))
+        card, layout, _ = self.Card(QApplication.translate("app", "Stage Clause"))
         self.clause = SegmentedControl(
             [
                 ("none", QApplication.translate("app", "No DSR")),
@@ -303,8 +303,8 @@ class ScoreboardStageWidget(QDockWidget):
         title.addWidget(self.stageSearch)
         self.stageFilter = SegmentedControl(
             [
-                ("all", QApplication.translate("app", "All stages")),
-                ("in", QApplication.translate("app", "In ruleset")),
+                ("all", QApplication.translate("app", "All Stages")),
+                ("in", QApplication.translate("app", "In Ruleset")),
             ]
         )
         title.addWidget(self.stageFilter)
@@ -330,7 +330,7 @@ class ScoreboardStageWidget(QDockWidget):
 
     def BuildWebappCard(self):
         card, layout, _ = self.Card(
-            QApplication.translate("app", "Stage strike page"),
+            QApplication.translate("app", "Stage Strike Page"),
             QApplication.translate("app", "Open it on a phone or tablet on the same network."),
         )
         grid = QGridLayout()
@@ -340,8 +340,8 @@ class ScoreboardStageWidget(QDockWidget):
         self.webappLinks = []
         for row, title in enumerate(
             [
-                QApplication.translate("app", "Stage strike"),
-                QApplication.translate("app", "Characters only"),
+                QApplication.translate("app", "Stage Strike"),
+                QApplication.translate("app", "Characters Only"),
             ]
         ):
             label = QLabel(title)
@@ -537,7 +537,7 @@ class ScoreboardStageWidget(QDockWidget):
     def SetupScoreboardSelect(self):
         row = self.scopeRow
 
-        label = QLabel(QApplication.translate("app", "Applies to"))
+        label = QLabel(QApplication.translate("app", "Applies To"))
         label.setObjectName("fieldLabel")
         row.addWidget(label)
 
@@ -550,7 +550,7 @@ class ScoreboardStageWidget(QDockWidget):
         label.setBuddy(self.scoreboardSelect)
         row.addWidget(self.scoreboardSelect)
 
-        self.ownRuleset = QCheckBox(QApplication.translate("app", "Use its own ruleset"))
+        self.ownRuleset = QCheckBox(QApplication.translate("app", "Use Its Own Ruleset"))
         self.ownRuleset.setToolTip(
             QApplication.translate(
                 "app",
@@ -570,7 +570,7 @@ class ScoreboardStageWidget(QDockWidget):
         self.validationPill.setContentsMargins(12, 3, 12, 3)
         row.addWidget(self.validationPill)
 
-        self.resetStrikeBt = QPushButton(QApplication.translate("app", "Restart stage strike"))
+        self.resetStrikeBt = QPushButton(QApplication.translate("app", "Restart Stage Strike"))
         self.resetStrikeBt.setIcon(ThemedIcon("assets/icons/undo.svg"))
         self.resetStrikeBt.setAutoDefault(False)
         self.resetStrikeBt.clicked.connect(self.ResetStrike)
@@ -580,7 +580,7 @@ class ScoreboardStageWidget(QDockWidget):
 
     def UpdateScoreboardSelect(self):
         self.scoreboardSelect.clear()
-        self.scoreboardSelect.addItem(QApplication.translate("app", "All scoreboards"), 0)
+        self.scoreboardSelect.addItem(QApplication.translate("app", "All Scoreboards"), 0)
         for number in ScoreboardManager.instance.GetScoreboardNumbers():
             name = ScoreboardManager.instance.GetTabName(number)
             if number in self.customRulesets:
@@ -721,7 +721,7 @@ class ScoreboardStageWidget(QDockWidget):
             self.btSave.setText(QApplication.translate("app", "Update"))
             self.btDelete.setEnabled(True)
         else:
-            self.btSave.setText(QApplication.translate("app", "Save new"))
+            self.btSave.setText(QApplication.translate("app", "Save New"))
             self.btDelete.setEnabled(False)
         self.btSave.setEnabled(bool(self.rulesetName.text().strip()))
 

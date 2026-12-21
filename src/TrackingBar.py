@@ -125,7 +125,7 @@ class TrackingBar(QFrame):
         self.noticeLabel.setWordWrap(True)
         self.noticeLabel.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         noticeLayout.addWidget(self.noticeLabel, 1)
-        self.loadNowButton = QPushButton(QApplication.translate("app", "Load now"))
+        self.loadNowButton = QPushButton(QApplication.translate("app", "Load Now"))
         self.loadNowButton.setAutoDefault(False)
         self.loadNowButton.clicked.connect(self.loadNowClicked.emit)
         noticeLayout.addWidget(self.loadNowButton)

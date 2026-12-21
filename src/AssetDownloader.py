@@ -231,7 +231,7 @@ class AssetDownloader(QObject):
                     pack,
                     info.get("name", game),
                     # The catalog names base files after the game
-                    QApplication.translate("app", "Base files")
+                    QApplication.translate("app", "Base Files")
                     if pack == AssetCatalog.BASE_FILES
                     else info["assets"][pack].get("name", pack),
                     AssetCatalog.PackFiles(self.catalog, game, pack),

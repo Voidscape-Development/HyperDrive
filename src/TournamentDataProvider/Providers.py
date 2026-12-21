@@ -12,4 +12,4 @@ def ProviderClassFor(url):
     """The provider class for an event link, None if no provider has it"""
     if not url:
         return None
-    return next((p for p in PROVIDERS if p.HOST in url), None)
+    return next((p for p in PROVIDERS if p.HOST.lower() in url.lower()), None)

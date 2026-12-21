@@ -220,7 +220,7 @@ class Setting(QObject):
             self.statusBadge.setText(
                 QApplication.translate("settings", "Set")
                 if self.Value()
-                else QApplication.translate("settings", "Not set")
+                else QApplication.translate("settings", "Not Set")
             )
 
     # =====================================================

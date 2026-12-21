@@ -70,7 +70,7 @@ class ResetButton(QToolButton):
         self.setIconSize(QSize(14, 14))
         self.setAutoRaise(True)
         self.setFocusPolicy(Qt.FocusPolicy.TabFocus)
-        self.setToolTip(tooltip or QApplication.translate("settings", "Reset to default"))
+        self.setToolTip(tooltip or QApplication.translate("settings", "Reset to Default"))
         RetainSizeWhenHidden(self)
 
 
@@ -181,7 +181,7 @@ class SettingRow(QWidget):
         self.resetButton = None
         if reset:
             self.resetButton = ResetButton(
-                QApplication.translate("settings", 'Reset "{0}" to default').format(title)
+                QApplication.translate("settings", 'Reset "{0}" to Default').format(title)
             )
             self.resetButton.hide()
             self.resetButton.clicked.connect(self.resetClicked)

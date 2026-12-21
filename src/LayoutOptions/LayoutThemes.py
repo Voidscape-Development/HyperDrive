@@ -108,14 +108,14 @@ def _tr(text):
 
 def GradientDirectionLabels():
     return [
-        ("to top left", _tr("Up and left")),
+        ("to top left", _tr("Up and Left")),
         ("to top", _tr("Up")),
-        ("to top right", _tr("Up and right")),
+        ("to top right", _tr("Up and Right")),
         ("to left", _tr("Left")),
         ("to right", _tr("Right")),
-        ("to bottom left", _tr("Down and left")),
+        ("to bottom left", _tr("Down and Left")),
         ("to bottom", _tr("Down")),
-        ("to bottom right", _tr("Down and right")),
+        ("to bottom right", _tr("Down and Right")),
     ]
 
 
@@ -124,12 +124,12 @@ def FocusGlowFields():
     glow on or off, and its own color instead of the focus highlight."""
     fields = []
     for mode, name in (
-        ("sets", _tr("Focus glow: selection (Ctrl+click)")),
-        ("rounds", _tr("Focus glow: round mode")),
-        ("side", _tr("Focus glow: winners/losers side")),
-        ("player", _tr("Focus glow: player's run")),
-        ("follow", _tr("Focus glow: followed set")),
-        ("tour", _tr("Focus glow: tour")),
+        ("sets", _tr("Focus Glow: Selection (Ctrl+Click)")),
+        ("rounds", _tr("Focus Glow: Round Mode")),
+        ("side", _tr("Focus Glow: Winners/Losers Side")),
+        ("player", _tr("Focus Glow: Player's Run")),
+        ("follow", _tr("Focus Glow: Followed Set")),
+        ("tour", _tr("Focus Glow: Tour")),
     ):
         fields += [
             Field(
@@ -144,7 +144,7 @@ def FocusGlowFields():
             ),
             Field(
                 f"focus_glow_custom_{mode}",
-                _tr("Own color"),
+                _tr("Own Color"),
                 FIELD_CHECKBOX,
                 False,
                 tooltip=_tr("Off: the glow takes the focus highlight color"),
@@ -185,19 +185,19 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "primary_color",
-                    _tr("Primary color"),
+                    _tr("Primary Color"),
                     FIELD_COLOR,
                     "#ffb800",
                     tooltip=_tr("Highlights: winners, the current set, the selected stage"),
                 ),
                 Field(
                     "secondary_color",
-                    _tr("Secondary color"),
+                    _tr("Secondary Color"),
                     FIELD_COLOR,
                     "#121212",
                     tooltip=_tr("Headers and labels behind the primary color"),
                 ),
-                Field("text_color", _tr("Text color"), FIELD_COLOR, "#ffffff"),
+                Field("text_color", _tr("Text Color"), FIELD_COLOR, "#ffffff"),
                 Field("background", _tr("Background"), FIELD_FILL, Fill("#121212")),
                 Field(
                     "font_family",
@@ -208,18 +208,18 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "text_case",
-                    _tr("Text case"),
+                    _tr("Text Case"),
                     FIELD_DROPDOWN,
                     "layout",
                     options=[
-                        ("layout", _tr("Layout default")),
+                        ("layout", _tr("Layout Default")),
                         ("uppercase", _tr("UPPERCASE")),
-                        ("none", _tr("As typed")),
+                        ("none", _tr("As Typed")),
                     ],
                 ),
                 Field(
                     "border_radius",
-                    _tr("Corner roundness"),
+                    _tr("Corner Roundness"),
                     FIELD_NUMBER,
                     0,
                     minimum=0,
@@ -228,7 +228,7 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "chip_radius",
-                    _tr("Small corner roundness"),
+                    _tr("Small Corner Roundness"),
                     FIELD_NUMBER,
                     5,
                     minimum=0,
@@ -244,14 +244,14 @@ def LayoutThemeSchema():
             [
                 Field(
                     "enabled",
-                    _tr("Animate changes"),
+                    _tr("Animate Changes"),
                     FIELD_CHECKBOX,
                     True,
                     tooltip=_tr("Off: layouts change instantly, without fades or slides"),
                 ),
                 Field(
                     "speed",
-                    _tr("Animation speed"),
+                    _tr("Animation Speed"),
                     FIELD_NUMBER,
                     100,
                     minimum=25,
@@ -267,34 +267,34 @@ def LayoutThemeSchema():
             [
                 Field(
                     "team1_color",
-                    _tr("Team 1 color"),
+                    _tr("Team 1 Color"),
                     FIELD_COLOR,
                     "#e53935",
                     tooltip=_tr(
                         "Used where a layout has no scoreboard team color, e.g. brackets and top 8"
                     ),
                 ),
-                Field("team2_color", _tr("Team 2 color"), FIELD_COLOR, "#1e88e5"),
-                Field("team1_score_color", _tr("Team 1 score text"), FIELD_COLOR, "#ffffff"),
-                Field("team2_score_color", _tr("Team 2 score text"), FIELD_COLOR, "#ffffff"),
+                Field("team2_color", _tr("Team 2 Color"), FIELD_COLOR, "#1e88e5"),
+                Field("team1_score_color", _tr("Team 1 Score Text"), FIELD_COLOR, "#ffffff"),
+                Field("team2_score_color", _tr("Team 2 Score Text"), FIELD_COLOR, "#ffffff"),
             ],
         ),
         Section(
             "chip",
-            _tr("Player chips"),
+            _tr("Player Chips"),
             [
-                Field("pronouns_display", _tr("Display player pronouns"), FIELD_CHECKBOX, True),
-                Field("seed_display", _tr("Display player seed number"), FIELD_CHECKBOX, True),
+                Field("pronouns_display", _tr("Display Player Pronouns"), FIELD_CHECKBOX, True),
+                Field("seed_display", _tr("Display Player Seed Number"), FIELD_CHECKBOX, True),
                 Field(
-                    "social_media_display", _tr("Display player social media"), FIELD_CHECKBOX, True
+                    "social_media_display", _tr("Display Player Social Media"), FIELD_CHECKBOX, True
                 ),
                 Field(
-                    "country_flag_display", _tr("Display player country flag"), FIELD_CHECKBOX, True
+                    "country_flag_display", _tr("Display Player Country Flag"), FIELD_CHECKBOX, True
                 ),
-                Field("state_flag_display", _tr("Display player state flag"), FIELD_CHECKBOX, True),
-                Field("avatar_display", _tr("Display player avatar"), FIELD_CHECKBOX, True),
-                Field("losers_display", _tr("Display losers [L] badge"), FIELD_CHECKBOX, True),
-                Field("text_color", _tr("Text color"), FIELD_COLOR, "#ffffff"),
+                Field("state_flag_display", _tr("Display Player State Flag"), FIELD_CHECKBOX, True),
+                Field("avatar_display", _tr("Display Player Avatar"), FIELD_CHECKBOX, True),
+                Field("losers_display", _tr("Display Losers [L] Badge"), FIELD_CHECKBOX, True),
+                Field("text_color", _tr("Text Color"), FIELD_COLOR, "#ffffff"),
                 Field("background", _tr("Background"), FIELD_FILL, Fill("#121212")),
             ],
         ),
@@ -302,24 +302,24 @@ def LayoutThemeSchema():
             "bracket",
             _tr("Bracket"),
             [
-                Field("avatar_display", _tr("Display player avatar"), FIELD_CHECKBOX, True),
-                Field("character_display", _tr("Display player character"), FIELD_CHECKBOX, True),
+                Field("avatar_display", _tr("Display Player Avatar"), FIELD_CHECKBOX, True),
+                Field("character_display", _tr("Display Player Character"), FIELD_CHECKBOX, True),
                 Field(
-                    "country_flag_display", _tr("Display player country flag"), FIELD_CHECKBOX, True
+                    "country_flag_display", _tr("Display Player Country Flag"), FIELD_CHECKBOX, True
                 ),
-                Field("state_flag_display", _tr("Display player state flag"), FIELD_CHECKBOX, True),
-                Field("seed_display", _tr("Display player seed number"), FIELD_CHECKBOX, True),
-                Field("round_names_display", _tr("Display round names"), FIELD_CHECKBOX, True),
+                Field("state_flag_display", _tr("Display Player State Flag"), FIELD_CHECKBOX, True),
+                Field("seed_display", _tr("Display Player Seed Number"), FIELD_CHECKBOX, True),
+                Field("round_names_display", _tr("Display Round Names"), FIELD_CHECKBOX, True),
                 Field(
                     "identifier_display",
-                    _tr("Display set letters"),
+                    _tr("Display Set Letters"),
                     FIELD_CHECKBOX,
                     False,
                     tooltip=_tr("The set's letter (A, B...) next to each set"),
                 ),
                 Field(
                     "pending_display",
-                    _tr("Display where players come from"),
+                    _tr("Display Where Players Come From"),
                     FIELD_CHECKBOX,
                     True,
                     tooltip=_tr('Shows e.g. "Winner of C" in sets still waiting for a player'),
@@ -327,23 +327,23 @@ def LayoutThemeSchema():
                 Field("dim_losers", _tr("Dim players who lost the set"), FIELD_CHECKBOX, True),
                 Field(
                     "score_background",
-                    _tr("Score background"),
+                    _tr("Score Background"),
                     FIELD_FILL,
                     # main.css's --bracket-score-bg
                     Fill("#26272c"),
                 ),
                 Field(
                     "sponsor_background",
-                    _tr("Sponsor background"),
+                    _tr("Sponsor Background"),
                     FIELD_FILL,
                     # None, as in the layouts
                     Fill("#00000000"),
                 ),
-                Field("winner_color", _tr("Winner highlight"), FIELD_COLOR, "#ffb800"),
-                Field("lines_color", _tr("Bracket lines color"), FIELD_COLOR, "#000000"),
+                Field("winner_color", _tr("Winner Highlight"), FIELD_COLOR, "#ffb800"),
+                Field("lines_color", _tr("Bracket Lines Color"), FIELD_COLOR, "#000000"),
                 Field(
                     "focus_color",
-                    _tr("Focus highlight"),
+                    _tr("Focus Highlight"),
                     FIELD_COLOR,
                     "#ffb800",
                     tooltip=_tr("Outline of the sets the bracket focus layout zooms to"),
@@ -360,7 +360,7 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "focus_max_zoom",
-                    _tr("Bracket focus maximum zoom"),
+                    _tr("Bracket Focus Maximum Zoom"),
                     FIELD_NUMBER,
                     200,
                     minimum=50,
@@ -372,7 +372,7 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "focus_time",
-                    _tr("Bracket focus zoom time"),
+                    _tr("Bracket Focus Zoom Time"),
                     FIELD_NUMBER,
                     1000,
                     minimum=100,
@@ -385,7 +385,7 @@ def LayoutThemeSchema():
                 ),
                 Field(
                     "focus_label_display",
-                    _tr("Display what's in focus"),
+                    _tr("Display What's in Focus"),
                     FIELD_CHECKBOX,
                     True,
                     tooltip=_tr(
@@ -402,18 +402,18 @@ def LayoutThemeSchema():
             "standings",
             _tr("Standings"),
             [
-                Field("game_diff_display", _tr("Display game difference"), FIELD_CHECKBOX, True),
-                Field("points_display", _tr("Display points"), FIELD_CHECKBOX, True),
+                Field("game_diff_display", _tr("Display Game Difference"), FIELD_CHECKBOX, True),
+                Field("points_display", _tr("Display Points"), FIELD_CHECKBOX, True),
                 Field(
                     "buchholz_display",
-                    _tr("Display Buchholz (swiss)"),
+                    _tr("Display Buchholz (Swiss)"),
                     FIELD_CHECKBOX,
                     False,
                     tooltip=_tr("The sum of the opponents' points, used to break ties"),
                 ),
                 Field(
                     "highlight_top",
-                    _tr("Highlight the top"),
+                    _tr("Highlight the Top"),
                     FIELD_NUMBER,
                     0,
                     minimum=0,
@@ -426,21 +426,21 @@ def LayoutThemeSchema():
         ),
         Section(
             "stage_strike",
-            _tr("Stage strike"),
+            _tr("Stage Strike"),
             [
-                Field("stage_names_display", _tr("Display stage names"), FIELD_CHECKBOX, True),
-                Field("striker_display", _tr("Display who struck or picked"), FIELD_CHECKBOX, True),
-                Field("striked_color", _tr("Struck stage tint"), FIELD_COLOR, "#b0000000"),
-                Field("selected_color", _tr("Selected stage outline"), FIELD_COLOR, "#ffb800"),
+                Field("stage_names_display", _tr("Display Stage Names"), FIELD_CHECKBOX, True),
+                Field("striker_display", _tr("Display Who Struck or Picked"), FIELD_CHECKBOX, True),
+                Field("striked_color", _tr("Struck Stage Tint"), FIELD_COLOR, "#b0000000"),
+                Field("selected_color", _tr("Selected Stage Outline"), FIELD_COLOR, "#ffb800"),
             ],
         ),
         Section(
             "stream_queue",
-            _tr("Stream queue"),
+            _tr("Stream Queue"),
             [
                 Field(
                     "sets_count",
-                    _tr("Sets displayed"),
+                    _tr("Sets Displayed"),
                     FIELD_NUMBER,
                     0,
                     minimum=0,
@@ -454,9 +454,9 @@ def LayoutThemeSchema():
                     True,
                     tooltip=_tr("Off: skips the set being played, which stays first in the queue"),
                 ),
-                Field("eta_display", _tr("Display when sets should start"), FIELD_CHECKBOX, True),
-                Field("station_display", _tr("Display stations"), FIELD_CHECKBOX, False),
-                Field("avatar_display", _tr("Display player avatars"), FIELD_CHECKBOX, True),
+                Field("eta_display", _tr("Display When Sets Should Start"), FIELD_CHECKBOX, True),
+                Field("station_display", _tr("Display Stations"), FIELD_CHECKBOX, False),
+                Field("avatar_display", _tr("Display Player Avatars"), FIELD_CHECKBOX, True),
             ],
         ),
         Section(
@@ -465,21 +465,21 @@ def LayoutThemeSchema():
             [
                 Field(
                     "custom_sponsor_colors",
-                    _tr("Custom sponsor colors"),
+                    _tr("Custom Sponsor Colors"),
                     FIELD_CHECKBOX,
                     False,
                     tooltip=_tr("Off: sponsors take a lighter shade of the team's color"),
                 ),
                 Field(
                     "team1_sponsor_color",
-                    _tr("Team 1 sponsor color"),
+                    _tr("Team 1 Sponsor Color"),
                     FIELD_COLOR,
                     "#000000",
                     enabled_by="custom_sponsor_colors",
                 ),
                 Field(
                     "team2_sponsor_color",
-                    _tr("Team 2 sponsor color"),
+                    _tr("Team 2 Sponsor Color"),
                     FIELD_COLOR,
                     "#000000",
                     enabled_by="custom_sponsor_colors",
@@ -914,7 +914,7 @@ class LayoutThemes:
 
     @staticmethod
     def UniqueName(name):
-        name = (name or "").strip() or _tr("Custom theme")
+        name = (name or "").strip() or _tr("Custom Theme")
         taken = set(LayoutThemes.UserThemes())
         for builtin in LayoutThemes.BuiltinNames():
             taken |= {builtin, LayoutThemes.DisplayName(builtin)}

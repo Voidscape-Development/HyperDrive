@@ -187,14 +187,14 @@ class ScoreboardWidget(QWidget):
         # Both counts on one line, to keep the options short
         self.charNumber = QSpinBox()
         topOptions.layout().addWidget(
-            QLabel(QApplication.translate("app", "Characters per player"))
+            QLabel(QApplication.translate("app", "Characters per Player"))
         )
         topOptions.layout().addWidget(self.charNumber)
         self.charNumber.valueChanged.connect(self.SetCharacterNumber)
 
         topOptions.layout().addSpacing(12)
         self.playerNumber = QSpinBox()
-        topOptions.layout().addWidget(QLabel(QApplication.translate("app", "Players per team")))
+        topOptions.layout().addWidget(QLabel(QApplication.translate("app", "Players per Team")))
         topOptions.layout().addWidget(self.playerNumber)
         self.playerNumber.valueChanged.connect(self.SetPlayersPerTeam)
         topOptions.layout().addStretch()
@@ -252,7 +252,7 @@ class ScoreboardWidget(QWidget):
         # Player cards with only the tag, sponsor and characters; each card
         # can still show its other fields
         menu.addSeparator()
-        self.compactAction = menu.addAction(QApplication.translate("app", "Compact player cards"))
+        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
         self.compactAction.setCheckable(True)
         self.compactAction.setChecked(SettingsManager.Get("display_options.compact_players", False))
         self.compactAction.toggled.connect(self.SetCompactPlayers)

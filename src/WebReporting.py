@@ -289,7 +289,7 @@ class SetCache:
             if eventSlug != self.eventSlug:
                 return
             if nodes is None:
-                self.error = "start.gg couldn't be reached"
+                self.error = "Start.GG couldn't be reached"
                 # Not again right away
                 self.fetchedAt = now
                 return
@@ -383,7 +383,7 @@ class Reporting:
             raise NotAvailable("NO_TOURNAMENT", "No tournament is loaded in HyperDrive")
         if getattr(provider, "NAME", None) != "StartGG":
             raise NotAvailable(
-                "NOT_STARTGG", "Reporting from the web pages only works with start.gg events"
+                "NOT_STARTGG", "Reporting from the web pages only works with Start.GG events"
             )
         return str(provider.url).split("start.gg/")[1]
 
@@ -420,9 +420,9 @@ class Reporting:
         """The set as start.gg has it now, with its node (for its games)."""
         node = self.fetcher.Set(setId)
         if node is None:
-            raise NotAvailable("STARTGG_UNREACHABLE", "start.gg couldn't be reached", 504)
+            raise NotAvailable("STARTGG_UNREACHABLE", "Start.GG couldn't be reached", 504)
         if not node:
-            raise NotAvailable("NO_SET", "start.gg doesn't have this set", 404)
+            raise NotAvailable("NO_SET", "Start.GG doesn't have this set", 404)
         set = ParseSet(node)
         slug = self.EventSlug()
         eventSlug = (node.get("event") or {}).get("slug")
@@ -447,7 +447,7 @@ class Reporting:
         try:
             return self.send(query, variables), None
         except RetryableError as e:
-            return None, Fail("STARTGG_UNREACHABLE", f"start.gg couldn't be reached: {e}", 504)
+            return None, Fail("STARTGG_UNREACHABLE", f"Start.GG couldn't be reached: {e}", 504)
         except ReportError as e:
             return None, Fail("STARTGG_REFUSED", str(e), 502)
         except Exception as e:
@@ -462,7 +462,7 @@ class Reporting:
             if not force:
                 return None, Fail(
                     "SET_COMPLETED",
-                    "The set is already completed on start.gg. Reset it to report it again.",
+                    "The set is already completed on Start.GG. Reset it to report it again.",
                 )
             _data, error = self._Send(RESET_SET, {"setId": set["id"]})
             if error:
@@ -495,7 +495,7 @@ class Reporting:
         if action not in ACTION_QUERIES:
             return Fail("UNKNOWN_ACTION", f"Unknown action {action}", 400)
         if not self.HasToken():
-            return Fail("NO_TOKEN", "Set a start.gg API token in Settings > API Keys")
+            return Fail("NO_TOKEN", "Set a Start.GG API token in Settings > API Keys")
         with self._SetLock(setId):
             set, _node = self.FreshSet(setId)
             if action in ("report", "update", "dq", "start", "call") and not all(EntrantIds(set)):
@@ -516,7 +516,7 @@ class Reporting:
                 if set["state"] == COMPLETED:
                     return Fail(
                         "SET_COMPLETED",
-                        "The set is completed on start.gg: report it instead, which resets it first",
+                        "The set is completed on Start.GG: report it instead, which resets it first",
                     )
                 variables = Variables(set, games, False, self.CharacterId, self.StageId)
                 _data, error = self._Send(UPDATE_SET, dict(variables, setId=set["id"]))
@@ -594,7 +594,7 @@ class Reporting:
 
     def Approve(self, id, data, by="Admin"):
         if not self.HasToken():
-            return Fail("NO_TOKEN", "Set a start.gg API token in Settings > API Keys")
+            return Fail("NO_TOKEN", "Set a Start.GG API token in Settings > API Keys")
         submission = self.store.Get(id)
         if submission is None:
             return Fail("NO_SUBMISSION", "There's no such result", 404)
@@ -605,7 +605,7 @@ class Reporting:
             if EntrantIds(set) != EntrantIds(submission["set"]):
                 return Fail(
                     "ENTRANTS_CHANGED",
-                    "The set's players changed on start.gg since this result was sent. Reject it.",
+                    "The set's players changed on Start.GG since this result was sent. Reject it.",
                 )
             games = submission["games"]
             if data.get("games") is not None:
