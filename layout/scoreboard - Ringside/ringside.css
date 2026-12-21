@@ -1,0 +1,195 @@
+/* RINGSIDE — ticket stub scoreboard. Loaded after ../scoreboard/index.css;
+   every rule is scoped to body.ringside. The palette is fixed (red corner,
+   blue corner), so it ignores HyperDrive's team colors by design. */
+
+@font-face { font-family: "Anton"; src: url("./fonts/Anton-Regular.ttf"); }
+@font-face { font-family: "CourierPrime"; src: url("./fonts/CourierPrime-Bold.ttf"); font-weight: 700; }
+
+.ringside {
+  --rs-paper: #f1e6cc;
+  --rs-shade: #e0d2b0;
+  --rs-ink: #1a1512;
+  --rs-display: "Anton", var(--font);
+  --rs-typed: "CourierPrime", monospace;
+}
+.ringside .p1 { --rs-corner: #c8281e; }
+.ringside .p2 { --rs-corner: #1f4e9e; }
+
+/* ── Tickets ─────────────────────────────────────────────── */
+.ringside .container,
+.ringside .player.container {
+  /* Two punched notches, centered on --rs-a and --rs-b */
+  --rs-hole: 8px;
+  mask-image:
+    radial-gradient(circle var(--rs-hole) at var(--rs-a), #0000 97%, #000),
+    radial-gradient(circle var(--rs-hole) at var(--rs-b), #0000 97%, #000);
+  background: var(--rs-paper) !important;
+  color: var(--rs-ink);
+  border: 2px solid var(--rs-ink) !important;
+  border-radius: 0 !important;
+  mask-composite: intersect;
+}
+
+/* Player ticket: notched top and bottom where the score stub tears off */
+.ringside .player.container {
+  padding: 0;
+  gap: 10px;
+}
+.ringside .p1.player.container { --rs-a: calc(100% - 77px) 0; --rs-b: calc(100% - 77px) 100%; }
+.ringside .p2.player.container { --rs-a: 77px 0; --rs-b: 77px 100%; }
+
+.ringside .rs_side {
+  width: 26px;
+  height: 100%;
+  flex-shrink: 0;
+  background: var(--rs-corner);
+  color: var(--rs-paper);
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  text-align: center;
+  line-height: 26px;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.ringside .name {
+  font-family: var(--rs-display);
+  font-weight: 400;
+  font-size: 36px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.ringside .sponsor { color: var(--rs-corner); }
+.ringside .losers { color: var(--rs-paper); background: var(--rs-corner); font-family: var(--font); }
+
+.ringside .icon,
+.ringside .hd_character { background-color: var(--rs-shade); border-radius: 0; }
+
+/* Score stub */
+.ringside .player .score {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 74px;
+  height: 100%;
+  margin: 0;
+  background: none;
+  color: var(--rs-corner);
+  font-family: var(--rs-display);
+  font-weight: 400;
+  font-size: 38px;
+}
+.ringside .score::before {
+  content: "GAMES";
+  text-align: center;
+  color: var(--rs-ink);
+  font: 700 12px/12px var(--rs-typed);
+  letter-spacing: 0.1em;
+}
+.ringside .score > .text { height: 40px; }
+.ringside .p1 .score { border-left: 2px dashed var(--rs-ink); }
+.ringside .p2 .score { border-right: 2px dashed var(--rs-ink); }
+
+/* ── Chips: typed labels ─────────────────────────────────── */
+.ringside .chip,
+.ringside .chip .text:not(.text_empty) { border-radius: 0 !important; }
+.ringside .chip .text:not(.text_empty) {
+  background: var(--rs-paper);
+  color: var(--rs-ink);
+  font: 700 17px var(--rs-typed);
+  text-transform: uppercase;
+  padding: 0 8px;
+}
+.ringside [class$="_logo"] { background: var(--rs-ink); }
+
+/* ── Logo: a stamped medallion ───────────────────────────── */
+.ringside .logo {
+  top: 14px;
+  width: 112px;
+  height: 112px;
+  box-sizing: border-box;
+  border: 2px solid var(--rs-ink);
+  border-radius: 50%;
+  outline: 2px dashed var(--rs-ink);
+  outline-offset: -8px;
+  background-color: var(--rs-paper);
+  background-size: 64%;
+}
+
+/* ── Info tickets: notched on both sides ─────────────────── */
+.ringside .info.container {
+  --rs-hole: 10px;
+  --rs-a: 0 50%;
+  --rs-b: 100% 50%;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+  padding: 0 16px;
+  font-family: var(--rs-typed);
+  text-transform: uppercase;
+}
+.ringside .info.container > div { width: 100%; }
+.ringside .info .match {
+  height: 40px;
+  font-family: var(--rs-display);
+  font-weight: 400;
+  font-size: 34px;
+  letter-spacing: 0.03em;
+}
+.ringside .info .phase,
+.ringside .info .tournament_name,
+.ringside .info .event_name {
+  height: 20px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  opacity: 1;
+}
+
+/* Smash: one ticket, tournament and event over the match, then the phase */
+.ringside.ssbu .info.container.bottom {
+  top: 14px;
+  height: 92px;
+}
+.ringside.ssbu .info.container.bottom { padding: 0 12px; }
+.ringside.ssbu .info_header {
+  position: static;
+  height: 20px;
+  background: none;
+  border: none;
+  color: inherit;
+  font-weight: inherit;
+  letter-spacing: 0;
+}
+.ringside.ssbu .info_header > div { font-size: 13px; letter-spacing: 0; }
+.ringside.ssbu .info .phase { border-top: 2px dashed var(--rs-ink); padding-top: 2px; }
+
+/* FGC: tournament between the players, the match at the bottom under the logo */
+.ringside.fgc .logo { top: 890px; }
+.ringside.fgc .info.container.top { height: 40px; padding: 0 16px; }
+.ringside.fgc .info.container.bottom {
+  width: 400px;
+  height: 76px;
+}
+.ringside.fgc .name_twitter { justify-content: center; gap: 12px; }
+.ringside.fgc .chips { top: 78px; width: 652px; }
+.ringside.fgc .p1.chips { left: 154px; justify-content: left; }
+.ringside.fgc .p2.chips { left: unset; right: 154px; justify-content: right; }
+
+/* ── Per-game ────────────────────────────────────────────── */
+/* Short bars: no room for the stub's label */
+.ringside:is(.thin, .mk1, .pokken, .sf6, .tekken8, .tokon) .player .score { font-size: 32px; }
+.ringside:is(.thin, .mk1, .pokken, .sf6, .tekken8, .tokon) .score::before { display: none; }
+.ringside.thin .name_twitter .name { font-size: 30px; }
+.ringside.arms .logo { width: 108px; }
+/* The match between the players, in a shorter ticket */
+.ringside.fgc .info.top .match { height: 100%; font-size: 26px; }
+.ringside [class*="_bg_"] { display: none; }
+/* Tickets are never slanted. Repeating the class outweighs the per-game
+   skews without !important, which would also stop the intro animations */
+.ringside.ringside.ringside.ringside :is(.player.container, .player.container > div, .name_twitter, .score > .text, .chips, .chip, .chip .text) {
+  transform: none;
+}
+/* These bars start lower and reach under the match ticket: keep it above them */
+.ringside:is(.pbrave, .tekken8) .info.container.top { top: 0; height: 28px; }
+.ringside:is(.pbrave, .tekken8) .info.top .match { font-size: 20px; }
