@@ -2450,6 +2450,11 @@ type Phase {
   """The Event that this phase belongs to"""
   event: Event
 
+  """
+  Whether an organizer marked the phase as an exhibition that does not affect final standings.
+  """
+  forceExhibition: Boolean
+
   """Number of phase groups in this phase"""
   groupCount: Int
   groupTypeId: Int @deprecated(reason: "Use bracketType instead. Leaving this in for backwards compatibility.")
