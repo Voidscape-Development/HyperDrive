@@ -404,7 +404,7 @@ class AppearanceSettings(SettingsPage):
     def ThemeSelected(self, mode):
         if self.updating:
             return
-        self.SaveEdits()
+        self.SaveEdits(apply=False)
         SettingsManager.Set("appearance.theme", mode)
         Theme.Apply()
         self.Refresh()
@@ -461,13 +461,14 @@ class AppearanceSettings(SettingsPage):
         change(self.editing)
         self.applyTimer.start()
 
-    def SaveEdits(self):
+    def SaveEdits(self, apply=True):
         if self.applyTimer.isActive():
             self.applyTimer.stop()
         if self.editing is None:
             return
         Theme.SaveCustomTheme(self.editing)
-        Theme.Apply()
+        if apply:
+            Theme.Apply()
         # Its card shows its colors
         if not self.updating:
             self.updating = True
