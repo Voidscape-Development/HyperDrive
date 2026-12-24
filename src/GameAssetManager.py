@@ -538,52 +538,13 @@ class GameAssetManager(QObject):
                 self.variants = gameObj.get("variant_to_codename", {})
                 self.colors = gameObj.get("preset_colors", [])
 
-                assetsKey = ""
-                if len(list(gameObj.get("assets", {}).keys())) > 0:
-                    assetsKey = list(gameObj.get("assets", {}).keys())[0]
-
-                for asset in list(gameObj.get("assets", {}).keys()):
-                    if "icon" in gameObj["assets"][asset].get("type", ""):
-                        assetsKey = asset
-                        break
-
-                self.stockIcons = self.BuildStockIcons(gameObj, game_dir, assetsKey)
+                self.stockIcons = self.BuildStockIcons(gameObj, game_dir, self.characters)
 
                 logger.info("Loaded stock icons")
 
-                self.skins = {}
-
-                packSkinMask = {}
-
-                for c in self.characters.keys():
-                    self.skins[c] = {}
-                    codename = self.characters[c].get("codename")
-                    for assetsKey in list(gameObj["assets"].keys()):
-                        asset = gameObj["assets"][assetsKey]
-
-                        # Listed once per pack, not once per character
-                        files = self.ListAssetDir("./user_data/games/" + game_dir + "/" + assetsKey)
-
-                        pattern = f"({asset.get('prefix', '')})({codename})({asset.get('postfix', '')})([0-9]*)\\.([A-Za-z0-9]+)"
-                        filteredFiles = MatchFilesWithPrefix(
-                            files, pattern, f"{asset.get('prefix', '')}{codename}"
-                        )
-
-                        for f in filteredFiles:
-                            numberStart = f.rfind(asset.get("postfix", "")) + len(
-                                asset.get("postfix", "")
-                            )
-                            numberEnd = f.rfind(".")
-                            number = 0
-                            try:
-                                number = int(f[numberStart:numberEnd])
-                            except:
-                                pass
-                            self.skins[c][number] = True
-
-                            packSkinMask.setdefault(c, {}).setdefault(assetsKey, set()).add(number)
-
-                    logger.info("Character " + c + " has " + str(len(self.skins[c])) + " skins")
+                self.skins, packSkinMask = self.FindSkins(gameObj, game_dir, self.characters)
+                for c, skins in self.skins.items():
+                    logger.info("Character " + c + " has " + str(len(skins)) + " skins")
 
                 # Set complete
                 for assetsKey in list(gameObj.get("assets", {}).keys()):
@@ -1038,13 +999,46 @@ class GameAssetManager(QObject):
         except Exception:
             logger.error(traceback.format_exc())
 
-    def BuildStockIcons(self, gameObj, game_dir, iconPack):
+    def FindSkins(self, gameObj, game_dir, characters):
+        """Each character's skins (number: a file picturing it), from the
+        files of every asset pack, and which of them each pack has"""
+        skins = {}
+        packSkinMask = {}
+        for c in characters:
+            skins[c] = {}
+            codename = characters[c].get("codename")
+            for assetsKey, asset in gameObj.get("assets", {}).items():
+                # Listed once per pack, not once per character
+                files = self.ListAssetDir("./user_data/games/" + game_dir + "/" + assetsKey)
+
+                pattern = f"({asset.get('prefix', '')})({codename})({asset.get('postfix', '')})([0-9]*)\\.([A-Za-z0-9]+)"
+                filteredFiles = MatchFilesWithPrefix(
+                    files, pattern, f"{asset.get('prefix', '')}{codename}"
+                )
+
+                for f in filteredFiles:
+                    numberStart = f.rfind(asset.get("postfix", "")) + len(asset.get("postfix", ""))
+                    numberEnd = f.rfind(".")
+                    number = 0
+                    try:
+                        number = int(f[numberStart:numberEnd])
+                    except:
+                        pass
+                    skins[c].setdefault(number, f"./user_data/games/{game_dir}/{assetsKey}/{f}")
+                    packSkinMask.setdefault(c, {}).setdefault(assetsKey, set()).add(number)
+        return skins, packSkinMask
+
+    def BuildStockIcons(self, gameObj, game_dir, characters):
         """Paths of each character's icons, by skin. A character the icon
         pack has none for gets them from another installed pack (see
         IconPackOrder), and none at all if no pack has it, which shows as a
         placeholder with its initials. Only paths: QImages must be made on
         the main thread."""
         assets = gameObj.get("assets", {})
+        iconPack = next(
+            (key for key, asset in assets.items() if "icon" in asset.get("type", "")),
+            next(iter(assets), ""),
+        )
         packs = []
         for key in IconPackOrder(assets, iconPack):
             try:
@@ -1054,9 +1048,9 @@ class GameAssetManager(QObject):
             packs.append((key, assets.get(key) or {}, files))
 
         stockIcons = {}
-        for c in self.characters.keys():
+        for c in characters:
             stockIcons[c] = {}
-            codename = self.characters[c].get("codename")
+            codename = characters[c].get("codename")
 
             for key, asset, files in packs:
                 prefix = asset.get("prefix", "")

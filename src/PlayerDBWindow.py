@@ -8,6 +8,7 @@ from qtpy.QtWidgets import *
 from .CharacterPicker import CharacterCombo, MainsOf, SkinCombo
 from .GameAssetManager import GameAssetManager, LocaleKeys, Localized
 from .Helpers import SocialsHelper
+from .Helpers.CharacterIconHelper import PlaceholderPixmap
 from .Helpers.CountryHelper import CountryHelper
 from .Helpers.DictHelper import deep_clone
 from .Helpers.LocaleHelper import LocaleHelper
@@ -59,24 +60,49 @@ class _FormScroll(QScrollArea):
         return hint
 
 
-def _CharacterModel(game):
-    """The characters of an installed game that isn't loaded, by name"""
-    model = QStandardItemModel()
-    model.appendRow(QStandardItem(""))
-    keys = LocaleKeys(LocaleHelper.programLocale)
-    characters = GameAssetManager.instance.games.get(game, {}).get("character_to_codename", {})
-    for name in sorted(characters, key=str.lower):
-        display = Localized(characters[name].get("locale") or {}, keys, name)
-        item = QStandardItem(name if display == name else f"{display} / {name}")
-        item.setData({"en_name": name}, Qt.ItemDataRole.UserRole)
-        model.appendRow(item)
-    return model
+_gameModels = {}
+
+
+def _GameModels(game):
+    """The character model and each character's skin model of an installed
+    game that isn't loaded. A skin is pictured by its icon as it is, or
+    by other art of it: the loaded game's are cropped from its bigger art."""
+    if game not in _gameModels:
+        manager = GameAssetManager.instance
+        gameObj = manager.games.get(game, {})
+        characters = gameObj.get("character_to_codename", {})
+        icons = manager.BuildStockIcons(gameObj, game, characters)
+        skins = manager.FindSkins(gameObj, game, characters)[0]
+        keys = LocaleKeys(LocaleHelper.programLocale)
+
+        characterModel = QStandardItemModel()
+        characterModel.appendRow(QStandardItem(""))
+        skinModels = {}
+        for name in sorted(characters, key=str.lower):
+            display = Localized(characters[name].get("locale") or {}, keys, name)
+            item = QStandardItem(name if display == name else f"{display} / {name}")
+            item.setIcon(
+                QIcon(icons[name][0]) if icons[name] else QIcon(PlaceholderPixmap(display, 32))
+            )
+            item.setData({"en_name": name}, Qt.ItemDataRole.UserRole)
+            characterModel.appendRow(item)
+
+            skinModels[name] = QStandardItemModel()
+            skinNames = characters[name].get("skin_name") or {}
+            for skin in sorted(skins[name]):
+                info = skinNames.get(str(skin)) or {}
+                text = Localized(info.get("locale") or {}, keys, info.get("name") or str(skin))
+                skinModels[name].appendRow(
+                    QStandardItem(QIcon(icons[name].get(skin) or skins[name][skin]), text)
+                )
+        _gameModels[game] = (characterModel, skinModels)
+    return _gameModels[game]
 
 
 class MainRow(QWidget):
     """One of a player's mains: character, skin, and the variant is kept as
-    is. Only the loaded game has the character grid and its skins' icons:
-    another game's row is a list of names and the skin's number."""
+    is. Only the loaded game has the character grid: another game's
+    characters and skins are plain lists."""
 
     removed = Signal(object)
     changed = Signal()
@@ -85,22 +111,20 @@ class MainRow(QWidget):
         super().__init__(parent)
         self.setLayout(QHBoxLayout())
         self.layout().setContentsMargins(0, 0, 0, 0)
-        self.loaded = game == GameAssetManager.instance.selectedGame.get("codename")
 
-        if self.loaded:
+        manager = GameAssetManager.instance
+        if game == manager.selectedGame.get("codename"):
             # Both open the character grid
             self.character = CharacterCombo()
             self.character.mainsProvider = mainsProvider
-            self.character.setModel(GameAssetManager.instance.characterModel)
+            self.character.setModel(manager.characterModel)
             self.skin = SkinCombo(self.character)
-            self.skin.setIconSize(QSize(24, 24))
-            self.character.currentIndexChanged.connect(self.LoadSkins)
-            self.skin.currentIndexChanged.connect(lambda _: self.changed.emit())
+            self.skinModels = manager.skinModels
         else:
-            self.character = _SearchableCombo(_CharacterModel(game))
-            self.skin = QSpinBox()
-            self.skin.setPrefix(QApplication.translate("app", "Skin") + " ")
-            self.skin.valueChanged.connect(lambda _: self.changed.emit())
+            characterModel, self.skinModels = _GameModels(game)
+            self.character = _SearchableCombo(characterModel)
+            self.skin = QComboBox()
+        self.skin.setIconSize(QSize(24, 24))
         self.character.setIconSize(QSize(24, 24))
         self.character.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.layout().addWidget(self.character, 3)
@@ -115,28 +139,28 @@ class MainRow(QWidget):
 
         self.variant = ""
 
+        self.character.currentIndexChanged.connect(self.LoadSkins)
+        self.character.currentIndexChanged.connect(lambda _: self.changed.emit())
+        self.skin.currentIndexChanged.connect(lambda _: self.changed.emit())
+
         if main:
             index = _FindComboIndex(self.character, lambda d: d.get("en_name") == main[0])
             self.character.setCurrentIndex(index)
-            if self.loaded:
-                self.LoadSkins()
+            self.LoadSkins()
             try:
                 skin = int(main[1]) if len(main) > 1 else 0
             except (TypeError, ValueError):
                 skin = 0
-            if not self.loaded:
-                self.skin.setValue(skin)
-            elif 0 <= skin < self.skin.count():
+            if 0 <= skin < self.skin.count():
                 self.skin.setCurrentIndex(skin)
             if len(main) > 2 and main[2]:
                 self.variant = main[2]
-        elif self.loaded:
+        else:
             self.LoadSkins()
-        self.character.currentIndexChanged.connect(lambda _: self.changed.emit())
 
     def LoadSkins(self, _=None):
         data = self.character.currentData()
-        model = GameAssetManager.instance.skinModels.get(data.get("en_name")) if data else None
+        model = self.skinModels.get(data.get("en_name")) if data else None
         self.skin.setModel(model if model is not None else QStandardItemModel())
         self.skin.setCurrentIndex(0)
 
@@ -144,8 +168,7 @@ class MainRow(QWidget):
         data = self.character.currentData()
         if not data or not data.get("en_name"):
             return None
-        skin = self.skin.currentIndex() if self.loaded else self.skin.value()
-        return [data.get("en_name"), max(0, skin), self.variant]
+        return [data.get("en_name"), max(0, self.skin.currentIndex()), self.variant]
 
 
 class PlayersTab(QWidget):
@@ -535,6 +558,7 @@ class PlayersTab(QWidget):
         self.state.setCurrentIndex(0)
 
     def GameChanged(self):
+        _gameModels.clear()
         # Character models were replaced; reload the mains being edited
         if not self.dirty:
             self.LoadForm(self.editingTag)
