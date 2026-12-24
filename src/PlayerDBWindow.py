@@ -6,10 +6,11 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .CharacterPicker import CharacterCombo, MainsOf, SkinCombo
-from .GameAssetManager import GameAssetManager
+from .GameAssetManager import GameAssetManager, LocaleKeys, Localized
 from .Helpers import SocialsHelper
 from .Helpers.CountryHelper import CountryHelper
 from .Helpers.DictHelper import deep_clone
+from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.PronounHelper import PronounHelper
 from .PlayerDB import PlayerDB
 from .PlayerMediaTabs import PlayerMediaTab, SponsorLogosTab, TeamLogosTab
@@ -58,27 +59,51 @@ class _FormScroll(QScrollArea):
         return hint
 
 
+def _CharacterModel(game):
+    """The characters of an installed game that isn't loaded, by name"""
+    model = QStandardItemModel()
+    model.appendRow(QStandardItem(""))
+    keys = LocaleKeys(LocaleHelper.programLocale)
+    characters = GameAssetManager.instance.games.get(game, {}).get("character_to_codename", {})
+    for name in sorted(characters, key=str.lower):
+        display = Localized(characters[name].get("locale") or {}, keys, name)
+        item = QStandardItem(name if display == name else f"{display} / {name}")
+        item.setData({"en_name": name}, Qt.ItemDataRole.UserRole)
+        model.appendRow(item)
+    return model
+
+
 class MainRow(QWidget):
-    """One of a player's mains: character, skin, and the variant is kept as is."""
+    """One of a player's mains: character, skin, and the variant is kept as
+    is. Only the loaded game has the character grid and its skins' icons:
+    another game's row is a list of names and the skin's number."""
 
     removed = Signal(object)
     changed = Signal()
 
-    def __init__(self, main=None, parent=None, mainsProvider=None):
+    def __init__(self, game, main=None, parent=None, mainsProvider=None):
         super().__init__(parent)
         self.setLayout(QHBoxLayout())
         self.layout().setContentsMargins(0, 0, 0, 0)
+        self.loaded = game == GameAssetManager.instance.selectedGame.get("codename")
 
-        # Both open the character grid
-        self.character = CharacterCombo()
-        self.character.mainsProvider = mainsProvider
-        self.character.setModel(GameAssetManager.instance.characterModel)
+        if self.loaded:
+            # Both open the character grid
+            self.character = CharacterCombo()
+            self.character.mainsProvider = mainsProvider
+            self.character.setModel(GameAssetManager.instance.characterModel)
+            self.skin = SkinCombo(self.character)
+            self.skin.setIconSize(QSize(24, 24))
+            self.character.currentIndexChanged.connect(self.LoadSkins)
+            self.skin.currentIndexChanged.connect(lambda _: self.changed.emit())
+        else:
+            self.character = _SearchableCombo(_CharacterModel(game))
+            self.skin = QSpinBox()
+            self.skin.setPrefix(QApplication.translate("app", "Skin") + " ")
+            self.skin.valueChanged.connect(lambda _: self.changed.emit())
         self.character.setIconSize(QSize(24, 24))
         self.character.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.layout().addWidget(self.character, 3)
-
-        self.skin = SkinCombo(self.character)
-        self.skin.setIconSize(QSize(24, 24))
         self.layout().addWidget(self.skin, 2)
 
         removeBt = QPushButton()
@@ -90,24 +115,24 @@ class MainRow(QWidget):
 
         self.variant = ""
 
-        self.character.currentIndexChanged.connect(self.LoadSkins)
-        self.character.currentIndexChanged.connect(lambda _: self.changed.emit())
-        self.skin.currentIndexChanged.connect(lambda _: self.changed.emit())
-
         if main:
             index = _FindComboIndex(self.character, lambda d: d.get("en_name") == main[0])
             self.character.setCurrentIndex(index)
-            self.LoadSkins()
+            if self.loaded:
+                self.LoadSkins()
             try:
                 skin = int(main[1]) if len(main) > 1 else 0
             except (TypeError, ValueError):
                 skin = 0
-            if 0 <= skin < self.skin.count():
+            if not self.loaded:
+                self.skin.setValue(skin)
+            elif 0 <= skin < self.skin.count():
                 self.skin.setCurrentIndex(skin)
             if len(main) > 2 and main[2]:
                 self.variant = main[2]
-        else:
+        elif self.loaded:
             self.LoadSkins()
+        self.character.currentIndexChanged.connect(lambda _: self.changed.emit())
 
     def LoadSkins(self, _=None):
         data = self.character.currentData()
@@ -119,7 +144,8 @@ class MainRow(QWidget):
         data = self.character.currentData()
         if not data or not data.get("en_name"):
             return None
-        return [data.get("en_name"), max(0, self.skin.currentIndex()), self.variant]
+        skin = self.skin.currentIndex() if self.loaded else self.skin.value()
+        return [data.get("en_name"), max(0, skin), self.variant]
 
 
 class PlayersTab(QWidget):
@@ -130,7 +156,7 @@ class PlayersTab(QWidget):
         self.dirty = False
         self.loadingForm = False
         self.needsRefresh = True
-        self.mainRows = []
+        self.mainRows = {}
 
         layout = QHBoxLayout()
         self.setLayout(layout)
@@ -252,16 +278,9 @@ class PlayersTab(QWidget):
         self.customText.setMaximumHeight(70)
         form.addRow(QApplication.translate("app", "Custom Text"), self.customText)
 
-        self.mainsLabel = QLabel()
-        formWidget.layout().addWidget(self.mainsLabel)
-
-        self.mainsLayout = QVBoxLayout()
-        formWidget.layout().addLayout(self.mainsLayout)
-
-        self.addMainBt = QPushButton(QApplication.translate("app", "Add Character"))
-        self.addMainBt.setIcon(ThemedIcon("./assets/icons/add_user.svg"))
-        self.addMainBt.clicked.connect(lambda: [self.AddMainRow(), self.SetDirty()])
-        formWidget.layout().addWidget(self.addMainBt)
+        # The characters of each installed game, built by LoadMains
+        self.mainsWidget = QWidget()
+        formWidget.layout().addWidget(self.mainsWidget)
 
         formWidget.layout().addStretch()
 
@@ -295,6 +314,7 @@ class PlayersTab(QWidget):
 
         PlayerDB.signals.db_updated.connect(self.DBUpdated)
         GameAssetManager.instance.signals.onLoad.connect(self.GameChanged)
+        GameAssetManager.instance.signals.onLoadAssets.connect(self.GameChanged)
         CountryHelper.signals.countriesUpdated.connect(self.SetupCombos)
 
         self.SetupCombos()
@@ -520,21 +540,75 @@ class PlayersTab(QWidget):
             self.LoadForm(self.editingTag)
         self.DBUpdated()
 
-    def AddMainRow(self, main=None):
+    def LoadMains(self, player):
+        """A section for each installed game, the loaded one first, with
+        the player's characters in it"""
+        manager = GameAssetManager.instance
+        loaded = manager.selectedGame.get("codename")
+        mains = player.get("mains")
+        mains = mains if isinstance(mains, dict) else {}
+
+        old = self.mainsWidget
+        self.mainsWidget = QWidget()
+        self.mainsWidget.setLayout(QVBoxLayout())
+        self.mainsWidget.layout().setContentsMargins(0, 0, 0, 0)
+        old.parentWidget().layout().replaceWidget(old, self.mainsWidget)
+        old.deleteLater()
+
+        self.mainRows = {}
+        # A game's alternate versions have its characters: only the loaded one
+        games = [
+            g
+            for g, info in manager.games.items()
+            if info.get("character_to_codename") and (g == loaded or "base_game_dir" not in info)
+        ]
+        for game in sorted(games, key=lambda g: (g != loaded, str(manager.games[g].get("name")))):
+            self.mainRows[game] = []
+            header = QHBoxLayout()
+            label = QLabel(
+                QApplication.translate("app", "Characters ({0})").format(
+                    manager.games[game].get("name") or game
+                )
+            )
+            font = label.font()
+            font.setBold(True)
+            label.setFont(font)
+            header.addWidget(label, 1)
+            addBt = QPushButton(QApplication.translate("app", "Add Character"))
+            addBt.setIcon(ThemedIcon("./assets/icons/add_user.svg"))
+            header.addWidget(addBt)
+            self.mainsWidget.layout().addLayout(header)
+            rows = QVBoxLayout()
+            self.mainsWidget.layout().addLayout(rows)
+            addBt.clicked.connect(
+                lambda _=False, game=game, rows=rows: [self.AddMainRow(game, rows), self.SetDirty()]
+            )
+            for main in mains.get(game) or []:
+                if isinstance(main, list) and len(main) > 0:
+                    self.AddMainRow(game, rows, main)
+        if not games:
+            self.mainsWidget.layout().addWidget(
+                QLabel(
+                    QApplication.translate("app", "Install a game to edit the player's characters")
+                )
+            )
+
+    def AddMainRow(self, game, layout, main=None):
         row = MainRow(
+            game,
             main,
             mainsProvider=lambda: MainsOf(
                 PlayerDB.GetPlayer(self.editingTag) if self.editingTag else None
             ),
         )
-        row.removed.connect(self.RemoveMainRow)
+        row.removed.connect(lambda row: self.RemoveMainRow(game, row))
         row.changed.connect(self.SetDirty)
-        self.mainRows.append(row)
-        self.mainsLayout.addWidget(row)
+        self.mainRows[game].append(row)
+        layout.addWidget(row)
 
-    def RemoveMainRow(self, row):
-        if row in self.mainRows:
-            self.mainRows.remove(row)
+    def RemoveMainRow(self, game, row):
+        if row in self.mainRows[game]:
+            self.mainRows[game].remove(row)
             row.deleteLater()
             self.SetDirty()
 
@@ -573,26 +647,7 @@ class PlayersTab(QWidget):
                 )
             )
 
-            for row in self.mainRows:
-                row.deleteLater()
-            self.mainRows = []
-
-            game = GameAssetManager.instance.selectedGame.get("codename")
-            hasGame = bool(game)
-            self.mainsLabel.setText(
-                QApplication.translate("app", "Characters ({0})").format(
-                    GameAssetManager.instance.selectedGame.get("name")
-                )
-                if hasGame
-                else QApplication.translate("app", "Select a game to edit the player's characters")
-            )
-            self.addMainBt.setEnabled(hasGame)
-            if hasGame:
-                mains = player.get("mains")
-                if isinstance(mains, dict):
-                    for main in mains.get(game) or []:
-                        if isinstance(main, list) and len(main) > 0:
-                            self.AddMainRow(main)
+            self.LoadMains(player)
         except Exception:
             logger.error(traceback.format_exc())
         finally:
@@ -616,13 +671,15 @@ class PlayersTab(QWidget):
             "state_code": stateData.get("code") or "",
         }
 
-        game = GameAssetManager.instance.selectedGame.get("codename")
-        if game:
-            # Only the loaded game's mains are edited; keep the others
-            old = PlayerDB.GetPlayer(self.editingTag) if self.editingTag else None
-            mains = (old or {}).get("mains")
-            mains = deep_clone(mains) if isinstance(mains, dict) else {}
-            mains[game] = [m for m in (row.GetMain() for row in self.mainRows) if m]
+        # Mains of games that aren't installed are kept
+        old = PlayerDB.GetPlayer(self.editingTag) if self.editingTag else None
+        mains = (old or {}).get("mains")
+        mains = deep_clone(mains) if isinstance(mains, dict) else {}
+        for game, rows in self.mainRows.items():
+            entries = [m for m in (row.GetMain() for row in rows) if m]
+            if entries or game in mains:
+                mains[game] = entries
+        if mains:
             data["mains"] = mains
 
         return data
