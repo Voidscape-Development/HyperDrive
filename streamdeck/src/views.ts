@@ -20,6 +20,7 @@ export type ScoreSettings = { scoreboard?: string; team?: string; direction?: "u
 export type SwapSettings = { scoreboard?: string };
 export type ResetSettings = { scoreboard?: string; kind?: ResetKind; requireHold?: boolean };
 export type TeamColorSettings = { scoreboard?: string; team?: string; color?: string };
+export type StageSettings = { scoreboard?: string; stage?: string };
 export type LoadSetSettings = { scoreboard?: string; source?: "queue" | "stream" | "selector" };
 export type DisplaySettings = { target?: string; action?: "toggle" | "show" | "hide" };
 /** theme: a theme's id, or "next" / "previous" */
@@ -125,6 +126,19 @@ export function loadSetKey(t: Translate, s: LoadSetSettings, state: State): Look
 				: { icon: "queue", top: t("scoreboardShort", { scoreboard: sb }), bottom: t("queueEmpty") };
 		}
 	}
+}
+
+/** image: the stage's picture, once the action got it */
+export function stageKey(t: Translate, s: StageSettings, state: State, image?: string): Look {
+	const sb = num(s.scoreboard, 1);
+	const stage = hd.stages(state).find((x) => x.codename === s.stage);
+	return {
+		icon: "stage",
+		image: stage && image,
+		top: sb > 1 ? t("scoreboardShort", { scoreboard: sb }) : "",
+		bottom: stage?.name ?? (s.stage ? t("noStage") : t("pickStage")),
+		state: stage && hd.currentStage(state, sb) === stage.codename ? "on" : undefined,
+	};
 }
 
 // ---------------------------------------------------------------------------

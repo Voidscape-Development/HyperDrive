@@ -56,6 +56,21 @@ describe("views", () => {
 		expect(views.displayKey(t, {}, state).top).toBe("Pick a layout");
 	});
 
+	it("shows a stage's picture, lit while it's the game's stage", () => {
+		const game = { stages: { bf: { codename: "bf", name: "Battlefield", path: "./bf.png" }, fd: { codename: "fd", name: "FD" } } };
+		const games = { "1": { stage: "fd", winner: 1 }, "2": { stage: "bf", current: true } };
+		const withStages: State = { game, score: { "1": { games } } };
+		const look = views.stageKey(t, { stage: "bf" }, withStages, "data:image/png;base64,AAAA");
+		expect(look).toMatchObject({ bottom: "Battlefield", state: "on", image: "data:image/png;base64,AAAA" });
+		expect(renderKey(look)).toContain('xlink:href="data:image/png;base64,AAAA"');
+		expect(views.stageKey(t, { stage: "fd" }, withStages)).toMatchObject({ bottom: "FD", state: undefined, icon: "stage" });
+		expect(views.stageKey(t, { stage: "bf", scoreboard: "2" }, withStages)).toMatchObject({ top: "SB2", state: undefined });
+		// Another game's stage, and no stage picked
+		expect(views.stageKey(t, { stage: "nope" }, withStages, "data:x").image).toBeUndefined();
+		expect(views.stageKey(t, { stage: "nope" }, state).bottom).toBe("Not in this game");
+		expect(views.stageKey(t, {}, state).bottom).toBe("Pick a stage");
+	});
+
 	it("lights the layout theme in use", () => {
 		expect(views.layoutThemeKey(t, { theme: "default" }, state)).toMatchObject({ state: "on", main: "Default" });
 		expect(views.layoutThemeKey(t, { theme: "builtin:daytime" }, state)).toMatchObject({ state: "off", main: "Daytime" });

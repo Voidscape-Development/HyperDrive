@@ -24,6 +24,7 @@ from starlette.convertors import Convertor, register_url_convertor
 
 from . import WebDashboard
 from .CommentaryWidget import CommentaryWidget
+from .GameAssetManager import StageKeyPath
 from .LayoutList import ListLayouts
 from .PlayerDB import PlayerDB
 from .PlayerDBModels import GetEngine, Player
@@ -545,6 +546,17 @@ async def favicon():
         os.path.join(os.path.abspath("."), "assets/icons/icon.ico"),
         media_type="image/x-icon",
         headers={"Cache-Control": "no-cache"},
+    )
+
+
+# A stage's picture as a small square, for the Stream Deck plugin's keys
+@api.get("/stage-icon/{codename}")
+def stage_icon(codename: str):
+    path = ((StateManager.Get("game.stages") or {}).get(codename) or {}).get("path")
+    if not path or not os.path.isfile(path):
+        return HTMLResponse("Stage image not found", status_code=404)
+    return FileResponse(
+        StageKeyPath(path), media_type="image/png", headers={"Cache-Control": "no-cache"}
     )
 
 

@@ -789,11 +789,15 @@ ACTIONS: tuple[Action, ...] = (
     ),
     Action(
         "set_current_stage",
-        (SCOREBOARD, InBody("codename")),
+        (SCOREBOARD, InPath("codename")),
         gui=True,
-        http=(POST("/scoreboard{scoreboardNumber:seg}-set-current-stage"),),
+        http=(
+            POST("/scoreboard{scoreboardNumber:seg}-set-current-stage"),
+            LINK("/scoreboard{scoreboardNumber:seg}-set-stage-{codename}"),
+        ),
         socket="set_current_stage",
-        doc="Set the current ingame stage (selectedStage in stage_strike state)",
+        doc="Sets the stage of the game being played, by its codename (none clears it): "
+        "it's the stage strike's selected stage and the game's stage in the set's games",
     ),
 )
 

@@ -12,6 +12,8 @@ export type Look = {
 	main?: string;
 	/** Small line at the bottom */
 	bottom?: string;
+	/** A picture (a data URL) filling the key, under the bottom line */
+	image?: string;
 	/** Drawn big without a main value, small in the corner with one */
 	icon?: IconName;
 	/** on: lit with a gold ring, off: dimmed */
@@ -64,7 +66,13 @@ export function renderKey(look: Look): string {
 	const { fg, muted } = colors(look);
 	const parts: string[] = [background(look, size, size)];
 
-	if (look.main) {
+	if (look.image) {
+		// xlink:href, which Stream Deck's renderer reads
+		parts.push(`<image x="0" y="0" width="${size}" height="${size}" xlink:href="${look.image}"/>`);
+		parts.push(`<rect x="0" y="100" width="${size}" height="44" fill="#000000" opacity="0.72"/>`);
+		parts.push(text(look.top ?? "", { x: 72, y: 16, width: 124, max: 18, min: 11, color: "#ffffff", weight: 600 }));
+		parts.push(text(look.bottom ?? "", { x: 72, y: 122, width: 132, max: 20, min: 11, color: "#ffffff", weight: 600 }));
+	} else if (look.main) {
 		if (look.icon) {
 			parts.push(icon(look.icon, 12, 12, 20, fg));
 		}
@@ -90,7 +98,8 @@ export function renderKey(look: Look): string {
 	if (look.offline) {
 		body = `<g opacity="0.35">${body}</g>${offlineBadge(26, 108, 10)}`;
 	}
-	return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${body}</svg>`;
+	const xlink = look.image ? ' xmlns:xlink="http://www.w3.org/1999/xlink"' : "";
+	return `<svg xmlns="http://www.w3.org/2000/svg"${xlink} width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">${body}</svg>`;
 }
 
 // ---------------------------------------------------------------------------

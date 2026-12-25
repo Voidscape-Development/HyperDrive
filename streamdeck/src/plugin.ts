@@ -4,7 +4,7 @@ import { redrawAll, sendStatus } from "./actions/base.ts";
 import { BracketFocusAction, StageStrikeAction } from "./actions/bracket.ts";
 import { DisplayAction } from "./actions/display.ts";
 import { LayoutThemeAction } from "./actions/layout-theme.ts";
-import { LoadSetAction, ResetAction, ScoreAction, SwapTeamsAction, TeamColorAction } from "./actions/scoreboard.ts";
+import { LoadSetAction, ResetAction, ScoreAction, StageAction, SwapTeamsAction, TeamColorAction } from "./actions/scoreboard.ts";
 import { BattlePlayerAction, BattleResetAction, BattleScoreAction } from "./actions/team-battle.ts";
 import { parseAddress } from "./hyperdrive/connection.ts";
 import { hyperdrive, type GlobalSettings } from "./plugin-context.ts";
@@ -23,6 +23,7 @@ for (const action of [
 	new BattlePlayerAction(),
 	new BattleResetAction(),
 	new StageStrikeAction(),
+	new StageAction(),
 	new BracketFocusAction(),
 ]) {
 	streamDeck.actions.registerAction(action);

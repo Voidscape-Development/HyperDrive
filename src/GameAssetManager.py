@@ -11,7 +11,7 @@ import traceback
 import orjson
 import requests
 from loguru import logger
-from PIL import Image
+from PIL import Image, ImageOps
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -136,6 +136,15 @@ def StageIconPath(source, cacheDir=ICON_CACHE_DIR):
         return img.resize(size, Image.BILINEAR)
 
     return CachedIconPath(source, ["stage", STAGE_ICON_SIZE], Shrink, cacheDir)
+
+
+def StageKeyPath(source, size=144, cacheDir=ICON_CACHE_DIR):
+    """The stage's image cropped to a square, for a Stream Deck key"""
+
+    def Fit(img):
+        return ImageOps.fit(img.convert("RGBA"), (size, size))
+
+    return CachedIconPath(source, ["stage_key", size], Fit, cacheDir)
 
 
 def CropSkinIcon(img, asset):

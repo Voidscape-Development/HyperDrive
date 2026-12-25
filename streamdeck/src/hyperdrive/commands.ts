@@ -22,6 +22,10 @@ export const scoreboard = {
 	reset: (sb: number, kind: ResetKind): Request => ({
 		path: `/scoreboard${sb}-${{ scores: "reset-scores", match: "reset-match", players: "reset-players", all: "clear-all" }[kind]}`,
 	}),
+	/** The stage of the game being played, by its codename */
+	setStage: (sb: number, stage: string): Request => ({ path: `/scoreboard${sb}-set-stage-${enc(stage)}` }),
+	/** The stage's picture, a small square */
+	stageIcon: (stage: string): Request => ({ path: `/stage-icon/${enc(stage)}` }),
 	/** The set on stream from start.gg */
 	pullStreamSet: (sb: number): Request => ({ path: `/scoreboard${sb}-pull-stream` }),
 	/** The next set of the stream queue showing on this scoreboard */

@@ -174,6 +174,20 @@ export class HyperDriveConnection extends EventEmitter<Events> {
 		}
 	}
 
+	/** A link's image as a data URL, or undefined. */
+	async image(path: string): Promise<string | undefined> {
+		try {
+			const response = await fetch(this.url + path, { signal: AbortSignal.timeout(this.#timeoutMs) });
+			if (!response.ok) {
+				return undefined;
+			}
+			const type = response.headers.get("content-type") ?? "image/png";
+			return `data:${type};base64,${Buffer.from(await response.arrayBuffer()).toString("base64")}`;
+		} catch {
+			return undefined;
+		}
+	}
+
 	// -------------------------------------------------------------------
 	// Status and state
 

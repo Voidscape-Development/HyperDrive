@@ -34,6 +34,7 @@ an alert, as does an action HyperDrive refuses (e.g. nothing to undo).
 | Team Battle Player | Makes the next player, or a given one, active. A given player's key shows their stocks or wins, *Out*, and when only some of the players play, *On deck* or *Didn't play* | |
 | Team Battle Reset | Every player's stocks, or the whole battle. Held (unless turned off) | |
 | Stage Strike | Undo, redo, restart (held), or the winner of rock-paper-scissors or of the game | |
+| Stage | Sets the stage of the game being played, for the game log and the set's report. Shows the stage's picture, lit while it's the game's stage | |
 | Bracket Focus | The whole bracket, next/previous round, the winners or losers side, the set on a scoreboard, a tour, a player's run, which phase a focus channel shows, or projected winners on/off | Turn: next/previous round. Push: follow the scoreboard's set. Touch: whole bracket |
 
 The actions with scoreboards have a scoreboard setting, so one profile can run several

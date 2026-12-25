@@ -33,6 +33,7 @@ export const ICONS = {
 	expand: "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5",
 	follow: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
 	stocks: "M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z",
+	stage: "M3 15h18l-3 5H6zM4 10h5M15 10h5M9 5h6",
 	offline: "M2 2l20 20M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-9.6 4.8M12 17v5",
 } as const;
 

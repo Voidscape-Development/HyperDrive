@@ -447,6 +447,7 @@ SAMPLE = {
     "kind": "folder",
     "name": "x",
     "action": "show",
+    "codename": "bf",
 }
 
 
@@ -608,6 +609,35 @@ def TestCommentatorFromTag():
     print("TestCommentatorFromTag: OK")
 
 
+def TestSetStage():
+    actions = Setup(RealActions())
+    first, second = actions.scoreboard.scoreboardholder
+    stages = []
+    second.gameReport = types.SimpleNamespace(
+        CurrentGameIndex=lambda: -1, SetStage=lambda game, stage: stages.append((game, stage))
+    )
+    realState = StateManager.state
+    StateManager.state = {"game": {"stages": {"bf": {"codename": "bf", "path": "nope.png"}}}}
+    try:
+        # As a plain link, for a Stream Deck or a web button
+        assert client.get("/scoreboard2-set-stage-bf").text == "OK"
+        assert stages == [(0, "bf")]
+        assert StateManager.Get("score.2.stage_strike.selectedStageData.codename") == "bf"
+        # A stage the game doesn't have changes nothing
+        assert client.get("/scoreboard2-set-stage-nope").status_code == 404
+        assert (
+            Emit("set_current_stage", {"scoreboardNumber": 2, "codename": "x"})[1]["status"] == 404
+        )
+        assert stages == [(0, "bf")]
+        # No codename clears it
+        assert client.post("/scoreboard2-set-current-stage", {}).text == "OK"
+        assert stages[-1] == (0, None)
+        assert client.get("/stage-icon/bf").status_code == 404
+    finally:
+        StateManager.state = realState
+    print("TestSetStage: OK")
+
+
 def TestGuiTimeout():
     Setup()
     QtHelper.gui_executor.busy = True
@@ -746,6 +776,7 @@ if __name__ == "__main__":
         TestInvalidScoreboard()
         TestStatsEventsReply()
         TestCommentatorFromTag()
+        TestSetStage()
         TestGuiTimeout()
         TestUpdateBracketFetchesOffTheGuiThread()
         TestSetGameLoadsOffTheGuiThread()

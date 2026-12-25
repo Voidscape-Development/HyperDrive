@@ -106,6 +106,22 @@ export function nextQueuedSet(state: State, scoreboard: number): string | undefi
 	return `${names[0]} vs ${names[1]}`;
 }
 
+export type Stage = { codename: string; name: string; /** Its image's file */ path?: string };
+
+/** The game's stages, by name. */
+export function stages(state: State): Stage[] {
+	return Object.values(get<State>(state, "game.stages") ?? {})
+		.filter((s) => s?.codename)
+		.map((s) => ({ codename: String(s.codename), name: s.display_name || s.name || s.codename, path: s.path ?? undefined }))
+		.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** The codename of the stage of the game being played. */
+export function currentStage(state: State, scoreboard: number): string | undefined {
+	const games = Object.values(get<State>(state, `score.${scoreboard}.games`) ?? {});
+	return games.find((g) => g?.current)?.stage ?? undefined;
+}
+
 // ---------------------------------------------------------------------------
 // Crew/Team Battle
 

@@ -1,7 +1,7 @@
 import { action, type DialAction, type KeyAction } from "@elgato/streamdeck";
 
 import { scoreboard } from "../hyperdrive/commands.ts";
-import type { State } from "../hyperdrive/state.ts";
+import { stages, type State } from "../hyperdrive/state.ts";
 import type { Look, StripLook } from "../render/key.ts";
 import {
 	loadSetKey,
@@ -9,17 +9,20 @@ import {
 	resetKey,
 	scoreKey,
 	scoreStrip,
+	stageKey,
 	swapKey,
 	teamColorKey,
 	teamOf,
 	type LoadSetSettings,
 	type ResetSettings,
 	type ScoreSettings,
+	type StageSettings,
 	type SwapSettings,
 	type TeamColorSettings,
 	type Translate,
 } from "../views.ts";
-import { HyperDriveAction } from "./base.ts";
+import { hyperdrive } from "../plugin-context.ts";
+import { HyperDriveAction, type Item } from "./base.ts";
 
 /** Most a dial turn changes a score by, however fast it's turned */
 const MAX_TICKS = 3;
@@ -133,5 +136,36 @@ export class LoadSetAction extends HyperDriveAction<LoadSetSettings> {
 					? scoreboard.openSetSelector(sb)
 					: scoreboard.loadNextQueued(sb);
 		await this.run(key, request, true);
+	}
+}
+
+/** Sets the stage of the game being played. Shows the stage's picture, lit while it's the game's stage. */
+@action({ UUID: "com.voidscape.hyperdrive.stage" })
+export class StageAction extends HyperDriveAction<StageSettings> {
+	/** The stages' pictures, by their file: undefined while it's fetched, or when there's none */
+	readonly #images = new Map<string, string | undefined>();
+
+	protected key(s: StageSettings, state: State, t: Translate): Look {
+		const path = stages(state).find((x) => x.codename === s.stage)?.path;
+		if (path && !this.#images.has(path) && hyperdrive.status === "connected") {
+			this.#images.set(path, undefined);
+			void hyperdrive.image(scoreboard.stageIcon(s.stage!).path).then((image) => {
+				this.#images.set(path, image);
+				this.redraw();
+			});
+		}
+		return stageKey(t, s, state, path && this.#images.get(path));
+	}
+
+	protected async press(s: StageSettings, _held: boolean, key: KeyAction<StageSettings>): Promise<void> {
+		if (!s.stage) {
+			await key.showAlert();
+			return;
+		}
+		await this.run(key, scoreboard.setStage(num(s.scoreboard, 1), s.stage), true);
+	}
+
+	protected override items(name: string): Item[] | undefined {
+		return name === "stages" ? stages(hyperdrive.state).map((x) => ({ label: x.name, value: x.codename })) : undefined;
 	}
 }
