@@ -758,6 +758,10 @@ class Theme:
         for widget in app.allWidgets():
             if isinstance(widget, QComboBox) and isinstance(widget.view(), QListView):
                 widget.view().setUniformItemSizes(True)
+        # Replacing a style sheet styles each widget once for every widget
+        # it's inside of, about 10 times each. Setting one where there's
+        # none styles each once, and only those that have been shown.
+        app.setStyleSheet("")
         app.setStyleSheet(Theme.StyleSheet(colors, theme))
         Theme.RefreshLinks()
 

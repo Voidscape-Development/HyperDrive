@@ -12,7 +12,7 @@ Search, add, edit and delete players.
 
 - **New Player** adds one; select a player to edit their sponsor, tag, real name,
   pronouns, socials, country, state and custom text, then **Save** (or **Revert**).
-- **Characters**: the player's mains for the selected game. **Add Character** adds one.
+- **Characters**: the player's mains, with a section for each installed game. **Add Character** adds one to its game. The loaded game has the character grid; another game has plain lists of its characters and skins.
 - **Import JSON** / **Export JSON** read and write the `local_players.json` format of older
   versions, e.g. to share a database.
 
