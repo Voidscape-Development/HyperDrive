@@ -35,6 +35,7 @@ const actions: Record<string, { icon: IconName; key: Look }> = {
 	"battle-player": { icon: "next", key: { icon: "next", bottom: "Next player" } },
 	"battle-reset": { icon: "reset", key: { icon: "reset", top: "Hold to reset", bottom: "Reset stocks" } },
 	"stage-strike": { icon: "scissors", key: { icon: "undo", bottom: "Undo" } },
+	stage: { icon: "stage", key: { icon: "stage", bottom: "Stage" } },
 	"bracket-focus": { icon: "bracket", key: { icon: "expand", top: "Bracket", bottom: "Whole bracket" } },
 };
 

@@ -1132,7 +1132,9 @@ class WebServerActions(QObject):
     def set_current_stage(self, scoreboard, codename):
         sb = self._get_scoreboard(scoreboard)
         number = sb.scoreboardNumber
-        stage_data = StateManager.Get(f"game.stages.{codename}") if codename else None
+        stage_data = (StateManager.Get("game.stages") or {}).get(codename) if codename else None
+        if codename and not stage_data:
+            raise ActionError(f"No stage {codename} in this game", 404)
         with StateManager.SaveBlock():
             StateManager.Set(f"score.{number}.stage_strike.selectedStage", codename)
             StateManager.Set(f"score.{number}.stage_strike.selectedStageData", stage_data)

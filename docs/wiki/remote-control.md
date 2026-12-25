@@ -21,6 +21,7 @@ too, with their parameters in the address or in a JSON body.
 | `/scoreboardN-reset-scores`, `-reset-match`, `-reset-players`, `-clear-all` | Resets part of the scoreboard |
 | `/scoreboardN-load-set?set=<id>` | Loads a set |
 | `/scoreboardN-set?best-of=5&phase=<name>&match=<name>` | Sets the best of, phase and/or match |
+| `/scoreboardN-set-stage-<codename>` | Sets the stage of the game being played, by its codename in the game's assets (in `game.stages` of `/program-state`), e.g. `-set-stage-battlefield` |
 | `/scoreboardN-get` | The scoreboard's data |
 | `/scoreboardN-stats-refresh` | Gets the players' stats again: head-to-head, last sets, past events and upset factor |
 | `/stream-queue/load-next?stream=<name>` (or `?scoreboard=N`) | Loads a stream's next set into its scoreboard |

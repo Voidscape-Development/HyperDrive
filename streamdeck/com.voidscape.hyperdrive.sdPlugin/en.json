@@ -46,6 +46,10 @@
 		"Name": "Stage Strike",
 		"Tooltip": "Undo, redo or restart the stage strike, or report the rock-paper-scissors or game winner."
 	},
+	"com.voidscape.hyperdrive.stage": {
+		"Name": "Stage",
+		"Tooltip": "Sets the stage of the game being played. Shows the stage's picture, lit while it's the game's stage."
+	},
 	"com.voidscape.hyperdrive.bracket-focus": {
 		"Name": "Bracket Focus",
 		"Tooltip": "What the bracket focus layout shows: the whole bracket, a round, the winners or losers side, the set on a scoreboard, a tour, a player's run, or which phase a channel shows."
@@ -100,6 +104,8 @@
 		"resetStrike": "Restart strike",
 		"rpsWinner": "Won RPS",
 		"wonGame": "Won game",
+		"pickStage": "Pick a stage",
+		"noStage": "Not in this game",
 		"bracket": "Bracket",
 		"mainChannel": "Main",
 		"noBracket": "No bracket",

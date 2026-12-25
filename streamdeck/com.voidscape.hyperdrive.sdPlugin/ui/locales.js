@@ -51,6 +51,8 @@ SDPIComponents.i18n.locales = {
 		rps: "Won rock-paper-scissors",
 		win: "Won the game",
 		winner: "Winner",
+		stage: "Stage",
+		stageHint: "The stages of the game picked in HyperDrive. Pressed, it's the stage of the game being played.",
 		channel: "Channel",
 		focusAll: "Whole bracket",
 		nextRound: "Next round",

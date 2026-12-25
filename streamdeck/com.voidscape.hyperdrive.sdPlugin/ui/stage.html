@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Stage</title>
+		<script src="sdpi-components.js"></script>
+		<script src="locales.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="__MSG_scoreboard__">
+			<sdpi-select setting="scoreboard" datasource="scoreboards" hot-reload default="1"></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="__MSG_stage__">
+			<sdpi-select setting="stage" datasource="stages" hot-reload></sdpi-select>
+		</sdpi-item>
+		<p class="hd-hint" data-msg="stageHint"></p>
+	</body>
+</html>
