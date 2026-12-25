@@ -3824,11 +3824,11 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameAssetManager.py" line="270"/>
-        <location filename="../GameAssetManager.py" line="316"/>
-        <location filename="../GameAssetManager.py" line="497"/>
-        <location filename="../GameAssetManager.py" line="1345"/>
-        <location filename="../GameAssetManager.py" line="1368"/>
+        <location filename="../GameAssetManager.py" line="279"/>
+        <location filename="../GameAssetManager.py" line="325"/>
+        <location filename="../GameAssetManager.py" line="506"/>
+        <location filename="../GameAssetManager.py" line="1354"/>
+        <location filename="../GameAssetManager.py" line="1377"/>
         <location filename="../HyperDrive.py" line="1049"/>
         <source>Invalid JSON file</source>
         <translation type="unfinished"></translation>
