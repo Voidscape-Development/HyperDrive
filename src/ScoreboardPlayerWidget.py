@@ -22,7 +22,7 @@ from .SeedManager import SeedManager
 from .SettingsManager import SettingsManager
 from .SocialsWidget import SetPlatformIcon, SocialsButton
 from .StateManager import StateManager
-from .Theme import SetLabelIcon, ThemedIcon
+from .Theme import SetLabelIcon, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 
@@ -121,7 +121,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.save_bt = QPushButton(QApplication.translate("app", "Save New Player"))
         self.save_bt.setFont(QFont(self.save_bt.font().family(), 9))
         # self.save_bt.setFont(self.parent.font_small)
-        self.save_bt.setIcon(ThemedIcon("assets/icons/save.svg"))
+        self.save_bt.setIcon(TextIcon("assets/icons/save.svg"))
         bottom_buttons_layout.addWidget(self.save_bt)
         self.save_bt.clicked.connect(self.SavePlayerToDB)
         self.findChild(QLineEdit, "name").editingFinished.connect(self.ManageSavePlayerToDBText)
@@ -130,7 +130,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.media_bt = QPushButton(QApplication.translate("app", "Media..."))
         self.media_bt.setFont(QFont(self.media_bt.font().family(), 9))
-        self.media_bt.setIcon(ThemedIcon("assets/icons/person.svg"))
+        self.media_bt.setIcon(TextIcon("assets/icons/person.svg"))
         self.media_bt.setToolTip(
             QApplication.translate("app", "Avatar, sponsor logos and custom data of this player")
         )
@@ -141,7 +141,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt = QPushButton(QApplication.translate("app", "Clear"))
         self.clear_bt.setFont(QFont(self.clear_bt.font().family(), 9))
         # self.clear_bt.setFont(self.parent.font_small)
-        self.clear_bt.setIcon(ThemedIcon("assets/icons/eraser.svg"))
+        self.clear_bt.setIcon(TextIcon("assets/icons/eraser.svg"))
         bottom_buttons_layout.addWidget(self.clear_bt)
         self.clear_bt.clicked.connect(self.Clear)
         self.clear_bt.setMinimumWidth(1)

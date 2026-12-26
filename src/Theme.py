@@ -549,11 +549,16 @@ def ThemedIcon(path, badge=None, color="text", shift=0):
     return QIcon(ThemedIconEngine(path, badge, color, shift))
 
 
+def TextIcon(path, **options):
+    """A themed icon for a button with text, level with its capitals."""
+    return ThemedIcon(path, shift=Theme.CapDrop(), **options)
+
+
 def TabIcon(name):
     """A dock tab's icon. Qt puts a tab's icon a pixel above the middle of
     the tab (it rounds the middle of an even height up), so it's drawn a
     pixel down."""
-    return ThemedIcon(f"assets/icons/tabs/{name}.svg", shift=1)
+    return ThemedIcon(f"assets/icons/tabs/{name}.svg", shift=1 + Theme.CapDrop())
 
 
 LABEL_ICON_SIZE = 20
@@ -614,6 +619,7 @@ class Theme:
     _systemSignalConnected = False
     _defaultFont = None
     _colors = {}
+    _capDrop = (None, 0)
 
     # =====================================================
     # CUSTOM THEMES
@@ -754,6 +760,28 @@ class Theme:
         return colors
 
     @staticmethod
+    def CapDrop():
+        """How many pixels under the middle of a line the font's capitals
+        and digits are drawn. Qt centers a line by its whole height, and a
+        font with more room above its capitals than under the baseline
+        (Segoe UI, Windows' font) has them a pixel low: in a spin box, and
+        next to an icon. Measured from a drawn digit, as fonts' metrics
+        don't tell how they're rounded."""
+        font = QApplication.font()
+        if Theme._capDrop[0] != font.key():
+            image = QImage(64, 64, QImage.Format.Format_ARGB32)
+            image.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(image)
+            painter.setFont(font)
+            painter.drawText(image.rect(), Qt.AlignmentFlag.AlignCenter, "0")
+            painter.end()
+            rows = [
+                y for y in range(64) if any(image.pixelColor(x, y).alpha() > 127 for x in range(64))
+            ]
+            Theme._capDrop = (font.key(), int((rows[0] + rows[-1] - 63) / 2) if rows else 0)
+        return Theme._capDrop[1]
+
+    @staticmethod
     def Radius():
         return Theme.Current()["radius"]
 
@@ -859,6 +887,9 @@ class Theme:
         pad = {k: f"{v}px {h}px" for k, (v, h) in _SPACING[theme["spacing"]].items()}
         buttonV = _SPACING[theme["spacing"]]["button"][0]
         # A family name can't hold a quote, but don't let one break the sheet
+        # Digits in the middle of a spin box, whatever the font: see CapDrop
+        inputV = _SPACING[theme["spacing"]]["input"][0]
+        spinTop = max(inputV - Theme.CapDrop(), 0)
         font = theme["font"].replace('"', "")
         fontRule = f'QWidget {{ font-family: "{font}"; }}' if font else ""
         icons = {
@@ -958,6 +989,7 @@ class Theme:
         QAbstractSpinBox:disabled, QComboBox:disabled {{
             background: {c["window"]}; color: {c["disabled"]}; border-color: {c["raised"]};
         }}
+        QAbstractSpinBox {{ padding-top: {spinTop}px; padding-bottom: {2 * inputV - spinTop}px; }}
         QComboBox QLineEdit {{ border: none; padding: 0px; background: transparent; }}
         QComboBox::drop-down {{ border: none; width: 22px; }}
         QComboBox QAbstractItemView {{

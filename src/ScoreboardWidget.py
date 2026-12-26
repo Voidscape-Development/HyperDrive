@@ -36,7 +36,7 @@ from .SelectStationWindow import SelectStationWindow
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatsUtil import StatsUtil
-from .Theme import ThemedIcon
+from .Theme import TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 from .TrackingBar import MODE_SET, MODE_STATION, MODE_STREAM, NextQueued, QueueOf, TrackingBar
 
@@ -304,7 +304,7 @@ class ScoreboardWidget(QWidget):
         bottomOptions.layout().addLayout(hbox)
 
         self.btSelectSet = QPushButton(QApplication.translate("app", "Load a set..."))
-        self.btSelectSet.setIcon(ThemedIcon("./assets/icons/list.svg"))
+        self.btSelectSet.setIcon(TextIcon("./assets/icons/list.svg"))
         self.btSelectSet.setEnabled(False)
         hbox.addWidget(self.btSelectSet)
         self.btSelectSet.clicked.connect(self.signals.SetSelection.emit)
@@ -312,7 +312,7 @@ class ScoreboardWidget(QWidget):
         self.btLoadStationSet = QPushButton(
             QApplication.translate("app", "Track a stream or station...")
         )
-        self.btLoadStationSet.setIcon(ThemedIcon("./assets/icons/station.svg"))
+        self.btLoadStationSet.setIcon(TextIcon("./assets/icons/station.svg"))
         hbox.addWidget(self.btLoadStationSet)
         self.btLoadStationSet.clicked.connect(self.signals.StationSelection.emit)
 
@@ -577,7 +577,7 @@ class ScoreboardWidget(QWidget):
                 ),
             ]
         )
-        btReset.setIcon(ThemedIcon("assets/icons/undo.svg", color="danger"))
+        btReset.setIcon(TextIcon("assets/icons/undo.svg", color="danger"))
         btReset.setProperty("danger", True)
 
         btSwap = self.scoreColumn.findChild(QPushButton, "btSwapTeams")
