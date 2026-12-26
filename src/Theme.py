@@ -889,7 +889,10 @@ class Theme:
         # A family name can't hold a quote, but don't let one break the sheet
         # Digits in the middle of a spin box, whatever the font: see CapDrop
         inputV = _SPACING[theme["spacing"]]["input"][0]
-        spinTop = max(inputV - Theme.CapDrop(), 0)
+        # A spin box is 3px and a combo box 1px taller than a line edit with
+        # the same padding: they take less, so a row of them is one height
+        spinTop = max(inputV - 2 - Theme.CapDrop(), 0)
+        spinBottom = max(2 * inputV - 3 - spinTop, 0)
         font = theme["font"].replace('"', "")
         fontRule = f'QWidget {{ font-family: "{font}"; }}' if font else ""
         icons = {
@@ -989,7 +992,8 @@ class Theme:
         QAbstractSpinBox:disabled, QComboBox:disabled {{
             background: {c["window"]}; color: {c["disabled"]}; border-color: {c["raised"]};
         }}
-        QAbstractSpinBox {{ padding-top: {spinTop}px; padding-bottom: {2 * inputV - spinTop}px; }}
+        QAbstractSpinBox {{ padding-top: {spinTop}px; padding-bottom: {spinBottom}px; }}
+        QComboBox {{ padding-bottom: {max(inputV - 1, 0)}px; }}
         QComboBox QLineEdit {{ border: none; padding: 0px; background: transparent; }}
         QComboBox::drop-down {{ border: none; width: 22px; }}
         QComboBox QAbstractItemView {{
