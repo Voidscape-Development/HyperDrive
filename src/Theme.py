@@ -1053,9 +1053,9 @@ class Theme:
         /* The title is a header inside the box, not a break in its border */
         QGroupBox {{
             border: 1px solid {c["border"]}; border-radius: {r + 2}px;
-            margin-top: 0px; padding-top: 28px;
+            margin-top: 0px; padding-top: 0px;
         }}
-        QGroupBox[title=""] {{ padding-top: 6px; }}
+        QGroupBox[title] {{ padding-top: 28px; }}
         QGroupBox::title {{
             subcontrol-origin: border; subcontrol-position: top left;
             left: 12px; top: 9px; color: {c["muted"]};
