@@ -17,7 +17,7 @@ from .PlayerDB import PlayerDB
 from .PlayerMediaTabs import PlayerMediaTab, SponsorLogosTab, TeamLogosTab
 from .SeedManager import SeedManager
 from .SocialsWidget import SetPlatformIcon, SocialsButton
-from .Theme import ThemedIcon
+from .Theme import TextIcon, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
 
@@ -239,17 +239,17 @@ class PlayersTab(QWidget):
         self.exportBt.setToolTip(
             QApplication.translate("app", "Save the players to a local_players.json file")
         )
-        self.exportBt.setIcon(ThemedIcon("./assets/icons/export.svg"))
+        self.exportBt.setIcon(TextIcon("./assets/icons/export.svg"))
         self.exportBt.clicked.connect(self.ExportJSON)
         bottom.addWidget(self.exportBt)
 
         self.newBt = QPushButton(QApplication.translate("app", "New Player"))
-        self.newBt.setIcon(ThemedIcon("./assets/icons/add_user.svg"))
+        self.newBt.setIcon(TextIcon("./assets/icons/add_user.svg"))
         self.newBt.clicked.connect(self.NewPlayer)
         bottom.addWidget(self.newBt)
 
         self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
-        self.deleteBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
+        self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.DeleteSelected)
         bottom.addWidget(self.deleteBt)
 
@@ -315,11 +315,11 @@ class PlayersTab(QWidget):
         buttons = QHBoxLayout()
         formWidget.layout().addLayout(buttons)
         self.revertBt = QPushButton(QApplication.translate("app", "Revert"))
-        self.revertBt.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.revertBt.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.revertBt.clicked.connect(self.Revert)
         buttons.addWidget(self.revertBt)
         self.saveBt = QPushButton(QApplication.translate("app", "Save"))
-        self.saveBt.setIcon(ThemedIcon("./assets/icons/save.svg"))
+        self.saveBt.setIcon(TextIcon("./assets/icons/save.svg"))
         self.saveBt.setDefault(True)
         self.saveBt.clicked.connect(self.Save)
         buttons.addWidget(self.saveBt)
@@ -599,7 +599,7 @@ class PlayersTab(QWidget):
             label.setFont(font)
             header.addWidget(label, 1)
             addBt = QPushButton(QApplication.translate("app", "Add Character"))
-            addBt.setIcon(ThemedIcon("./assets/icons/add_user.svg"))
+            addBt.setIcon(TextIcon("./assets/icons/add_user.svg"))
             header.addWidget(addBt)
             self.mainsWidget.layout().addLayout(header)
             rows = QVBoxLayout()
@@ -808,7 +808,7 @@ class SeedsTab(QWidget):
         self.addSeed.setPrefix(QApplication.translate("app", "Seed") + " ")
         addRow.addWidget(self.addSeed, 1)
         self.addBt = QPushButton(QApplication.translate("app", "Set Seed"))
-        self.addBt.setIcon(ThemedIcon("./assets/icons/list.svg"))
+        self.addBt.setIcon(TextIcon("./assets/icons/list.svg"))
         self.addBt.clicked.connect(self.AddSeed)
         self.addTag.returnPressed.connect(self.AddSeed)
         addRow.addWidget(self.addBt)
@@ -855,7 +855,7 @@ class SeedsTab(QWidget):
         bottom.addStretch()
 
         self.resetBt = QPushButton(QApplication.translate("app", "Use Imported Seed"))
-        self.resetBt.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.resetBt.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.resetBt.setToolTip(
             QApplication.translate("app", "Drop the seeds set by hand for the selected players")
         )
@@ -863,7 +863,7 @@ class SeedsTab(QWidget):
         bottom.addWidget(self.resetBt)
 
         self.clearBt = QPushButton(QApplication.translate("app", "Clear Seeds Set by Hand"))
-        self.clearBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
+        self.clearBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.clearBt.clicked.connect(self.ClearAll)
         bottom.addWidget(self.clearBt)
 

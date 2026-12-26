@@ -17,7 +17,7 @@ from qtpy.QtWidgets import *
 from .Helpers.LocaleHelper import LocaleHelper
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import Blend, Theme, ThemedIcon
+from .Theme import Blend, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 LOGO_PATH = "./layout/logo.png"
@@ -284,7 +284,7 @@ class TournamentInfoWidget(QDockWidget):
 
         self.btLoadInfoFromTournament = QPushButton()
         self.btLoadInfoFromTournament.setObjectName("btLoadInfoFromTournament")
-        self.btLoadInfoFromTournament.setIcon(ThemedIcon("assets/icons/refresh.svg"))
+        self.btLoadInfoFromTournament.setIcon(TextIcon("assets/icons/refresh.svg"))
         self.btLoadInfoFromTournament.setDefault(True)
         self.btLoadInfoFromTournament.setAutoDefault(False)
         self.btLoadInfoFromTournament.setToolTip(

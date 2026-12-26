@@ -37,7 +37,7 @@ if parse(qtpy.QT_VERSION).major == 6:
     QImageReader.setAllocationLimit(0)
 
 # The UI scale has to be set before the application is created
-from .Theme import ApplyUIScale, TabIcon, Theme, ThemedIcon
+from .Theme import ApplyUIScale, TabIcon, TextIcon, Theme, ThemedIcon
 
 ApplyUIScale()
 
@@ -666,7 +666,7 @@ class Window(QMainWindow):
         self.workspaces = Workspaces(self, self.qtSettings)
         self.workspaceBt = self.commandBar.AddWidget(
             BarButton(
-                ThemedIcon("assets/icons/workspace.svg"),
+                TextIcon("assets/icons/workspace.svg"),
                 QApplication.translate("app", "Workspace"),
             )
         )

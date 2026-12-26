@@ -18,7 +18,7 @@ from .AssetDownloader import (
 from .GameAssetManager import GameAssetManager
 from .Helpers import AssetCatalog
 from .Helpers.AssetCatalog import BASE_FILES, STATE_INSTALLED, STATE_NEW, STATE_UPDATE
-from .Theme import Theme, ThemedIcon
+from .Theme import TextIcon, Theme, ThemedIcon
 
 LOGO_WIDTH = 64
 LOGO_HEIGHT = 36
@@ -857,7 +857,7 @@ class AssetDownloaderWindow(QDialog):
         self.refreshButton.clicked.connect(lambda: self.downloader.LoadCatalog(force=True))
         topLayout.addWidget(self.refreshButton)
         self.reviewButton = Button()
-        self.reviewButton.setIcon(ThemedIcon("assets/icons/update_available.svg"))
+        self.reviewButton.setIcon(TextIcon("assets/icons/update_available.svg"))
         self.reviewButton.clicked.connect(self.ReviewUpdates)
         topLayout.addWidget(self.reviewButton)
         root.addWidget(top)

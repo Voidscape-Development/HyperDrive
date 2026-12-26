@@ -25,6 +25,7 @@ from ..Theme import (
     PresetNames,
     PresetTheme,
     SpacingLabels,
+    TextIcon,
     Theme,
     ThemedIcon,
 )
@@ -139,11 +140,11 @@ class AppearanceSettings(SettingsPage):
         # ---------------- Gallery ----------------
         self.galleryGroup = self.AddGroup(_tr("App Theme"))
         importButton = QPushButton(_tr("Import..."))
-        importButton.setIcon(ThemedIcon("assets/icons/download.svg"))
+        importButton.setIcon(TextIcon("assets/icons/download.svg"))
         importButton.clicked.connect(self.Import)
         self.galleryGroup.header.addWidget(importButton)
         exportButton = QPushButton(_tr("Export..."))
-        exportButton.setIcon(ThemedIcon("assets/icons/export.svg"))
+        exportButton.setIcon(TextIcon("assets/icons/export.svg"))
         exportButton.setToolTip(_tr("Saves the theme in use to a file you can share"))
         exportButton.clicked.connect(self.Export)
         self.galleryGroup.header.addWidget(exportButton)
@@ -195,11 +196,11 @@ class AppearanceSettings(SettingsPage):
         # ---------------- Custom theme editor ----------------
         self.editor = self.AddGroup(" ")
         self.renameButton = QPushButton(_tr("Rename..."))
-        self.renameButton.setIcon(ThemedIcon("assets/icons/pencil.svg"))
+        self.renameButton.setIcon(TextIcon("assets/icons/pencil.svg"))
         self.renameButton.clicked.connect(self.Rename)
         self.editor.header.addWidget(self.renameButton)
         self.resetColorsButton = QPushButton(_tr("Reset All Colors"))
-        self.resetColorsButton.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.resetColorsButton.setIcon(TextIcon("assets/icons/undo.svg"))
         self.resetColorsButton.setToolTip(
             _tr(
                 "Resets every color to the built-in Dark or Light theme, whichever this theme is closest to"
@@ -208,7 +209,7 @@ class AppearanceSettings(SettingsPage):
         self.resetColorsButton.clicked.connect(self.ResetAllColors)
         self.editor.header.addWidget(self.resetColorsButton)
         self.deleteButton = QPushButton(_tr("Delete"))
-        self.deleteButton.setIcon(ThemedIcon("assets/icons/cancel.svg"))
+        self.deleteButton.setIcon(TextIcon("assets/icons/cancel.svg"))
         self.deleteButton.clicked.connect(self.Delete)
         self.editor.header.addWidget(self.deleteButton)
 

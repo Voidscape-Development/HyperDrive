@@ -38,7 +38,7 @@ from .Scheduler import (
 )
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import Theme, ThemedIcon
+from .Theme import TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 SAVE_PATH = "./user_data/bracket_tournament.json"
@@ -340,7 +340,7 @@ class BracketWidget(QDockWidget):
         sourceForm.addRow(QApplication.translate("app", "Phase Group"), self.phaseGroupSelection)
         self.btLoadPhaseGroup = QPushButton(QApplication.translate("app", "Load"))
         self.btLoadPhaseGroup.setDefault(True)
-        self.btLoadPhaseGroup.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.btLoadPhaseGroup.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.btLoadPhaseGroup.setToolTip(
             QApplication.translate(
                 "app",
@@ -363,7 +363,7 @@ class BracketWidget(QDockWidget):
         # the zoom (see below), as it's asked for often during a bracket
         self.btRefreshSets = QToolButton()
         self.btRefreshSets.setText(QApplication.translate("app", "Update Sets"))
-        self.btRefreshSets.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.btRefreshSets.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.btRefreshSets.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.btRefreshSets.setAutoRaise(True)
         self.btRefreshSets.setToolTip(

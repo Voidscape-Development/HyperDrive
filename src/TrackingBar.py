@@ -7,7 +7,7 @@ from qtpy.QtWidgets import *
 
 from .SelectSetWindow import ScaledFont, ThemeColors
 from .SelectStationWindow import QueueFor, QueueSets, SetLine, SetTitle
-from .Theme import Theme, ThemedIcon
+from .Theme import TextIcon, Theme
 
 MODE_SET = "set"
 MODE_STREAM = "stream"
@@ -87,7 +87,7 @@ class TrackingBar(QFrame):
         self.changeButton.clicked.connect(self.changeClicked.emit)
         top.addWidget(self.changeButton)
         self.stopButton = QPushButton(QApplication.translate("app", "Stop"))
-        self.stopButton.setIcon(ThemedIcon("assets/icons/cancel.svg"))
+        self.stopButton.setIcon(TextIcon("assets/icons/cancel.svg"))
         self.stopButton.setIconSize(QSize(12, 12))
         self.stopButton.setAutoDefault(False)
         self.stopButton.clicked.connect(self.stopClicked.emit)

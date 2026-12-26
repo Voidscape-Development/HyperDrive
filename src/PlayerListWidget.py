@@ -21,7 +21,7 @@ from .GameAssetManager import GameAssetManager
 from .PlayerList import PlayerList
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import ThemedIcon
+from .Theme import TextIcon
 from .TournamentDataManager import TournamentDataManager
 
 
@@ -138,7 +138,7 @@ class PlayerListWidget(QDockWidget):
         row.layout().addWidget(compactPlayersWidget)
 
         self.collapseAllBt = QPushButton(QApplication.translate("app", "Collapse All"))
-        self.collapseAllBt.setIcon(ThemedIcon("assets/icons/arrow_right.svg"))
+        self.collapseAllBt.setIcon(TextIcon("assets/icons/arrow_right.svg"))
         self.collapseAllBt.setToolTip(
             QApplication.translate("app", "Collapse every slot to its title")
         )
@@ -146,7 +146,7 @@ class PlayerListWidget(QDockWidget):
         row.layout().addWidget(self.collapseAllBt)
 
         self.expandAllBt = QPushButton(QApplication.translate("app", "Expand All"))
-        self.expandAllBt.setIcon(ThemedIcon("assets/icons/arrow_down.svg"))
+        self.expandAllBt.setIcon(TextIcon("assets/icons/arrow_down.svg"))
         self.expandAllBt.setToolTip(QApplication.translate("app", "Show Every Slot's Players"))
         self.expandAllBt.clicked.connect(lambda: self.playerList.SetAllCollapsed(False))
         row.layout().addWidget(self.expandAllBt)
