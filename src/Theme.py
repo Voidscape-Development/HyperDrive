@@ -1055,10 +1055,10 @@ class Theme:
             border: 1px solid {c["border"]}; border-radius: {r + 2}px;
             margin-top: 0px; padding-top: 0px;
         }}
-        QGroupBox[title] {{ padding-top: 28px; }}
+        QGroupBox[title] {{ padding-top: 20px; }}
         QGroupBox::title {{
             subcontrol-origin: border; subcontrol-position: top left;
-            left: 12px; top: 9px; color: {c["muted"]};
+            left: 10px; top: 5px; color: {c["muted"]};
         }}
 
         QMenu {{

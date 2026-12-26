@@ -38,7 +38,7 @@
       </font>
      </property>
      <property name="title">
-      <string>SCORE</string>
+      <string/>
      </property>
      <property name="alignment">
       <set>Qt::AlignHCenter|Qt::AlignTop</set>

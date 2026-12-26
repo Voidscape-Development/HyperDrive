@@ -88,7 +88,14 @@
      <property name="title">
       <string>CHARACTERS</string>
      </property>
-     <layout class="QVBoxLayout" name="verticalLayout"/>
+     <layout class="QVBoxLayout" name="verticalLayout">
+      <property name="topMargin">
+       <number>2</number>
+      </property>
+      <property name="bottomMargin">
+       <number>6</number>
+      </property>
+     </layout>
     </widget>
    </item>
    <item row="12" column="1">
