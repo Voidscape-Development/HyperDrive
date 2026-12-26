@@ -304,8 +304,13 @@ class TeamBattleWidget(QDockWidget):
         actionsLayout.addWidget(resetValues, 0, 0)
         actionsLayout.addWidget(self.eyeBt, 0, 1, 2, 1, Qt.AlignmentFlag.AlignVCenter)
         actionsLayout.addWidget(resetEverything, 1, 0)
-        actionsLayout.addWidget(self.autoAdvance, 0, 2, Qt.AlignmentFlag.AlignVCenter)
-        actionsLayout.addWidget(self.firstPlayerStarts, 1, 2, Qt.AlignmentFlag.AlignVCenter)
+        # One column over both rows, so Auto Advance is centered while First
+        # Player Starts is hidden
+        checks = QVBoxLayout()
+        checks.setSpacing(3)
+        checks.addWidget(self.autoAdvance)
+        checks.addWidget(self.firstPlayerStarts)
+        actionsLayout.addLayout(checks, 0, 2, 2, 1, Qt.AlignmentFlag.AlignVCenter)
 
         rowLayout.addWidget(actionsCol)
         rowLayout.addStretch()

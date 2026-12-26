@@ -1,5 +1,6 @@
 import os
 import re
+import shutil
 import sys
 import traceback
 import unicodedata
@@ -28,6 +29,8 @@ class CountryHelper(QObject):
     # Generated from the countries+states+cities database by
     # scripts/gen_countries.py, which keeps only what HyperDrive uses of it
     COUNTRIES_FILE = "./assets/countries.json"
+    # Images listed after the countries, each named after its file
+    FLAGS_DIR = "./user_data/additional_flag"
 
     def __init__(self) -> None:
         super().__init__()
@@ -135,44 +138,48 @@ class CountryHelper(QObject):
 
             CountryHelper.signals.countriesUpdated.emit()
 
-            AdditionalFlags = os.listdir("./user_data/additional_flag")
-
-            AdditionalFlagsFiltered = []
-            for flag in AdditionalFlags:
-                filename = os.path.basename(flag)
-                ext = filename.split(".")[-1]
-                #  Remove flags with less than 3 characters
-                if len(filename.removesuffix("." + ext)) >= 3:
-                    AdditionalFlagsFiltered.append(flag)
-            AdditionalFlags = AdditionalFlagsFiltered
-
-            if AdditionalFlags:
-                separator = QStandardItem()
-                separator.setData(
-                    "    " + QApplication.translate("app", "Custom Flags").upper() + "    ",
-                    Qt.ItemDataRole.EditRole,
-                )
-                separator.setEnabled(False)
-                separator.setSelectable(False)
-                CountryHelper.countryModel.appendRow(separator)
-
-            for flag in AdditionalFlags:
-                item = QStandardItem()
-                item.setIcon(QIcon(f"./user_data/additional_flag/{flag}"))
-                item.setData(
-                    {
-                        "name": flag[:-4],
-                        "display_name": flag[:-4],
-                        "en_name": flag[:-4],
-                        "code": flag[:-4],
-                        "asset": f"./user_data/additional_flag/{flag}",
-                    },
-                    Qt.ItemDataRole.UserRole,
-                )
-                item.setData(flag[:-4], Qt.ItemDataRole.EditRole)
-                CountryHelper.countryModel.appendRow(item)
+            for flag in sorted(os.listdir(CountryHelper.FLAGS_DIR)):
+                CountryHelper.AppendCustomFlag(flag)
         except:
             logger.error(traceback.format_exc())
+
+    # =====================================================
+    # CUSTOM FLAGS
+    # =====================================================
+    def AppendCustomFlag(flag):
+        """Lists an image of FLAGS_DIR after the countries, under the Custom
+        Flags separator. False for names under 3 characters, which could be
+        a country's code, and for flags already listed."""
+        name = os.path.splitext(flag)[0]
+        model = CountryHelper.countryModel
+        if len(name) < 3 or model.findItems(name):
+            return False
+        title = "    " + QApplication.translate("app", "Custom Flags").upper() + "    "
+        if not model.findItems(title):
+            separator = QStandardItem(title)
+            separator.setEnabled(False)
+            separator.setSelectable(False)
+            model.appendRow(separator)
+        asset = f"{CountryHelper.FLAGS_DIR}/{flag}"
+        item = QStandardItem(QIcon(asset), name)
+        item.setData(
+            {"name": name, "display_name": name, "en_name": name, "code": name, "asset": asset},
+            Qt.ItemDataRole.UserRole,
+        )
+        model.appendRow(item)
+        return True
+
+    def AddCustomFlag(path):
+        """Copies an image into FLAGS_DIR and lists it, named after its file"""
+        flag = os.path.basename(path)
+        if len(os.path.splitext(flag)[0]) < 3:
+            return False
+        os.makedirs(CountryHelper.FLAGS_DIR, exist_ok=True)
+        target = os.path.join(CountryHelper.FLAGS_DIR, flag)
+        if os.path.abspath(path) != os.path.abspath(target):
+            shutil.copyfile(path, target)
+        CountryHelper.AppendCustomFlag(flag)
+        return True
 
     # =====================================================
     # LOOKUPS

@@ -48,6 +48,10 @@ often they run, the best-of given to Start.GG sets that have none, filling in ch
 when a set loads, the wait before a tracked stream's next set, what players can do from the
 stage strike page, and using your local player database for player info.
 
+**Custom Flags** adds your own images (a region, a community, a pride flag...) to the end of
+every country list: **Add...** copies them into `user_data/additional_flag`, each named after
+its file (at least 3 characters). **Open Folder** shows that folder, to rename or remove them.
+
 ### [Player cards](hyperdrive://open/settings/display-options)
 
 Which fields new player cards show (real name, socials, seed, birthday, location,

@@ -40,10 +40,10 @@ const setRow = ([, set], i) => {
     <div class="row set${i + 1}">
       <div class="result_tag ${won && "winner"}">${won ? "W" : "L"}</div>
       <div class="set_info"><div class="opponent"></div><div class="phase_match"></div></div>
-      <div class="player_char"></div>
-      <div class="oponent_char"></div>
       ${upset && HD.html`<div class="upset">Upset</div>`}
+      <div class="player_char"></div>
       <div class="set_score"></div>
+      <div class="oponent_char"></div>
     </div>`;
 };
 
@@ -114,7 +114,9 @@ HD.layout({
       );
       HD.set(
         `${row} .placement`,
-        HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span>${r.entrants && HD.html`<span class="entrants">of ${r.entrants}</span>`}`,
+        r.entrants
+          ? HD.html`${r.placement}<span class="entrants">/${r.entrants}</span>`
+          : HD.html`${r.placement}<span class="ordinal">${HD.ordinal(r.placement)}</span>`,
       );
     });
 
