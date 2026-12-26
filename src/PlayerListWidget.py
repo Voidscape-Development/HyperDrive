@@ -21,7 +21,7 @@ from .GameAssetManager import GameAssetManager
 from .PlayerList import PlayerList
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import TextIcon, ThemedIcon
+from .Theme import SetLabelIcon, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 
@@ -55,21 +55,29 @@ class PlayerListPage(QWidget):
         options = FlowLayout(spacing=8)
         self.layout().addLayout(options)
 
-        def Size(label, changed):
+        def Size(name, changed, icon=None):
             spin = QSpinBox()
             spin.valueChanged.connect(changed)
-            options.addGroup(QLabel(label), spin)
+            spin.setToolTip(name)
+            spin.setAccessibleName(name)
+            label = QLabel(name)
+            if icon:
+                SetLabelIcon(label, f"assets/icons/{icon}.svg", name)
+            options.addGroup(label, spin)
             return spin
 
         self.slotNumber = Size(
             QApplication.translate("app", "Number of Slots"), self.playerList.SetSlotNumber
         )
         self.playerPerTeam = Size(
-            QApplication.translate("app", "Players per Slot"), self.playerList.SetPlayersPerTeam
+            QApplication.translate("app", "Players per Slot"),
+            self.playerList.SetPlayersPerTeam,
+            "people",
         )
         self.charNumber = Size(
             QApplication.translate("app", "Characters per Player"),
             self.playerList.SetCharactersPerPlayer,
+            "gamepad",
         )
 
         self.loadFromStandingsBt = QPushButton(
