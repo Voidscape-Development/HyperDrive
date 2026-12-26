@@ -104,7 +104,9 @@ class PlayerListSlotWidget(QGroupBox):
     def UpdateCollapseButton(self):
         self.collapseButton.setIcon(
             ThemedIcon(
-                "assets/icons/chevron_right.svg" if self.collapsed else "assets/icons/chevron_down.svg"
+                "assets/icons/chevron_right.svg"
+                if self.collapsed
+                else "assets/icons/chevron_down.svg"
             )
         )
         self.collapseButton.setToolTip(
