@@ -100,6 +100,16 @@ class ScoreboardWidgetSignals(QObject):
     SetFinished = Signal(object)
 
 
+class QuickToolTips(QObject):
+    """Shows the tooltip of the widgets it filters as soon as they're
+    hovered, under them: icon buttons have no other name."""
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Type.Enter:
+            QToolTip.showText(obj.mapToGlobal(QPoint(0, obj.height() + 4)), obj.toolTip(), obj)
+        return False
+
+
 class ScoreboardWidget(QWidget):
     def __init__(self, scoreboardNumber=1, *args):
         super().__init__(*args)
@@ -484,14 +494,8 @@ class ScoreboardWidget(QWidget):
         self.gamesPopup = None
 
         self.btGames = QPushButton(QApplication.translate("app", "Games"))
-        self.btGames.setIcon(ThemedIcon("assets/icons/list.svg"))
-        self.btGames.setToolTip(
-            QApplication.translate(
-                "app", "Who won each game of the set and with which characters, and reporting it"
-            )
-        )
         self.btGames.clicked.connect(self.OpenGames)
-        self.scoreColumn.findChild(QGroupBox, "scoreGroupBox").layout().addWidget(self.btGames)
+        self.scoreColumn.findChild(QHBoxLayout, "actionsRow").addWidget(self.btGames)
 
         # A square per game under the score, in the color of the team that
         # won it; clicking one opens that game's pop-up
@@ -564,12 +568,8 @@ class ScoreboardWidget(QWidget):
 
         self.teamsSwapped = False
 
-        self.scoreColumn.findChild(QPushButton, "btSwapTeams").clicked.connect(self.SwapTeams)
-        self.scoreColumn.findChild(QPushButton, "btSwapTeams").setIcon(
-            ThemedIcon("assets/icons/swap.svg")
-        )
-
-        self.scoreColumn.findChild(QPushButton, "btResetScore").clicked.connect(
+        btReset = self.scoreColumn.findChild(QPushButton, "btResetScore")
+        btReset.clicked.connect(
             lambda: [
                 self.ResetScore(),
                 self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.emit(
@@ -577,20 +577,39 @@ class ScoreboardWidget(QWidget):
                 ),
             ]
         )
-        self.scoreColumn.findChild(QPushButton, "btResetScore").setIcon(
-            ThemedIcon("assets/icons/undo.svg")
-        )
+        btReset.setIcon(ThemedIcon("assets/icons/undo.svg", color="danger"))
+        btReset.setProperty("danger", True)
 
-        self.scoreColumn.findChild(QPushButton, "btClearAll").clicked.connect(self.ClearAllClicked)
-        self.scoreColumn.findChild(QPushButton, "btClearAll").setIcon(
-            ThemedIcon("assets/icons/cancel.svg")
-        )
-        self.scoreColumn.findChild(QPushButton, "btClearAll").setToolTip(
-            QApplication.translate(
-                "app",
-                "Clear the players, scores, phase and match, and unlink the loaded set",
-            )
-        )
+        btSwap = self.scoreColumn.findChild(QPushButton, "btSwapTeams")
+        btSwap.clicked.connect(self.SwapTeams)
+        btClear = self.scoreColumn.findChild(QPushButton, "btClearAll")
+        btClear.clicked.connect(self.ClearAllClicked)
+        # Icons alone, named by a tooltip that shows right away
+        self.quickTips = QuickToolTips(self)
+        for button, icon, description in (
+            (btSwap, "swap", ""),
+            (
+                btClear,
+                "eraser",
+                QApplication.translate(
+                    "app", "Clear the players, scores, phase and match, and unlink the loaded set"
+                ),
+            ),
+            (
+                self.btGames,
+                "list",
+                QApplication.translate(
+                    "app",
+                    "Who won each game of the set and with which characters, and reporting it",
+                ),
+            ),
+        ):
+            name = button.text().title()
+            button.setToolTip(f"<b>{name}</b><br>{description}" if description else name)
+            button.setAccessibleName(name)
+            button.setText("")
+            button.setIcon(ThemedIcon(f"assets/icons/{icon}.svg"))
+            button.installEventFilter(self.quickTips)
 
         # Add default and user tournament phase title files
         self.scoreColumn.findChild(QComboBox, "phase").addItem("")

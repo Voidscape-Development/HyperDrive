@@ -973,7 +973,7 @@ class TournamentInfoWidget(QDockWidget):
         icon = QPixmap(LOGO_PATH)
         if icon.isNull():
             # Something's wrong with the icon
-            icon = QPixmap("./assets/icons/cancel.svg")
+            icon = QPixmap("./assets/icons/missing.svg")
         ratio = self.devicePixelRatioF()
         scaled = icon.scaled(
             QSize(84, 84) * ratio,

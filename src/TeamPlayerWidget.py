@@ -109,7 +109,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.clear_bt = QPushButton()
         self.clear_bt.setFixedSize(24, 24)
-        self.clear_bt.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.clear_bt.setIcon(ThemedIcon("assets/icons/eraser.svg"))
         self.clear_bt.setToolTip(QApplication.translate("app", "Clear"))
         self.clear_bt.clicked.connect(self.Clear)
         titleContainer.addWidget(self.clear_bt)

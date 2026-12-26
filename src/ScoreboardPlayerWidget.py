@@ -141,7 +141,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt = QPushButton(QApplication.translate("app", "Clear"))
         self.clear_bt.setFont(QFont(self.clear_bt.font().family(), 9))
         # self.clear_bt.setFont(self.parent.font_small)
-        self.clear_bt.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.clear_bt.setIcon(ThemedIcon("assets/icons/eraser.svg"))
         bottom_buttons_layout.addWidget(self.clear_bt)
         self.clear_bt.clicked.connect(self.Clear)
         self.clear_bt.setMinimumWidth(1)

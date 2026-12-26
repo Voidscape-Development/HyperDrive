@@ -28,6 +28,7 @@ DEFAULT_ACCENT = "#ffb800"
 DEFAULT_ACCENT_ON_LIGHT = "#f0a500"
 # The tint of notices that aren't warnings, blended into each theme's colors
 INFO_COLOR = "#4f8cff"
+DANGER_COLOR = "#e5484d"
 # A status light that's on (the command bar's completed sets). It's only a
 # dot, so one green does for dark and light themes.
 STATUS_OK_COLOR = "#3fbf6f"
@@ -421,10 +422,12 @@ class ThemedIconEngine(QIconEngine):
     color, worked out when painted, so they follow theme changes. Icons with
     any other color are drawn as they are."""
 
-    def __init__(self, path, badge=None):
+    def __init__(self, path, badge=None, color="text", shift=0):
         super().__init__()
         self.path = path
         self.badge = badge
+        self.color = color
+        self.shift = shift
         self.source = _ICON_SOURCES.get(path)
         if self.source is None:
             self.source = _ICON_SOURCES[path] = QIcon(path)
@@ -434,7 +437,7 @@ class ThemedIconEngine(QIconEngine):
     # QT ICON ENGINE
     # =====================================================
     def clone(self):
-        return ThemedIconEngine(self.path, self.badge)
+        return ThemedIconEngine(self.path, self.badge, self.color, self.shift)
 
     def scaledPixmap(self, size, mode, state, scale):
         return self._Pixmap(size, mode, state, scale)
@@ -485,7 +488,7 @@ class ThemedIconEngine(QIconEngine):
             return colors["disabled"]
         if state == QIcon.State.On:
             return colors["accentText"]
-        return colors["text"]
+        return colors[self.color]
 
     def _Pixmap(self, size, mode, state, scale):
         if self._Kind() == "color":
@@ -507,6 +510,13 @@ class ThemedIconEngine(QIconEngine):
                 QRectF(pixmap.width() - side, 0, side, side).toRect(),
                 QIcon(self.badge).pixmap(int(side), int(side)),
             )
+            painter.end()
+        if self.shift:
+            source, pixmap = pixmap, QPixmap(pixmap.size())
+            pixmap.setDevicePixelRatio(source.devicePixelRatio())
+            pixmap.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(pixmap)
+            painter.drawPixmap(0, self.shift, source)
             painter.end()
         return pixmap
 
@@ -532,10 +542,18 @@ class ThemedIconEngine(QIconEngine):
         return pixmap
 
 
-def ThemedIcon(path, badge=None):
+def ThemedIcon(path, badge=None, color="text", shift=0):
     """An icon from assets/icons that follows the theme's colors. badge is
-    another icon drawn on its top right corner."""
-    return QIcon(ThemedIconEngine(path, badge))
+    another icon drawn on its top right corner, color the theme color it's
+    drawn in and shift how many pixels down it's drawn."""
+    return QIcon(ThemedIconEngine(path, badge, color, shift))
+
+
+def TabIcon(name):
+    """A dock tab's icon. Qt puts a tab's icon a pixel above the middle of
+    the tab (it rounds the middle of an even height up), so it's drawn a
+    pixel down."""
+    return ThemedIcon(f"assets/icons/tabs/{name}.svg", shift=1)
 
 
 LABEL_ICON_SIZE = 20
@@ -722,6 +740,12 @@ class Theme:
         # Notices that aren't warnings (the settings' restart banner)
         colors["info"] = Blend(colors["border"], QColor(INFO_COLOR), 0.55)
         colors["infoSoft"] = Blend(colors["surface"], QColor(INFO_COLOR), 0.12)
+        # Buttons that undo work (the scoreboard's Reset Score)
+        danger = QColor(DANGER_COLOR)
+        colors["danger"] = ReadableOn(colors["window"], danger)
+        colors["dangerSoft"] = Blend(colors["surface"], danger, 0.16)
+        colors["dangerHover"] = Blend(colors["surface"], danger, 0.3)
+        colors["dangerBorder"] = Blend(colors["surface"], danger, 0.55)
         # Accent color readable as text on the window (a light accent like
         # the default amber is darkened on a light theme)
         colors["accentText"] = ReadableOn(
@@ -909,6 +933,13 @@ class Theme:
         QPushButton:disabled, QToolButton:disabled {{
             background: {c["window"]}; color: {c["disabled"]}; border-color: {c["raised"]};
         }}
+        QPushButton[danger="true"] {{
+            background: {c["dangerSoft"]}; color: {c["danger"]}; border-color: {c["dangerBorder"]};
+        }}
+        QPushButton[danger="true"]:hover {{
+            background: {c["dangerHover"]}; border-color: {c["danger"]};
+        }}
+        QPushButton[danger="true"]:pressed {{ background: {c["dangerBorder"]}; }}
         QPushButton::menu-indicator {{ subcontrol-position: right center; right: 6px; }}
 
         QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox, QComboBox {{
@@ -987,13 +1018,15 @@ class Theme:
         QSplitter::handle {{ background: {c["border"]}; }}
         QSplitter::handle:hover {{ background: {c["accent"]}; }}
 
+        /* The title is a header inside the box, not a break in its border */
         QGroupBox {{
             border: 1px solid {c["border"]}; border-radius: {r + 2}px;
-            margin-top: 10px; padding-top: 6px;
+            margin-top: 0px; padding-top: 28px;
         }}
+        QGroupBox[title=""] {{ padding-top: 6px; }}
         QGroupBox::title {{
-            subcontrol-origin: margin; subcontrol-position: top left;
-            left: 10px; padding: 0px 4px; color: {c["muted"]};
+            subcontrol-origin: border; subcontrol-position: top left;
+            left: 12px; top: 9px; color: {c["muted"]};
         }}
 
         QMenu {{

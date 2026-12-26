@@ -391,7 +391,7 @@ class PlayerDB:
 
             cancelIcon = QIcon(
                 QPixmap.fromImage(
-                    QImage("./assets/icons/cancel.svg").scaledToWidth(
+                    QImage("./assets/icons/missing.svg").scaledToWidth(
                         32, Qt.TransformationMode.SmoothTransformation
                     )
                 )

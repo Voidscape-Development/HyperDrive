@@ -781,7 +781,7 @@ class GameAssetManager(QObject):
             return [items, StageIconPath(path)]
         except Exception:
             logger.error(traceback.format_exc())
-            return [items, "./assets/icons/cancel.svg"]
+            return [items, "./assets/icons/missing.svg"]
 
     def LoadStageImageComplete(self, result):
         items, path = result
@@ -997,7 +997,7 @@ class GameAssetManager(QObject):
             except Exception:
                 if asset:
                     logger.error(traceback.format_exc())
-                paths.append("./assets/icons/cancel.svg")
+                paths.append("./assets/icons/missing.svg")
         return list(zip(allItem, paths))
 
     def LoadSkinImagesComplete(self, results):
@@ -1310,7 +1310,7 @@ class GameAssetManager(QObject):
                 if data["icon_path"]:
                     item.setIcon(QIcon(QPixmap.fromImage(QImage(data["icon_path"]))))
                 else:
-                    item.setIcon(QIcon(QPixmap.fromImage(QImage("./assets/icons/cancel.svg"))))
+                    item.setIcon(QIcon(QPixmap.fromImage(QImage("./assets/icons/missing.svg"))))
 
                 if self.variants[c].get("display_name") != c:
                     item.setData(
