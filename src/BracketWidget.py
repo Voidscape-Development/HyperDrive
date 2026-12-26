@@ -38,7 +38,7 @@ from .Scheduler import (
 )
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import TextIcon, Theme, ThemedIcon
+from .Theme import CountSpin, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 SAVE_PATH = "./user_data/bracket_tournament.json"
@@ -754,26 +754,23 @@ class BracketWidget(QDockWidget):
         self.playerList = PlayerList(base=RosterPath())
         self.rosters["local"] = self.playerList
 
-        def Spin(label, minimum, setter):
-            col = QVBoxLayout()
-            col.addWidget(QLabel(label))
-            spin = QSpinBox()
-            spin.setMinimum(minimum)
-            spin.setMaximum(1024)
-            spin.valueChanged.connect(setter)
-            col.addWidget(spin)
-            row.addLayout(col)
+        def Spin(icon, name, minimum, setter):
+            label, spin = CountSpin(icon, name, setter, minimum, 1024)
+            row.addWidget(label)
+            row.addWidget(spin)
             return spin
 
         self.slotNumber = Spin(
-            QApplication.translate("app", "Number of Slots"), 2, self.RosterSizeChanged
+            "list", QApplication.translate("app", "Number of Slots"), 2, self.RosterSizeChanged
         )
         self.playerPerTeam = Spin(
+            "people",
             QApplication.translate("app", "Players per Slot"),
             1,
             lambda val: self.playerList.SetPlayersPerTeam(val),
         )
         self.charNumber = Spin(
+            "gamepad",
             QApplication.translate("app", "Characters per Player"),
             0,
             self.CharactersPerPlayerChanged,

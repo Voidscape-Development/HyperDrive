@@ -595,6 +595,24 @@ def SetLabelIcon(label, path, name):
     label.setAccessibleName(name)
 
 
+def IconLabel(icon, name):
+    """A label showing an icon from assets/icons, with name as its tooltip."""
+    label = QLabel(name)
+    SetLabelIcon(label, f"assets/icons/{icon}.svg", name)
+    return label
+
+
+def CountSpin(icon, name, changed, minimum=0, maximum=99):
+    """The icon and spin box of a count: of slots (list), players (people)
+    or characters (gamepad). name is the tooltip of both."""
+    spin = QSpinBox()
+    spin.setRange(minimum, maximum)
+    spin.setToolTip(name)
+    spin.setAccessibleName(name)
+    spin.valueChanged.connect(changed)
+    return IconLabel(icon, name), spin
+
+
 # =====================================================
 # UI SCALE
 # =====================================================

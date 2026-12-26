@@ -16,7 +16,7 @@ on the left; put your series' logo in its folder as `series_logo.png` for the ri
 
 | Option | What it does |
 | - | - |
-| **Number of Slots** | How many places, e.g. 8 for a top 8 |
+| **Number of Slots** (list icon) | How many places, e.g. 8 for a top 8 |
 | **Players per Slot** (people icon) | 2 for a doubles top 8 |
 | **Characters per Player** (gamepad icon) | How many characters each player shows |
 | **Collapse All** / **Expand All** | Collapses every slot to its title, or shows every slot's players |

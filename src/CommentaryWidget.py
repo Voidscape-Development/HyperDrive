@@ -11,7 +11,7 @@ from .PlayerDrag import PlayerDragBoard
 from .ScoreboardPlayerWidget import ScoreboardPlayerWidget
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import ThemedIcon
+from .Theme import CountSpin, ThemedIcon
 
 
 class CommentaryWidget(QDockWidget):
@@ -54,12 +54,13 @@ class CommentaryWidget(QDockWidget):
         row.layout().addWidget(self.commentatorNumber)
         self.commentatorNumber.valueChanged.connect(lambda val: self.SetCommentatorNumber(val))
 
-        self.characterNumber = QSpinBox()
-        charNumber = QLabel(QApplication.translate("app", "Characters per Player"))
-        charNumber.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        charNumber, self.characterNumber = CountSpin(
+            "gamepad",
+            QApplication.translate("app", "Characters per Player"),
+            self.SetCharacterNumber,
+        )
         row.layout().addWidget(charNumber)
         row.layout().addWidget(self.characterNumber)
-        self.characterNumber.valueChanged.connect(self.SetCharacterNumber)
 
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
