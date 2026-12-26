@@ -21,121 +21,68 @@ from .GameAssetManager import GameAssetManager
 from .PlayerList import PlayerList
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import TextIcon
+from .Theme import TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 
-class PlayerListWidgetSignals(QObject):
+class PlayerListPageSignals(QObject):
     UpdateData = Signal(object)
 
 
-class PlayerListWidget(QDockWidget):
-    def __init__(self, *args, base="player_list"):
+class PlayerListPage(QWidget):
+    """A list of slots of players and its options: a top 8, the groups of a
+    pool, or any other list. Its data is exported under base."""
+
+    def __init__(self, base="player_list", name=None, parent=None):
+        super().__init__(parent)
         with StateManager.SaveBlock():
-            super().__init__(*args)
             self.SetupUi(base)
+            if name:
+                StateManager.Set(f"{base}.name", name)
 
     # =====================================================
     # SETUP
     # =====================================================
     def SetupUi(self, base):
-        self.signals = PlayerListWidgetSignals()
+        self.signals = PlayerListPageSignals()
 
         # The slots start as just their titles, so a top 8 fits on screen
         self.playerList = PlayerList(base=base, startCollapsed=True)
 
-        self.setWindowTitle(QApplication.translate("app", "Player List"))
-        self.setFloating(True)
-        self.setAllowedAreas(Qt.DockWidgetArea.AllDockWidgetAreas)
-        self.widget = QWidget()
-        self.setWidget(self.widget)
-        self.widget.setLayout(QVBoxLayout())
+        self.setLayout(QVBoxLayout())
 
-        self.setFloating(True)
-        self.setWindowFlags(Qt.WindowType.Window)
+        # The options wrap, so they don't set the window's width
+        options = FlowLayout(spacing=8)
+        self.layout().addLayout(options)
 
-        # The option rows wrap, so they don't set the window's width
-        topOptions = QWidget()
-        topOptions.setLayout(FlowLayout())
-        topOptions.layout().setContentsMargins(9, 9, 9, 9)
+        def Size(label, changed):
+            spin = QSpinBox()
+            spin.valueChanged.connect(changed)
+            options.addGroup(QLabel(label), spin)
+            return spin
 
-        self.widget.layout().addWidget(topOptions)
-
-        row = QWidget()
-        row.setLayout(QHBoxLayout())
-        topOptions.layout().addWidget(row)
-
-        col = QWidget()
-        col.setLayout(QVBoxLayout())
-        self.slotNumber = QSpinBox()
-        col.layout().addWidget(QLabel(QApplication.translate("app", "Number of Slots")))
-        col.layout().addWidget(self.slotNumber)
-        self.slotNumber.valueChanged.connect(lambda val: self.playerList.SetSlotNumber(val))
-        row.layout().addWidget(col)
-
-        col = QWidget()
-        col.setLayout(QVBoxLayout())
-        self.playerPerTeam = QSpinBox()
-        col.layout().addWidget(QLabel(QApplication.translate("app", "Players per Slot")))
-        col.layout().addWidget(self.playerPerTeam)
-        self.playerPerTeam.valueChanged.connect(self.playerList.SetPlayersPerTeam)
-        row.layout().addWidget(col)
-
-        col = QWidget()
-        col.setLayout(QVBoxLayout())
-        self.charNumber = QSpinBox()
-        col.layout().addWidget(QLabel(QApplication.translate("app", "Characters per Player")))
-        col.layout().addWidget(self.charNumber)
-        self.charNumber.valueChanged.connect(self.playerList.SetCharactersPerPlayer)
-        row.layout().addWidget(col)
-
-        row = QWidget()
-        row.setLayout(QHBoxLayout())
-        topOptions.layout().addWidget(row)
-
-        showScoresWidget = QWidget()
-        showScoresWidget.setLayout(QVBoxLayout())
-        self.showScoresCheckbox = QCheckBox()
-        self.showScoresCheckbox.setChecked(False)
-        showScoresWidget.layout().addWidget(QLabel(QApplication.translate("app", "Show Scores")))
-        showScoresWidget.layout().addWidget(self.showScoresCheckbox)
-        self.showScoresCheckbox.checkStateChanged.connect(self.playerList.SetScoresVisible)
-        row.layout().addWidget(showScoresWidget)
-
-        startCollapsedWidget = QWidget()
-        startCollapsedWidget.setLayout(QVBoxLayout())
-        self.startCollapsedCheckbox = QCheckBox()
-        self.startCollapsedCheckbox.setChecked(self.playerList.StartCollapsed())
-        self.startCollapsedCheckbox.setToolTip(
-            QApplication.translate(
-                "app",
-                "Slots start collapsed to their title when HyperDrive opens. Off: they open "
-                "as you left them",
-            )
+        self.slotNumber = Size(
+            QApplication.translate("app", "Number of Slots"), self.playerList.SetSlotNumber
         )
-        startCollapsedWidget.layout().addWidget(
-            QLabel(QApplication.translate("app", "Start Slots Collapsed"))
+        self.playerPerTeam = Size(
+            QApplication.translate("app", "Players per Slot"), self.playerList.SetPlayersPerTeam
         )
-        startCollapsedWidget.layout().addWidget(self.startCollapsedCheckbox)
-        self.startCollapsedCheckbox.toggled.connect(self.playerList.SetStartCollapsed)
-        row.layout().addWidget(startCollapsedWidget)
+        self.charNumber = Size(
+            QApplication.translate("app", "Characters per Player"),
+            self.playerList.SetCharactersPerPlayer,
+        )
 
-        compactPlayersWidget = QWidget()
-        compactPlayersWidget.setLayout(QVBoxLayout())
-        self.compactPlayersCheckbox = QCheckBox()
-        self.compactPlayersCheckbox.setChecked(self.playerList.CompactPlayers())
-        self.compactPlayersCheckbox.setToolTip(
-            QApplication.translate(
-                "app",
-                "Folds every player's details away, keeping their tag, sponsor and characters",
-            )
+        self.loadFromStandingsBt = QPushButton(
+            QApplication.translate("app", "Load Tournament Standings")
         )
-        compactPlayersWidget.layout().addWidget(
-            QLabel(QApplication.translate("app", "Compact Players"))
+        self.loadFromStandingsBt.setIcon(TextIcon("assets/icons/download.svg"))
+        self.loadFromStandingsBt.clicked.connect(self.LoadFromStandingsClicked)
+
+        self.generateAltTextButton = add_alt_text_tooltip_to_button(
+            QPushButton(QApplication.translate("app", "Descriptive Text for Results"))
         )
-        compactPlayersWidget.layout().addWidget(self.compactPlayersCheckbox)
-        self.compactPlayersCheckbox.toggled.connect(self.playerList.SetCompactPlayers)
-        row.layout().addWidget(compactPlayersWidget)
+        self.generateAltTextButton.clicked.connect(self.AltTextWindow)
+        options.addGroup(self.loadFromStandingsBt, self.generateAltTextButton)
 
         self.collapseAllBt = QPushButton(QApplication.translate("app", "Collapse All"))
         self.collapseAllBt.setIcon(TextIcon("assets/icons/chevron_right.svg"))
@@ -143,39 +90,58 @@ class PlayerListWidget(QDockWidget):
             QApplication.translate("app", "Collapse every slot to its title")
         )
         self.collapseAllBt.clicked.connect(lambda: self.playerList.SetAllCollapsed(True))
-        row.layout().addWidget(self.collapseAllBt)
 
         self.expandAllBt = QPushButton(QApplication.translate("app", "Expand All"))
         self.expandAllBt.setIcon(TextIcon("assets/icons/chevron_down.svg"))
         self.expandAllBt.setToolTip(QApplication.translate("app", "Show Every Slot's Players"))
         self.expandAllBt.clicked.connect(lambda: self.playerList.SetAllCollapsed(False))
-        row.layout().addWidget(self.expandAllBt)
-
-        self.loadFromStandingsBt = QPushButton(
-            QApplication.translate("app", "Load Tournament Standings")
-        )
-        self.loadFromStandingsBt.clicked.connect(self.LoadFromStandingsClicked)
-        row.layout().addWidget(self.loadFromStandingsBt)
-
-        self.generateAltTextButton = QPushButton(
-            QApplication.translate("app", "Generate Descriptive Text for Results")
-        )
-        self.generateAltTextButton = add_alt_text_tooltip_to_button(self.generateAltTextButton)
-        self.generateAltTextButton.clicked.connect(self.AltTextWindow)
-        row.layout().addWidget(self.generateAltTextButton)
 
         self.displayOptions = DisplayOptionsButton("player_list_display_options")
         self.displayOptions.changed.connect(
             lambda: self.playerList.SetHiddenElements(self.displayOptions.HiddenElements())
         )
         self.playerList.SetHiddenElements(self.displayOptions.HiddenElements())
-        row.layout().addWidget(self.displayOptions)
+        options.addGroup(self.collapseAllBt, self.expandAllBt, self.displayOptions)
 
-        self.widget.layout().addWidget(self.playerList)
+        # The list's own options, above the player fields in the eye's menu
+        menu = self.displayOptions.menu()
+        menu.setToolTipsVisible(True)
+        first = menu.actions()[0]
+        menu.insertSection(first, QApplication.translate("app", "Player List"))
 
-        self.slotWidgets = []
+        def Option(label, checked, changed, tooltip=""):
+            action = QAction(label, menu)
+            action.setCheckable(True)
+            action.setChecked(checked)
+            action.setToolTip(tooltip)
+            action.toggled.connect(changed)
+            menu.insertAction(first, action)
+            return action
 
-        StateManager.Set("player_list", {})
+        self.showScoresCheckbox = Option(
+            QApplication.translate("app", "Show Scores"), False, self.playerList.SetScoresVisible
+        )
+        self.startCollapsedCheckbox = Option(
+            QApplication.translate("app", "Start Slots Collapsed"),
+            self.playerList.StartCollapsed(),
+            self.playerList.SetStartCollapsed,
+            QApplication.translate(
+                "app",
+                "Slots start collapsed to their title when HyperDrive opens. Off: they open "
+                "as you left them",
+            ),
+        )
+        self.compactPlayersCheckbox = Option(
+            QApplication.translate("app", "Compact Players"),
+            self.playerList.CompactPlayers(),
+            self.playerList.SetCompactPlayers,
+            QApplication.translate(
+                "app",
+                "Folds every player's details away, keeping their tag, sponsor and characters",
+            ),
+        )
+
+        self.layout().addWidget(self.playerList)
 
         self.playerPerTeam.setValue(1)
         self.charNumber.setValue(1)
@@ -184,6 +150,7 @@ class PlayerListWidget(QDockWidget):
         self.signals.UpdateData.connect(self.LoadFromStandings)
 
         GameAssetManager.instance.signals.onLoad.connect(self.SetDefaultsFromAssets)
+        self.SetDefaultsFromAssets()
 
     def SetDefaultsFromAssets(self):
         if StateManager.Get("game.defaults"):
@@ -252,6 +219,8 @@ class PlayerListWidget(QDockWidget):
         except:
             logger.error(traceback.format_exc())
             data = {}
+        # The results of this list
+        data["player_list"] = StateManager.Get(self.playerList.base) or {}
         bracketLink = SettingsManager.Get("TOURNAMENT_URL", "") or ""
 
         messagebox = QDialog(self)
@@ -368,3 +337,91 @@ class PlayerListWidget(QDockWidget):
 
         messagebox.exec()
         save_options(options)
+
+
+class PlayerListWidget(QDockWidget):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.setWindowTitle(QApplication.translate("app", "Player List"))
+        self.setAllowedAreas(Qt.DockWidgetArea.AllDockWidgetAreas)
+        self.setFloating(True)
+        self.setWindowFlags(Qt.WindowType.Window)
+
+        # The main list, and the lists added with +: groups, a second top 8...
+        self.tabs = QTabWidget()
+        self.tabs.setTabsClosable(True)
+        self.tabs.tabCloseRequested.connect(self.RemoveList)
+        self.tabs.tabBarDoubleClicked.connect(self.RenameList)
+        add = QToolButton()
+        add.setIcon(ThemedIcon("assets/icons/plus.svg"))
+        add.setAutoRaise(True)
+        add.setToolTip(QApplication.translate("app", "Add a List"))
+        add.clicked.connect(self.AddList)
+        self.tabs.setCornerWidget(add, Qt.Corner.TopRightCorner)
+        self.setWidget(self.tabs)
+
+        self.page = PlayerListPage()
+        self.tabs.addTab(self.page, QApplication.translate("app", "Main"))
+        for side in (QTabBar.ButtonPosition.LeftSide, QTabBar.ButtonPosition.RightSide):
+            self.tabs.tabBar().setTabButton(0, side, None)
+        for id, name in self.Lists().items():
+            self.AddPage(id, name)
+
+    # =====================================================
+    # LISTS
+    # =====================================================
+    def Lists(self):
+        """The added lists' names by id, kept in the settings."""
+        lists = SettingsManager.Get("player_lists", None)
+        return dict(lists) if isinstance(lists, dict) else {}
+
+    def AddPage(self, id, name):
+        page = PlayerListPage(base=f"player_lists.{id}", name=name)
+        page.listId = id
+        index = self.tabs.addTab(page, name)
+        self.tabs.setTabToolTip(
+            index,
+            QApplication.translate("app", "Double-click to rename. In a layout's URL:")
+            + f" ?list={id}",
+        )
+        return index
+
+    def AddList(self):
+        lists = self.Lists()
+        id = str(max(map(int, lists), default=1) + 1)
+        name = QApplication.translate("app", "List") + f" {id}"
+        SettingsManager.Set("player_lists", {**lists, id: name})
+        self.tabs.setCurrentIndex(self.AddPage(id, name))
+
+    def RenameList(self, index):
+        if index < 1:
+            return
+        page = self.tabs.widget(index)
+        name, ok = QInputDialog.getText(
+            self,
+            QApplication.translate("app", "Rename List"),
+            QApplication.translate("app", "Name"),
+            text=self.tabs.tabText(index),
+        )
+        if ok and name.strip():
+            self.tabs.setTabText(index, name.strip())
+            SettingsManager.Set("player_lists", {**self.Lists(), page.listId: name.strip()})
+            StateManager.Set(f"{page.playerList.base}.name", name.strip())
+
+    def RemoveList(self, index):
+        page = self.tabs.widget(index)
+        answer = QMessageBox.question(
+            self,
+            QApplication.translate("app", "Remove List"),
+            QApplication.translate("app", "Remove this list and its players?")
+            + f"\n\n{self.tabs.tabText(index)}",
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+        self.tabs.removeTab(index)
+        lists = self.Lists()
+        lists.pop(page.listId, None)
+        SettingsManager.Set("player_lists", lists)
+        SettingsManager.Unset(page.playerList.foldsKey)
+        StateManager.Unset(page.playerList.base)
+        page.deleteLater()

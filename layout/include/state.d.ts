@@ -633,6 +633,8 @@ declare namespace HDState {
   }
 
   interface PlayerList {
+    /** Of a list in `player_lists` */
+    name?: string | null;
     /** By slot number */
     slot?: Record<string, PlayerListSlot> | null;
     [key: string]: any;
@@ -886,6 +888,8 @@ declare namespace HDState {
     commentary?: Record<string, Player> | null;
     bracket?: BracketSection | null;
     player_list?: PlayerList | null;
+    /** The lists added to the player list, by id (`?list=` in a layout's URL) */
+    player_lists?: Record<string, PlayerList> | null;
     stream_queue?: StreamQueue | null;
     /** The event's last completed sets, most recent first */
     completed_sets?: Record<string, CompletedSet> | null;
@@ -898,5 +902,5 @@ declare namespace HDState {
   }
 
   /** The state's top-level keys */
-  type Section = "score" | "tournamentInfo" | "game" | "provider_videogame" | "commentary" | "bracket" | "player_list" | "stream_queue" | "completed_sets" | "team_battle" | "layout_theme" | "display" | "timestamp";
+  type Section = "score" | "tournamentInfo" | "game" | "provider_videogame" | "commentary" | "bracket" | "player_list" | "player_lists" | "stream_queue" | "completed_sets" | "team_battle" | "layout_theme" | "display" | "timestamp";
 }

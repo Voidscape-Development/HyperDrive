@@ -41,6 +41,7 @@ in HyperDrive's repository. The main parts:
 | `commentary` | The commentators |
 | `tournamentInfo` | The [tournament info](tournament-info.md), logo and banner |
 | `player_list` | The [player list](player-list.md) (top 8s) |
+| `player_lists` | The lists added to it, by number; `HD.playerList()` is the path of the one in `?list=` |
 | `bracket` | The [bracket](bracket.md): channels, phases, sets, standings and focus |
 | `stream_queue` | The [stream queue](stream-queue.md) |
 | `completed_sets` | Recent results |

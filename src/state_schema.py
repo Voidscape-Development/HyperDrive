@@ -555,6 +555,7 @@ class PlayerListSlot(StateModel):
 
 
 class PlayerList(StateModel):
+    name: str | None = F("Of a list in `player_lists`")
     slot: dict[str, PlayerListSlot] | None = F("By slot number")
 
 
@@ -775,6 +776,9 @@ class State(StateModel):
     commentary: dict[str, Player] | None = F("The commentators, by number")
     bracket: BracketSection | None = None
     player_list: PlayerList | None = None
+    player_lists: dict[str, PlayerList] | None = F(
+        "The lists added to the player list, by id (`?list=` in a layout's URL)"
+    )
     stream_queue: StreamQueue | None = None
     completed_sets: dict[str, CompletedSet] | None = F(
         "The event's last completed sets, most recent first"

@@ -83,7 +83,7 @@
 
   // placements: what each slot shows, by its order
   HD.layouts.top8 = (placements) => ({
-    subscribe: ["player_list", "score", "game", "tournamentInfo", "commentary"],
+    subscribe: ["player_list", "player_lists", "score", "game", "tournamentInfo", "commentary"],
 
     intro(tl) {
       tl.from(".container", { duration: 1, width: 0, ease: "power2.inOut" }, 0);
@@ -98,9 +98,10 @@
         s.set(".mtf_header .event_date", info.eventStartAt || info.startAt);
         s.set(".mtf_header .entrants", info.numEntrants ? `${info.numEntrants} Entrants` : "");
       }
-      if (!s.changed("player_list")) return;
+      const list = HD.playerList(s.data);
+      if (!s.changed(list)) return;
 
-      const slots = Object.entries(_.get(s.data, "player_list.slot") || {});
+      const slots = Object.entries(_.get(s.data, [...list, "slot"]) || {});
       const sameSize = !!s.settings.equal_sizes;
       // The winner, 2nd to 4th and the rest in containers of their own
       const groups = { top1: [], top4: [], top8: [] };
@@ -116,7 +117,7 @@
         const card = `.slot${key} .p1.container`;
         const settingsPath = sameSize ? "same_size" : key == 1 ? "top_1" : key <= 4 ? "top_4" : "top_8";
         const art = s.characters(`${card} .character_container`, {
-          source: ["player_list", "slot", key],
+          source: [...list, "slot", key],
           load_settings_path: settingsPath,
           slice_character: isTeams ? [0, 1] : undefined,
         });
