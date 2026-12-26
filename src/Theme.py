@@ -984,8 +984,10 @@ class Theme:
             padding: {pad["button"]};
         }}
         QToolButton {{ padding: {buttonV}px; }}
-        /* The player database's buttons are as tall without an icon as with one (16px) */
-        PlayerDBWindow QPushButton {{ min-height: 16px; }}
+        /* As tall without an icon as with one (16px). Not the ones with a
+           height of their own (fixedHeight), which this would override */
+        QPushButton {{ min-height: 16px; }}
+        QPushButton[fixedHeight="true"] {{ min-height: 0; }}
         QPushButton:hover, QToolButton:hover {{
             background: {c["raisedHover"]}; border-color: {c["accent"]};
         }}

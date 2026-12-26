@@ -153,10 +153,12 @@ class TeamBattleWidget(QDockWidget):
 
         resetValues = QPushButton(QApplication.translate("app", "Reset Player Mode Values"))
         resetValues.setFixedHeight(24)
+        resetValues.setProperty("fixedHeight", True)
         resetValues.clicked.connect(self.ResetAllStocks)
 
         resetEverything = QPushButton(QApplication.translate("app", "Reset Battle Mode"))
         resetEverything.setFixedHeight(24)
+        resetEverything.setProperty("fixedHeight", True)
         resetEverything.clicked.connect(self.ResetEverything)
 
         # Top toolbar row
