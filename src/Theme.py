@@ -632,13 +632,21 @@ def ApplyUIScale():
         os.environ["QT_SCALE_FACTOR"] = str(scale / 100)
 
 
-class FastTooltipStyle(QProxyStyle):
+class AppStyle(QProxyStyle):
     """Fusion, with tooltips that show almost as soon as the mouse stops"""
 
     def styleHint(self, hint, option=None, widget=None, returnData=None):
         if hint == QStyle.StyleHint.SH_ToolTip_WakeUpDelay:
             return TOOLTIP_DELAY_MS
         return super().styleHint(hint, option, widget, returnData)
+
+    def polish(self, widget):
+        # A group box made once the style sheet is set lays itself out before
+        # the sheet applies to it, without the room for its title (e.g. the
+        # CHARACTERS of a player card added later) until its style changes
+        if isinstance(widget, QGroupBox):
+            QApplication.postEvent(widget, QEvent(QEvent.Type.StyleChange))
+        return super().polish(widget)
 
 
 # =====================================================
@@ -823,7 +831,7 @@ class Theme:
         app = QApplication.instance()
         # Setting the style again styles every widget again
         if Theme._defaultFont is None:
-            Theme._style = FastTooltipStyle("Fusion")
+            Theme._style = AppStyle("Fusion")
             app.setStyle(Theme._style)
             Theme._defaultFont = QFont(app.font())
         theme = Theme.Current()
