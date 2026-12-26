@@ -58,6 +58,14 @@ class PlayerWidgetMixin:
         with StateManager.SaveBlock():
             self.DoSwapCharacters(index1, index2)
 
+    def MoveCharacter(self, source: int, target: int):
+        """Puts a character in another one's place, shifting the ones in
+        between."""
+        step = 1 if target > source else -1
+        with StateManager.SaveBlock():
+            for index in range(source, target, step):
+                self.DoSwapCharacters(index, index + step)
+
     def DoSwapCharacters(self, index1: int, index2: int):
         if index2 > len(self.character_elements) - 1:
             index2 = 0

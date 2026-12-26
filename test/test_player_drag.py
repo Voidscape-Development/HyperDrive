@@ -15,12 +15,12 @@ for name, path in [("src", "src"), ("src.Helpers", "src/Helpers")]:
 
 from qtpy.QtCore import QByteArray, QMimeData, QPoint, QPointF, Qt
 from qtpy.QtGui import QDragEnterEvent, QDropEvent
-from qtpy.QtWidgets import QApplication, QGroupBox, QHBoxLayout, QLabel, QVBoxLayout
+from qtpy.QtWidgets import QApplication, QGroupBox, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 app = QApplication.instance() or QApplication(sys.argv)
 
 from src import PlayerDrag
-from src.PlayerDrag import MIME_TYPE, PlayerDragBoard
+from src.PlayerDrag import CHARACTER_MIME_TYPE, MIME_TYPE, CharacterRow, PlayerDragBoard
 from src.StateManager import StateManager
 
 
@@ -144,10 +144,47 @@ def TestDrop():
     print("TestDrop: OK")
 
 
+class FakeCharacters(QWidget):
+    """A player widget's characters: rows moved like the real ones."""
+
+    def __init__(self, names):
+        super().__init__()
+        self.names = list(names)
+        self.character_elements = [[CharacterRow(self)] for _ in names]
+
+    def MoveCharacter(self, source, target):
+        self.names.insert(target, self.names.pop(source))
+
+
+def TestCharacterDrop():
+    player, other = FakeCharacters("ABC"), FakeCharacters("XYZ")
+    rows = [element[0] for element in player.character_elements]
+    data = QMimeData()
+    data.setData(CHARACTER_MIME_TYPE, QByteArray())
+    PlayerDrag._dragged = rows[0]
+    try:
+        assert Drop(rows[2], data) == (True, True)
+        # Not on itself, nor on another player's characters
+        assert Drop(rows[0], data) == (False, False)
+        assert Drop(other.character_elements[1][0], data) == (False, False)
+    finally:
+        PlayerDrag._dragged = None
+    app.processEvents()
+    assert "".join(player.names) == "BCA", player.names
+    assert "".join(other.names) == "XYZ"
+
+    # A dragged player isn't taken by a character
+    playerData = QMimeData()
+    playerData.setData(MIME_TYPE, QByteArray())
+    assert Drop(rows[1], playerData) == (False, False)
+    print("TestCharacterDrop: OK")
+
+
 if __name__ == "__main__":
     TestMoveDown()
     TestMoveUp()
     TestAcrossTeamsSwaps()
     TestCanDropAndGrip()
     TestDrop()
+    TestCharacterDrop()
     print("OK")

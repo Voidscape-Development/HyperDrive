@@ -19,6 +19,7 @@ from .StateManager import StateManager
 from .Theme import SetLabelIcon
 
 MIME_TYPE = "application/x-hyperdrive-player"
+CHARACTER_MIME_TYPE = "application/x-hyperdrive-character"
 
 # The player being dragged. Drags only happen inside the app, so the widget
 # itself is kept here rather than in the drag's data.
@@ -171,16 +172,16 @@ class PlayerDragBoard(QObject):
             and self.Find(target) is not None
         )
 
-    def StartDrag(self, player, grip):
+    def StartDrag(self, player, grip, mimeType=MIME_TYPE):
         global _dragged
         _dragged = player
         try:
             drag = QDrag(grip)
             data = QMimeData()
-            data.setData(MIME_TYPE, QByteArray())
+            data.setData(mimeType, QByteArray())
             drag.setMimeData(data)
 
-            # A smaller picture of the player follows the cursor
+            # A smaller picture of what's dragged follows the cursor
             picture = player.grab()
             if not picture.isNull():
                 width = min(picture.width(), 320)
@@ -233,3 +234,58 @@ class PlayerDragBoard(QObject):
             if hasattr(w, "EmitPlayerIdChanged") and StateManager.Get(f"{w.path}.id") != ids[w]:
                 w.EmitPlayerIdChanged()
         self.moved.emit()
+
+
+class CharacterRow(QWidget):
+    """A character of a player widget, dragged by its grip onto another
+    character of the same player to take its place: the ones in between
+    shift, like players do."""
+
+    def __init__(self, player):
+        super().__init__()
+        # Weak, like the grip's
+        self.player = weakref.ref(player)
+        self.grip = _Grip(self, _CharacterDrag)
+        self.grip.setToolTip(QApplication.translate("app", "Drag to Reorder"))
+        self.highlight = _DropHighlight(self)
+        self.setAcceptDrops(True)
+
+    def Index(self):
+        rows = [element[0] for element in self.player().character_elements]
+        return rows.index(self) if self in rows else None
+
+    def CanDrop(self, event):
+        return (
+            event.mimeData().hasFormat(CHARACTER_MIME_TYPE)
+            and isinstance(_dragged, CharacterRow)
+            and _dragged is not self
+            and _dragged.player() is self.player()
+            and None not in (_dragged.Index(), self.Index())
+        )
+
+    def dragEnterEvent(self, event):
+        if self.CanDrop(event):
+            event.acceptProposedAction()
+            self.highlight.Show()
+        else:
+            event.ignore()
+
+    def dragLeaveEvent(self, event):
+        self.highlight.hide()
+
+    def dropEvent(self, event):
+        self.highlight.hide()
+        if not self.CanDrop(event):
+            return event.ignore()
+        event.acceptProposedAction()
+        # After the drag ends, so the source's drag loop is finished
+        i, j = _dragged.Index(), self.Index()
+        QTimer.singleShot(0, lambda: self.player().MoveCharacter(i, j))
+
+
+class _CharacterDrag:
+    """The board of a character row's grip."""
+
+    @staticmethod
+    def StartDrag(row, grip):
+        PlayerDragBoard.StartDrag(None, row, grip, CHARACTER_MIME_TYPE)

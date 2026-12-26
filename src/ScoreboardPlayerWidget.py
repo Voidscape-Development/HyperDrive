@@ -17,6 +17,7 @@ from .Helpers.DirHelper import ResolvePath
 from .Helpers.PronounHelper import PronounHelper
 from .Helpers.QtHelper import OnFirstFocus
 from .PlayerDB import PlayerDB
+from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
 from .SeedManager import SeedManager
 from .SettingsManager import SettingsManager
@@ -294,8 +295,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     def SetCharactersPerPlayer(self, number):
         # logger.info(f"ScoreboardPlayerWidget#SetCharactersPerPlayer({number})")
         while len(self.character_elements) < number:
-            character_element = QWidget()
+            character_element = CharacterRow(self)
             character_element.setLayout(QHBoxLayout())
+            character_element.layout().addWidget(character_element.grip)
             character_element.layout().setSpacing(4)
             character_element.layout().setContentsMargins(0, 0, 0, 0)
             # Set once on the row: the dropdowns take it from there, and each
@@ -329,26 +331,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             if len(GameAssetManager.instance.variants) <= 0:
                 player_variant.setVisible(False)
-
-            # Move up/down
-            btMoveUp = QPushButton()
-            btMoveUp.setFixedSize(24, 24)
-            btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-            character_element.layout().addWidget(btMoveUp)
-            btMoveUp.clicked.connect(
-                lambda x=None, index=len(self.character_elements): self.SwapCharacters(
-                    index, index - 1
-                )
-            )
-            btMoveDown = QPushButton()
-            btMoveDown.setFixedSize(24, 24)
-            btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-            character_element.layout().addWidget(btMoveDown)
-            btMoveDown.clicked.connect(
-                lambda x=None, index=len(self.character_elements): self.SwapCharacters(
-                    index, index + 1
-                )
-            )
 
             # Add line to characters
             self.character_container.layout().addWidget(character_element)
@@ -386,6 +368,10 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             self.character_elements.pop()
 
         self.UpdateVariantsShown()
+
+        # Nothing to reorder with a single character
+        for element in self.character_elements:
+            element[0].grip.setVisible(number > 1)
 
         self.CharactersChanged(includeMains=True)
 
