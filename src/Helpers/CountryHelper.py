@@ -28,6 +28,8 @@ class CountryHelper(QObject):
     # Generated from the countries+states+cities database by
     # scripts/gen_countries.py, which keeps only what HyperDrive uses of it
     COUNTRIES_FILE = "./assets/countries.json"
+    # Images listed after the countries, each named after its file
+    FLAGS_DIR = "./user_data/additional_flag"
 
     def __init__(self) -> None:
         super().__init__()
@@ -135,44 +137,43 @@ class CountryHelper(QObject):
 
             CountryHelper.signals.countriesUpdated.emit()
 
-            AdditionalFlags = os.listdir("./user_data/additional_flag")
-
-            AdditionalFlagsFiltered = []
-            for flag in AdditionalFlags:
-                filename = os.path.basename(flag)
-                ext = filename.split(".")[-1]
-                #  Remove flags with less than 3 characters
-                if len(filename.removesuffix("." + ext)) >= 3:
-                    AdditionalFlagsFiltered.append(flag)
-            AdditionalFlags = AdditionalFlagsFiltered
-
-            if AdditionalFlags:
-                separator = QStandardItem()
-                separator.setData(
-                    "    " + QApplication.translate("app", "Custom Flags").upper() + "    ",
-                    Qt.ItemDataRole.EditRole,
-                )
-                separator.setEnabled(False)
-                separator.setSelectable(False)
-                CountryHelper.countryModel.appendRow(separator)
-
-            for flag in AdditionalFlags:
-                item = QStandardItem()
-                item.setIcon(QIcon(f"./user_data/additional_flag/{flag}"))
-                item.setData(
-                    {
-                        "name": flag[:-4],
-                        "display_name": flag[:-4],
-                        "en_name": flag[:-4],
-                        "code": flag[:-4],
-                        "asset": f"./user_data/additional_flag/{flag}",
-                    },
-                    Qt.ItemDataRole.UserRole,
-                )
-                item.setData(flag[:-4], Qt.ItemDataRole.EditRole)
-                CountryHelper.countryModel.appendRow(item)
+            CountryHelper.SyncCustomFlags()
         except:
             logger.error(traceback.format_exc())
+
+    # =====================================================
+    # CUSTOM FLAGS
+    # =====================================================
+    def SyncCustomFlags():
+        """Lists the images of FLAGS_DIR after the countries, under a Custom
+        Flags separator, and drops those whose file is gone. Names under 3
+        characters are left out: they could be a country's code."""
+        model = CountryHelper.countryModel
+        os.makedirs(CountryHelper.FLAGS_DIR, exist_ok=True)
+        flags = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(CountryHelper.FLAGS_DIR))}
+        flags = {name: f for name, f in flags.items() if len(name) >= 3}
+        # The empty row and the countries, then the separator, then the flags
+        start = len(CountryHelper.countries) + 1
+        for row in reversed(range(start + 1, model.rowCount())):
+            if flags.pop(model.item(row).text(), None) is None:
+                model.removeRow(row)
+        if flags and model.rowCount() == start:
+            separator = QStandardItem(
+                "    " + QApplication.translate("app", "Custom Flags").upper() + "    "
+            )
+            separator.setEnabled(False)
+            separator.setSelectable(False)
+            model.appendRow(separator)
+        for name, flag in flags.items():
+            asset = f"{CountryHelper.FLAGS_DIR}/{flag}"
+            item = QStandardItem(QIcon(asset), name)
+            item.setData(
+                {"name": name, "display_name": name, "en_name": name, "code": name, "asset": asset},
+                Qt.ItemDataRole.UserRole,
+            )
+            model.appendRow(item)
+        if model.rowCount() == start + 1:
+            model.removeRow(start)
 
     # =====================================================
     # LOOKUPS

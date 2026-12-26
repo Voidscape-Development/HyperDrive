@@ -279,8 +279,8 @@ main:not(:has(.player)) {
 
 .entrants {
   align-self: flex-end;
-  margin: 0 0 8px 8px;
-  font-size: 18px;
+  margin: 0 0 7px 2px;
+  font-size: 22px;
   color: var(--muted);
 }
 
@@ -317,10 +317,44 @@ main:not(:has(.player)) {
   justify-content: flex-end;
 }
 
+/* Each side's characters are on their side of the score: the player's
+   before it, over their team's color, the opponent's after it, over grey */
 .sets .player_char,
 .sets .oponent_char {
+  position: relative;
   flex: 0 0 56px;
   height: 56px;
   /* The art is zoomed on the face and would spill out of the row */
   overflow: hidden;
+}
+
+.sets .player_char::after,
+.sets .oponent_char::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 4px;
+  background: var(--team);
+  z-index: 10;
+}
+
+.sets .oponent_char::after {
+  background: var(--muted);
+}
+
+.sets .oponent_char .hd_character {
+  filter: grayscale(0.5) brightness(0.8);
+}
+
+.sets :is(.player_char, .oponent_char):not(:has(.hd_character)) {
+  visibility: hidden;
+}
+
+.sets:has(.hd_character) .set_score .text {
+  justify-content: center;
+}
+
+/* No set has characters: the score takes their place */
+.sets:not(:has(.hd_character)) :is(.player_char, .oponent_char) {
+  display: none;
 }

@@ -34,6 +34,8 @@ DANGER_COLOR = "#e5484d"
 STATUS_OK_COLOR = "#3fbf6f"
 DEFAULT_UI_SCALE = 100
 UI_SCALES = [80, 90, 100, 110, 125, 150, 175, 200]
+# Qt waits 700 ms before showing a tooltip
+TOOLTIP_DELAY_MS = 100
 
 # The colors a theme sets. Hover and disabled shades are worked out from them.
 COLOR_KEYS = ["window", "surface", "raised", "border", "text", "muted", "accent"]
@@ -630,12 +632,30 @@ def ApplyUIScale():
         os.environ["QT_SCALE_FACTOR"] = str(scale / 100)
 
 
+class AppStyle(QProxyStyle):
+    """Fusion, with tooltips that show almost as soon as the mouse stops"""
+
+    def styleHint(self, hint, option=None, widget=None, returnData=None):
+        if hint == QStyle.StyleHint.SH_ToolTip_WakeUpDelay:
+            return TOOLTIP_DELAY_MS
+        return super().styleHint(hint, option, widget, returnData)
+
+    def polish(self, widget):
+        # A group box made once the style sheet is set lays itself out before
+        # the sheet applies to it, without the room for its title (e.g. the
+        # CHARACTERS of a player card added later) until its style changes
+        if isinstance(widget, QGroupBox):
+            QApplication.postEvent(widget, QEvent(QEvent.Type.StyleChange))
+        return super().polish(widget)
+
+
 # =====================================================
 # APPLYING THEMES
 # =====================================================
 class Theme:
     _systemSignalConnected = False
     _defaultFont = None
+    _style = None  # kept alive: the application doesn't own it from Python
     _colors = {}
     _capDrop = (None, 0)
 
@@ -811,7 +831,8 @@ class Theme:
         app = QApplication.instance()
         # Setting the style again styles every widget again
         if Theme._defaultFont is None:
-            app.setStyle("Fusion")
+            Theme._style = AppStyle("Fusion")
+            app.setStyle(Theme._style)
             Theme._defaultFont = QFont(app.font())
         theme = Theme.Current()
         colors = Theme.Colors(theme)
@@ -962,7 +983,7 @@ class Theme:
 
         QToolTip {{
             background: {c["raised"]}; color: {c["text"]};
-            border: 1px solid {c["border"]}; border-radius: {r}px; padding: 4px 8px;
+            border: 1px solid {c["border"]}; border-radius: {min(r, 4)}px; padding: 1px 4px;
         }}
 
         QPushButton, QToolButton {{
@@ -971,6 +992,10 @@ class Theme:
             padding: {pad["button"]};
         }}
         QToolButton {{ padding: {buttonV}px; }}
+        /* As tall without an icon as with one (16px). Not the ones with a
+           height of their own (fixedHeight), which this would override */
+        QPushButton {{ min-height: 16px; }}
+        QPushButton[fixedHeight="true"] {{ min-height: 0; }}
         QPushButton:hover, QToolButton:hover {{
             background: {c["raisedHover"]}; border-color: {c["accent"]};
         }}

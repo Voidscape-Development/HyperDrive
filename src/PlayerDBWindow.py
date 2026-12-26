@@ -14,7 +14,7 @@ from .Helpers.DictHelper import deep_clone
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.PronounHelper import PronounHelper
 from .PlayerDB import PlayerDB
-from .PlayerMediaTabs import PlayerMediaTab, SponsorLogosTab, TeamLogosTab
+from .PlayerMediaTabs import FlagsTab, PlayerMediaTab, SponsorLogosTab, TeamLogosTab
 from .SeedManager import SeedManager
 from .SocialsWidget import SetPlatformIcon, SocialsButton
 from .Theme import TextIcon, ThemedIcon
@@ -1050,6 +1050,12 @@ class PlayerDBWindow(QDialog):
             self.teamLogosTab,
             ThemedIcon("./assets/icons/people.svg"),
             QApplication.translate("app", "Team Logos"),
+        )
+
+        self.tabs.addTab(
+            FlagsTab(),
+            ThemedIcon("./assets/icons/globe.svg"),
+            QApplication.translate("app", "Custom Flags"),
         )
 
     def Open(self, tab=0):

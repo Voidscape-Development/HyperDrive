@@ -156,7 +156,7 @@ class AppearanceSettings(SettingsPage):
         self.cards.setExclusive(True)
 
         # ---------------- Accent and size ----------------
-        group = self.AddGroup()
+        group = self.accentGroup = self.AddGroup()
         accent = QWidget()
         accentLayout = QHBoxLayout(accent)
         accentLayout.setContentsMargins(0, 0, 0, 0)
@@ -351,6 +351,8 @@ class AppearanceSettings(SettingsPage):
         # Presets and custom themes come with their own accent
         hasAccent = mode in (THEME_DARK, THEME_LIGHT, THEME_SYSTEM)
         self.accentRow.setVisible(hasAccent)
+        # No line above Interface Size when it's the only row
+        self.accentGroup.UpdateSeparators()
         accent = QColor(SettingsManager.Get("appearance.accent_color", DEFAULT_ACCENT))
         self.accentButton.setColor(accent.name())
         self.UpdateAccent()
