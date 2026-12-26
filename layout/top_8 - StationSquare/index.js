@@ -56,7 +56,7 @@ const rowMarkup = (placement, i) => HD.html`
 
 function stationSquareTop8(placements) {
   return {
-    subscribe: ["player_list", "game", "tournamentInfo"],
+    subscribe: ["player_list", "player_lists", "game", "tournamentInfo"],
 
     intro(tl) {
       tl.from(".ss_title", { autoAlpha: 0, x: -60, duration: 0.5, ease: "power2.out" }, 0);
@@ -77,8 +77,9 @@ function stationSquareTop8(placements) {
       // The tournament's logo, else start.gg's
       $(".tournament_logo").css("--logo", `url("${info.logo || "../icons/startgg.svg"}")`);
 
-      if (!s.changed("player_list") && !s.changed("game")) return;
-      const slots = Object.entries(_.get(s.data, "player_list.slot") || {});
+      const list = HD.playerList(s.data);
+      if (!s.changed(list) && !s.changed("game")) return;
+      const slots = Object.entries(_.get(s.data, [...list, "slot"]) || {});
       const [winner, ...rest] = slots;
       const rows = rest.slice(0, placements.length - 1);
       HD.build(".rows", rows.length, () => rows.map((_slot, i) => rowMarkup(placements[i + 1], i)));
@@ -90,7 +91,7 @@ function stationSquareTop8(placements) {
         const isTeams = players.length > 1;
         s.set(".winner .name", slot.name || HD.playerNames(slot) || "", instant);
         s.characters(".winner .character_container", {
-          source: ["player_list", "slot", key],
+          source: [...list, "slot", key],
           load_settings_path: "winner",
           slice_character: isTeams ? [0, 1] : undefined,
         });

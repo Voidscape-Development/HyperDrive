@@ -20,7 +20,7 @@ from ..Settings.Controls import (
     ToggleSwitch,
 )
 from ..SettingsManager import SettingsManager
-from ..Theme import ThemedIcon
+from ..Theme import TextIcon, ThemedIcon
 from .LayoutThemePreview import (
     KIND_SCOREBOARD,
     SECTION_KINDS,
@@ -462,12 +462,12 @@ class LayoutThemeWindow(QDialog):
         header.addWidget(self.renameButton)
         header.addStretch(1)
         self.duplicateButton = QPushButton(_tr("Duplicate"))
-        self.duplicateButton.setIcon(ThemedIcon("assets/icons/copy.svg"))
+        self.duplicateButton.setIcon(TextIcon("assets/icons/copy.svg"))
         self.duplicateButton.setToolTip(_tr("Starts a new theme from this one"))
         self.duplicateButton.clicked.connect(self.NewTheme)
         header.addWidget(self.duplicateButton)
         self.exportButton = QPushButton(_tr("Export..."))
-        self.exportButton.setIcon(ThemedIcon("assets/icons/export.svg"))
+        self.exportButton.setIcon(TextIcon("assets/icons/export.svg"))
         self.exportButton.setToolTip(_tr("Saves the theme in use to a file you can share"))
         self.exportButton.clicked.connect(self.Export)
         header.addWidget(self.exportButton)

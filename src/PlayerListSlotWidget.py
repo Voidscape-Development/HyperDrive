@@ -42,12 +42,12 @@ class PlayerListSlotWidget(QGroupBox):
         self.collapseButton.clicked.connect(self.ToggleCollapsed)
         header.addWidget(self.collapseButton)
 
-        numberLabel = QLabel(f"{index}.")
+        numberLabel = QLabel(str(index))
         numberLabel.setStyleSheet("font-weight: bold;")
         # Room for two digits, so the names line up from slot to slot
         bold = QFont(numberLabel.font())
         bold.setBold(True)
-        numberLabel.setMinimumWidth(QFontMetrics(bold).horizontalAdvance("00."))
+        numberLabel.setMinimumWidth(QFontMetrics(bold).horizontalAdvance("00"))
         numberLabel.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         header.addWidget(numberLabel)
 
@@ -81,6 +81,7 @@ class PlayerListSlotWidget(QGroupBox):
 
         self.list = QWidget()
         self.list.setLayout(QHBoxLayout())
+        self.list.layout().setContentsMargins(0, 0, 0, 0)
         self.layout().addWidget(self.list)
 
         self.playerWidgets = []
@@ -104,7 +105,9 @@ class PlayerListSlotWidget(QGroupBox):
     def UpdateCollapseButton(self):
         self.collapseButton.setIcon(
             ThemedIcon(
-                "assets/icons/arrow_right.svg" if self.collapsed else "assets/icons/arrow_down.svg"
+                "assets/icons/chevron_right.svg"
+                if self.collapsed
+                else "assets/icons/chevron_down.svg"
             )
         )
         self.collapseButton.setToolTip(
@@ -125,18 +128,9 @@ class PlayerListSlotWidget(QGroupBox):
     # SIZE
     # =====================================================
     def SetPlayersPerTeam(self, number):
-        # logger.info(f"PlayerListSlotWidget#SetPlayersPerTeam({number})")
         if number != len(self.playerWidgets):
             with StateManager.SaveBlock():
                 self.DoSetPlayersPerTeam(number)
-        # if number > 1:
-        #     self.team1column.findChild(QLineEdit, "teamName").setVisible(True)
-        #     self.team2column.findChild(QLineEdit, "teamName").setVisible(True)
-        # else:
-        #     self.team1column.findChild(QLineEdit, "teamName").setVisible(False)
-        #     self.team1column.findChild(QLineEdit, "teamName").setText("")
-        #     self.team2column.findChild(QLineEdit, "teamName").setVisible(False)
-        #     self.team2column.findChild(QLineEdit, "teamName").setText("")
 
     def DoSetPlayersPerTeam(self, number):
         while len(self.playerWidgets) < number:
@@ -152,21 +146,6 @@ class PlayerListSlotWidget(QGroupBox):
 
             p.SetCharactersPerPlayer(self.playerList.charactersPerPlayer)
             ApplyHiddenElements(p, self.playerList.hiddenElements)
-
-            index = len(self.playerWidgets) - 1
-
-            p.btMoveUp.clicked.connect(
-                lambda x=None, index=index, p=p: p.SwapWith(
-                    self.playerWidgets[max(0, self.playerWidgets.index(p) - 1)]
-                )
-            )
-            p.btMoveDown.clicked.connect(
-                lambda x=None, index=index, p=p: p.SwapWith(
-                    self.playerWidgets[
-                        min(len(self.playerWidgets) - 1, self.playerWidgets.index(p) + 1)
-                    ]
-                )
-            )
 
             p.instanceSignals.dataChanged.connect(self.ChildDataChangedEmit)
 
@@ -189,7 +168,6 @@ class PlayerListSlotWidget(QGroupBox):
         self.UpdatePlaceholder()
 
     def SetCharacterNumber(self, value):
-        # logger.info(f"PlayerListSlotWidget#SetCharacterNumber({value})")
         with StateManager.SaveBlock():
             for pw in self.playerWidgets:
                 pw.SetCharactersPerPlayer(value)

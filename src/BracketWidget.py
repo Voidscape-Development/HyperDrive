@@ -38,7 +38,7 @@ from .Scheduler import (
 )
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import Theme, ThemedIcon
+from .Theme import CountSpin, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 SAVE_PATH = "./user_data/bracket_tournament.json"
@@ -340,7 +340,7 @@ class BracketWidget(QDockWidget):
         sourceForm.addRow(QApplication.translate("app", "Phase Group"), self.phaseGroupSelection)
         self.btLoadPhaseGroup = QPushButton(QApplication.translate("app", "Load"))
         self.btLoadPhaseGroup.setDefault(True)
-        self.btLoadPhaseGroup.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.btLoadPhaseGroup.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.btLoadPhaseGroup.setToolTip(
             QApplication.translate(
                 "app",
@@ -363,7 +363,7 @@ class BracketWidget(QDockWidget):
         # the zoom (see below), as it's asked for often during a bracket
         self.btRefreshSets = QToolButton()
         self.btRefreshSets.setText(QApplication.translate("app", "Update Sets"))
-        self.btRefreshSets.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.btRefreshSets.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.btRefreshSets.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
         self.btRefreshSets.setAutoRaise(True)
         self.btRefreshSets.setToolTip(
@@ -754,26 +754,23 @@ class BracketWidget(QDockWidget):
         self.playerList = PlayerList(base=RosterPath())
         self.rosters["local"] = self.playerList
 
-        def Spin(label, minimum, setter):
-            col = QVBoxLayout()
-            col.addWidget(QLabel(label))
-            spin = QSpinBox()
-            spin.setMinimum(minimum)
-            spin.setMaximum(1024)
-            spin.valueChanged.connect(setter)
-            col.addWidget(spin)
-            row.addLayout(col)
+        def Spin(icon, name, minimum, setter):
+            label, spin = CountSpin(icon, name, setter, minimum, 1024)
+            row.addWidget(label)
+            row.addWidget(spin)
             return spin
 
         self.slotNumber = Spin(
-            QApplication.translate("app", "Number of Slots"), 2, self.RosterSizeChanged
+            "list", QApplication.translate("app", "Number of Slots"), 2, self.RosterSizeChanged
         )
         self.playerPerTeam = Spin(
+            "people",
             QApplication.translate("app", "Players per Slot"),
             1,
             lambda val: self.playerList.SetPlayersPerTeam(val),
         )
         self.charNumber = Spin(
+            "gamepad",
             QApplication.translate("app", "Characters per Player"),
             0,
             self.CharactersPerPlayerChanged,

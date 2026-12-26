@@ -25,7 +25,7 @@ from .StartGGReporter import (
 )
 from .StateManager import StateManager
 from .StreamQueue import *
-from .Theme import ThemedIcon
+from .Theme import TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 JOB_NAME = "stream_queue"
@@ -188,7 +188,7 @@ class StreamQueueTab(QWidget):
         self.scoreboardSelect.currentIndexChanged.connect(self.ScoreboardChanged)
         top.addWidget(self.scoreboardSelect)
         self.btLoadNext = QPushButton(QApplication.translate("app", "Load Next Set"))
-        self.btLoadNext.setIcon(ThemedIcon("./assets/icons/list.svg"))
+        self.btLoadNext.setIcon(TextIcon("./assets/icons/list.svg"))
         self.btLoadNext.clicked.connect(lambda: self.owner.LoadNext(self.name))
         top.addWidget(self.btLoadNext)
         top.addStretch()

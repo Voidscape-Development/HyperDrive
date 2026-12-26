@@ -502,7 +502,8 @@ class DashboardActions:
     def _PlayerList(self):
         from .PlayerListWidget import PlayerListWidget
 
-        return self._Widget(PlayerListWidget)
+        widget = self._Widget(PlayerListWidget)
+        return widget.page if widget else None
 
     @gui_thread_sync
     def player_list_options(self):

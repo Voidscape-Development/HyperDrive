@@ -11010,6 +11010,114 @@
       }
     }
   },
+  "player_lists": {
+    "2": {
+      "name": "Pool A",
+      "slot": {
+        "1": {
+          "loses": null,
+          "name": "",
+          "player": {
+            "1": {
+              "avatar": null,
+              "birthday": false,
+              "character": {
+                "1": {
+                  "assets": {
+                    "base_files/icon": {
+                      "asset": "./user_data/games/ssbu//base_files/icon/chara_2_palutena_00.png",
+                      "average_size": {
+                        "x": 64.0,
+                        "y": 64.0
+                      },
+                      "image_size": {
+                        "x": 64,
+                        "y": 64
+                      },
+                      "type": [
+                        "icon"
+                      ]
+                    },
+                    "full": {
+                      "asset": "./user_data/games/ssbu//full/chara_1_palutena_00.png",
+                      "average_size": {
+                        "x": 511.8150289017341,
+                        "y": 511.8150289017341
+                      },
+                      "eyesight": {
+                        "x": 280,
+                        "y": 161
+                      },
+                      "image_size": {
+                        "x": 512,
+                        "y": 512
+                      },
+                      "type": [
+                        "full"
+                      ]
+                    }
+                  },
+                  "codename": "palutena",
+                  "display_name": "Palutena",
+                  "en_name": "Palutena",
+                  "modded": false,
+                  "name": "Palutena",
+                  "skin": 0,
+                  "variant": {}
+                }
+              },
+              "country": {
+                "asset": "./assets/country_flag/br.svg",
+                "code": "BR",
+                "display_name": "Brazil",
+                "en_name": "Brazil",
+                "latitude": "-10.00000000",
+                "longitude": "-55.00000000",
+                "name": "Brazil"
+              },
+              "custom": {
+                "bio": "Two-time HyperDrive Invitational champion"
+              },
+              "mains": {
+                "1": {
+                  "assets": {},
+                  "name": "",
+                  "skin": -1,
+                  "variant": {}
+                }
+              },
+              "mergedName": "HD | Azure",
+              "mergedOnlyName": "Azure",
+              "name": "Azure",
+              "online_avatar": null,
+              "pronoun": "she/her",
+              "real_name": "Ana Silva",
+              "seed": 1,
+              "socials": {
+                "bluesky": "azure.bsky.social",
+                "twitch": "azure_hd",
+                "twitter": "azure_hd",
+                "youtube": "@azurehd"
+              },
+              "state": {
+                "asset": "./assets/state_flag/BR/SP.png",
+                "code": "SP",
+                "latitude": "-23.55051990",
+                "longitude": "-46.63330940",
+                "name": "São Paulo",
+                "original_code": "SP"
+              },
+              "team": "HD",
+              "twitter": "azure_hd"
+            }
+          },
+          "score": 0,
+          "winPercentage": null,
+          "wins": null
+        }
+      }
+    }
+  },
   "score": {
     "1": {
       "best_of": 5,

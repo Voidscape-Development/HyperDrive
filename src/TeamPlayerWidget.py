@@ -16,6 +16,7 @@ from .Helpers.CustomPlayerCompleter import CustomPlayerCompleter
 from .Helpers.DirHelper import ResolvePath
 from .Helpers.PronounHelper import PronounHelper
 from .PlayerDB import PlayerDB
+from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
 from .SocialsWidget import SetPlatformIcon, SocialsButton
 from .StateManager import StateManager
@@ -109,19 +110,10 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.clear_bt = QPushButton()
         self.clear_bt.setFixedSize(24, 24)
-        self.clear_bt.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.clear_bt.setIcon(ThemedIcon("assets/icons/eraser.svg"))
         self.clear_bt.setToolTip(QApplication.translate("app", "Clear"))
         self.clear_bt.clicked.connect(self.Clear)
         titleContainer.addWidget(self.clear_bt)
-
-        self.btMoveUp = QPushButton()
-        self.btMoveUp.setFixedSize(24, 24)
-        self.btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-        titleContainer.addWidget(self.btMoveUp)
-        self.btMoveDown = QPushButton()
-        self.btMoveDown.setFixedSize(24, 24)
-        self.btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-        titleContainer.addWidget(self.btMoveDown)
 
         self.SetIndex(index, teamNumber)
 
@@ -246,8 +238,9 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def SetCharactersPerPlayer(self, number):
         while len(self.character_elements) < number:
-            character_element = QWidget()
+            character_element = CharacterRow(self)
             character_element.setLayout(QHBoxLayout())
+            character_element.layout().addWidget(character_element.grip)
             character_element.layout().setSpacing(4)
             character_element.layout().setContentsMargins(0, 0, 0, 0)
             # Both open the character grid
@@ -281,26 +274,6 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             if len(GameAssetManager.instance.variants) <= 0:
                 player_variant.setVisible(False)
-
-            # Move up/down
-            btMoveUp = QPushButton()
-            btMoveUp.setFixedSize(24, 24)
-            btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-            character_element.layout().addWidget(btMoveUp)
-            btMoveUp.clicked.connect(
-                lambda x=None, index=len(self.character_elements): self.SwapCharacters(
-                    index, index - 1
-                )
-            )
-            btMoveDown = QPushButton()
-            btMoveDown.setFixedSize(24, 24)
-            btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-            character_element.layout().addWidget(btMoveDown)
-            btMoveDown.clicked.connect(
-                lambda x=None, index=len(self.character_elements): self.SwapCharacters(
-                    index, index + 1
-                )
-            )
 
             # Add line to characters
             self.character_container.layout().addWidget(character_element)
@@ -342,6 +315,10 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             else:
                 for container in self.findChildren(QComboBox, "variants"):
                     container.setVisible(True)
+
+        # Nothing to reorder with a single character
+        for element in self.character_elements:
+            element[0].grip.setVisible(number > 1)
 
         self.CharactersChanged(includeMains=True)
 

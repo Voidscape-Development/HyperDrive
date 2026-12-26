@@ -54,9 +54,13 @@ class PlayerWidgetMixin:
             # Local avatar, sponsor logos and custom data, kept up to date
             DynamicExport.ExportPlayerMedia(name, team, self.path)
 
-    def SwapCharacters(self, index1: int, index2: int):
+    def MoveCharacter(self, source: int, target: int):
+        """Puts a character in another one's place, shifting the ones in
+        between."""
+        step = 1 if target > source else -1
         with StateManager.SaveBlock():
-            self.DoSwapCharacters(index1, index2)
+            for index in range(source, target, step):
+                self.DoSwapCharacters(index, index + step)
 
     def DoSwapCharacters(self, index1: int, index2: int):
         if index2 > len(self.character_elements) - 1:
@@ -66,11 +70,14 @@ class PlayerWidgetMixin:
         char1 = self.character_elements[index1]
         char2 = self.character_elements[index2]
         character1, skin1 = char1[1].currentText(), char1[2].currentIndex()
+        variant1 = char1[3].currentIndex()
 
         _SetCharacter(char1[1], char2[1].currentText())
         char1[2].setCurrentIndex(char2[2].currentIndex())
+        char1[3].setCurrentIndex(char2[3].currentIndex())
         _SetCharacter(char2[1], character1)
         char2[2].setCurrentIndex(skin1)
+        char2[3].setCurrentIndex(variant1)
 
         self.CharactersChanged()
 

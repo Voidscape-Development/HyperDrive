@@ -38,7 +38,7 @@
       </font>
      </property>
      <property name="title">
-      <string>SCORE</string>
+      <string/>
      </property>
      <property name="alignment">
       <set>Qt::AlignHCenter|Qt::AlignTop</set>
@@ -195,18 +195,22 @@
        </widget>
       </item>
       <item>
-       <widget class="QPushButton" name="btSwapTeams">
-        <property name="text">
-         <string>SWAP TEAMS</string>
-        </property>
-       </widget>
-      </item>
-      <item>
-       <widget class="QPushButton" name="btClearAll">
-        <property name="text">
-         <string>CLEAR ALL</string>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="actionsRow">
+        <item>
+         <widget class="QPushButton" name="btSwapTeams">
+          <property name="text">
+           <string>SWAP TEAMS</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="btClearAll">
+          <property name="text">
+           <string>CLEAR ALL</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>

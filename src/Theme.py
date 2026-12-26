@@ -28,6 +28,7 @@ DEFAULT_ACCENT = "#ffb800"
 DEFAULT_ACCENT_ON_LIGHT = "#f0a500"
 # The tint of notices that aren't warnings, blended into each theme's colors
 INFO_COLOR = "#4f8cff"
+DANGER_COLOR = "#e5484d"
 # A status light that's on (the command bar's completed sets). It's only a
 # dot, so one green does for dark and light themes.
 STATUS_OK_COLOR = "#3fbf6f"
@@ -421,10 +422,12 @@ class ThemedIconEngine(QIconEngine):
     color, worked out when painted, so they follow theme changes. Icons with
     any other color are drawn as they are."""
 
-    def __init__(self, path, badge=None):
+    def __init__(self, path, badge=None, color="text", shift=0):
         super().__init__()
         self.path = path
         self.badge = badge
+        self.color = color
+        self.shift = shift
         self.source = _ICON_SOURCES.get(path)
         if self.source is None:
             self.source = _ICON_SOURCES[path] = QIcon(path)
@@ -434,7 +437,7 @@ class ThemedIconEngine(QIconEngine):
     # QT ICON ENGINE
     # =====================================================
     def clone(self):
-        return ThemedIconEngine(self.path, self.badge)
+        return ThemedIconEngine(self.path, self.badge, self.color, self.shift)
 
     def scaledPixmap(self, size, mode, state, scale):
         return self._Pixmap(size, mode, state, scale)
@@ -485,7 +488,7 @@ class ThemedIconEngine(QIconEngine):
             return colors["disabled"]
         if state == QIcon.State.On:
             return colors["accentText"]
-        return colors["text"]
+        return colors[self.color]
 
     def _Pixmap(self, size, mode, state, scale):
         if self._Kind() == "color":
@@ -507,6 +510,13 @@ class ThemedIconEngine(QIconEngine):
                 QRectF(pixmap.width() - side, 0, side, side).toRect(),
                 QIcon(self.badge).pixmap(int(side), int(side)),
             )
+            painter.end()
+        if self.shift:
+            source, pixmap = pixmap, QPixmap(pixmap.size())
+            pixmap.setDevicePixelRatio(source.devicePixelRatio())
+            pixmap.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(pixmap)
+            painter.drawPixmap(0, self.shift, source)
             painter.end()
         return pixmap
 
@@ -532,10 +542,23 @@ class ThemedIconEngine(QIconEngine):
         return pixmap
 
 
-def ThemedIcon(path, badge=None):
+def ThemedIcon(path, badge=None, color="text", shift=0):
     """An icon from assets/icons that follows the theme's colors. badge is
-    another icon drawn on its top right corner."""
-    return QIcon(ThemedIconEngine(path, badge))
+    another icon drawn on its top right corner, color the theme color it's
+    drawn in and shift how many pixels down it's drawn."""
+    return QIcon(ThemedIconEngine(path, badge, color, shift))
+
+
+def TextIcon(path, **options):
+    """A themed icon for a button with text, level with its capitals."""
+    return ThemedIcon(path, shift=Theme.CapDrop(), **options)
+
+
+def TabIcon(name):
+    """A dock tab's icon. Qt puts a tab's icon a pixel above the middle of
+    the tab (it rounds the middle of an even height up), so it's drawn a
+    pixel down."""
+    return ThemedIcon(f"assets/icons/tabs/{name}.svg", shift=1 + Theme.CapDrop())
 
 
 LABEL_ICON_SIZE = 20
@@ -572,6 +595,24 @@ def SetLabelIcon(label, path, name):
     label.setAccessibleName(name)
 
 
+def IconLabel(icon, name):
+    """A label showing an icon from assets/icons, with name as its tooltip."""
+    label = QLabel(name)
+    SetLabelIcon(label, f"assets/icons/{icon}.svg", name)
+    return label
+
+
+def CountSpin(icon, name, changed, minimum=0, maximum=99):
+    """The icon and spin box of a count: of slots (list), players (people)
+    or characters (gamepad). name is the tooltip of both."""
+    spin = QSpinBox()
+    spin.setRange(minimum, maximum)
+    spin.setToolTip(name)
+    spin.setAccessibleName(name)
+    spin.valueChanged.connect(changed)
+    return IconLabel(icon, name), spin
+
+
 # =====================================================
 # UI SCALE
 # =====================================================
@@ -596,6 +637,7 @@ class Theme:
     _systemSignalConnected = False
     _defaultFont = None
     _colors = {}
+    _capDrop = (None, 0)
 
     # =====================================================
     # CUSTOM THEMES
@@ -722,12 +764,40 @@ class Theme:
         # Notices that aren't warnings (the settings' restart banner)
         colors["info"] = Blend(colors["border"], QColor(INFO_COLOR), 0.55)
         colors["infoSoft"] = Blend(colors["surface"], QColor(INFO_COLOR), 0.12)
+        # Buttons that undo work (the scoreboard's Reset Score)
+        danger = QColor(DANGER_COLOR)
+        colors["danger"] = ReadableOn(colors["window"], danger)
+        colors["dangerSoft"] = Blend(colors["surface"], danger, 0.16)
+        colors["dangerHover"] = Blend(colors["surface"], danger, 0.3)
+        colors["dangerBorder"] = Blend(colors["surface"], danger, 0.55)
         # Accent color readable as text on the window (a light accent like
         # the default amber is darkened on a light theme)
         colors["accentText"] = ReadableOn(
             colors["window"], Blend(accent, colors["text"], 0.25) if dark else accent
         )
         return colors
+
+    @staticmethod
+    def CapDrop():
+        """How many pixels under the middle of a line the font's capitals
+        and digits are drawn. Qt centers a line by its whole height, and a
+        font with more room above its capitals than under the baseline
+        (Segoe UI, Windows' font) has them a pixel low: in a spin box, and
+        next to an icon. Measured from a drawn digit, as fonts' metrics
+        don't tell how they're rounded."""
+        font = QApplication.font()
+        if Theme._capDrop[0] != font.key():
+            image = QImage(64, 64, QImage.Format.Format_ARGB32)
+            image.fill(Qt.GlobalColor.transparent)
+            painter = QPainter(image)
+            painter.setFont(font)
+            painter.drawText(image.rect(), Qt.AlignmentFlag.AlignCenter, "0")
+            painter.end()
+            rows = [
+                y for y in range(64) if any(image.pixelColor(x, y).alpha() > 127 for x in range(64))
+            ]
+            Theme._capDrop = (font.key(), int((rows[0] + rows[-1] - 63) / 2) if rows else 0)
+        return Theme._capDrop[1]
 
     @staticmethod
     def Radius():
@@ -835,6 +905,12 @@ class Theme:
         pad = {k: f"{v}px {h}px" for k, (v, h) in _SPACING[theme["spacing"]].items()}
         buttonV = _SPACING[theme["spacing"]]["button"][0]
         # A family name can't hold a quote, but don't let one break the sheet
+        # Digits in the middle of a spin box, whatever the font: see CapDrop
+        inputV = _SPACING[theme["spacing"]]["input"][0]
+        # A spin box is 3px and a combo box 1px taller than a line edit with
+        # the same padding: they take less, so a row of them is one height
+        spinTop = max(inputV - 2 - Theme.CapDrop(), 0)
+        spinBottom = max(2 * inputV - 3 - spinTop, 0)
         font = theme["font"].replace('"', "")
         fontRule = f'QWidget {{ font-family: "{font}"; }}' if font else ""
         icons = {
@@ -909,6 +985,13 @@ class Theme:
         QPushButton:disabled, QToolButton:disabled {{
             background: {c["window"]}; color: {c["disabled"]}; border-color: {c["raised"]};
         }}
+        QPushButton[danger="true"] {{
+            background: {c["dangerSoft"]}; color: {c["danger"]}; border-color: {c["dangerBorder"]};
+        }}
+        QPushButton[danger="true"]:hover {{
+            background: {c["dangerHover"]}; border-color: {c["danger"]};
+        }}
+        QPushButton[danger="true"]:pressed {{ background: {c["dangerBorder"]}; }}
         QPushButton::menu-indicator {{ subcontrol-position: right center; right: 6px; }}
 
         QLineEdit, QTextEdit, QPlainTextEdit, QAbstractSpinBox, QComboBox {{
@@ -927,6 +1010,8 @@ class Theme:
         QAbstractSpinBox:disabled, QComboBox:disabled {{
             background: {c["window"]}; color: {c["disabled"]}; border-color: {c["raised"]};
         }}
+        QAbstractSpinBox {{ padding-top: {spinTop}px; padding-bottom: {spinBottom}px; }}
+        QComboBox {{ padding-bottom: {max(inputV - 1, 0)}px; }}
         QComboBox QLineEdit {{ border: none; padding: 0px; background: transparent; }}
         QComboBox::drop-down {{ border: none; width: 22px; }}
         QComboBox QAbstractItemView {{
@@ -987,13 +1072,15 @@ class Theme:
         QSplitter::handle {{ background: {c["border"]}; }}
         QSplitter::handle:hover {{ background: {c["accent"]}; }}
 
+        /* The title is a header inside the box, not a break in its border */
         QGroupBox {{
             border: 1px solid {c["border"]}; border-radius: {r + 2}px;
-            margin-top: 10px; padding-top: 6px;
+            margin-top: 0px; padding-top: 0px;
         }}
+        QGroupBox[title] {{ padding-top: 20px; }}
         QGroupBox::title {{
-            subcontrol-origin: margin; subcontrol-position: top left;
-            left: 10px; padding: 0px 4px; color: {c["muted"]};
+            subcontrol-origin: border; subcontrol-position: top left;
+            left: 10px; top: 5px; color: {c["muted"]};
         }}
 
         QMenu {{

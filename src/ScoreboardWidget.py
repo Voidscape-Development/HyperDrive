@@ -36,7 +36,7 @@ from .SelectStationWindow import SelectStationWindow
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatsUtil import StatsUtil
-from .Theme import ThemedIcon
+from .Theme import CountSpin, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 from .TrackingBar import MODE_SET, MODE_STATION, MODE_STREAM, NextQueued, QueueOf, TrackingBar
 
@@ -98,6 +98,16 @@ class ScoreboardWidgetSignals(QObject):
     # The set on the scoreboard is over (reported here or finished on
     # start.gg), with its id
     SetFinished = Signal(object)
+
+
+class QuickToolTips(QObject):
+    """Shows the tooltip of the widgets it filters as soon as they're
+    hovered, under them: icon buttons have no other name."""
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Type.Enter:
+            QToolTip.showText(obj.mapToGlobal(QPoint(0, obj.height() + 4)), obj.toolTip(), obj)
+        return False
 
 
 class ScoreboardWidget(QWidget):
@@ -185,18 +195,20 @@ class ScoreboardWidget(QWidget):
         self.innerWidget.layout().addWidget(topOptions)
 
         # Both counts on one line, to keep the options short
-        self.charNumber = QSpinBox()
-        topOptions.layout().addWidget(
-            QLabel(QApplication.translate("app", "Characters per Player"))
+        label, self.charNumber = CountSpin(
+            "gamepad",
+            QApplication.translate("app", "Characters per Player"),
+            self.SetCharacterNumber,
         )
+        topOptions.layout().addWidget(label)
         topOptions.layout().addWidget(self.charNumber)
-        self.charNumber.valueChanged.connect(self.SetCharacterNumber)
 
         topOptions.layout().addSpacing(12)
-        self.playerNumber = QSpinBox()
-        topOptions.layout().addWidget(QLabel(QApplication.translate("app", "Players per Team")))
+        label, self.playerNumber = CountSpin(
+            "people", QApplication.translate("app", "Players per Team"), self.SetPlayersPerTeam
+        )
+        topOptions.layout().addWidget(label)
         topOptions.layout().addWidget(self.playerNumber)
-        self.playerNumber.valueChanged.connect(self.SetPlayersPerTeam)
         topOptions.layout().addStretch()
 
         # VISIBILITY
@@ -294,7 +306,7 @@ class ScoreboardWidget(QWidget):
         bottomOptions.layout().addLayout(hbox)
 
         self.btSelectSet = QPushButton(QApplication.translate("app", "Load a set..."))
-        self.btSelectSet.setIcon(ThemedIcon("./assets/icons/list.svg"))
+        self.btSelectSet.setIcon(TextIcon("./assets/icons/list.svg"))
         self.btSelectSet.setEnabled(False)
         hbox.addWidget(self.btSelectSet)
         self.btSelectSet.clicked.connect(self.signals.SetSelection.emit)
@@ -302,7 +314,7 @@ class ScoreboardWidget(QWidget):
         self.btLoadStationSet = QPushButton(
             QApplication.translate("app", "Track a stream or station...")
         )
-        self.btLoadStationSet.setIcon(ThemedIcon("./assets/icons/station.svg"))
+        self.btLoadStationSet.setIcon(TextIcon("./assets/icons/station.svg"))
         hbox.addWidget(self.btLoadStationSet)
         self.btLoadStationSet.clicked.connect(self.signals.StationSelection.emit)
 
@@ -484,14 +496,8 @@ class ScoreboardWidget(QWidget):
         self.gamesPopup = None
 
         self.btGames = QPushButton(QApplication.translate("app", "Games"))
-        self.btGames.setIcon(ThemedIcon("assets/icons/list.svg"))
-        self.btGames.setToolTip(
-            QApplication.translate(
-                "app", "Who won each game of the set and with which characters, and reporting it"
-            )
-        )
         self.btGames.clicked.connect(self.OpenGames)
-        self.scoreColumn.findChild(QGroupBox, "scoreGroupBox").layout().addWidget(self.btGames)
+        self.scoreColumn.findChild(QHBoxLayout, "actionsRow").addWidget(self.btGames)
 
         # A square per game under the score, in the color of the team that
         # won it; clicking one opens that game's pop-up
@@ -564,12 +570,8 @@ class ScoreboardWidget(QWidget):
 
         self.teamsSwapped = False
 
-        self.scoreColumn.findChild(QPushButton, "btSwapTeams").clicked.connect(self.SwapTeams)
-        self.scoreColumn.findChild(QPushButton, "btSwapTeams").setIcon(
-            ThemedIcon("assets/icons/swap.svg")
-        )
-
-        self.scoreColumn.findChild(QPushButton, "btResetScore").clicked.connect(
+        btReset = self.scoreColumn.findChild(QPushButton, "btResetScore")
+        btReset.clicked.connect(
             lambda: [
                 self.ResetScore(),
                 self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.emit(
@@ -577,20 +579,39 @@ class ScoreboardWidget(QWidget):
                 ),
             ]
         )
-        self.scoreColumn.findChild(QPushButton, "btResetScore").setIcon(
-            ThemedIcon("assets/icons/undo.svg")
-        )
+        btReset.setIcon(TextIcon("assets/icons/undo.svg", color="danger"))
+        btReset.setProperty("danger", True)
 
-        self.scoreColumn.findChild(QPushButton, "btClearAll").clicked.connect(self.ClearAllClicked)
-        self.scoreColumn.findChild(QPushButton, "btClearAll").setIcon(
-            ThemedIcon("assets/icons/cancel.svg")
-        )
-        self.scoreColumn.findChild(QPushButton, "btClearAll").setToolTip(
-            QApplication.translate(
-                "app",
-                "Clear the players, scores, phase and match, and unlink the loaded set",
-            )
-        )
+        btSwap = self.scoreColumn.findChild(QPushButton, "btSwapTeams")
+        btSwap.clicked.connect(self.SwapTeams)
+        btClear = self.scoreColumn.findChild(QPushButton, "btClearAll")
+        btClear.clicked.connect(self.ClearAllClicked)
+        # Icons alone, named by a tooltip that shows right away
+        self.quickTips = QuickToolTips(self)
+        for button, icon, description in (
+            (btSwap, "swap", ""),
+            (
+                btClear,
+                "eraser",
+                QApplication.translate(
+                    "app", "Clear the players, scores, phase and match, and unlink the loaded set"
+                ),
+            ),
+            (
+                self.btGames,
+                "list",
+                QApplication.translate(
+                    "app",
+                    "Who won each game of the set and with which characters, and reporting it",
+                ),
+            ),
+        ):
+            name = button.text().title()
+            button.setToolTip(f"<b>{name}</b><br>{description}" if description else name)
+            button.setAccessibleName(name)
+            button.setText("")
+            button.setIcon(ThemedIcon(f"assets/icons/{icon}.svg"))
+            button.installEventFilter(self.quickTips)
 
         # Add default and user tournament phase title files
         self.scoreColumn.findChild(QComboBox, "phase").addItem("")
@@ -713,19 +734,6 @@ class ScoreboardWidget(QWidget):
                 ]
             )
 
-            p.btMoveUp.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team1playerWidgets[max(0, self.team1playerWidgets.index(p) - 1)]
-                )
-            )
-            p.btMoveDown.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team1playerWidgets[
-                        min(len(self.team1playerWidgets) - 1, self.team1playerWidgets.index(p) + 1)
-                    ]
-                )
-            )
-
             p.instanceSignals.playerId_changed.connect(self.stats.signals.RecentSetsSignal.emit)
             p.instanceSignals.player1Id_changed.connect(self.stats.signals.LastSetsP1Signal.emit)
             p.instanceSignals.player1Id_changed.connect(
@@ -758,19 +766,6 @@ class ScoreboardWidget(QWidget):
                         self.team2column.findChild(QCheckBox, "losers").isChecked(),
                     ),
                 ]
-            )
-
-            p.btMoveUp.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team2playerWidgets[max(0, self.team2playerWidgets.index(p) - 1)]
-                )
-            )
-            p.btMoveDown.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team2playerWidgets[
-                        min(len(self.team2playerWidgets) - 1, self.team2playerWidgets.index(p) + 1)
-                    ]
-                )
             )
 
             p.instanceSignals.playerId_changed.connect(self.stats.signals.RecentSetsSignal.emit)

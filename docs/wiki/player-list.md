@@ -16,19 +16,35 @@ on the left; put your series' logo in its folder as `series_logo.png` for the ri
 
 | Option | What it does |
 | - | - |
-| **Number of Slots** | How many places, e.g. 8 for a top 8 |
-| **Players per Slot** | 2 for a doubles top 8 |
-| **Characters per Player** | How many characters each player shows |
+| **Number of Slots** (list icon) | How many places, e.g. 8 for a top 8 |
+| **Players per Slot** (people icon) | 2 for a doubles top 8 |
+| **Characters per Player** (gamepad icon) | How many characters each player shows |
+| **Collapse All** / **Expand All** | Collapses every slot to its title, or shows every slot's players |
+
+The eye button's menu has the list's other options, above the player fields to show:
+
+| Option | What it does |
+| - | - |
 | **Show Scores** | Adds a score to each slot, beside its team name |
 | **Start Slots Collapsed** | Slots open collapsed to their title. Off: they open as you left them |
 | **Compact Players** | Folds every player's details away, keeping their tag, sponsor and characters |
-| **Collapse All** / **Expand All** | Collapses every slot to its title, or shows every slot's players |
+
+## More than one list
+
+The list isn't only for a top 8: it can hold groups, pools or any set of players. **+** at
+the end of the tabs adds another list beside **Main**, with its own slots and options.
+Double-click a list's tab to rename it; its **x** removes it. HyperDrive remembers the lists
+and their names, not their players.
+
+The layouts show the main list. Add `?list=` with a list's name or number (in its tab's
+tooltip) to a layout's URL to show that one, e.g. `top_n_list/index.html?list=Pool A`.
+Layouts of your own find it under `player_lists` (see `HD.playerList()`).
 
 ## Collapsing slots
 
-The arrow at the start of a slot collapses it to its title: its place, team name and score,
+The chevron at the start of a slot collapses it to its title: its place, team name and score,
 which you can still edit. A slot with no team name shows its players' tags in grey. Each
-player's own arrow folds away their details. HyperDrive remembers which slots and players
+player's own chevron folds away their details. HyperDrive remembers which slots and players
 are folded for next time.
 
 ## Results text

@@ -119,6 +119,8 @@ declare namespace HD {
     state(): State;
     scope(): Scope;
     scoreboardNumber(): number;
+    /** Path of the player list shown: `["player_list"]`, or with ?list= one of `player_lists` */
+    playerList(data?: State): string[];
     theme(section: string, field: string, fallback?: any): any;
     shown(): boolean;
     restart(): Promise<void> | undefined;

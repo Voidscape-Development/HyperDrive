@@ -20,7 +20,7 @@ from .Helpers.MediaHelper import (
 )
 from .Helpers.SponsorHelper import SponsorHelper
 from .PlayerDB import PlayerDB
-from .Theme import ThemedIcon
+from .Theme import TextIcon
 
 PersonRole = Qt.ItemDataRole.UserRole + 1
 PathRole = Qt.ItemDataRole.UserRole + 2
@@ -212,7 +212,7 @@ class PlayerMediaTab(QWidget):
         self.avatarChooseBt.clicked.connect(self.ChooseAvatar)
         avatarButtons.addWidget(self.avatarChooseBt)
         self.avatarRemoveBt = QPushButton(QApplication.translate("app", "Remove"))
-        self.avatarRemoveBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
+        self.avatarRemoveBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.avatarRemoveBt.clicked.connect(self.RemoveAvatar)
         avatarButtons.addWidget(self.avatarRemoveBt)
         avatarSide.addStretch()
@@ -258,7 +258,7 @@ class PlayerMediaTab(QWidget):
         self.renameBt.clicked.connect(self.RenameFile)
         fileButtons.addWidget(self.renameBt)
         self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
-        self.deleteBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
+        self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.DeleteFile)
         fileButtons.addWidget(self.deleteBt)
         self.openFolderBt = QPushButton(QApplication.translate("app", "Open Folder"))
@@ -292,7 +292,7 @@ class PlayerMediaTab(QWidget):
         self.textStatus.setWordWrap(True)
         textButtons.addWidget(self.textStatus, 1)
         self.textSaveBt = QPushButton(QApplication.translate("app", "Save"))
-        self.textSaveBt.setIcon(ThemedIcon("./assets/icons/save.svg"))
+        self.textSaveBt.setIcon(TextIcon("./assets/icons/save.svg"))
         self.textSaveBt.clicked.connect(self.SaveText)
         textButtons.addWidget(self.textSaveBt)
         self.editorStack.addWidget(textPage)
@@ -816,7 +816,7 @@ class LogoGridTab(QWidget):
         self.renameBt.clicked.connect(self.Rename)
         buttons.addWidget(self.renameBt)
         self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
-        self.deleteBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
+        self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.Delete)
         buttons.addWidget(self.deleteBt)
         openBt = QPushButton(QApplication.translate("app", "Open Folder"))

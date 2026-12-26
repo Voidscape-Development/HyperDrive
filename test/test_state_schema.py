@@ -228,9 +228,11 @@ PREFIXES = {
     ("src/Helpers/SponsorHelper.py", "path"): PLAYER,
     ("src/TeamPlayerWidget.py", "self.path"): "team_battle.team.*.player.*",
     ("src/TeamPlayerWidget.py", "w.path"): "team_battle.team.*.player.*",
-    # player_list, and bracket.rosters.<key>
+    # player_list, player_lists.<id> and bracket.rosters.<key>
     ("src/PlayerListSlotWidget.py", "self.base"): "player_list",
     ("src/PlayerList.py", "self.base"): "player_list",
+    ("src/PlayerListWidget.py", "base"): "player_lists.*",
+    ("src/PlayerListWidget.py", "page.playerList.base"): "player_lists.*",
     ("src/ScoreboardWidget.py", "base"): "score.*",
 }
 

@@ -17,12 +17,13 @@ from .Helpers.DirHelper import ResolvePath
 from .Helpers.PronounHelper import PronounHelper
 from .Helpers.QtHelper import OnFirstFocus
 from .PlayerDB import PlayerDB
+from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
 from .SeedManager import SeedManager
 from .SettingsManager import SettingsManager
 from .SocialsWidget import SetPlatformIcon, SocialsButton
 from .StateManager import StateManager
-from .Theme import SetLabelIcon, ThemedIcon
+from .Theme import SetLabelIcon, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 
@@ -121,7 +122,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.save_bt = QPushButton(QApplication.translate("app", "Save New Player"))
         self.save_bt.setFont(QFont(self.save_bt.font().family(), 9))
         # self.save_bt.setFont(self.parent.font_small)
-        self.save_bt.setIcon(ThemedIcon("assets/icons/save.svg"))
+        self.save_bt.setIcon(TextIcon("assets/icons/save.svg"))
         bottom_buttons_layout.addWidget(self.save_bt)
         self.save_bt.clicked.connect(self.SavePlayerToDB)
         self.findChild(QLineEdit, "name").editingFinished.connect(self.ManageSavePlayerToDBText)
@@ -130,7 +131,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.media_bt = QPushButton(QApplication.translate("app", "Media..."))
         self.media_bt.setFont(QFont(self.media_bt.font().family(), 9))
-        self.media_bt.setIcon(ThemedIcon("assets/icons/person.svg"))
+        self.media_bt.setIcon(TextIcon("assets/icons/person.svg"))
         self.media_bt.setToolTip(
             QApplication.translate("app", "Avatar, sponsor logos and custom data of this player")
         )
@@ -141,22 +142,13 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt = QPushButton(QApplication.translate("app", "Clear"))
         self.clear_bt.setFont(QFont(self.clear_bt.font().family(), 9))
         # self.clear_bt.setFont(self.parent.font_small)
-        self.clear_bt.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.clear_bt.setIcon(TextIcon("assets/icons/eraser.svg"))
         bottom_buttons_layout.addWidget(self.clear_bt)
         self.clear_bt.clicked.connect(self.Clear)
         self.clear_bt.setMinimumWidth(1)
 
-        # Move up/down
         titleContainer = self.findChild(QHBoxLayout, "titleContainer")
         titleContainer.setSpacing(4)
-        self.btMoveUp = QPushButton()
-        self.btMoveUp.setFixedSize(24, 24)
-        self.btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-        titleContainer.addWidget(self.btMoveUp)
-        self.btMoveDown = QPushButton()
-        self.btMoveDown.setFixedSize(24, 24)
-        self.btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-        titleContainer.addWidget(self.btMoveDown)
 
         # Shows or folds away the fields after the tag and characters
         self.hiddenElements = set()
@@ -294,8 +286,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     def SetCharactersPerPlayer(self, number):
         # logger.info(f"ScoreboardPlayerWidget#SetCharactersPerPlayer({number})")
         while len(self.character_elements) < number:
-            character_element = QWidget()
+            character_element = CharacterRow(self)
             character_element.setLayout(QHBoxLayout())
+            character_element.layout().addWidget(character_element.grip)
             character_element.layout().setSpacing(4)
             character_element.layout().setContentsMargins(0, 0, 0, 0)
             # Set once on the row: the dropdowns take it from there, and each
@@ -329,26 +322,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             if len(GameAssetManager.instance.variants) <= 0:
                 player_variant.setVisible(False)
-
-            # Move up/down
-            btMoveUp = QPushButton()
-            btMoveUp.setFixedSize(24, 24)
-            btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-            character_element.layout().addWidget(btMoveUp)
-            btMoveUp.clicked.connect(
-                lambda x=None, index=len(self.character_elements): self.SwapCharacters(
-                    index, index - 1
-                )
-            )
-            btMoveDown = QPushButton()
-            btMoveDown.setFixedSize(24, 24)
-            btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-            character_element.layout().addWidget(btMoveDown)
-            btMoveDown.clicked.connect(
-                lambda x=None, index=len(self.character_elements): self.SwapCharacters(
-                    index, index + 1
-                )
-            )
 
             # Add line to characters
             self.character_container.layout().addWidget(character_element)
@@ -387,6 +360,10 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.UpdateVariantsShown()
 
+        # Nothing to reorder with a single character
+        for element in self.character_elements:
+            element[0].grip.setVisible(number > 1)
+
         self.CharactersChanged(includeMains=True)
 
     def UpdateVariantsShown(self):
@@ -419,9 +396,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     def UpdateDetailsButton(self):
         self.detailsButton.setIcon(
             ThemedIcon(
-                "assets/icons/arrow_down.svg"
+                "assets/icons/chevron_down.svg"
                 if self.detailsShown
-                else "assets/icons/arrow_right.svg"
+                else "assets/icons/chevron_right.svg"
             )
         )
         self.detailsButton.setToolTip(

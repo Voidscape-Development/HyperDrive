@@ -85,6 +85,15 @@ HD.layouts = {};
   // Which scoreboard the layout shows
   HD.scoreboardNumber = () => pageOptions.scoreboardNumber || 1;
 
+  // Path of the player list the layout shows: the main one, or with ?list=
+  // one of the added lists, by its id or name
+  HD.playerList = (data = current) => {
+    const list = pageOptions.list;
+    if (list == null) return ["player_list"];
+    const lists = data.player_lists || {};
+    return ["player_lists", String(lists[list] ? list : (_.findKey(lists, { name: String(list) }) ?? list))];
+  };
+
   // ---------------------------------------------------------------------
   // Settings: the layout's defaults, under /layout/settings.json, under its
   // folder's settings.json, under the theme's values for it, under the

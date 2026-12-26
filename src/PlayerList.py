@@ -7,10 +7,9 @@ from .PlayerDrag import PlayerDragBoard
 from .PlayerListSlotWidget import PlayerListSlotWidget
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .TournamentDataManager import TournamentDataManager
 
 
-class PlayerListWidgetSignals(QObject):
+class PlayerListSignals(QObject):
     UpdateData = Signal(object)
     DataChanged = Signal()
 
@@ -25,7 +24,7 @@ class PlayerList(QWidget):
     # SETUP
     # =====================================================
     def SetupUi(self, base, startCollapsed=False):
-        self.signals = PlayerListWidgetSignals()
+        self.signals = PlayerListSignals()
 
         self.base = base
 
@@ -57,6 +56,7 @@ class PlayerList(QWidget):
             self.folds["start_collapsed"] = startCollapsed
 
         self.setLayout(QVBoxLayout())
+        self.layout().setContentsMargins(0, 0, 0, 0)
 
         self.childDataChangedLock = False
 
@@ -74,6 +74,7 @@ class PlayerList(QWidget):
 
         self.widgetArea = QWidget()
         self.widgetArea.setLayout(QVBoxLayout())
+        self.widgetArea.layout().setContentsMargins(0, 0, 0, 0)
         self.widgetArea.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         scrollArea.setWidget(self.widgetArea)
 
@@ -88,11 +89,6 @@ class PlayerList(QWidget):
     # =====================================================
     # STANDINGS
     # =====================================================
-    def LoadFromStandingsClicked(self):
-        TournamentDataManager.instance.GetStandings(
-            self.slotNumber.value(), self.signals.UpdateData
-        )
-
     def LoadFromStandings(self, data, enrichBlocking=True):
         data = data or []
 
@@ -134,15 +130,6 @@ class PlayerList(QWidget):
                 lambda collapsed, s=s: self.SaveSlotCollapsed(s.index, collapsed)
             )
 
-            # s.SetCharactersPerPlayer(self.charNumber.value())
-
-            # index = len(self.team1playerWidgets)
-
-            # p.btMoveUp.clicked.connect(lambda x, index=index, p=p: p.SwapWith(
-            #     self.team1playerWidgets[index-1 if index > 0 else 0]))
-            # p.btMoveDown.clicked.connect(lambda x, index=index, p=p: p.SwapWith(
-            #     self.team1playerWidgets[index+1 if index < len(self.team1playerWidgets) - 1 else index]))
-
         while len(self.slotWidgets) > number:
             s = self.slotWidgets[-1]
             s.setParent(None)
@@ -152,7 +139,6 @@ class PlayerList(QWidget):
         self.signals.DataChanged.emit()
 
     def SetPlayersPerTeam(self, number):
-        # logger.info("PlayerList#SetPlayersPerTeam")
         self.playersPerTeam = number
         with StateManager.SaveBlock():
             self.childDataChangedLock = True
@@ -164,7 +150,6 @@ class PlayerList(QWidget):
             self.signals.DataChanged.emit()
 
     def SetCharactersPerPlayer(self, value):
-        # logger.info("PlayerList#SetCharactersPerPlayer")
         self.charactersPerPlayer = value
         with StateManager.SaveBlock():
             self.childDataChangedLock = True
@@ -212,7 +197,7 @@ class PlayerList(QWidget):
                 ApplyHiddenElements(pw, self.hiddenElements)
 
     def SetScoresVisible(self, value):
-        self.scoresVisible = value != Qt.CheckState.Unchecked
+        self.scoresVisible = value not in (False, Qt.CheckState.Unchecked)
         for s in self.slotWidgets:
             s.scoreWidget.setVisible(self.scoresVisible)
 

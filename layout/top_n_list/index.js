@@ -28,14 +28,15 @@ const slotRow = ([key, slot], i, ranks) => HD.html`
   )}</div>`;
 
 HD.layout({
-  subscribe: ["player_list", "score", "game", "tournamentInfo", "commentary"],
+  subscribe: ["player_list", "player_lists", "score", "game", "tournamentInfo", "commentary"],
   intro(tl) {
     $(".slot").each((i, el) => tl.from(el, { x: -100, autoAlpha: 0, duration: 0.4 }, 0.5 + 0.3 * i));
   },
 
   update(s) {
-    if (!s.changed("player_list")) return;
-    const slots = Object.entries(_.get(s.data, "player_list.slot") || {});
+    const list = HD.playerList(s.data);
+    if (!s.changed(list)) return;
+    const slots = Object.entries(_.get(s.data, [...list, "slot"]) || {});
     const ranks = placements(slots.length);
     HD.render(
       ".players_container",
@@ -63,7 +64,7 @@ HD.layout({
         );
         HD.set(`${sel} .twitter`, HD.ui.chip("twitter", player.twitter), instant);
         s.characters(`${sel} .character_container`, {
-          source: ["player_list", "slot", key],
+          source: [...list, "slot", key],
           scale_based_on_parent: true,
         });
       });

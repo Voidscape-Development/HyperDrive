@@ -94,7 +94,7 @@ w.signals.team1_set_active_player.emit(2)
 check(active(1) == [False, False, True], "one active player per team")
 
 w.signals.team1_set_active_player.emit(0)
-w.MovePlayer(1, w.team1playerWidgets[0], 1)
+w.SwapPlayers(w.team1playerWidgets[0], w.team1playerWidgets[1])
 check(active(1) == [False, True, False], "the active player stays active when moved")
 check(w.currentActiveIndexTeam1 == 1, "moving the active player moves the active index")
 

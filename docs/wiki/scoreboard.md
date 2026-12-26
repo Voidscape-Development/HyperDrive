@@ -50,9 +50,9 @@ On each card:
 
 Above the teams:
 
-- **Characters per Player**: how many characters each player can pick (e.g. 2 for a
-  team game or a secondary).
-- **Players per Team**: 1 for singles, 2 for doubles, and so on.
+- **Characters per Player** (gamepad icon): how many characters each player can pick
+  (e.g. 2 for a team game or a secondary).
+- **Players per Team** (people icon): 1 for singles, 2 for doubles, and so on.
 - The 👁 menu hides fields you don't use (real name, socials, seed, birthday, location,
   characters, pronouns, additional information), and **Compact Player Cards** shows only
   the tag, sponsor and characters. The defaults are in

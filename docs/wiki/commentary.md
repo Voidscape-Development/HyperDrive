@@ -3,9 +3,9 @@
 The [Commentary](hyperdrive://open/commentary) tab holds the commentators shown by the
 `commentators` layouts.
 
-- **Number of Commentators**: how many cards to show.
-- **Characters per Player**: for commentators who are also players and want their mains
-  shown.
+- **Number of Commentators** (microphone icon): how many cards to show.
+- **Characters per Player** (gamepad icon): for commentators who are also players and
+  want their mains shown.
 - Each card works like a [scoreboard](scoreboard.md) player card: type a tag and pick the
   person in the popup to fill in their real name, pronouns and socials from your
   [Player database](player-database.md). **Save New Player** adds a commentator to it.

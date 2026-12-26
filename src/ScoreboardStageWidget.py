@@ -31,7 +31,7 @@ from .RulesetEditor import (
 from .ScoreboardManager import ScoreboardManager
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import STATUS_OK_COLOR, Theme, ThemedIcon
+from .Theme import STATUS_OK_COLOR, TextIcon, Theme, ThemedIcon
 
 # Below this width, the rules column goes under the stages
 NARROW_WIDTH = 1000
@@ -209,7 +209,7 @@ class ScoreboardStageWidget(QDockWidget):
         row.addWidget(self.dirtyLabel)
         self.btClear = QPushButton(QApplication.translate("app", "Revert"))
         self.btClear.setObjectName("btClear")
-        self.btClear.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.btClear.setIcon(TextIcon("assets/icons/undo.svg"))
         self.btClear.setAutoDefault(False)
         self.btClear.setToolTip(
             QApplication.translate("app", "Load the selected ruleset again, dropping your changes")
@@ -217,13 +217,13 @@ class ScoreboardStageWidget(QDockWidget):
         row.addWidget(self.btClear)
         self.btDelete = QPushButton(QApplication.translate("app", "Delete"))
         self.btDelete.setObjectName("btDelete")
-        self.btDelete.setIcon(ThemedIcon("assets/icons/cancel.svg"))
+        self.btDelete.setIcon(TextIcon("assets/icons/cancel.svg"))
         self.btDelete.setAutoDefault(False)
         self.btDelete.setToolTip(QApplication.translate("app", "Delete the Saved Ruleset"))
         row.addWidget(self.btDelete)
         self.btSave = QPushButton(QApplication.translate("app", "Save New"))
         self.btSave.setObjectName("btSave")
-        self.btSave.setIcon(ThemedIcon("assets/icons/save.svg"))
+        self.btSave.setIcon(TextIcon("assets/icons/save.svg"))
         self.btSave.setDefault(True)
         self.btSave.setAutoDefault(False)
         row.addWidget(self.btSave)
@@ -571,7 +571,7 @@ class ScoreboardStageWidget(QDockWidget):
         row.addWidget(self.validationPill)
 
         self.resetStrikeBt = QPushButton(QApplication.translate("app", "Restart Stage Strike"))
-        self.resetStrikeBt.setIcon(ThemedIcon("assets/icons/undo.svg"))
+        self.resetStrikeBt.setIcon(TextIcon("assets/icons/undo.svg"))
         self.resetStrikeBt.setAutoDefault(False)
         self.resetStrikeBt.clicked.connect(self.ResetStrike)
         row.addWidget(self.resetStrikeBt)

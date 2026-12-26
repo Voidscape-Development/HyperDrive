@@ -130,6 +130,47 @@ def TestDefaultsAndKeys():
     assert Folds("bracket_rosters_local")["slots"] == {"1": True}
 
 
+def TestLists():
+    # The window's lists: the main one, and those added beside it
+    from qtpy.QtWidgets import QInputDialog, QMessageBox
+
+    from src.PlayerListWidget import PlayerListWidget
+    from src.StateManager import StateManager
+
+    SettingsManager.settings = {}
+    window = PlayerListWidget()
+    assert window.tabs.count() == 1 and window.page.playerList.base == "player_list"
+    assert len(window.page.playerList.slotWidgets) == 8
+
+    # The list's options are in the eye's menu
+    window.page.showScoresCheckbox.setChecked(True)
+    assert window.page.playerList.scoresVisible
+    window.page.showScoresCheckbox.setChecked(False)
+    assert not window.page.playerList.scoresVisible
+
+    window.AddList()
+    assert window.tabs.count() == 2 and window.tabs.currentIndex() == 1
+    assert SettingsManager.settings["player_lists"] == {"2": "List 2"}
+    assert StateManager.Get("player_lists.2.name") == "List 2"
+    assert len(StateManager.Get("player_lists.2.slot")) == 8
+    assert "player_lists" not in (StateManager.Get("player_list") or {})
+
+    QInputDialog.getText = lambda *args, **kwargs: (" Pool A ", True)
+    window.RenameList(1)
+    window.RenameList(0)  # The main list keeps its name
+    assert [window.tabs.tabText(i) for i in range(2)] == ["Main", "Pool A"]
+    assert StateManager.Get("player_lists.2.name") == "Pool A"
+
+    # Opened again with its lists
+    again = PlayerListWidget()
+    assert [again.tabs.tabText(i) for i in range(again.tabs.count())] == ["Main", "Pool A"]
+
+    QMessageBox.question = lambda *args, **kwargs: QMessageBox.StandardButton.Yes
+    window.RemoveList(1)
+    assert window.tabs.count() == 1 and SettingsManager.settings["player_lists"] == {}
+    assert StateManager.Get("player_lists.2") is None
+
+
 if __name__ == "__main__":
     tests = [v for k, v in list(globals().items()) if k.startswith("Test")]
     for test in tests:

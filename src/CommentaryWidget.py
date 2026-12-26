@@ -11,7 +11,7 @@ from .PlayerDrag import PlayerDragBoard
 from .ScoreboardPlayerWidget import ScoreboardPlayerWidget
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import ThemedIcon
+from .Theme import CountSpin, ThemedIcon
 
 
 class CommentaryWidget(QDockWidget):
@@ -44,22 +44,24 @@ class CommentaryWidget(QDockWidget):
         col.setLayout(QVBoxLayout())
         col.layout().setContentsMargins(0, 0, 0, 0)
         topOptions.layout().addWidget(col)
-        self.commentatorNumber = QSpinBox()
         row = QWidget()
         row.setLayout(QHBoxLayout())
         row.layout().setContentsMargins(0, 0, 0, 0)
-        commsNumber = QLabel(QApplication.translate("app", "Number of Commentators"))
-        commsNumber.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        commsNumber, self.commentatorNumber = CountSpin(
+            "mic",
+            QApplication.translate("app", "Number of Commentators"),
+            self.SetCommentatorNumber,
+        )
         row.layout().addWidget(commsNumber)
         row.layout().addWidget(self.commentatorNumber)
-        self.commentatorNumber.valueChanged.connect(lambda val: self.SetCommentatorNumber(val))
 
-        self.characterNumber = QSpinBox()
-        charNumber = QLabel(QApplication.translate("app", "Characters per Player"))
-        charNumber.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        charNumber, self.characterNumber = CountSpin(
+            "gamepad",
+            QApplication.translate("app", "Characters per Player"),
+            self.SetCharacterNumber,
+        )
         row.layout().addWidget(charNumber)
         row.layout().addWidget(self.characterNumber)
-        self.characterNumber.valueChanged.connect(self.SetCharacterNumber)
 
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
@@ -113,6 +115,7 @@ class CommentaryWidget(QDockWidget):
         )
         self.compactAction.toggled.connect(self.SetCompactPlayers)
 
+        row.layout().addStretch()
         row.layout().addWidget(self.eyeBt)
         col.layout().addWidget(row)
 
@@ -194,14 +197,6 @@ class CommentaryWidget(QDockWidget):
                 path=f"commentary.{len(self.commentaryWidgets) + 1}",
             )
 
-            comm.btMoveUp.clicked.connect(
-                lambda x=None, index=len(self.commentaryWidgets): self.MoveUp(index)
-            )
-
-            comm.btMoveDown.clicked.connect(
-                lambda x=None, index=len(self.commentaryWidgets): self.MoveDown(index)
-            )
-
             comm.SetDetailsShown(not self.compactAction.isChecked())
 
             self.commentaryWidgets.append(comm)
@@ -244,20 +239,6 @@ class CommentaryWidget(QDockWidget):
             widget.SetData(playerData, False, True, no_mains)
             return True
         return False
-
-    # =====================================================
-    # ORDER
-    # =====================================================
-    def MoveUp(self, index):
-        if index > 0:
-            self.SwapComms(index, index - 1)
-
-    def MoveDown(self, index):
-        if index < len(self.commentaryWidgets) - 1:
-            self.SwapComms(index, index + 1)
-
-    def SwapComms(self, index1, index2):
-        self.commentaryWidgets[index1].SwapWith(self.commentaryWidgets[index2])
 
     # =====================================================
     # DISPLAY OPTIONS

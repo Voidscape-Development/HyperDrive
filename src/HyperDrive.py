@@ -37,7 +37,7 @@ if parse(qtpy.QT_VERSION).major == 6:
     QImageReader.setAllocationLimit(0)
 
 # The UI scale has to be set before the application is created
-from .Theme import ApplyUIScale, Theme, ThemedIcon
+from .Theme import ApplyUIScale, TabIcon, TextIcon, Theme, ThemedIcon
 
 ApplyUIScale()
 
@@ -411,25 +411,25 @@ class Window(QMainWindow):
         self.dockWidgets = []
 
         bracket = BracketWidget()
-        bracket.setWindowIcon(ThemedIcon("assets/icons/tabs/bracket.svg"))
+        bracket.setWindowIcon(TabIcon("bracket"))
         bracket.setObjectName(QApplication.translate("app", "Bracket"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, bracket)
         self.dockWidgets.append(bracket)
 
         tournamentInfo = TournamentInfoWidget()
-        tournamentInfo.setWindowIcon(ThemedIcon("assets/icons/tabs/tournament_info.svg"))
+        tournamentInfo.setWindowIcon(TabIcon("tournament_info"))
         tournamentInfo.setObjectName(QApplication.translate("app", "Tournament Info"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, tournamentInfo)
         self.dockWidgets.append(tournamentInfo)
 
         teamBattle = TeamBattleWidget()
-        teamBattle.setWindowIcon(ThemedIcon("assets/icons/tabs/team_battle.svg"))
+        teamBattle.setWindowIcon(TabIcon("team_battle"))
         teamBattle.setObjectName(QApplication.translate("app", "Crew/Team Battle"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, teamBattle)
         self.dockWidgets.append(teamBattle)
 
         self.scoreboard = ScoreboardManager.instance
-        self.scoreboard.setWindowIcon(ThemedIcon("assets/icons/tabs/scoreboard.svg"))
+        self.scoreboard.setWindowIcon(TabIcon("scoreboard"))
         self.scoreboard.setObjectName(QApplication.translate("app", "Scoreboard Manager"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.scoreboard)
         self.dockWidgets.append(self.scoreboard)
@@ -438,26 +438,26 @@ class Window(QMainWindow):
         )
 
         self.stageWidget = ScoreboardStageWidget()
-        self.stageWidget.setWindowIcon(ThemedIcon("assets/icons/tabs/ruleset.svg"))
+        self.stageWidget.setWindowIcon(TabIcon("ruleset"))
         self.stageWidget.setObjectName(QApplication.translate("app", "Stage"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.stageWidget)
         self.dockWidgets.append(self.stageWidget)
 
         streamQueue = StreamQueueWidget()
-        streamQueue.setWindowIcon(ThemedIcon("assets/icons/tabs/stream_queue.svg"))
+        streamQueue.setWindowIcon(TabIcon("stream_queue"))
         streamQueue.setObjectName(QApplication.translate("app", "Stream Queue"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, streamQueue)
         self.dockWidgets.append(streamQueue)
 
         commentary = CommentaryWidget()
-        commentary.setWindowIcon(ThemedIcon("assets/icons/tabs/commentary.svg"))
+        commentary.setWindowIcon(TabIcon("commentary"))
         commentary.setObjectName(QApplication.translate("app", "Commentary"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, commentary)
         self.dockWidgets.append(commentary)
 
         DisplayControls()
         displayControls = DisplayControlsWidget()
-        displayControls.setWindowIcon(ThemedIcon("assets/icons/tabs/display_controls.svg"))
+        displayControls.setWindowIcon(TabIcon("display_controls"))
         displayControls.setObjectName(QApplication.translate("app", "Display Controls"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, displayControls)
         self.dockWidgets.append(displayControls)
@@ -475,7 +475,7 @@ class Window(QMainWindow):
         )
 
         playerList = PlayerListWidget()
-        playerList.setWindowIcon(ThemedIcon("assets/icons/tabs/player_list.svg"))
+        playerList.setWindowIcon(TabIcon("player_list"))
         playerList.setObjectName(QApplication.translate("app", "Player List"))
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, playerList)
         self.dockWidgets.append(playerList)
@@ -666,7 +666,7 @@ class Window(QMainWindow):
         self.workspaces = Workspaces(self, self.qtSettings)
         self.workspaceBt = self.commandBar.AddWidget(
             BarButton(
-                ThemedIcon("assets/icons/workspace.svg"),
+                TextIcon("assets/icons/workspace.svg"),
                 QApplication.translate("app", "Workspace"),
             )
         )
