@@ -16,7 +16,8 @@ in [Settings › Crew battles](hyperdrive://open/settings/crew-battles).
 
 ## Running a battle
 
-1. Pick the **Mode**, and the number of **Players** and **Characters** per team. The
+1. Pick the **Mode**, and the number of players per team (people icon) and characters
+   per player (gamepad icon). The
    **Phase** and **Match** next to them work like the [scoreboard](scoreboard.md)'s, and
    the 👁 menu hides player fields you don't use.
 2. Fill in each team's name and players (type a tag to fill in a player from your
@@ -33,7 +34,7 @@ Mode** resets the whole battle.
 ## Players on deck
 
 A team can bring more players than get to play: for example, a crew of 7 where only 4
-play. Pick a **Limited Plays** mode, set **Players** to the size of the crews (7) and
+play. Pick a **Limited Plays** mode, set the players (people icon) to the size of the crews (7) and
 **Plays** to how many of them play (4). Plays starts one under Players, can't be more than
 Players, and stays where you set it when Players changes. The **Plays** and **First player
 starts** options only show in the Limited Plays modes.
