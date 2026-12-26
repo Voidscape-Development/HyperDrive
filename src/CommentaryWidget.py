@@ -44,15 +44,16 @@ class CommentaryWidget(QDockWidget):
         col.setLayout(QVBoxLayout())
         col.layout().setContentsMargins(0, 0, 0, 0)
         topOptions.layout().addWidget(col)
-        self.commentatorNumber = QSpinBox()
         row = QWidget()
         row.setLayout(QHBoxLayout())
         row.layout().setContentsMargins(0, 0, 0, 0)
-        commsNumber = QLabel(QApplication.translate("app", "Number of Commentators"))
-        commsNumber.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        commsNumber, self.commentatorNumber = CountSpin(
+            "mic",
+            QApplication.translate("app", "Number of Commentators"),
+            self.SetCommentatorNumber,
+        )
         row.layout().addWidget(commsNumber)
         row.layout().addWidget(self.commentatorNumber)
-        self.commentatorNumber.valueChanged.connect(lambda val: self.SetCommentatorNumber(val))
 
         charNumber, self.characterNumber = CountSpin(
             "gamepad",
@@ -114,6 +115,7 @@ class CommentaryWidget(QDockWidget):
         )
         self.compactAction.toggled.connect(self.SetCompactPlayers)
 
+        row.layout().addStretch()
         row.layout().addWidget(self.eyeBt)
         col.layout().addWidget(row)
 

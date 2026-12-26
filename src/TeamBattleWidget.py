@@ -17,7 +17,7 @@ from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .TeamBattleModeEnum import TeamBattleModeEnum
 from .TeamPlayerWidget import TeamPlayerWidget
-from .Theme import ThemedIcon
+from .Theme import IconLabel, ThemedIcon
 
 
 class TeamBattleSignals(QObject):
@@ -174,8 +174,10 @@ class TeamBattleWidget(QDockWidget):
         rulesLayout.setHorizontalSpacing(6)
         rulesLayout.setVerticalSpacing(3)
 
-        playerLabel = QLabel(QApplication.translate("app", "Players"))
-        charLabel = QLabel(QApplication.translate("app", "Characters"))
+        playerLabel = IconLabel("people", QApplication.translate("app", "Players per Team"))
+        charLabel = IconLabel("gamepad", QApplication.translate("app", "Characters per Player"))
+        self.playerNumber.setToolTip(playerLabel.toolTip())
+        self.characterNumber.setToolTip(charLabel.toolTip())
         modeLabel = QLabel(QApplication.translate("app", "Mode"))
 
         rulesLayout.addWidget(
