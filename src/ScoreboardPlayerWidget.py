@@ -396,9 +396,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     def UpdateDetailsButton(self):
         self.detailsButton.setIcon(
             ThemedIcon(
-                "assets/icons/arrow_down.svg"
+                "assets/icons/chevron_down.svg"
                 if self.detailsShown
-                else "assets/icons/arrow_right.svg"
+                else "assets/icons/chevron_right.svg"
             )
         )
         self.detailsButton.setToolTip(
