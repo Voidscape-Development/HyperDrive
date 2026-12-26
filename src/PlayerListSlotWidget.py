@@ -155,19 +155,6 @@ class PlayerListSlotWidget(QGroupBox):
 
             index = len(self.playerWidgets) - 1
 
-            p.btMoveUp.clicked.connect(
-                lambda x=None, index=index, p=p: p.SwapWith(
-                    self.playerWidgets[max(0, self.playerWidgets.index(p) - 1)]
-                )
-            )
-            p.btMoveDown.clicked.connect(
-                lambda x=None, index=index, p=p: p.SwapWith(
-                    self.playerWidgets[
-                        min(len(self.playerWidgets) - 1, self.playerWidgets.index(p) + 1)
-                    ]
-                )
-            )
-
             p.instanceSignals.dataChanged.connect(self.ChildDataChangedEmit)
 
             # Folded as it was last time, or as the list's "compact players" says

@@ -115,15 +115,6 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt.clicked.connect(self.Clear)
         titleContainer.addWidget(self.clear_bt)
 
-        self.btMoveUp = QPushButton()
-        self.btMoveUp.setFixedSize(24, 24)
-        self.btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-        titleContainer.addWidget(self.btMoveUp)
-        self.btMoveDown = QPushButton()
-        self.btMoveDown.setFixedSize(24, 24)
-        self.btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-        titleContainer.addWidget(self.btMoveDown)
-
         self.SetIndex(index, teamNumber)
 
         self.lastExportedName = ""

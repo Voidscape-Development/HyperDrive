@@ -147,17 +147,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt.clicked.connect(self.Clear)
         self.clear_bt.setMinimumWidth(1)
 
-        # Move up/down
         titleContainer = self.findChild(QHBoxLayout, "titleContainer")
         titleContainer.setSpacing(4)
-        self.btMoveUp = QPushButton()
-        self.btMoveUp.setFixedSize(24, 24)
-        self.btMoveUp.setIcon(ThemedIcon("./assets/icons/arrow_up.svg"))
-        titleContainer.addWidget(self.btMoveUp)
-        self.btMoveDown = QPushButton()
-        self.btMoveDown.setFixedSize(24, 24)
-        self.btMoveDown.setIcon(ThemedIcon("./assets/icons/arrow_down.svg"))
-        titleContainer.addWidget(self.btMoveDown)
 
         # Shows or folds away the fields after the tag and characters
         self.hiddenElements = set()

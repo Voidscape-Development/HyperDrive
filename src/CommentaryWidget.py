@@ -194,14 +194,6 @@ class CommentaryWidget(QDockWidget):
                 path=f"commentary.{len(self.commentaryWidgets) + 1}",
             )
 
-            comm.btMoveUp.clicked.connect(
-                lambda x=None, index=len(self.commentaryWidgets): self.MoveUp(index)
-            )
-
-            comm.btMoveDown.clicked.connect(
-                lambda x=None, index=len(self.commentaryWidgets): self.MoveDown(index)
-            )
-
             comm.SetDetailsShown(not self.compactAction.isChecked())
 
             self.commentaryWidgets.append(comm)
@@ -244,20 +236,6 @@ class CommentaryWidget(QDockWidget):
             widget.SetData(playerData, False, True, no_mains)
             return True
         return False
-
-    # =====================================================
-    # ORDER
-    # =====================================================
-    def MoveUp(self, index):
-        if index > 0:
-            self.SwapComms(index, index - 1)
-
-    def MoveDown(self, index):
-        if index < len(self.commentaryWidgets) - 1:
-            self.SwapComms(index, index + 1)
-
-    def SwapComms(self, index1, index2):
-        self.commentaryWidgets[index1].SwapWith(self.commentaryWidgets[index2])
 
     # =====================================================
     # DISPLAY OPTIONS

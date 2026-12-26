@@ -553,13 +553,6 @@ class TeamBattleWidget(QDockWidget):
         ]:
             signal.connect(lambda _, team=team: self.TeamTotalScoreExport(team))
 
-        p.btMoveUp.clicked.connect(
-            lambda checked=False, p=p, team=team: self.MovePlayer(team, p, -1)
-        )
-        p.btMoveDown.clicked.connect(
-            lambda checked=False, p=p, team=team: self.MovePlayer(team, p, 1)
-        )
-
         players.append(p)
         self.dragBoard.Register(p)
 
@@ -611,11 +604,6 @@ class TeamBattleWidget(QDockWidget):
                         StateManager.Unset(f"team_battle.team.{team}.player.{k}")
 
         self.TotalScoreExport()
-
-    def MovePlayer(self, team: int, p: TeamPlayerWidget, offset: int):
-        players = self.Players(team)
-        index = max(0, min(len(players) - 1, players.index(p) + offset))
-        self.SwapPlayers(p, players[index])
 
     def SwapPlayers(self, p: TeamPlayerWidget, other: TeamPlayerWidget):
         """Swaps two players' data. The active and eliminated checkboxes go

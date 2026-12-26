@@ -732,19 +732,6 @@ class ScoreboardWidget(QWidget):
                 ]
             )
 
-            p.btMoveUp.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team1playerWidgets[max(0, self.team1playerWidgets.index(p) - 1)]
-                )
-            )
-            p.btMoveDown.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team1playerWidgets[
-                        min(len(self.team1playerWidgets) - 1, self.team1playerWidgets.index(p) + 1)
-                    ]
-                )
-            )
-
             p.instanceSignals.playerId_changed.connect(self.stats.signals.RecentSetsSignal.emit)
             p.instanceSignals.player1Id_changed.connect(self.stats.signals.LastSetsP1Signal.emit)
             p.instanceSignals.player1Id_changed.connect(
@@ -777,19 +764,6 @@ class ScoreboardWidget(QWidget):
                         self.team2column.findChild(QCheckBox, "losers").isChecked(),
                     ),
                 ]
-            )
-
-            p.btMoveUp.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team2playerWidgets[max(0, self.team2playerWidgets.index(p) - 1)]
-                )
-            )
-            p.btMoveDown.clicked.connect(
-                lambda index, p=p: p.SwapWith(
-                    self.team2playerWidgets[
-                        min(len(self.team2playerWidgets) - 1, self.team2playerWidgets.index(p) + 1)
-                    ]
-                )
             )
 
             p.instanceSignals.playerId_changed.connect(self.stats.signals.RecentSetsSignal.emit)

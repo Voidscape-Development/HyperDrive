@@ -33,9 +33,6 @@ jobs:
         run: |
           failed=0
           for test in test/test_*.py; do
-            # Draws eyesight markers on downloaded game assets, to be checked
-            # by eye: it has nothing to assert, and the assets aren't here
-            if [ "$test" = test/test_eyesights.py ]; then continue; fi
             echo "::group::$test"
             if ! timeout 600 uv run --no-sync python "$test"; then
               echo "::error file=$test::$test failed"
