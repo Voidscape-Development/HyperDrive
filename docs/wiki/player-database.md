@@ -4,7 +4,7 @@ HyperDrive keeps the players you save in a local database (`user_data/players.db
 their real name, pronouns, location, socials and mains are filled in whenever you type their
 tag, with or without a tournament loaded.
 
-Open it from ☰ › [Player database](hyperdrive://open/player-database). It has five tabs.
+Open it from ☰ › [Player database](hyperdrive://open/player-database). It has six tabs.
 
 ## Players
 
@@ -62,6 +62,12 @@ layout side is described in `docs/layout-data.md`, under *Custom player data*.
 Drop images on either tab (or **Add...**) to add them; **Rename...**, **Delete** and
 **Open Folder** manage the rest.
 
+## Custom flags
+
+Flags of your own (a region, a community, a pride flag...), listed by name after the countries
+wherever a country is picked. The tab works like the logo tabs; names need at least 3
+characters, so they can't be mistaken for a country code.
+
 ## Where the files are
 
 Everything is in `user_data/`, which you can also edit by hand:
@@ -72,6 +78,7 @@ Everything is in `user_data/`, which you can also edit by hand:
 | `user_data/player_avatar/` | Avatars |
 | `user_data/sponsor_logo/` | Sponsor logos |
 | `user_data/team_logo/` | Team logos |
+| `user_data/additional_flag/` | Custom flags |
 | `user_data/custom_player_export/` | Custom data, a folder per player |
 
 Copy `user_data/` to keep your players when you update HyperDrive (see

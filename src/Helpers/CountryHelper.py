@@ -1,6 +1,5 @@
 import os
 import re
-import shutil
 import sys
 import traceback
 import unicodedata
@@ -138,48 +137,43 @@ class CountryHelper(QObject):
 
             CountryHelper.signals.countriesUpdated.emit()
 
-            for flag in sorted(os.listdir(CountryHelper.FLAGS_DIR)):
-                CountryHelper.AppendCustomFlag(flag)
+            CountryHelper.SyncCustomFlags()
         except:
             logger.error(traceback.format_exc())
 
     # =====================================================
     # CUSTOM FLAGS
     # =====================================================
-    def AppendCustomFlag(flag):
-        """Lists an image of FLAGS_DIR after the countries, under the Custom
-        Flags separator. False for names under 3 characters, which could be
-        a country's code, and for flags already listed."""
-        name = os.path.splitext(flag)[0]
+    def SyncCustomFlags():
+        """Lists the images of FLAGS_DIR after the countries, under a Custom
+        Flags separator, and drops those whose file is gone. Names under 3
+        characters are left out: they could be a country's code."""
         model = CountryHelper.countryModel
-        if len(name) < 3 or model.findItems(name):
-            return False
-        title = "    " + QApplication.translate("app", "Custom Flags").upper() + "    "
-        if not model.findItems(title):
-            separator = QStandardItem(title)
+        os.makedirs(CountryHelper.FLAGS_DIR, exist_ok=True)
+        flags = {os.path.splitext(f)[0]: f for f in sorted(os.listdir(CountryHelper.FLAGS_DIR))}
+        flags = {name: f for name, f in flags.items() if len(name) >= 3}
+        # The empty row and the countries, then the separator, then the flags
+        start = len(CountryHelper.countries) + 1
+        for row in reversed(range(start + 1, model.rowCount())):
+            if flags.pop(model.item(row).text(), None) is None:
+                model.removeRow(row)
+        if flags and model.rowCount() == start:
+            separator = QStandardItem(
+                "    " + QApplication.translate("app", "Custom Flags").upper() + "    "
+            )
             separator.setEnabled(False)
             separator.setSelectable(False)
             model.appendRow(separator)
-        asset = f"{CountryHelper.FLAGS_DIR}/{flag}"
-        item = QStandardItem(QIcon(asset), name)
-        item.setData(
-            {"name": name, "display_name": name, "en_name": name, "code": name, "asset": asset},
-            Qt.ItemDataRole.UserRole,
-        )
-        model.appendRow(item)
-        return True
-
-    def AddCustomFlag(path):
-        """Copies an image into FLAGS_DIR and lists it, named after its file"""
-        flag = os.path.basename(path)
-        if len(os.path.splitext(flag)[0]) < 3:
-            return False
-        os.makedirs(CountryHelper.FLAGS_DIR, exist_ok=True)
-        target = os.path.join(CountryHelper.FLAGS_DIR, flag)
-        if os.path.abspath(path) != os.path.abspath(target):
-            shutil.copyfile(path, target)
-        CountryHelper.AppendCustomFlag(flag)
-        return True
+        for name, flag in flags.items():
+            asset = f"{CountryHelper.FLAGS_DIR}/{flag}"
+            item = QStandardItem(QIcon(asset), name)
+            item.setData(
+                {"name": name, "display_name": name, "en_name": name, "code": name, "asset": asset},
+                Qt.ItemDataRole.UserRole,
+            )
+            model.appendRow(item)
+        if model.rowCount() == start + 1:
+            model.removeRow(start)
 
     # =====================================================
     # LOOKUPS

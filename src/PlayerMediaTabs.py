@@ -10,6 +10,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
+from .Helpers.CountryHelper import CountryHelper
 from .Helpers.DynamicExport import DynamicExport
 from .Helpers.MediaHelper import (
     AVATAR_DIR,
@@ -844,7 +845,7 @@ class LogoGridTab(QWidget):
             self.grid.addItem(item)
             if name in select:
                 item.setSelected(True)
-        self.countLabel.setText(QApplication.translate("app", "{0} logos").format(len(names)))
+        self.countLabel.setText(QApplication.translate("app", "{0} images").format(len(names)))
         self.Filter(self.search.text())
 
     def Filter(self, text: str):
@@ -871,7 +872,7 @@ class LogoGridTab(QWidget):
 
     def ChooseImages(self):
         paths, _ = QFileDialog.getOpenFileNames(
-            self, QApplication.translate("app", "Add Logos"), "", MediaHelper.ImageFilter()
+            self, QApplication.translate("app", "Add Images"), "", MediaHelper.ImageFilter()
         )
         if paths:
             self.AddImages(paths)
@@ -880,7 +881,7 @@ class LogoGridTab(QWidget):
         added = []
         for source in paths:
             default = os.path.splitext(os.path.basename(source))[0]
-            name = self.AskName(QApplication.translate("app", "Add Logo"), default)
+            name = self.AskName(QApplication.translate("app", "Add Image"), default)
             if not name:
                 continue
             destination = self.pathFor(name)
@@ -902,7 +903,7 @@ class LogoGridTab(QWidget):
             return
         path = selected[0].data(PathRole)
         oldName = selected[0].text()
-        name = self.AskName(QApplication.translate("app", "Rename Logo"), oldName)
+        name = self.AskName(QApplication.translate("app", "Rename Image"), oldName)
         if not name:
             return
         destination = self.pathFor(name)
@@ -927,7 +928,7 @@ class LogoGridTab(QWidget):
         answer = QMessageBox.question(
             self,
             QApplication.translate("app", "Delete"),
-            QApplication.translate("app", "Delete {0} logos?").format(len(selected))
+            QApplication.translate("app", "Delete {0} images?").format(len(selected))
             if len(selected) > 1
             else QApplication.translate("app", "Delete {0}?").format(selected[0].text()),
         )
@@ -962,3 +963,37 @@ def TeamLogosTab():
             "Drop images here to add them.",
         ),
     )
+
+
+class FlagsTab(LogoGridTab):
+    """The custom flags, listed after the countries in every country list"""
+
+    def __init__(self, parent=None):
+        super().__init__(
+            CountryHelper.FLAGS_DIR,
+            lambda name: f"{CountryHelper.FLAGS_DIR}/{MediaHelper.Sanitize(name)}.png",
+            QApplication.translate(
+                "app",
+                "Flags of your own (a region, a community, a pride flag...), listed by name "
+                "after the countries wherever a country is picked. Names need at least 3 "
+                "characters. Drop images here to add them.",
+            ),
+            parent,
+        )
+
+    def Refresh(self, select=None):
+        CountryHelper.SyncCustomFlags()
+        super().Refresh(select)
+
+    def AskName(self, title, default):
+        name = super().AskName(title, default)
+        if name and len(name) < 3:
+            ShowError(
+                self,
+                QApplication.translate(
+                    "app",
+                    "{0} could be mistaken for a country code: names need at least 3 characters.",
+                ).format(name),
+            )
+            return None
+        return name

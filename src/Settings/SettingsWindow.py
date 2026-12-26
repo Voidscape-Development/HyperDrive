@@ -8,7 +8,6 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
-from ..Helpers.CountryHelper import CountryHelper
 from ..Helpers.DynamicExport import DynamicExport
 from ..Scheduler import (
     BRACKET_AUTO_UPDATE_DEFAULT_INTERVAL_SECS,
@@ -24,7 +23,7 @@ from ..Scheduler import (
 from ..SettingsManager import SettingsManager
 from ..Theme import ThemedIcon
 from .AppearanceSettings import AppearanceSettings
-from .Controls import Banner, Description, NoDefaultButtons, SettingRow, SettingsPage
+from .Controls import Banner, Description, NoDefaultButtons, SettingsPage
 from .PronounSettings import PronounSettings
 from .SettingsWidget import (
     TYPE_NUMBER,
@@ -424,9 +423,8 @@ class SettingsWindow(QDialog):
                 ),
             ),
         )
-        group = page.AddGroup(_tr("settings", "Player Info"))
         self.Rows(
-            group,
+            page.AddGroup(_tr("settings", "Player Info")),
             Setting(
                 "general.local_player_data",
                 TYPE_TOGGLE,
@@ -449,7 +447,6 @@ class SettingsWindow(QDialog):
                 restart=True,
             ),
         )
-        group.AddRow(self.CustomFlagsRow())
         self.AddPage(
             "scoreboard", _tr("settings", "Scoreboard"), "assets/icons/scoreboard.svg", page
         )
@@ -700,54 +697,6 @@ class SettingsWindow(QDialog):
         self.AddPage("data", _tr("settings", "Data & File Export"), "assets/icons/db.svg", page)
 
     # The API keys, on their page and on the pages that need them
-    def CustomFlagsRow(self):
-        buttons = QWidget()
-        layout = QHBoxLayout(buttons)
-        layout.setContentsMargins(0, 0, 0, 0)
-        add = QPushButton(_tr("settings", "Add..."))
-        add.clicked.connect(self.AddCustomFlags)
-        layout.addWidget(add)
-        folder = QPushButton(_tr("settings", "Open Folder"))
-        folder.clicked.connect(
-            lambda: QDesktopServices.openUrl(
-                QUrl.fromLocalFile(os.path.abspath(CountryHelper.FLAGS_DIR))
-            )
-        )
-        layout.addWidget(folder)
-        return SettingRow(
-            _tr("settings", "Custom Flags"),
-            buttons,
-            _tr(
-                "settings",
-                "Images listed after the countries in every country list, named after their files",
-            ),
-            reset=False,
-        )
-
-    def AddCustomFlags(self):
-        paths, _ = QFileDialog.getOpenFileNames(
-            self,
-            _tr("settings", "Add Custom Flags"),
-            "",
-            _tr("settings", "Images") + " (*.png *.svg *.jpg *.jpeg *.webp *.gif)",
-        )
-        try:
-            skipped = [os.path.basename(p) for p in paths if not CountryHelper.AddCustomFlag(p)]
-        except OSError as e:
-            QMessageBox.warning(self, _tr("settings", "Add Custom Flags"), str(e))
-            return
-        if skipped:
-            QMessageBox.warning(
-                self,
-                _tr("settings", "Add Custom Flags"),
-                _tr(
-                    "settings",
-                    "Not added, their names need at least 3 characters so they can't be mistaken for a country code:",
-                )
-                + "\n"
-                + "\n".join(skipped),
-            )
-
     def StartggKey(self):
         return Setting(
             "api_keys.startgg",
