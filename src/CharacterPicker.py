@@ -46,15 +46,18 @@ def DisplayName(en_name):
     return character.get("display_name") or en_name
 
 
-def MainsOf(player):
-    """The en_names of a player's (a player DB entry's) mains in the game
-    loaded, in order."""
+def MainsOf(player, game=None):
+    """The en_names of a player's (a player DB entry's) mains in a game
+    (the one loaded when not given), in order."""
     mains = (player or {}).get("mains")
     if not isinstance(mains, dict):
         return []
     selected = GameAssetManager.instance.selectedGame or {}
-    game = selected.get("codename")
-    entries = mains.get(game) or mains.get(selected.get("base_game_dir", game)) or []
+    if game in (None, selected.get("codename")):
+        game = selected.get("codename")
+        entries = mains.get(game) or mains.get(selected.get("base_game_dir", game)) or []
+    else:
+        entries = mains.get(game) or []
     names = []
     for main in entries:
         if isinstance(main, list) and main and isinstance(main[0], str) and main[0]:
@@ -66,16 +69,17 @@ def MainsOf(player):
 # =====================================================
 # RECENT CHARACTERS
 # =====================================================
-def RecentCharacters():
-    recent = SettingsManager.Get(f"{RECENT_KEY}.{GameCodename()}", []) if GameCodename() else []
+def RecentCharacters(game=None):
+    game = game or GameCodename()
+    recent = SettingsManager.Get(f"{RECENT_KEY}.{game}", []) if game else []
     return [c for c in recent if isinstance(c, str)]
 
 
-def AddRecentCharacter(en_name):
-    game = GameCodename()
+def AddRecentCharacter(en_name, game=None):
+    game = game or GameCodename()
     if not game or not en_name:
         return
-    recent = [en_name] + [c for c in RecentCharacters() if c != en_name]
+    recent = [en_name] + [c for c in RecentCharacters(game) if c != en_name]
     SettingsManager.Set(f"{RECENT_KEY}.{game}", recent[:RECENT_COUNT])
 
 
@@ -500,7 +504,9 @@ class CharacterPickerPopup(QFrame):
             byName[data.get("en_name")] = row
             if text and text not in f"{name} {data.get('en_name')}".lower():
                 continue
-            icon = _IconCache.Get(data.get("en_name"), index.data(Qt.ItemDataRole.DecorationRole))
+            icon = index.data(Qt.ItemDataRole.DecorationRole)
+            if not self.characterCombo.game:
+                icon = _IconCache.Get(data.get("en_name"), icon)
             tiles.append((icon, name, row))
         return tiles, byName
 
@@ -570,7 +576,7 @@ class CharacterPickerPopup(QFrame):
         showMains = SettingsManager.Get(SHOW_MAINS_KEY, True) and not searching
         showRecent = SettingsManager.Get(SHOW_RECENT_KEY, True) and not searching
         mains = provider() if callable(provider) and showMains else []
-        recent = RecentCharacters()[:COLUMNS] if showRecent else []
+        recent = RecentCharacters(self.characterCombo.game)[:COLUMNS] if showRecent else []
         anyShown = False
         for (label, view), names in [
             ((mainsLabel, mainsView), mains),
@@ -598,7 +604,7 @@ class CharacterPickerPopup(QFrame):
             if data is None:
                 self.close()
                 return
-            AddRecentCharacter(data.get("en_name"))
+            AddRecentCharacter(data.get("en_name"), self.characterCombo.game)
             if self.skinCombo is None or self.skinCombo.count() <= 1:
                 self.close()
                 return
@@ -619,10 +625,12 @@ class CharacterPickerPopup(QFrame):
 # =====================================================
 class CharacterCombo(QComboBox):
     """The character dropdown, opening the grid. mainsProvider, when set,
-    returns the en_names shown first as the player's mains."""
+    returns the en_names shown first as the player's mains. game is the
+    codename of its model's game when that isn't the one loaded."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
+        self.game = None
         self.skinCombo = None
         self.variantCombo = None
         self.mainsProvider = None

@@ -379,6 +379,7 @@ _ICONS = {
     "chevron-up": '<path d="M6 15l6-6 6 6" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     "check": '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="{color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
     "dot": '<circle cx="12" cy="12" r="5" fill="{color}"/>',
+    "close": '<path d="M7 7l10 10M17 7L7 17" fill="none" stroke="{color}" stroke-width="2.4" stroke-linecap="round"/>',
 }
 
 
@@ -934,6 +935,7 @@ class Theme:
         spinBottom = max(2 * inputV - 3 - spinTop, 0)
         font = theme["font"].replace('"', "")
         fontRule = f'QWidget {{ font-family: "{font}"; }}' if font else ""
+        drop = max(-1, min(Theme.CapDrop(), 3))
         icons = {
             "down": ThemeIcon("chevron-down", c["muted"]),
             "up": ThemeIcon("chevron-up", c["muted"]),
@@ -943,6 +945,8 @@ class Theme:
             "dot": ThemeIcon("dot", c["onAccent"]),
             "checkDisabled": ThemeIcon("check", c["disabled"]),
             "dotDisabled": ThemeIcon("dot", c["disabled"]),
+            "close": ThemeIcon("close", c["muted"]),
+            "closeHover": ThemeIcon("close", c["text"]),
         }
         c = {k: v.name() for k, v in c.items()}
         return (
@@ -1079,7 +1083,13 @@ class Theme:
         }}
         QTabBar::tab:hover {{ color: {c["text"]}; background: {c["raised"]}; }}
         QTabBar::tab:selected {{ color: {c["text"]}; border-bottom: 2px solid {c["accent"]}; }}
-        QTabBar::close-button {{ subcontrol-position: right; }}
+        QTabBar::close-button {{
+            subcontrol-position: right; image: url({icons["close"]});
+            width: 12px; height: 12px; border-radius: {min(r, 4)}px;
+            /* Level with the title's capitals, centered above the tab's bottom border */
+            padding: {1 + drop}px 2px {3 - drop}px 2px;
+        }}
+        QTabBar::close-button:hover {{ image: url({icons["closeHover"]}); background: {c["raisedHover"]}; }}
         /* Document mode tab widgets draw no pane, and their tab bar's base
            was drawn as a stray line above the tabs */
         QTabWidget[documentMode="true"] > QTabBar {{ qproperty-drawBase: 0; }}

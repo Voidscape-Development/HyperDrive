@@ -38,6 +38,11 @@ both at once. HyperDrive remembers where you put them.
 
 Closed a widget by mistake? Bring it back from the Widgets button (grid icon) in the top bar.
 
+## The bottom bar
+
+System messages show at the bottom of the window for a few seconds, e.g. a bracket loaded
+from Start.GG or a request that failed. A new message replaces the one shown.
+
 ## The menu (☰)
 
 | Item | What it does |

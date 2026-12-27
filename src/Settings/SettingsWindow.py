@@ -250,6 +250,16 @@ class SettingsWindow(QDialog):
                 minimum=BRACKET_AUTO_UPDATE_MIN_INTERVAL_SECS,
                 suffix="s",
             ),
+            Setting(
+                "general.bracket_import_shared_channels",
+                TYPE_TOGGLE,
+                False,
+                _tr("settings.general", "Load Brackets on Every Channel Sharing One"),
+                _tr(
+                    "settings.general",
+                    "Loading a phase group from Start.GG on a bracket channel also shows it on the other channels that showed the same bracket, e.g. the same display with another focus",
+                ),
+            ),
         )
         self.AddPage("general", _tr("settings", "General"), "assets/icons/settings.svg", page)
 

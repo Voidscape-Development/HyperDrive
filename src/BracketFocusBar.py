@@ -353,20 +353,6 @@ class BracketFocusBar(QWidget):
         if name and name != old and self.focus.RenameChannel(old, name) is None:
             self.NameTaken(name)
 
-    def RemoveChannel(self):
-        name = self.focus.current
-        if name == MAIN_CHANNEL:
-            return
-        answer = QMessageBox.question(
-            self,
-            QApplication.translate("app", "Remove Channel"),
-            QApplication.translate(
-                "app", 'Remove the channel "{0}"? Layouts showing it will show nothing.'
-            ).format(name),
-        )
-        if answer == QMessageBox.StandardButton.Yes:
-            self.focus.RemoveChannel(name)
-
     # =====================================================
     # FOCUS
     # =====================================================

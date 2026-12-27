@@ -167,6 +167,8 @@ from .SeedManager import SeedManager
 from .Settings.SettingsWindow import SettingsWindow
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
+from .StatusBar import ShowStatus
+from .StatusBar import signals as statusSignals
 from .StreamQueueWidget import StreamQueueWidget
 from .TeamBattleWidget import TeamBattleWidget
 from .TournamentDataManager import TournamentDataManager
@@ -500,6 +502,17 @@ class Window(QMainWindow):
         )
         TournamentDataManager.instance.signals.activity_finished.connect(
             self.commandBar.activity.Finish
+        )
+
+        # System messages, at the bottom (StatusBar.ShowStatus)
+        statusSignals.message.connect(self.statusBar().showMessage)
+        TournamentDataManager.instance.signals.provider_error.connect(
+            lambda what, kind, message: ShowStatus(
+                QApplication.translate("app", "Request failed ({0}): {1}").format(what, message), 10
+            )
+        )
+        TournamentDataManager.instance.signals.tournament_error.connect(
+            lambda url, kind, message: ShowStatus(message, 15)
         )
 
         logo = QLabel()

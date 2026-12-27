@@ -10,6 +10,7 @@ from .GameAssetManager import GameAssetManager, LocaleKeys, Localized
 from .Helpers import SocialsHelper
 from .Helpers.CharacterIconHelper import PlaceholderPixmap
 from .Helpers.CountryHelper import CountryHelper
+from .Helpers.CustomPlayerCompleter import PlayerTagDelegate
 from .Helpers.DictHelper import deep_clone
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.PronounHelper import PronounHelper
@@ -84,7 +85,7 @@ def _GameModels(game):
             item.setIcon(
                 QIcon(icons[name][0]) if icons[name] else QIcon(PlaceholderPixmap(display, 32))
             )
-            item.setData({"en_name": name}, Qt.ItemDataRole.UserRole)
+            item.setData({"en_name": name, "display_name": display}, Qt.ItemDataRole.UserRole)
             characterModel.appendRow(item)
 
             skinModels[name] = QStandardItemModel()
@@ -101,8 +102,7 @@ def _GameModels(game):
 
 class MainRow(QWidget):
     """One of a player's mains: character, skin, and the variant is kept as
-    is. Only the loaded game has the character grid: another game's
-    characters and skins are plain lists."""
+    is. Both dropdowns open the character grid."""
 
     removed = Signal(object)
     changed = Signal()
@@ -113,18 +113,19 @@ class MainRow(QWidget):
         self.layout().setContentsMargins(0, 0, 0, 0)
 
         manager = GameAssetManager.instance
+        self.character = CharacterCombo()
+        self.character.mainsProvider = mainsProvider
         if game == manager.selectedGame.get("codename"):
-            # Both open the character grid
-            self.character = CharacterCombo()
-            self.character.mainsProvider = mainsProvider
-            self.character.setModel(manager.characterModel)
-            self.skin = SkinCombo(self.character)
-            self.skinModels = manager.skinModels
+            characterModel, self.skinModels = manager.characterModel, manager.skinModels
         else:
+            self.character.game = game
             characterModel, self.skinModels = _GameModels(game)
-            self.character = _SearchableCombo(characterModel)
-            self.skin = QComboBox()
+        self.character.setModel(characterModel)
+        self.skin = SkinCombo(self.character)
         self.skin.setIconSize(QSize(24, 24))
+        # As tall as the character's, also while it has no skins (and no icons)
+        self.skin.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Minimum)
+        self.setSizePolicy(QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed)
         self.character.setIconSize(QSize(24, 24))
         self.character.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.layout().addWidget(self.character, 3)
@@ -217,6 +218,7 @@ class PlayersTab(QWidget):
         self.table.verticalHeader().setVisible(False)
         self.table.setIconSize(QSize(24, 24))
         self.table.setWordWrap(False)
+        self.table.setItemDelegateForColumn(0, PlayerTagDelegate(self.table))
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.selectionModel().selectionChanged.connect(self.SelectionChanged)
         listWidget.layout().addWidget(self.table)
@@ -386,6 +388,7 @@ class PlayersTab(QWidget):
 
                 tagItem = QStandardItem(tag)
                 tagItem.setIcon(dbItem.icon())
+                tagItem.setData(player, Qt.ItemDataRole.UserRole)
                 country = player.get("country_code") or ""
                 if player.get("state_code"):
                     country += " / " + str(player.get("state_code"))
@@ -622,7 +625,7 @@ class PlayersTab(QWidget):
             game,
             main,
             mainsProvider=lambda: MainsOf(
-                PlayerDB.GetPlayer(self.editingTag) if self.editingTag else None
+                PlayerDB.GetPlayer(self.editingTag) if self.editingTag else None, game
             ),
         )
         row.removed.connect(lambda row: self.RemoveMainRow(game, row))
