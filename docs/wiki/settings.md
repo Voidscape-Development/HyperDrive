@@ -17,6 +17,7 @@ HyperDrive restarts: a banner offers to restart it for you.
 | Profanity filter | Masks offensive words in the tags, sponsors, names and handles of players loaded from a tournament |
 | Pull completed sets every | How often **Auto Pull** pulls completed sets |
 | Update the bracket every | How often the [bracket](bracket.md)'s **Auto Update** runs |
+| Load brackets on every channel sharing one | Loading a phase group from Start.GG on a [channel](bracket.md#channels) also shows it on the other channels that showed the same bracket (e.g. the same display with another focus). Off: only on the channel it's loaded from |
 
 ### [Appearance](hyperdrive://open/settings/appearance)
 

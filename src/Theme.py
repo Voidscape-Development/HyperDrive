@@ -935,6 +935,7 @@ class Theme:
         spinBottom = max(2 * inputV - 3 - spinTop, 0)
         font = theme["font"].replace('"', "")
         fontRule = f'QWidget {{ font-family: "{font}"; }}' if font else ""
+        drop = max(-1, min(Theme.CapDrop(), 3))
         icons = {
             "down": ThemeIcon("chevron-down", c["muted"]),
             "up": ThemeIcon("chevron-up", c["muted"]),
@@ -1084,7 +1085,9 @@ class Theme:
         QTabBar::tab:selected {{ color: {c["text"]}; border-bottom: 2px solid {c["accent"]}; }}
         QTabBar::close-button {{
             subcontrol-position: right; image: url({icons["close"]});
-            width: 12px; height: 12px; padding: 2px; border-radius: {min(r, 4)}px;
+            width: 12px; height: 12px; border-radius: {min(r, 4)}px;
+            /* Level with the title's capitals, centered above the tab's bottom border */
+            padding: {1 + drop}px 2px {3 - drop}px 2px;
         }}
         QTabBar::close-button:hover {{ image: url({icons["closeHover"]}); background: {c["raisedHover"]}; }}
         /* Document mode tab widgets draw no pane, and their tab bar's base

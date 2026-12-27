@@ -2015,7 +2015,16 @@ class BracketWidget(QDockWidget):
                 )
                 if self.Ch().phase != phase.id:
                     previous = self.CurrentPhase()
-                    self.Ch().SetPhase(phase.id)
+                    # With the setting, so do the channels sharing its bracket
+                    channels = [self.Ch()]
+                    if SettingsManager.Get("general.bracket_import_shared_channels", False):
+                        channels = [
+                            c
+                            for c in BracketFocus.instance.channels.values()
+                            if c.phase == self.Ch().phase
+                        ]
+                    for channel in channels:
+                        channel.SetPhase(phase.id)
                     self.DropImport(previous)
                     self.saveTimer.start()
                     return
