@@ -522,7 +522,7 @@ class LayoutThemeWindow(QDialog):
         self.tabs = QTabWidget()
         self.tabs.setDocumentMode(True)
         self.tabs.setUsesScrollButtons(True)
-        # Nine sections: tighter tabs so they all fit
+        # Ten sections: tighter tabs so they all fit
         self.tabs.tabBar().setStyleSheet("QTabBar::tab { padding: 6px 9px; }")
         self.tabs.currentChanged.connect(self.TabChanged)
         self.pages = []
@@ -541,13 +541,18 @@ class LayoutThemeWindow(QDialog):
             for f in section.fields
             if (section.key, f.key) in APPLY_COLORS_FIELDS and not IsShowField(f)
         ]
-        glow = [f for f in section.fields if f.group]
+        glow = [f for f in section.fields if f.group and f.key.startswith("focus_glow")]
+        # The other groups, each under its heading
+        grouped = {}
+        for f in section.fields:
+            if f.group and f not in glow:
+                grouped.setdefault(f.group, []).append(f)
         other = [
             f
             for f in section.fields
             if f not in show
             and f not in colors
-            and f not in glow
+            and not f.group
             and (section.key, f.key) != APPLY_COLORS
         ]
 
@@ -586,6 +591,8 @@ class LayoutThemeWindow(QDialog):
         if other:
             group = page.AddGroup(OtherTitles().get(section.key))
             self.AddRows(page, group, section, other)
+        for title, fields in grouped.items():
+            self.AddRows(page, page.AddGroup(title), section, fields)
         if glow:
             self.BuildGlowTable(page, section, glow)
         page.Finish()

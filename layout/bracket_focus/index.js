@@ -26,9 +26,12 @@
 // (bracket.channels.<channel>.placement, src/Helpers/BracketPlacement.py),
 // with this margin around it.
 const MARGIN = 40;
-// Room left around what's in focus, in screen pixels, and under it for the
-// caption saying what it is
-const PADDING = 60;
+// The layout theme's Bracket Focus section: how the sets, lines, round names,
+// caption and camera look and behave (see applyStyle)
+const BF = (key, fallback) => HD.theme("bracket_focus", key, fallback);
+// Room left around what's in focus, in screen pixels, and above or under it
+// for the caption saying what it is (32px from the edge, 50px high)
+const padding = () => Number(BF("focus_padding", 60)) || 0;
 const LABEL_ROOM = 90;
 // A round name's room above its sets (BracketPlacement.py's HEADER_H)
 const HEADER_ROOM = 56;
@@ -116,6 +119,37 @@ const box = (b) => `left: ${b.x}px; top: ${b.y}px; width: ${b.w}px;${b.h ? ` hei
 // ---------------------------------------------------------------------
 // Drawing
 
+// A line's path: square elbows, rounded ones (a curve of 12px at most at
+// each corner) or straight from its start to its end, with its arrow's head
+// (as big as the line is thick)
+function linePath(line) {
+  const shape = BF("line_shape", "square");
+  const points = line.points;
+  const end = points[points.length - 1];
+  let d = `M${points[0].join(" ")}`;
+  if (shape == "diagonal" && points.length > 2) {
+    d += ` L${end.join(" ")}`;
+  } else {
+    points.slice(1).forEach((point, i) => {
+      const [before, after] = [points[i], points[i + 2]];
+      const [a, b] = [before, after].map((q) => q && Math.hypot(q[0] - point[0], q[1] - point[1]));
+      if (shape != "rounded" || !after || !a || !b) return (d += ` L${point.join(" ")}`);
+      const r = Math.min(12, a / 2, b / 2);
+      const toward = (q, length) => point.map((v, axis) => v + ((q[axis] - v) * r) / length).join(" ");
+      d += ` L${toward(before, a)} Q${point.join(" ")} ${toward(after, b)}`;
+    });
+  }
+  if (line.arrow) {
+    const k = Math.max(1, (Number(BF("line_width", 5)) || 5) / 5);
+    d += ` M${end[0] - 10 * k} ${end[1] - 8 * k} L${end[0]} ${end[1]} L${end[0] - 10 * k} ${end[1] + 8 * k}`;
+  }
+  return d;
+}
+
+// A placement's lines, as HDBracket.Lines() gives them, drawn the theme's way
+const linesOf = (placement) =>
+  HDBracket.Lines(placement).map((p, i) => ({ ...p, d: linePath(placement.lines[i]), line: placement.lines[i] }));
+
 // The lines, or their shadows (a copy under each, see index.css)
 const lineKey = (p) => `${p.from}>${p.to == null ? "" : p.to}`;
 const linesHtml = (paths, cls) =>
@@ -133,7 +167,7 @@ function build(data) {
   stopMove();
 
   // Everything starts in the base; applyFocus() lifts what's in focus
-  const paths = HDBracket.Lines(placed);
+  const paths = linesOf(placed);
   linePaths = _.keyBy(paths, lineKey);
   const size = HD.raw(`width="${placed.width}" height="${placed.height}"`);
   HD.render(".world", [
@@ -392,6 +426,34 @@ function moveFrame() {
 }
 
 // Moves the camera to a box, animated or not
+// The room the camera leaves free for the caption, from each edge of the
+// viewport: above or under what's in focus when it's at the top or the
+// bottom, beside it in the middle
+function captionRoom() {
+  const room = { top: 0, bottom: 0, left: 0, right: 0 };
+  const bar = $(".focus_label");
+  if (!bar.hasClass("shown") || $("body").hasClass("hd-bracket-hide-focus-label")) return room;
+  const [row, column] = String(BF("caption_position", "bottom_center")).split("_");
+  const margin = Number(BF("caption_margin", 32)) || 0;
+  if (row == "middle" && column != "center") {
+    // Its text goes in after a fade: measured here
+    const style = getComputedStyle(bar.find(".label").get(0));
+    const context = (captionRoom.canvas ||= document.createElement("canvas")).getContext("2d");
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    const text = $("body").hasClass("hd-text-upper") ? shownLabel.toUpperCase() : shownLabel;
+    const spacing = (parseFloat(style.letterSpacing) || 0) * text.length;
+    const accent = BF("caption_accent", "under") == "left" ? Number(BF("caption_accent_size", 4)) : 0;
+    const width = context.measureText(text).width + spacing + 2 * Number(BF("caption_padding", 28)) + accent;
+    room[column] = Math.max(200, width) + margin + 8;
+  } else {
+    room[row == "top" ? "top" : "bottom"] = LABEL_ROOM + margin - 32 + (bar.outerHeight() || 50) - 50;
+  }
+  return room;
+}
+
+// The camera's move, as the layout theme has it
+const EASINGS = { smooth: easeInOut, sine: (t) => 0.5 - Math.cos(t * Math.PI) / 2, out: easeOut, linear: (t) => t };
+
 function moveCamera(s, target, animate) {
   const viewport = $(".viewport");
   const vw = viewport.width();
@@ -401,15 +463,24 @@ function moveCamera(s, target, animate) {
   // hidden), so it's moved there once it's resized
   camera = target;
   if (!vw || !vh) return;
-  const label =
-    $(".focus_label").hasClass("shown") && !$("body").hasClass("hd-bracket-hide-focus-label") ? LABEL_ROOM : 0;
-  const scale = Math.min((vw - PADDING * 2) / target.w, (vh - PADDING * 2 - label) / target.h, maxZoom(s));
-  const to = { cx: target.x + target.w / 2, cy: target.y + target.h / 2, ax: vw / 2, ay: (vh - label) / 2, scale };
+  const room = captionRoom();
+  const [w, h] = [vw - room.left - room.right, vh - room.top - room.bottom];
+  const most = maxZoom(s);
+  // No smaller than the minimum zoom: a big bracket stays readable, cropped
+  const least = Math.min((Number(BF("min_zoom", 0)) || 0) / 100, most);
+  const fit = Math.min((w - padding() * 2) / target.w, (h - padding() * 2) / target.h, most);
+  const to = {
+    cx: target.x + target.w / 2,
+    cy: target.y + target.h / 2,
+    ax: room.left + w / 2,
+    ay: room.top + h / 2,
+    scale: Math.max(fit, least, 1e-4),
+  };
 
   // From wherever it is, even halfway through another move, which it then
   // carries on from at speed instead of starting from a stop
   const from = viewNow();
-  const ease = move ? easeOut : easeInOut;
+  const ease = move ? easeOut : EASINGS[BF("easing", "smooth")] || easeInOut;
   // The layout theme's animation speed (none before the layout is first
   // shown, or with animations off)
   const speed = gsap.globalTimeline.timeScale();
@@ -557,6 +628,7 @@ function glowElement(key) {
     if (!linePaths[id]) return null;
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("class", "line");
+    path.dataset.line = id;
     path.setAttribute("d", linePaths[id].d);
     return path;
   }
@@ -792,11 +864,107 @@ function updateSets(s, data, old, all) {
   const changed = (id, set) =>
     all || !_.isEqual(set, oldSets[id]) || set.players.some((p) => p && p.id && changedPlayers.has(String(p.id)));
 
+  // Between a player's sponsor and name: a space, or the theme's text between two
+  const text = String(BF("sponsor_separator", "")).trim();
+  const between = text ? ` ${text} ` : " ";
+  const decided = (set) => !!set && (!!set.completed || typeof set.winner == "number");
   for (const id of Object.keys(placed.sets)) {
     const set = bracket.sets[id];
     const element = setElement(id);
-    if (set && element.get(0) && changed(id, set)) HDBracket.UpdateSet(s, element, set, data);
+    if (!set || !element.get(0) || !changed(id, set)) continue;
+    HDBracket.UpdateSet(s, element, set, data, between);
+    // Being played: started, not decided
+    element.toggleClass("live", !decided(set) && (set.score || []).some((score) => score > 0));
   }
+  // Lines out of decided sets (index.css colors and dashes the others)
+  for (const el of document.querySelectorAll(".bf_layer:not(.bf_glow) .bf_lines path"))
+    el.classList.toggle("decided", decided(bracket.sets[el.dataset.from]));
+}
+
+// ---------------------------------------------------------------------
+// The layout theme's Bracket Focus section
+
+// Its choices, as data-bf-<key> on the body for index.css
+const STYLE_CHOICES = {
+  loser_mark: "none",
+  winner_mark: "none",
+  score_side: "right",
+  live_marker: "none",
+  sponsor_tag: "accent",
+  long_names: "squeeze",
+  seed_style: "plain",
+  seed_side: "left",
+  icon_shape: "theme",
+  name_weight: "bold",
+  round_accent: "under",
+  arrow_shape: "theme",
+  caption_position: "bottom_center",
+  caption_accent: "under",
+  caption_shape: "theme",
+};
+// Its switches, as bf-<key> classes
+const STYLE_SWITCHES = [
+  "winners_custom",
+  "losers_custom",
+  "line_decided_custom",
+  "line_pending_custom",
+  "pending_dashed",
+  "round_background_custom",
+  "round_text_custom",
+  "name_text_custom",
+  "score_text_custom",
+  "round_corners_custom",
+  "arrow_background_custom",
+  "arrow_text_custom",
+  "standings_zebra",
+  "standings_top_custom",
+  "caption_background_custom",
+  "caption_text_custom",
+];
+// Its percentages, as plain numbers in --bf-<name> (1 = as made)
+const STYLE_SCALES = {
+  text_size: "text-scale",
+  score_size: "score-scale",
+  round_text_size: "round-scale",
+  caption_text_size: "caption-scale",
+  icon_size: "icon-scale",
+  shadow: "shadow-strength",
+  caption_opacity: "caption-opacity",
+};
+let lastStyle = null;
+
+// Applies it. Returns whether it changed, for what's measured (the text's
+// fit, the camera's room) to be worked out again.
+function applyStyle(focus) {
+  const body = document.body;
+  const values = _.get(HD.state(), ["layout_theme", "values", "bracket_focus"], {});
+  const focusColor =
+    focus.mode && HD.theme("bracket", `focus_glow_custom_${focus.mode}`, false) === true
+      ? HD.theme("bracket", `focus_glow_color_${focus.mode}`)
+      : HD.theme("bracket", "focus_color", "#ffb800");
+  const key = JSON.stringify([values, focusColor]);
+  if (key === lastStyle) return false;
+  const first = lastStyle == null;
+  lastStyle = key;
+
+  for (const [name, fallback] of Object.entries(STYLE_CHOICES))
+    body.setAttribute(`data-bf-${name.replace(/_/g, "-")}`, BF(name, fallback));
+  for (const name of STYLE_SWITCHES) body.classList.toggle(`bf-${name.replace(/_/g, "-")}`, BF(name, false) === true);
+  for (const [name, prop] of Object.entries(STYLE_SCALES))
+    body.style.setProperty(`--bf-${prop}`, (Number(BF(name, 100)) || 0) / 100);
+  body.style.setProperty("--bf-loser-brightness", 1 - (Number(BF("loser_fade", 40)) || 0) / 100);
+  // Text that reads on the focus color (a filled caption) and on the top of the standings' own
+  body.style.setProperty("--bf-on-focus", HD.textOn(focusColor));
+  body.style.setProperty("--bf-on-standings-top", HD.textOn(BF("standings_top_color", "#ffb800")));
+
+  for (const path of Object.values(linePaths)) path.d = linePath(path.line);
+  for (const el of document.querySelectorAll(".bf_lines path")) {
+    const path = linePaths[el.dataset.line ?? `${el.dataset.from}>${el.dataset.to ?? ""}`];
+    if (path) el.setAttribute("d", path.d);
+  }
+  // Text of another size or font fits its box differently
+  if (!first) HD.fit($(".world .hd-fit-content"));
+  return !first;
 }
 
 // ---------------------------------------------------------------------
@@ -844,16 +1012,19 @@ HD.layout({
       !_.isEqual(_.get(data, "bracket.players"), _.get(old, "bracket.players"));
     if (changed) updateSets(s, data, old, all);
 
-    const standings = HDBracket.IsPool(data.bracket.bracket) ? HDBracket.StandingsHtml(data) : null;
+    const standings = HDBracket.IsPool(data.bracket.bracket)
+      ? HDBracket.StandingsHtml(data, BF("standings_columns", ""))
+      : null;
     const standingsChanged = !!standings && HD.build(".bf_standings", String(standings), standings);
 
     // Every update, so a change to the theme shows right away
     const focus = focusOf(s, data);
+    const restyled = applyStyle(focus);
     $("body").toggleClass("no_focus_glow", !glows(focus));
     document.body.style.setProperty("--focus-color", glowColor(focus));
 
     const focusKey = JSON.stringify([focus, glows(focus), s.settings.ignore_focus, maxZoom(s)]);
-    if (built || standingsChanged || focusKey != lastFocus) {
+    if (built || standingsChanged || restyled || focusKey != lastFocus) {
       // The first time it's just there; after that, the camera moves
       applyFocus(s, data, lastFocus != null && !built);
       lastFocus = focusKey;

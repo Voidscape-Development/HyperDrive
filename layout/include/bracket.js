@@ -246,10 +246,13 @@ var HDBracket = {
   },
 
   // A team's display name: its player (with sponsor), its name, or its
-  // players' names
-  TeamName(team) {
+  // players' names. between: what's between a sponsor and the name, in
+  // place of a space
+  TeamName(team, between) {
     if (!team) return "";
     const players = Object.values(team.player || {}).filter((p) => p && p.name);
+    if (players.length == 1 && between && players[0].team)
+      return HD.html`<span class="sponsor">${players[0].team}</span><span class="sponsor_separator">${between}</span>${players[0].name}`;
     if (players.length == 1) return HD.html`<span class="sponsor">${players[0].team}</span> ${players[0].name}`;
     return team.name || players.map((p) => p.name).join(" / ");
   },
@@ -268,8 +271,9 @@ var HDBracket = {
     </div>`,
 
   // Fills a set's element (made with PlayerSlotHtml()): its identifier, and
-  // each slot's player (or where they come from), score and result
-  UpdateSet(s, element, set, data) {
+  // each slot's player (or where they come from), score and result.
+  // between: see TeamName()
+  UpdateSet(s, element, set, data, between) {
     const players = _.get(data, "bracket.players.slot", {});
     const winner = HDBracket.Winner(set);
     const projected = set.projectedWinner;
@@ -298,7 +302,7 @@ var HDBracket = {
       HD.set(
         row.find(".name"),
         team
-          ? HDBracket.TeamName(team)
+          ? HDBracket.TeamName(team, between)
           : slot && slot.pending && slot.source && HD.html`<span class="pending_source">${slot.source}</span>`,
       );
       HD.set(row.find(".seed"), team && slot.seed ? String(slot.seed) : "");
@@ -325,8 +329,10 @@ var HDBracket = {
   // -------------------------------------------------------------------
   // Standings and pools
 
-  // The pool's standings, or an elimination bracket's results, as a table
-  StandingsHtml(data) {
+  // The pool's standings, or an elimination bracket's results, as a table.
+  // columns: a pool's columns in order, "rank,name,record,points,diff,buchholz"
+  // by default (the name always shows, first unless placed)
+  StandingsHtml(data, columns) {
     const bracket = _.get(data, "bracket.bracket", {});
     const players = _.get(data, "bracket.players.slot", {});
     const highlight = HD.theme("standings", "highlight_top", 0);
@@ -347,24 +353,35 @@ var HDBracket = {
         )}</tbody></table>`;
     }
     const draws = (bracket.standings || []).some((r) => r.draws);
+    // Each column: its heading, and a row's cell
+    const all = {
+      rank: [HD.html`<th class="st_rank">#</th>`, (row) => HD.html`<td class="st_rank">${row.rank}</td>`],
+      name: [HD.html`<th class="st_name">Player</th>`, (row) => name(row.playerId, row.name)],
+      record: [
+        HD.html`<th class="st_record">W-L${draws && "-D"}</th>`,
+        (row) => HD.html`<td class="st_record">${row.wins}-${row.losses}${row.draws ? `-${row.draws}` : ""}</td>`,
+      ],
+      points: [HD.html`<th class="st_points">Pts</th>`, (row) => HD.html`<td class="st_points">${row.points}</td>`],
+      diff: [
+        HD.html`<th class="st_game_diff">+/-</th>`,
+        (row) => HD.html`<td class="st_game_diff">${row.gameDiff > 0 ? "+" : ""}${row.gameDiff}</td>`,
+      ],
+      buchholz: swiss && [
+        HD.html`<th class="st_buchholz">Bh</th>`,
+        (row) => HD.html`<td class="st_buchholz">${row.buchholz}</td>`,
+      ],
+    };
+    const keys = _.uniq(
+      String(columns || "rank,name,record,points,diff,buchholz")
+        .split(",")
+        .map((key) => key.trim()),
+    ).filter((key) => all[key]);
+    if (!keys.includes("name")) keys.unshift("name");
     return HD.html`<table class="standings_table pool">
-      <thead><tr>
-        <th class="st_rank">#</th>
-        <th class="st_name">Player</th>
-        <th class="st_record">W-L${draws && "-D"}</th>
-        <th class="st_points">Pts</th>
-        <th class="st_game_diff">+/-</th>
-        ${swiss && HD.html`<th class="st_buchholz">Bh</th>`}
-      </tr></thead>
+      <thead><tr>${keys.map((key) => all[key][0])}</tr></thead>
       <tbody>${(bracket.standings || []).map(
-        (row) => HD.html`<tr class="${top(row.rank)}" data-player="${row.playerId}">
-          <td class="st_rank">${row.rank}</td>
-          ${name(row.playerId, row.name)}
-          <td class="st_record">${row.wins}-${row.losses}${row.draws ? `-${row.draws}` : ""}</td>
-          <td class="st_points">${row.points}</td>
-          <td class="st_game_diff">${row.gameDiff > 0 ? "+" : ""}${row.gameDiff}</td>
-          ${swiss && HD.html`<td class="st_buchholz">${row.buchholz}</td>`}
-        </tr>`,
+        (row) =>
+          HD.html`<tr class="${top(row.rank)}" data-player="${row.playerId}">${keys.map((key) => all[key][1](row))}</tr>`,
       )}</tbody></table>`;
   },
 

@@ -56,6 +56,7 @@ def KindLabels():
 # The picture that shows a section best
 SECTION_KINDS = {
     "bracket": KIND_BRACKET,
+    "bracket_focus": KIND_BRACKET,
     "stage_strike": KIND_STAGE_STRIKE,
     "stream_queue": KIND_STREAM_QUEUE,
     "standings": KIND_STANDINGS,

@@ -564,6 +564,9 @@ HD.layouts = {};
     return true;
   }
 
+  // Dark or white text ("#111214" or "#ffffff"), whichever reads better on a color
+  HD.textOn = textOn;
+
   // A theme value, e.g. HD.theme("bracket", "seed_display", true)
   HD.theme = (section, field, fallback) => _.get(current, ["layout_theme", "values", section, field], fallback);
 
