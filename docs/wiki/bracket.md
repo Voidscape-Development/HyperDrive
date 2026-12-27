@@ -77,7 +77,9 @@ Layouts show the `main` channel. Add `?channel=<name>` to a layout's URL to show
 
 `layout/bracket_focus` zooms to part of the bracket and follows the action. **Focus** picks
 what it shows, one mode at a time; the setting of the mode in use shows next to it. What the
-layout shows now is on the right of the bar.
+layout shows now is on the right of the bar. How it looks (its sets, lines, round names,
+caption and camera) is the **Bracket Focus** section of the [layout theme](layout-themes.md),
+with the theme's colors and gradients.
 
 | Mode | What it does |
 | - | - |

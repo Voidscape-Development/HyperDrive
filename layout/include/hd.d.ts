@@ -122,6 +122,8 @@ declare namespace HD {
     /** Path of the player list shown: `["player_list"]`, or with ?list= one of `player_lists` */
     playerList(data?: State): string[];
     theme(section: string, field: string, fallback?: any): any;
+    /** Dark or white text ("#111214" or "#ffffff"), whichever reads better on a color; null if it isn't one */
+    textOn(color: string): string | null;
     shown(): boolean;
     restart(): Promise<void> | undefined;
     /** Resolves once the <img>s in target have loaded or failed (not CSS backgrounds) */

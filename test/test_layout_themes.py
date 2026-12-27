@@ -68,6 +68,9 @@ def TestSchema():
         for field in section.fields:
             if field.enabled_by:
                 assert types.get(field.enabled_by) == "checkbox", (section.key, field.key)
+    # No two fields share a CSS custom property ("bracket"'s focus_* and "bracket_focus"'s)
+    names = [f"--{s}-{f}".replace("_", "-") for s, f in keys]
+    assert len(names) == len(set(names)), [n for n in names if names.count(n) > 1]
     # Each focus mode has its glow, its own color switch and its color
     bracket = {f.key for s in LayoutThemeSchema() if s.key == "bracket" for f in s.fields}
     for mode in ("sets", "rounds", "side", "player", "follow", "tour"):
@@ -277,6 +280,29 @@ def TestLayoutDefaults():
     assert theme["general"]["text_case"] == "layout"
     assert theme["animation"]["speed"] == 400
     assert theme["standings"]["highlight_top"] == 0
+    # The bracket focus layout's design is the layout as made (its index.css
+    # and HyperDrive Companion's source have the same defaults)
+    focus = values["bracket_focus"]
+    assert not any(v for k, v in focus.items() if k.endswith("_custom"))
+    assert (focus["loser_fade"], focus["score_width"], focus["line_width"]) == (40, 52, 5)
+    assert (focus["focus_padding"], focus["caption_margin"], focus["min_zoom"]) == (60, 32, 0)
+    assert all(focus[k] == 100 for k in focus if k.endswith("_size") and "accent" not in k)
+    assert focus["caption_position"] == "bottom_center" and focus["easing"] == "smooth"
+    css = CssVariables(NormalizeLayoutTheme({}))
+    assert css["--bracket-focus-score-width"] == "52px"
+    assert css["--bracket-focus-name-font"] == "inherit"
+    assert "--bracket-focus-loser-mark" not in css
+    # Every one index.css or index.js reads is a field
+    with open("layout/bracket_focus/index.css", encoding="utf-8") as f:
+        used = set(re.findall(r"--bracket-focus-([a-z-]+)", f.read()))
+    with open("layout/bracket_focus/index.js", encoding="utf-8") as f:
+        js = f.read()
+    used |= set(re.findall(r'BF\("([a-z_]+)"', js))
+    for block in ("STYLE_CHOICES", "STYLE_SWITCHES", "STYLE_SCALES"):
+        body = re.search(block + r" = [{\[](.*?)[}\]];", js, re.S).group(1)
+        used |= set(re.findall(r'^\s*"?([a-z_]+)"?[:,]', body, re.M))
+    used = {key.replace("-", "_") for key in used} - {"color", "dim"}
+    assert used <= set(focus), used - set(focus)
     print("TestLayoutDefaults: OK")
 
 

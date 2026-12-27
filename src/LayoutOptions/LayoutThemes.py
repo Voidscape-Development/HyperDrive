@@ -162,6 +162,280 @@ def FocusGlowFields():
     return fields
 
 
+def BracketFocusFields():
+    """The bracket focus layout's design, as HyperDrive Companion's native
+    source has it: sets, text, lines, round names, arrows' labels, standings,
+    the focus caption and the camera. Their defaults are the layout as made."""
+
+    def Number(key, label, default, minimum, maximum, suffix, group, tooltip=None):
+        return Field(
+            key,
+            label,
+            FIELD_NUMBER,
+            default,
+            minimum=minimum,
+            maximum=maximum,
+            suffix=suffix,
+            group=group,
+            tooltip=tooltip,
+        )
+
+    def Choice(key, label, options, group, tooltip=None):
+        return Field(
+            key, label, FIELD_DROPDOWN, options[0][0], options=options, group=group, tooltip=tooltip
+        )
+
+    def OwnColor(key, label, default, group, tooltip=None):
+        """A color of its own, used once switched on"""
+        return [
+            Field(f"{key}_custom", label, FIELD_CHECKBOX, False, group=group, tooltip=tooltip),
+            Field(
+                f"{key}_color",
+                _tr("Color"),
+                FIELD_COLOR,
+                default,
+                enabled_by=f"{key}_custom",
+                group=group,
+            ),
+        ]
+
+    sets, text, lines = _tr("Sets"), _tr("Text and Shadows"), _tr("Lines")
+    rounds, arrows = _tr("Round Names"), _tr("Arrow Labels")
+    standings, caption, camera = _tr("Pool Standings"), _tr("Focus Caption"), _tr("Camera")
+    sides = [("left", _tr("Left")), ("right", _tr("Right"))]
+    accents = [
+        ("under", _tr("Bar Under")),
+        ("over", _tr("Bar Over")),
+        ("left", _tr("Bar on the Left")),
+        ("outline", _tr("Outline")),
+        ("fill", _tr("Filled")),
+        ("none", _tr("None")),
+    ]
+    shapes = [
+        ("theme", _tr("Theme's Corners")),
+        ("pill", _tr("Pill")),
+        ("square", _tr("Square")),
+    ]
+    return [
+        Number(
+            "loser_fade",
+            _tr("Loser Darkening"),
+            40,
+            0,
+            90,
+            "%",
+            sets,
+            _tr('How much the player who lost a set darkens, with "Dim Set Losers" on'),
+        ),
+        Choice(
+            "loser_mark",
+            _tr("Loser's Name"),
+            [("none", _tr("Plain")), ("strike", _tr("Struck Through")), ("italic", _tr("Italic"))],
+            sets,
+        ),
+        Choice(
+            "winner_mark",
+            _tr("Winner's Mark"),
+            [
+                ("none", _tr("None")),
+                ("bar", _tr("Bar on the Left")),
+                ("check", _tr("Check Mark")),
+                ("color", _tr("Name in the Winner Highlight")),
+            ],
+            sets,
+        ),
+        Choice("score_side", _tr("Score Side"), sides[::-1], sets),
+        Number("score_width", _tr("Score Width"), 52, 30, 120, "px", sets),
+        Number("score_size", _tr("Score Text Size"), 100, 50, 200, "%", sets),
+        Choice(
+            "live_marker",
+            _tr("Sets Being Played"),
+            [("none", _tr("Not Marked")), ("dot", _tr("Red Dot")), ("edge", _tr("Red Edge"))],
+            sets,
+            _tr("Sets with a score that aren't over"),
+        ),
+        Choice(
+            "sponsor_tag",
+            _tr("Sponsor Tag"),
+            [
+                ("accent", _tr("Primary Color")),
+                ("text", _tr("Text Color")),
+                ("hidden", _tr("Hidden")),
+            ],
+            sets,
+        ),
+        Field(
+            "sponsor_separator",
+            _tr("Between Sponsor and Name"),
+            FIELD_TEXT,
+            "",
+            group=sets,
+            tooltip=_tr("E.g. | for TAG | Name. Empty: a space"),
+        ),
+        Choice(
+            "long_names",
+            _tr("Names Too Long"),
+            [("squeeze", _tr("Squeezed to Fit")), ("ellipsis", _tr("Cut With …"))],
+            sets,
+        ),
+        Choice(
+            "seed_style",
+            _tr("Seed Style"),
+            [("plain", "1"), ("hash", "#1"), ("badge", _tr("Badge"))],
+            sets,
+        ),
+        Choice("seed_side", _tr("Seed Side"), sides, sets),
+        Choice(
+            "icon_shape",
+            _tr("Avatars, Flags and Logos"),
+            [
+                ("theme", _tr("Theme's Corners")),
+                ("square", _tr("Square")),
+                ("rounded", _tr("Rounded")),
+                ("circle", _tr("Round")),
+            ],
+            sets,
+        ),
+        Number("icon_size", _tr("Avatars, Flags and Logos Size"), 100, 50, 150, "%", sets),
+        *OwnColor("winners", _tr("Winners Side's Own Background"), "#12111c", sets),
+        *OwnColor("losers", _tr("Losers Side's Own Background"), "#12111c", sets),
+        Number("text_size", _tr("Text Size"), 100, 50, 200, "%", text),
+        Field("name_font", _tr("Names' Font"), FIELD_FONT, "", group=text),
+        Choice(
+            "name_weight",
+            _tr("Names' Weight"),
+            [("bold", _tr("Bold")), ("normal", _tr("Regular"))],
+            text,
+        ),
+        Field("score_font", _tr("Scores' Font"), FIELD_FONT, "", group=text),
+        Number("letter_spacing", _tr("Letter Spacing"), 1, 0, 10, "px", text),
+        Number("shadow", _tr("Shadow Strength"), 100, 0, 200, "%", text),
+        Choice(
+            "line_shape",
+            _tr("Line Shape"),
+            [
+                ("square", _tr("Square Elbows")),
+                ("rounded", _tr("Rounded Elbows")),
+                ("diagonal", _tr("Straight")),
+            ],
+            lines,
+        ),
+        Number("line_width", _tr("Line Width"), 5, 1, 20, "px", lines),
+        *OwnColor(
+            "line_decided",
+            _tr("Own Color out of Decided Sets"),
+            "#000000",
+            lines,
+            _tr("Off: the bracket lines color"),
+        ),
+        *OwnColor("line_pending", _tr("Own Color out of Sets Not Decided"), "#000000", lines),
+        Field(
+            "pending_dashed",
+            _tr("Dashed out of Sets Not Decided"),
+            FIELD_CHECKBOX,
+            False,
+            group=lines,
+        ),
+        *OwnColor("round_background", _tr("Own Background"), "#12111c", rounds),
+        *OwnColor("round_text", _tr("Own Text Color"), "#ffffff", rounds),
+        Number("round_text_size", _tr("Text Size"), 100, 50, 200, "%", rounds),
+        Field("round_font", _tr("Font"), FIELD_FONT, "", group=rounds),
+        Field("round_corners_custom", _tr("Own Corners"), FIELD_CHECKBOX, False, group=rounds),
+        Field(
+            "round_corners",
+            _tr("Corner Roundness"),
+            FIELD_NUMBER,
+            6,
+            minimum=0,
+            maximum=40,
+            suffix="px",
+            enabled_by="round_corners_custom",
+            group=rounds,
+        ),
+        Choice(
+            "round_accent",
+            _tr("Round in Focus"),
+            accents,
+            rounds,
+            _tr("Where the focus highlight goes on the name of a round in focus"),
+        ),
+        Number("round_accent_size", _tr("Its Thickness"), 4, 1, 16, "px", rounds),
+        Choice("arrow_shape", _tr("Shape"), shapes, arrows),
+        *OwnColor("arrow_background", _tr("Own Background"), "#12111c", arrows),
+        *OwnColor("arrow_text", _tr("Own Text Color"), "#ffffff", arrows),
+        Field(
+            "standings_columns",
+            _tr("Columns, in Order"),
+            FIELD_TEXT,
+            "rank,name,record,points,diff,buchholz",
+            group=standings,
+            tooltip=_tr(
+                "rank, name, record, points, diff and buchholz, separated by commas. "
+                "The Standings section says which are shown"
+            ),
+        ),
+        Field(
+            "standings_zebra", _tr("Shade Every Other Row"), FIELD_CHECKBOX, False, group=standings
+        ),
+        *OwnColor(
+            "standings_top",
+            _tr("Own Color for the Top"),
+            "#ffb800",
+            standings,
+            _tr("Off: the winner highlight"),
+        ),
+        Choice(
+            "caption_position",
+            _tr("Position"),
+            [
+                ("bottom_center", _tr("Bottom Center")),
+                ("bottom_left", _tr("Bottom Left")),
+                ("bottom_right", _tr("Bottom Right")),
+                ("top_center", _tr("Top Center")),
+                ("top_left", _tr("Top Left")),
+                ("top_right", _tr("Top Right")),
+                ("middle_left", _tr("Middle Left")),
+                ("middle_right", _tr("Middle Right")),
+            ],
+            caption,
+            _tr("The camera keeps that side free"),
+        ),
+        Number("caption_margin", _tr("Margin"), 32, 0, 200, "px", caption),
+        Choice("caption_accent", _tr("Accent"), accents, caption),
+        Number("caption_accent_size", _tr("Accent Thickness"), 4, 1, 16, "px", caption),
+        Choice("caption_shape", _tr("Shape"), shapes, caption),
+        Number("caption_padding", _tr("Padding"), 28, 0, 80, "px", caption),
+        Number("caption_text_size", _tr("Text Size"), 100, 50, 200, "%", caption),
+        Number("caption_opacity", _tr("Background Opacity"), 100, 0, 100, "%", caption),
+        *OwnColor("caption_background", _tr("Own Background"), "#12111c", caption),
+        *OwnColor("caption_text", _tr("Own Text Color"), "#ffffff", caption),
+        Number("focus_padding", _tr("Room Around What's in Focus"), 60, 0, 400, "px", camera),
+        Number(
+            "min_zoom",
+            _tr("Minimum Zoom"),
+            0,
+            0,
+            500,
+            "%",
+            camera,
+            _tr(
+                "How small the bracket is drawn, at least: a big one stays readable, cropped. 0 for none"
+            ),
+        ),
+        Choice(
+            "easing",
+            _tr("Movement"),
+            [
+                ("smooth", _tr("Smooth")),
+                ("sine", _tr("Gentle")),
+                ("out", _tr("Fast Then Slow")),
+                ("linear", _tr("Steady")),
+            ],
+            camera,
+        ),
+    ]
+
+
 def LayoutThemeSchema():
     """Everything a layout theme sets. Adding a field here is all it takes for
     it to be editable, saved in themes and exported."""
@@ -398,6 +672,7 @@ def LayoutThemeSchema():
                 *FocusGlowFields(),
             ],
         ),
+        Section("bracket_focus", _tr("Bracket Focus"), BracketFocusFields()),
         Section(
             "standings",
             _tr("Standings"),

@@ -11,7 +11,28 @@
   --focus-dim: var(--bracket-focus-dim, 30%);
   /* Under the sets, round names and lines. Each has its own, not one filter
      on the whole bracket, which is drawn over all of it at once. */
-  --bf-shadow: 0 2px 2px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.14), 0 1px 5px rgba(0, 0, 0, 0.12);
+  --bf-shadow: 0 2px 2px rgba(0, 0, 0, calc(0.12 * var(--bf-shadow-strength))),
+    0 3px 1px rgba(0, 0, 0, calc(0.14 * var(--bf-shadow-strength))),
+    0 1px 5px rgba(0, 0, 0, calc(0.12 * var(--bf-shadow-strength)));
+  /* The layout theme's Bracket Focus section, as plain numbers (set by
+     index.js's applyStyle, 1 = as made) */
+  --bf-text-scale: 1;
+  --bf-score-scale: 1;
+  --bf-round-scale: 1;
+  --bf-caption-scale: 1;
+  --bf-icon-scale: 1;
+  --bf-shadow-strength: 1;
+  --bf-loser-brightness: 0.6;
+  --bf-caption-opacity: 1;
+  --line-width: var(--bracket-focus-line-width, 5px);
+  /* The theme's background, gradient and all */
+  --bf-bg: var(--bg-fill, var(--bg-color));
+  /* Where the bracket starts, under the title bar */
+  --viewport-top: var(--title-size);
+}
+
+body.no_title {
+  --viewport-top: 0px;
 }
 
 body {
@@ -21,7 +42,7 @@ body {
   margin: 0;
   width: 100vw;
   height: 100vh;
-  letter-spacing: 1px;
+  letter-spacing: var(--bracket-focus-letter-spacing, 1px);
 }
 
 .container {
@@ -30,7 +51,7 @@ body {
   display: flex;
   box-sizing: border-box;
   border-radius: calc(var(--border-radius) / 2);
-  background-color: var(--bg-color);
+  background: var(--bf-bg);
   align-items: center;
   justify-content: center;
   place-content: center;
@@ -85,7 +106,7 @@ body {
 /* The camera */
 .viewport {
   position: absolute;
-  top: var(--title-size);
+  top: var(--viewport-top);
   left: 0;
   right: 0;
   bottom: 0;
@@ -130,13 +151,26 @@ body.no_title .viewport {
 .bf_lines path {
   fill: none;
   stroke: var(--bracket-line-color, var(--lines));
-  stroke-width: 5;
+  stroke-width: var(--line-width);
+}
+
+/* Lines out of decided sets, and out of the others, in colors of their own */
+body.bf-line-decided-custom .bf_layer:not(.bf_glow) path.line.decided:not(.shadow) {
+  stroke: var(--bracket-focus-line-decided-color);
+}
+
+body.bf-line-pending-custom .bf_layer:not(.bf_glow) path.line:not(.decided):not(.shadow) {
+  stroke: var(--bracket-focus-line-pending-color);
+}
+
+body.bf-pending-dashed .bf_layer:not(.bf_glow) path.line:not(.decided):not(.shadow) {
+  stroke-dasharray: calc(var(--line-width) * 2) calc(var(--line-width) * 1.5);
 }
 
 /* A line's shadow: a wider, faint copy under it, a little lower */
 .bf_lines path.shadow {
-  stroke: rgba(0, 0, 0, 0.15);
-  stroke-width: 9;
+  stroke: rgba(0, 0, 0, calc(0.15 * var(--bf-shadow-strength)));
+  stroke-width: calc(var(--line-width) + 4px);
   transform: translateY(2px);
 }
 
@@ -152,13 +186,39 @@ body.no_title .viewport {
   position: absolute;
   display: flex;
   align-items: center;
-  font-size: 26px;
+  font-size: calc(26px * var(--bf-text-scale) * var(--bf-round-scale));
+  font-family: var(--bracket-focus-round-font, inherit);
   box-sizing: border-box;
   padding: 2px 12px;
   color: var(--text-color);
-  border-radius: calc(var(--border-radius) / 2);
-  background-color: var(--bg-color);
+  border-radius: var(--bf-round-radius);
+  background: var(--bf-bg);
   box-shadow: var(--bf-shadow);
+}
+
+body {
+  --bf-round-radius: calc(var(--border-radius) / 2);
+}
+
+body.bf-round-corners-custom {
+  --bf-round-radius: var(--bracket-focus-round-corners);
+}
+
+/* The winners' and losers' sides in backgrounds of their own: their sets and round names */
+body.bf-winners-custom :is(.slot.side_winners, .slot.side_winners .container, .bf_round_name[data-round^="winners"]) {
+  background: var(--bracket-focus-winners-color);
+}
+
+body.bf-losers-custom :is(.slot.side_losers, .slot.side_losers .container, .bf_round_name[data-round^="losers"]) {
+  background: var(--bracket-focus-losers-color);
+}
+
+body.bf-round-background-custom .bf_round_name {
+  background: var(--bracket-focus-round-background-color) !important;
+}
+
+body.bf-round-text-custom .bf_round_name {
+  color: var(--bracket-focus-round-text-color);
 }
 
 .bf_round_name .text {
@@ -171,7 +231,7 @@ body.hd-bracket-hide-round-names .bf_round_name {
 
 .byes {
   position: absolute;
-  font-size: 20px;
+  font-size: calc(20px * var(--bf-text-scale));
   height: 1.5em;
   text-shadow: var(--bf-shadow);
 }
@@ -179,14 +239,30 @@ body.hd-bracket-hide-round-names .bf_round_name {
 /* Where the players going on go, after their arrows out of the phase */
 .progression_label {
   position: absolute;
-  font-size: 20px;
+  font-size: calc(20px * var(--bf-text-scale));
   white-space: nowrap;
   transform: translateY(-50%);
   padding: 2px 12px;
   color: var(--text-color);
   border-radius: calc(var(--border-radius) / 2);
-  background-color: var(--bg-color);
+  background: var(--bf-bg);
   box-shadow: var(--bf-shadow);
+}
+
+body[data-bf-arrow-shape="pill"] .progression_label {
+  border-radius: 999px;
+}
+
+body[data-bf-arrow-shape="square"] .progression_label {
+  border-radius: 0;
+}
+
+body.bf-arrow-background-custom .progression_label {
+  background: var(--bracket-focus-arrow-background-color);
+}
+
+body.bf-arrow-text-custom .progression_label {
+  color: var(--bracket-focus-arrow-text-color);
 }
 
 .byes.text_empty {
@@ -199,10 +275,36 @@ body.hd-bracket-hide-round-names .bf_round_name {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  background-color: var(--bg-color);
+  background: var(--bf-bg);
   border-radius: calc(var(--border-radius) / 2);
   overflow: hidden;
   box-shadow: var(--bf-shadow);
+}
+
+/* A set being played (see index.js's markLive): a red dot in its corner, or a red edge */
+body[data-bf-live-marker="dot"] .slot.live::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 11px;
+  height: 11px;
+  box-sizing: border-box;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  background: #e5484d;
+  z-index: 2;
+}
+
+body[data-bf-live-marker="edge"] .slot.live::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: #e5484d;
+  z-index: 2;
 }
 
 .player.container {
@@ -230,8 +332,69 @@ body.hd-bracket-hide-round-names .bf_round_name {
 }
 
 .name_twitter .name {
-  font-size: calc(var(--name-size) * 1px);
+  font-size: calc(var(--name-size) * var(--bf-text-scale) * 1px);
+  font-family: var(--bracket-focus-name-font, inherit);
   max-width: 100%;
+}
+
+body[data-bf-name-weight="normal"] .name_twitter .name {
+  font-weight: normal;
+}
+
+/* The player who lost: darker (bracket.css), and their name struck through or italic */
+body:not(.hd-bracket-no-dim-losers) .player:is(.lost, .projected-lost) {
+  filter: brightness(var(--bf-loser-brightness));
+}
+
+body[data-bf-loser-mark="strike"] .player:is(.lost, .projected-lost) .name .text {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+body[data-bf-loser-mark="italic"] .player:is(.lost, .projected-lost) .name .text {
+  font-style: italic;
+}
+
+/* The winner: a bar on the left, a check after the name, or the name in the winner highlight */
+body[data-bf-winner-mark="bar"] .player.won::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: var(--bracket-winner-color);
+  z-index: 1;
+}
+
+body[data-bf-winner-mark="bar"].hd-bracket-show-identifier .player.won::before {
+  left: 24px;
+}
+
+body[data-bf-winner-mark="check"] .player.won .name .text::after {
+  content: "✓";
+  margin-left: 0.3em;
+  color: var(--bracket-winner-color);
+}
+
+body[data-bf-winner-mark="color"] .player.won .name {
+  color: var(--bracket-winner-color);
+}
+
+/* Names too long: cut with an ellipsis, not squeezed (HD.fit) */
+body[data-bf-long-names="ellipsis"] .name_twitter .name {
+  width: 100%;
+}
+
+body[data-bf-long-names="ellipsis"] .name_twitter .name .text {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transform: none !important;
 }
 
 .icon {
@@ -241,14 +404,27 @@ body.hd-bracket-hide-round-names .bf_round_name {
   background-size: contain;
   overflow: hidden;
   background-color: #3f3f46;
-  height: calc(var(--player-height) * 1px);
+  height: calc(var(--player-height) * min(1, var(--bf-icon-scale)) * 1px);
 }
 
 .avatar:not(.text_empty),
 .online_avatar:not(.text_empty) {
   object-fit: cover;
-  width: calc(var(--player-height) * 1px);
-  height: calc(var(--player-height) * 1px);
+  width: calc(var(--player-height) * min(1, var(--bf-icon-scale)) * 1px);
+  height: calc(var(--player-height) * min(1, var(--bf-icon-scale)) * 1px);
+}
+
+/* Avatars, flags and sponsor logos: square, rounded or round, not the theme's corners */
+body[data-bf-icon-shape="square"] :is(.icon, .flag, .sponsor_icon) {
+  border-radius: 0;
+}
+
+body[data-bf-icon-shape="rounded"] :is(.icon, .flag, .sponsor_icon) {
+  border-radius: 25%;
+}
+
+body[data-bf-icon-shape="circle"] :is(.icon, .flag, .sponsor_icon) {
+  border-radius: 50%;
 }
 
 .icon.text_empty {
@@ -269,16 +445,16 @@ body.hd-bracket-hide-round-names .bf_round_name {
 .flag {
   display: inline-block;
   object-fit: cover;
-  width: calc(var(--flag-height) * 1px);
-  height: calc(var(--flag-height) * 0.7px);
+  width: calc(var(--flag-height) * var(--bf-icon-scale) * 1px);
+  height: calc(var(--flag-height) * var(--bf-icon-scale) * 0.7px);
   border-radius: 3px;
 }
 
 .sponsor_icon {
   display: inline-block;
   object-fit: contain;
-  width: calc(var(--flag-height) * 1px);
-  height: calc(var(--flag-height) * 1px);
+  width: calc(var(--flag-height) * var(--bf-icon-scale) * 1px);
+  height: calc(var(--flag-height) * var(--bf-icon-scale) * 1px);
   border-radius: var(--border-radius);
 }
 
@@ -303,9 +479,10 @@ body.hd-bracket-hide-round-names .bf_round_name {
 }
 
 .score {
-  width: 52px;
+  width: var(--bracket-focus-score-width, 52px);
   height: 100%;
-  font-size: calc(var(--score-size) * 1px);
+  font-size: calc(var(--score-size) * var(--bf-text-scale) * var(--bf-score-scale) * 1px);
+  font-family: var(--bracket-focus-score-font, inherit);
   flex-grow: 0;
   flex-shrink: 0;
   overflow: hidden;
@@ -327,6 +504,35 @@ body.hd-bracket-hide-round-names .bf_round_name {
   color: var(--accent-color);
 }
 
+body[data-bf-sponsor-tag="text"] .sponsor {
+  color: inherit;
+}
+
+body[data-bf-sponsor-tag="hidden"] :is(.sponsor, .sponsor_separator) {
+  display: none;
+}
+
+.sponsor_separator {
+  white-space: pre;
+}
+
+/* The score on the left; the seed after the name */
+body[data-bf-score-side="left"] .player .score {
+  order: -1;
+}
+
+body[data-bf-seed-side="right"] .player :is(.sponsor_icon, .flags, .score) {
+  order: 2;
+}
+
+body[data-bf-seed-side="right"] .player .seed {
+  order: 1;
+}
+
+body[data-bf-seed-side="right"][data-bf-score-side="left"] .player .score {
+  order: -1;
+}
+
 .seed {
   display: flex;
   align-items: center;
@@ -334,8 +540,29 @@ body.hd-bracket-hide-round-names .bf_round_name {
   flex-shrink: 0;
   min-width: calc(var(--player-height) * 0.9px);
   height: 100%;
-  font-size: calc(var(--name-size) * 0.75px);
+  font-size: calc(var(--name-size) * var(--bf-text-scale) * 0.75px);
   opacity: 0.7;
+}
+
+body[data-bf-seed-style="hash"] .seed .text::before {
+  content: "#";
+}
+
+/* In a pill, as the score */
+body[data-bf-seed-style="badge"] .seed {
+  opacity: 1;
+  padding: 0 4px;
+}
+
+body[data-bf-seed-style="badge"] .seed .text {
+  min-width: 0;
+  width: 100%;
+  height: calc(var(--player-height) * 1px - 18px);
+  padding: 0 6px;
+  box-sizing: border-box;
+  border-radius: 999px;
+  color: var(--p1-score-color);
+  background: var(--bracket-score-bg, var(--p1-score-bg-color));
 }
 
 .seed.text_empty {
@@ -356,7 +583,7 @@ body.hd-bracket-hide-round-names .bf_round_name {
   width: 24px;
   align-items: center;
   justify-content: center;
-  font-size: 16px;
+  font-size: calc(16px * var(--bf-text-scale));
   z-index: 1;
   color: var(--p1-score-color);
   background: var(--bracket-score-bg, var(--p1-score-bg-color));
@@ -369,10 +596,25 @@ body.hd-bracket-show-identifier .slot .player {
 /* Pool standings, beside the rounds */
 .bf_standings {
   position: absolute;
-  font-size: 34px;
+  font-size: calc(34px * var(--bf-text-scale));
   color: var(--text-color);
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.12)) drop-shadow(0 3px 1px rgba(0, 0, 0, 0.14))
-    drop-shadow(0 1px 5px rgba(0, 0, 0, 0.12));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, calc(0.12 * var(--bf-shadow-strength))))
+    drop-shadow(0 3px 1px rgba(0, 0, 0, calc(0.14 * var(--bf-shadow-strength))))
+    drop-shadow(0 1px 5px rgba(0, 0, 0, calc(0.12 * var(--bf-shadow-strength))));
+}
+
+/* Every other row a little lighter; the top N in a color of their own */
+body.bf-standings-zebra .bf_standings tbody tr:nth-child(even) td:not(.st_rank) {
+  box-shadow: inset 0 0 0 999px rgba(255, 255, 255, 0.055);
+}
+
+body.bf-standings-top-custom .bf_standings tr.top td.st_rank {
+  background: var(--bracket-focus-standings-top-color);
+  color: var(--bf-on-standings-top, inherit);
+}
+
+body.bf-standings-top-custom .bf_standings tr.top td.st_name {
+  box-shadow: inset 4px 0 0 var(--bracket-focus-standings-top-color);
 }
 
 .bf_standings .standings_table {
@@ -410,13 +652,50 @@ body.has_focus .bf_layer.bf_base {
   box-shadow: 0 0 0 4px var(--focus-color), 0 0 28px 4px var(--focus-color);
 }
 
+/* A round name in focus's accent: a bar under it, over it or on its left,
+   an outline, a tint, or none */
+body {
+  --bf-accent-size: var(--bracket-focus-round-accent-size, 4px);
+  --bf-round-accent: inset 0 calc(-1 * var(--bf-accent-size)) 0 var(--focus-color);
+}
+
+body[data-bf-round-accent="over"] {
+  --bf-round-accent: inset 0 var(--bf-accent-size) 0 var(--focus-color);
+}
+
+body[data-bf-round-accent="left"] {
+  --bf-round-accent: inset var(--bf-accent-size) 0 0 var(--focus-color);
+}
+
+body[data-bf-round-accent="outline"] {
+  --bf-round-accent: inset 0 0 0 var(--bf-accent-size) var(--focus-color);
+}
+
+body:is([data-bf-round-accent="fill"], [data-bf-round-accent="none"]) {
+  --bf-round-accent: 0 0 transparent;
+}
+
 .bf_bar {
-  box-shadow: inset 0 -4px 0 var(--focus-color);
+  border-radius: var(--bf-round-radius);
+  box-shadow: var(--bf-round-accent);
+}
+
+body[data-bf-round-accent="fill"] .bf_bar::before,
+body[data-bf-round-accent="fill"]:not(.no_focus_glow) .bf_pin::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--focus-color);
+  opacity: 0.35;
 }
 
 /* A round name pinned above what's in focus (see pinHeaders) */
 body:not(.no_focus_glow) .bf_pin {
-  box-shadow: inset 0 -4px 0 var(--focus-color), var(--bf-shadow);
+  box-shadow: var(--bf-round-accent), var(--bf-shadow);
 }
 
 body.hd-bracket-hide-round-names .bf_bar {
@@ -426,7 +705,7 @@ body.hd-bracket-hide-round-names .bf_bar {
 /* A little wider than the line under it, which would show at its edges */
 .bf_glow .bf_lines path {
   stroke: var(--focus-color);
-  stroke-width: 6;
+  stroke-width: calc(var(--line-width) + 1px);
 }
 
 /* The player whose run is in focus */
@@ -434,20 +713,116 @@ body.hd-bracket-hide-round-names .bf_bar {
   box-shadow: inset 6px 0 0 var(--focus-color);
 }
 
-/* What's in focus, under the bracket */
+/* What's in focus: a caption along one of the page's edges (under the
+   bracket unless the layout theme says otherwise), which the camera keeps
+   free (see index.js's captionRoom) */
 .focus_label {
+  --margin: var(--bracket-focus-caption-margin, 32px);
   position: absolute;
   left: 50%;
-  bottom: 32px;
+  bottom: var(--margin);
   transform: translateX(-50%);
-  font-size: 30px;
+  font-size: calc(30px * var(--bf-text-scale) * var(--bf-caption-scale));
   pointer-events: none;
 }
 
+body[data-bf-caption-position^="top"] .focus_label {
+  top: calc(var(--viewport-top) + var(--margin));
+  bottom: auto;
+}
+
+body[data-bf-caption-position^="middle"] .focus_label {
+  top: calc((100vh + var(--viewport-top)) / 2);
+  bottom: auto;
+  transform: translateY(-50%);
+}
+
+body[data-bf-caption-position$="left"] .focus_label {
+  left: var(--margin);
+}
+
+body[data-bf-caption-position$="right"] .focus_label {
+  left: auto;
+  right: var(--margin);
+}
+
+body:is([data-bf-caption-position="top_left"], [data-bf-caption-position="top_right"], [data-bf-caption-position="bottom_left"], [data-bf-caption-position="bottom_right"])
+  .focus_label {
+  transform: none;
+}
+
+/* Its background (which can be see-through) and, over it, its accent in the
+   focus color, as a round name's; filled, it's the whole box */
 .focus_label .container {
-  padding: 8px 28px;
-  border-bottom: 4px solid var(--focus-color);
+  --size: var(--bracket-focus-caption-accent-size, 4px);
+  --accent: inset 0 calc(-1 * var(--size)) 0 var(--focus-color);
+  position: relative;
+  isolation: isolate;
+  padding: 8px var(--bracket-focus-caption-padding, 28px) 12px;
   min-width: 200px;
+  background: none;
+}
+
+.focus_label .container::before,
+.focus_label .container::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  border-radius: inherit;
+}
+
+.focus_label .container::before {
+  background: var(--bf-bg);
+  opacity: var(--bf-caption-opacity);
+}
+
+.focus_label .container::after {
+  box-shadow: var(--accent);
+}
+
+body.bf-caption-background-custom .focus_label .container::before {
+  background: var(--bracket-focus-caption-background-color);
+}
+
+body.bf-caption-text-custom .focus_label .container {
+  color: var(--bracket-focus-caption-text-color);
+}
+
+body[data-bf-caption-accent="over"] .focus_label .container {
+  --accent: inset 0 var(--size) 0 var(--focus-color);
+}
+
+body[data-bf-caption-accent="left"] .focus_label .container {
+  --accent: inset var(--size) 0 0 var(--focus-color);
+  padding-left: calc(var(--bracket-focus-caption-padding, 28px) + var(--size));
+}
+
+body[data-bf-caption-accent="outline"] .focus_label .container {
+  --accent: inset 0 0 0 var(--size) var(--focus-color);
+}
+
+body:is([data-bf-caption-accent="none"], [data-bf-caption-accent="fill"]) .focus_label .container {
+  --accent: none;
+}
+
+body[data-bf-caption-accent="fill"] .focus_label .container::before {
+  background: var(--focus-color);
+}
+
+body[data-bf-caption-accent="fill"]:not(.bf-caption-text-custom) .focus_label .container {
+  color: var(--bf-on-focus, var(--text-color));
+}
+
+body[data-bf-caption-shape="pill"] .focus_label .container {
+  border-radius: 999px;
+}
+
+body[data-bf-caption-shape="square"] .focus_label .container {
+  border-radius: 0;
 }
 
 .focus_label .label {
