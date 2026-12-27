@@ -217,8 +217,32 @@ body.bf-round-background-custom .bf_round_name {
   background: var(--bracket-focus-round-background-color) !important;
 }
 
-body.bf-round-text-custom .bf_round_name {
-  color: var(--bracket-focus-round-text-color);
+/* Text in a color or gradient of its own, painted through its letters */
+body.bf-round-text-custom .bf_round_name .text {
+  --bf-text-fill: var(--bracket-focus-round-text-fill);
+}
+
+body.bf-name-text-custom .name_twitter .name .text {
+  --bf-text-fill: var(--bracket-focus-name-text-fill);
+}
+
+body.bf-score-text-custom .player:not(.won) .score .text {
+  --bf-text-fill: var(--bracket-focus-score-text-fill);
+}
+
+body.bf-caption-text-custom .focus_label .container .text {
+  --bf-text-fill: var(--bracket-focus-caption-text-fill);
+}
+
+body.bf-round-text-custom .bf_round_name .text,
+body.bf-name-text-custom:not([data-bf-winner-mark="color"]) .name_twitter .name .text,
+body.bf-name-text-custom .player:not(.won) .name_twitter .name .text,
+body.bf-score-text-custom .player:not(.won) .score .text,
+body.bf-caption-text-custom .focus_label .container .text {
+  background: var(--bf-text-fill);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .bf_round_name .text {
@@ -786,10 +810,6 @@ body:is([data-bf-caption-position="top_left"], [data-bf-caption-position="top_ri
 
 body.bf-caption-background-custom .focus_label .container::before {
   background: var(--bracket-focus-caption-background-color);
-}
-
-body.bf-caption-text-custom .focus_label .container {
-  color: var(--bracket-focus-caption-text-color);
 }
 
 body[data-bf-caption-accent="over"] .focus_label .container {

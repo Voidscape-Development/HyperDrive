@@ -185,15 +185,15 @@ def BracketFocusFields():
             key, label, FIELD_DROPDOWN, options[0][0], options=options, group=group, tooltip=tooltip
         )
 
-    def OwnColor(key, label, default, group, tooltip=None):
-        """A color of its own, used once switched on"""
+    def OwnColor(key, label, default, group, tooltip=None, fill=False):
+        """A color of its own (or, for text, a color or gradient), used once switched on"""
         return [
             Field(f"{key}_custom", label, FIELD_CHECKBOX, False, group=group, tooltip=tooltip),
             Field(
-                f"{key}_color",
+                f"{key}_fill" if fill else f"{key}_color",
                 _tr("Color"),
-                FIELD_COLOR,
-                default,
+                FIELD_FILL if fill else FIELD_COLOR,
+                Fill(default) if fill else default,
                 enabled_by=f"{key}_custom",
                 group=group,
             ),
@@ -301,6 +301,15 @@ def BracketFocusFields():
         *OwnColor("losers", _tr("Losers Side's Own Background"), "#12111c", sets),
         Number("text_size", _tr("Text Size"), 100, 50, 200, "%", text),
         Field("name_font", _tr("Names' Font"), FIELD_FONT, "", group=text),
+        *OwnColor("name_text", _tr("Names' Own Color"), "#ffffff", text, fill=True),
+        *OwnColor(
+            "score_text",
+            _tr("Scores' Own Color"),
+            "#ffffff",
+            text,
+            _tr("The winner's score keeps the text color of the winner highlight"),
+            fill=True,
+        ),
         Choice(
             "name_weight",
             _tr("Names' Weight"),
@@ -337,7 +346,7 @@ def BracketFocusFields():
             group=lines,
         ),
         *OwnColor("round_background", _tr("Own Background"), "#12111c", rounds),
-        *OwnColor("round_text", _tr("Own Text Color"), "#ffffff", rounds),
+        *OwnColor("round_text", _tr("Own Text Color"), "#ffffff", rounds, fill=True),
         Number("round_text_size", _tr("Text Size"), 100, 50, 200, "%", rounds),
         Field("round_font", _tr("Font"), FIELD_FONT, "", group=rounds),
         Field("round_corners_custom", _tr("Own Corners"), FIELD_CHECKBOX, False, group=rounds),
@@ -408,7 +417,7 @@ def BracketFocusFields():
         Number("caption_text_size", _tr("Text Size"), 100, 50, 200, "%", caption),
         Number("caption_opacity", _tr("Background Opacity"), 100, 0, 100, "%", caption),
         *OwnColor("caption_background", _tr("Own Background"), "#12111c", caption),
-        *OwnColor("caption_text", _tr("Own Text Color"), "#ffffff", caption),
+        *OwnColor("caption_text", _tr("Own Text Color"), "#ffffff", caption, fill=True),
         Number("focus_padding", _tr("Room Around What's in Focus"), 60, 0, 400, "px", camera),
         Number(
             "min_zoom",

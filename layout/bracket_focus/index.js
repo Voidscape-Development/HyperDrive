@@ -911,6 +911,8 @@ const STYLE_SWITCHES = [
   "pending_dashed",
   "round_background_custom",
   "round_text_custom",
+  "name_text_custom",
+  "score_text_custom",
   "round_corners_custom",
   "arrow_background_custom",
   "arrow_text_custom",
