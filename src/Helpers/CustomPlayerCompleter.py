@@ -1,5 +1,42 @@
 from qtpy.QtCore import *
+from qtpy.QtGui import *
 from qtpy.QtWidgets import *
+
+
+class PlayerTagDelegate(QStyledItemDelegate):
+    """A player's tag with its sponsor in bold, in the accent color. The
+    item's UserRole data is the player."""
+
+    def paint(self, painter, option, index):
+        option = QStyleOptionViewItem(option)
+        self.initStyleOption(option, index)
+        player = index.data(Qt.ItemDataRole.UserRole)
+        sponsor = (player.get("prefix") or "") + " " if isinstance(player, dict) else " "
+        if sponsor == " " or not option.text.startswith(sponsor):
+            return super().paint(painter, option, index)
+        style = option.widget.style() if option.widget else QApplication.style()
+        rect = style.subElementRect(QStyle.SubElement.SE_ItemViewItemText, option, option.widget)
+        margin = style.pixelMetric(QStyle.PixelMetric.PM_FocusFrameHMargin, option, option.widget)
+        rect.adjust(margin + 1, 0, -margin - 1, 0)
+        tag = option.text[len(sponsor) :]
+        option.text = ""
+        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, option, painter, option.widget)
+
+        painter.save()
+        bold = QFont(option.font)
+        bold.setBold(True)
+        flags = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter
+        for font, color, text in [
+            (bold, QPalette.ColorRole.Link, sponsor),
+            (option.font, QPalette.ColorRole.Text, tag),
+        ]:
+            metrics = QFontMetrics(font)
+            painter.setFont(font)
+            painter.setPen(option.palette.color(color))
+            text = metrics.elidedText(text, Qt.TextElideMode.ElideRight, max(0, rect.width()))
+            painter.drawText(rect, flags, text)
+            rect.setLeft(rect.left() + metrics.horizontalAdvance(text))
+        painter.restore()
 
 
 class CompleterProxyModel(QSortFilterProxyModel):
@@ -47,6 +84,7 @@ class CustomPlayerCompleter(QCompleter):
         self._proxy_model = CompleterProxyModel(self)
         self._screen_clamp = _PopupScreenClamp(self)
         self.popup().installEventFilter(self._screen_clamp)
+        self.popup().setItemDelegate(PlayerTagDelegate(self.popup()))
 
     def setModel(self, model):
         self.source_model = model

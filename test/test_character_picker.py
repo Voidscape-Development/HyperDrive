@@ -230,6 +230,22 @@ def TestVariants():
     print("TestVariants: OK")
 
 
+def TestOtherGame():
+    # A game that isn't loaded: its own recent row, and the icons of its model
+    widget, character, skin = Row()
+    character.game = "other"
+    loadedRecent = RecentCharacters()
+    character.showPopup()
+    mains, recent, everyone = [view for _, view in character.popup.sections]
+    assert not recent.isVisibleTo(character.popup)
+    everyone.picked.emit(character.findText("Luigi"))
+    assert character.currentText() == "Luigi"
+    assert RecentCharacters("other") == ["Luigi"]
+    assert RecentCharacters() == loadedRecent
+    widget.close()
+    print("TestOtherGame: OK")
+
+
 def Screenshot(path, theme=None):
     """Saves the characters to path and the skins to path with _skins."""
     if theme:
@@ -263,6 +279,7 @@ if __name__ == "__main__":
         TestSkinDropdownAndBack()
         TestNoneTileAndTyping()
         TestVariants()
+        TestOtherGame()
         if len(sys.argv) > 1:
             Screenshot(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None)
     finally:

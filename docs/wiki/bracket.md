@@ -19,8 +19,10 @@ round robin and swiss.
 
 With a [tournament](tournaments.md) loaded, click the **Start.GG** button in the header:
 
-1. Pick the **Phase** and the **Phase Group** (e.g. *Top 8*).
-2. Click **Load**. The group's players and sets are loaded, and shown on this channel.
+1. Pick the **Phase** (e.g. *Top 8*), and its **Phase Group** when it has more than one.
+2. Click **Load**. The group's players and sets are loaded, and shown on this channel in
+   place of the group loaded on it before (which is kept while another channel shows it,
+   or a phase built here takes seeds from it).
    Loading it again reloads it.
 
 Once it's loaded, **Update Sets** in the bracket's bottom right corner updates the results
@@ -66,7 +68,8 @@ onto another slot to swap them, and double-click a round's name to rename it.
 
 Each tab of the bracket is a *channel*: it shows one phase on its own, e.g. a pool bracket
 on one screen and top 8 on another. **+** adds a channel; right-click a tab to rename or
-remove it. With more channels than fit, the tabs scroll and a ▾ button lists them all.
+remove it (removing one asks whether the Start.GG group only it shows goes too). With more
+channels than fit, the tabs scroll and a ▾ button lists them all.
 
 Layouts show the `main` channel. Add `?channel=<name>` to a layout's URL to show another one.
 

@@ -38,6 +38,7 @@ from .Scheduler import (
 )
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
+from .StatusBar import ShowStatus
 from .Theme import CountSpin, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
@@ -316,7 +317,7 @@ class BracketWidget(QDockWidget):
         font.setBold(True)
         self.sourceTitle.setFont(font)
         sourceLayout.addWidget(self.sourceTitle)
-        sourceForm = QFormLayout()
+        self.sourceForm = sourceForm = QFormLayout()
         sourceLayout.addLayout(sourceForm)
         self.phaseSelection = QComboBox()
         self.phaseSelection.setMinimumWidth(160)
@@ -344,7 +345,7 @@ class BracketWidget(QDockWidget):
         self.btLoadPhaseGroup.setToolTip(
             QApplication.translate(
                 "app",
-                "Load the phase group, its players and its sets into the phases, and show it on this channel. Loading it again reloads it.",
+                "Load the phase group, its players and its sets, and show it on this channel in place of the one loaded on it before. Loading it again reloads it.",
             )
         )
         self.btLoadPhaseGroup.clicked.connect(self.PhaseGroupChanged)
@@ -1028,17 +1029,36 @@ class BracketWidget(QDockWidget):
             != QMessageBox.StandardButton.Yes
         ):
             return
+        self.DropPhase(phase)
+        if not self.tournament.phases:
+            self.NewPhase()
+        # Its channels show the first phase
+        self.FixChannelPhases()
+        self.saveTimer.start()
+
+    def DropPhase(self, phase):
         self.tournament.RemovePhase(phase.id)
         if phase.providerPhaseGroupId is not None:
             id = str(phase.providerPhaseGroupId)
             self.DropRoster(id)
             self.groupEntrants.pop(id, None)
         self.tournament.Resolve()
-        if not self.tournament.phases:
-            self.NewPhase()
-        # Its channels show the first phase
-        self.FixChannelPhases()
-        self.saveTimer.start()
+
+    def CanDropImport(self, phase, besides=None):
+        """A start.gg phase group that no channel (besides one) shows and
+        no phase built here takes seeds from."""
+        return (
+            phase is not None
+            and phase.providerPhaseGroupId is not None
+            and not [n for n in BracketFocus.instance.ChannelsOn(phase.id) if n != besides]
+            and not any(self.tournament.DependsOn(p, phase) for p in self.tournament.phases)
+        )
+
+    def DropImport(self, phase):
+        if self.CanDropImport(phase):
+            self.DropPhase(phase)
+            self.RefreshPhaseList()
+            self.Changed(rebuildView=False)
 
     def RefreshPhaseList(self):
         """The phases, with the channels showing each. The current
@@ -1567,12 +1587,40 @@ class BracketWidget(QDockWidget):
         rename = menu.addAction(
             QApplication.translate("app", "Rename channel..."), self.focusBar.RenameChannel
         )
-        remove = menu.addAction(
-            QApplication.translate("app", "Remove Channel"), self.focusBar.RemoveChannel
-        )
+        remove = menu.addAction(QApplication.translate("app", "Remove Channel"), self.RemoveChannel)
         rename.setEnabled(name != MAIN_CHANNEL)
         remove.setEnabled(name != MAIN_CHANNEL)
         menu.exec(self.channelTabs.mapToGlobal(pos))
+
+    def RemoveChannel(self):
+        focus = BracketFocus.instance
+        name = focus.current
+        if name == MAIN_CHANNEL:
+            return
+        box = QMessageBox(
+            QMessageBox.Icon.Question,
+            QApplication.translate("app", "Remove Channel"),
+            QApplication.translate(
+                "app", 'Remove the channel "{0}"? Layouts showing it will show nothing.'
+            ).format(name),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            self,
+        )
+        # The phase group loaded on it can go too, when only it shows it
+        phase = self.CurrentPhase()
+        check = QCheckBox(
+            QApplication.translate("app", "Also remove {0}, loaded from Start.GG").format(
+                phase.name if phase else ""
+            )
+        )
+        check.setChecked(True)
+        if self.CanDropImport(phase, besides=name):
+            box.setCheckBox(check)
+        if box.exec() != QMessageBox.StandardButton.Yes:
+            return
+        focus.RemoveChannel(name)
+        if box.checkBox() is check and check.isChecked():
+            self.DropImport(phase)
 
     def ChannelsChanged(self):
         """Channels were added, removed or renamed, or another tab was picked."""
@@ -1858,6 +1906,12 @@ class BracketWidget(QDockWidget):
             if not supported or phaseGroup.get("bracketType") not in BRACKET_TYPES:
                 model: QStandardItemModel = self.phaseGroupSelection.model()
                 model.item(model.rowCount() - 1).setEnabled(False)
+        # A phase's only group is the one loaded: nothing to pick
+        self.sourceForm.setRowVisible(
+            self.phaseGroupSelection, self.phaseGroupSelection.count() > 1
+        )
+        if self.sourcePopup.isVisible():
+            self.sourcePopup.adjustSize()
 
     def PhaseGroupChanged(self):
         phaseGroup = self.phaseGroupSelection.currentData()
@@ -1952,11 +2006,17 @@ class BracketWidget(QDockWidget):
                 QApplication.translate("app", "{0}: its players, from Start.GG").format(phase.name)
             )
 
-            # Loaded from here: shown on this channel
+            # Loaded from here: shown on this channel, in place of the
+            # phase group it showed
             if self.userLoad == id:
                 self.userLoad = None
+                ShowStatus(
+                    QApplication.translate("app", "Loaded {0} from Start.GG").format(phase.name)
+                )
                 if self.Ch().phase != phase.id:
+                    previous = self.CurrentPhase()
                     self.Ch().SetPhase(phase.id)
+                    self.DropImport(previous)
                     self.saveTimer.start()
                     return
             if self.Ch().phase == phase.id:
