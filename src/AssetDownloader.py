@@ -39,6 +39,8 @@ class DownloadJob:
         self.state = JOB_QUEUED
         self.total = sum(f["size"] for f in files)
         self.done = 0
+        # Files downloaded: a big pack comes in parts
+        self.partsDone = 0
         # Bytes per second, smoothed
         self.speed = 0.0
         self.error = ""
@@ -262,6 +264,7 @@ class AssetDownloader(QObject):
     def _Start(self, job):
         job.state = JOB_DOWNLOADING
         job.done = 0
+        job.partsDone = 0
         job.speed = 0.0
         job._sample = None
 
@@ -273,6 +276,7 @@ class AssetDownloader(QObject):
                 progress_callback,
                 cancel_event.is_set,
                 onUnpack=lambda: gui_thread_async(self._JobUnpacking)(job),
+                onPart=lambda n: gui_thread_async(self._JobPart)(job, n),
             )
 
         worker = Worker(Run)
@@ -298,6 +302,10 @@ class AssetDownloader(QObject):
                 speed = (done - before) / (now - then)
                 job.speed = speed if job.speed == 0 else job.speed * 0.7 + speed * 0.3
                 job._sample = (now, done)
+        self.signals.jobProgress.emit(job)
+
+    def _JobPart(self, job, done):
+        job.partsDone = done
         self.signals.jobProgress.emit(job)
 
     def _JobUnpacking(self, job):

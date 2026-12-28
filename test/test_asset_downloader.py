@@ -108,8 +108,10 @@ failing = set()
 gate = threading.Event()
 
 
-def FakeInstall(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=None):
+def FakeInstall(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=None, onPart=None):
     total = sum(f["size"] for f in files)
+    if onPart:
+        onPart(1)
     progress(total // 2, total)
     while not gate.wait(0.01):
         if cancelled():
@@ -201,7 +203,7 @@ def TestQueueAddsBaseFilesFirst():
     assert len(downloader.jobs) == 3
 
     # At the same time, but a game's packs after its base files
-    WaitFor(lambda: downloader.jobs[0].done > 0 and downloader.jobs[2].done > 0)
+    WaitFor(lambda: downloader.jobs[0].partsDone == 1 and downloader.jobs[2].done > 0)
     assert downloader.jobs[1].state == JOB_QUEUED
     gate.set()
     WaitFor(lambda: all(j.state == JOB_DONE for j in downloader.jobs) and loads)

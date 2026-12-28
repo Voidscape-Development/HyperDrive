@@ -252,9 +252,6 @@ class PackRow(QFrame):
         info = window.catalog[game]["assets"][pack]
 
         self.setObjectName("packRow")
-        self.setStyleSheet(
-            f"QFrame#packRow {{ border-bottom: 1px solid {colors['raised'].name()}; }}"
-        )
         layout = QHBoxLayout(self)
         layout.setContentsMargins(16, 10, 16, 10)
         layout.setSpacing(12)
@@ -467,7 +464,8 @@ class DownloadRow(QWidget):
         column = QVBoxLayout()
         column.setSpacing(2)
         layout.addLayout(column, 1)
-        column.addWidget(ElidedLabel(f"{job.packName} · {job.gameName}"))
+        self.title = ElidedLabel()
+        column.addWidget(self.title)
         self.detail = ElidedLabel("", colors["muted"], scale=0.9)
         column.addWidget(self.detail)
 
@@ -533,6 +531,12 @@ class DownloadRow(QWidget):
             detail = QApplication.translate("app", "Cancelled")
             self.progress.setValue(0)
 
+        name = job.packName
+        if len(job.files) > 1 and job.state == JOB_DOWNLOADING:
+            name += " " + QApplication.translate("app", "({0} of {1} parts)").format(
+                job.partsDone, len(job.files)
+            )
+        self.title.setText(f"{name} · {job.gameName}")
         self.detail.setText(detail)
         self.detail.setToolTip(job.error if job.state == JOB_FAILED else "")
         self.detail.setStyleSheet(f"color: {detailColor.name()};")
@@ -1342,6 +1346,16 @@ class AssetDownloaderWindow(QDialog):
         layout.setContentsMargins(8, 0, 8, 0)
         layout.setSpacing(0)
         for pack in AssetCatalog.MatchingPacks(self.catalog, game, self.search.text()):
+            if self.packRows:
+                # A short line between packs, in the middle
+                line = QFrame()
+                line.setFixedHeight(1)
+                line.setStyleSheet(f"background: {self.colors['border'].name()};")
+                divider = QHBoxLayout()
+                divider.addStretch(15)
+                divider.addWidget(line, 170)
+                divider.addStretch(15)
+                layout.addLayout(divider)
             row = PackRow(self, game, pack)
             self.packRows[pack] = row
             layout.addWidget(row)

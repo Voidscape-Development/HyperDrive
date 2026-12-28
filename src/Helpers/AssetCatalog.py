@@ -230,12 +230,15 @@ def FreeSpace(gamesDir=GAMES_DIR):
     return shutil.disk_usage(path).free
 
 
-def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=GAMES_DIR):
+def InstallPack(
+    game, pack, files, progress, cancelled, onUnpack=None, gamesDir=GAMES_DIR, onPart=None
+):
     """Downloads a pack's files and unpacks them into the game's folder.
 
     progress(done, total) is called with the bytes downloaded so far,
-    cancelled() is checked between chunks, and onUnpack() is called once the
-    download is done and unpacking starts. Returns False if it was cancelled.
+    cancelled() is checked between chunks, onPart(n) is called with how many
+    of the files are downloaded, and onUnpack() once the download is done and
+    unpacking starts. Returns False if it was cancelled.
     Nothing is left in the downloads folder either way."""
     workDir = os.path.join(gamesDir, DOWNLOADS_DIR, f"{game}.{pack}")
     shutil.rmtree(workDir, ignore_errors=True)
@@ -250,6 +253,7 @@ def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=
         paths = [os.path.join(workDir, os.path.basename(f["name"])) for f in files]
         # Set by a part that failed, so the others stop
         failed = threading.Event()
+        finished = []
 
         def Download(f, path):
             nonlocal done
@@ -263,6 +267,10 @@ def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=
                         with lock:
                             done += len(chunk)
                             progress(done, max(total, done))
+            if onPart:
+                with lock:
+                    finished.append(path)
+                    onPart(len(finished))
 
         # A pack in parts gets several of them at a time
         with ThreadPoolExecutor(PART_DOWNLOADS) as pool:
