@@ -34,11 +34,13 @@ from .Settings.Controls import (
     SettingsPage,
     Sidebar,
 )
-from .SocialsWidget import SocialsButton
+from .SettingsManager import SettingsManager
 from .Theme import TextIcon, Theme, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
 SIDEBAR_WIDTH = 220
+# Whether the player form lists the other socials
+SOCIALS_SHOWN_KEY = "player_db.show_socials"
 
 
 def _FindComboIndex(combo: QComboBox, match):
@@ -298,18 +300,37 @@ class PlayersTab(QWidget):
 
         group = SettingsGroup()
         form.addWidget(group)
-        # The field and the button for the other socials, together as wide
-        # as the other fields however many socials the button counts
-        twitterBox = QWidget()
-        QHBoxLayout(twitterBox).setContentsMargins(0, 0, 0, 0)
-        self.twitter = QLineEdit()
-        twitterBox.layout().addWidget(self.twitter)
-        Field(group, QApplication.translate("app", "Twitter"), twitterBox, "twitter", "socials")
-        self.socials = SocialsButton.Attach(self.twitter)
+        self.twitter = Field(group, SocialsHelper.Label("twitter"), QLineEdit(), "twitter")
         self.customText = Field(
             group, QApplication.translate("app", "Custom Text"), QPlainTextEdit(), "custom_textbox"
         )
         self.customText.setMaximumHeight(70)
+
+        # The other socials, a row each, under a header that folds them away
+        self.socialsGroup = SettingsGroup()
+        form.addWidget(self.socialsGroup)
+        self.socialsToggle = QToolButton()
+        self.socialsToggle.setObjectName("sectionToggle")
+        self.socialsToggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.socialsToggle.setCheckable(True)
+        bold = self.font()
+        bold.setBold(True)
+        self.socialsToggle.setFont(bold)
+        self.socialsToggle.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.socialsGroup.layout.addWidget(self.socialsToggle)
+        self.socialEdits = {
+            platform: Field(
+                self.socialsGroup, SocialsHelper.Label(platform), QLineEdit(), "social." + platform
+            )
+            for platform in SocialsHelper.PLATFORM_KEYS
+            if platform != "twitter"
+        }
+        # The player's socials on platforms without a row, kept as they are
+        self.otherSocials = {}
+        self.socialsToggle.toggled.connect(self.ShowSocials)
+        self.socialsToggle.clicked.connect(lambda on: SettingsManager.Set(SOCIALS_SHOWN_KEY, on))
+        self.socialsToggle.setChecked(SettingsManager.Get(SOCIALS_SHOWN_KEY, True))
+        self.ShowSocials(self.socialsToggle.isChecked())
 
         # The characters of each installed game, built by LoadMains
         self.mainsWidget = QWidget()
@@ -333,12 +354,12 @@ class PlayersTab(QWidget):
         self.saveBt.clicked.connect(self.Save)
         buttons.addWidget(self.saveBt)
 
-        for edit in [self.prefix, self.gamerTag, self.realName, self.pronoun, self.twitter]:
+        edits = [self.prefix, self.gamerTag, self.realName, self.pronoun, self.twitter]
+        for edit in edits + list(self.socialEdits.values()):
             edit.textEdited.connect(lambda _: self.SetDirty())
         for combo in [self.country, self.state]:
             combo.currentIndexChanged.connect(lambda _: self.SetDirty())
         self.customText.textChanged.connect(self.SetDirty)
-        self.socials.changed.connect(self.SetDirty)
 
         PlayerDB.signals.db_updated.connect(self.DBUpdated)
         GameAssetManager.instance.signals.onLoad.connect(self.GameChanged)
@@ -662,7 +683,12 @@ class PlayersTab(QWidget):
             self.realName.setText(player.get("name") or "")
             self.pronoun.setText(player.get("pronoun") or "")
             self.twitter.setText(player.get("twitter") or "")
-            self.socials.SetOthers(SocialsHelper.Get(player))
+            socials = SocialsHelper.Get(player)
+            for platform, edit in self.socialEdits.items():
+                edit.setText(socials.get(platform, ""))
+            self.otherSocials = {
+                p: h for p, h in socials.items() if p not in SocialsHelper.PLATFORM_KEYS
+            }
             self.customText.setPlainText(
                 "\n".join((player.get("custom_textbox") or "").split("\\n"))
             )
@@ -701,7 +727,13 @@ class PlayersTab(QWidget):
             "name": self.realName.text().strip(),
             "pronoun": self.pronoun.text().strip(),
             "twitter": self.twitter.text().strip(),
-            "socials": self.socials.Socials(),
+            "socials": SocialsHelper.Clean(
+                {
+                    "twitter": self.twitter.text(),
+                    **self.otherSocials,
+                    **{p: edit.text() for p, edit in self.socialEdits.items()},
+                }
+            ),
             "custom_textbox": "\\n".join(self.customText.toPlainText().splitlines()),
             "country_code": countryData.get("code") or "",
             "state_code": stateData.get("code") or "",
@@ -733,8 +765,19 @@ class PlayersTab(QWidget):
         self.saveBt.setEnabled(self.dirty or self.editingTag is None)
         self.revertBt.setEnabled(self.dirty)
         self.formTitle.setText(self.editingTag or QApplication.translate("app", "New Player"))
-        data = self.GetFormData() if self.dirty else self.loaded
-        changed = {k for k in data.keys() | self.loaded.keys() if data.get(k) != self.loaded.get(k)}
+        data, loaded = (
+            # A field for each social, as in the form (Twitter has its own)
+            {
+                **{k: v for k, v in d.items() if k != "socials"},
+                **{"social." + p: h for p, h in d.get("socials", {}).items() if p != "twitter"},
+            }
+            for d in (self.GetFormData() if self.dirty else self.loaded, self.loaded)
+        )
+        changed = {k for k in data.keys() | loaded.keys() if data.get(k) != loaded.get(k)}
+        filled = sum(bool(edit.text().strip()) for edit in self.socialEdits.values())
+        self.socialsToggle.setText(
+            QApplication.translate("app", "Other Socials ({0})").format(filled)
+        )
         for row, keys in self.rows.items():
             row.SetChanged(not changed.isdisjoint(keys))
         if len(changed) == 1:
@@ -746,6 +789,15 @@ class PlayersTab(QWidget):
             )
         else:
             self.ShowStatus("", "muted")
+
+    def ShowSocials(self, shown):
+        self.socialsToggle.setArrowType(
+            Qt.ArrowType.DownArrow if shown else Qt.ArrowType.RightArrow
+        )
+        for line, row in self.socialsGroup.entries:
+            row.setVisible(shown)
+            if line:
+                line.setVisible(shown)
 
     def ShowStatus(self, text, color):
         self.formStatus.setText(text)

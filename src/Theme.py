@@ -1205,6 +1205,7 @@ class Theme:
         QFrame#settingsSidebar {{ background: {c["surface"]}; border: none; border-right: 1px solid {c["border"]}; }}
         QFrame#settingsAside {{ background: {c["surface"]}; border: none; border-left: 1px solid {c["border"]}; }}
         QFrame#settingsAside QFrame#settingsGroup {{ background: {c["window"]}; }}
+        QToolButton#sectionToggle {{ background: transparent; border: none; padding: 6px 8px; text-align: left; }}
         QFrame#settingsAside QScrollArea, QFrame#settingsAside QScrollArea > QWidget > QWidget {{ background: transparent; }}
         QFrame#settingsSidebar QListWidget {{ background: transparent; border: none; }}
         QFrame#settingsSidebar QListWidget::item {{ padding: 5px 8px; border-radius: {r}px; }}
