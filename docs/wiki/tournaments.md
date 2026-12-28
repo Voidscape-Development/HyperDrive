@@ -12,9 +12,9 @@ queue.
    - an event's link (that event is selected for you)
    - a Start.GG short link
    - the tournament's slug, e.g. `genesis-x`
-3. Pick the event in the list. You can filter it, and it shows each event's game, entrants,
-   start date, whether it's online or offline, and whether it's upcoming, in progress or
-   completed.
+3. Pick the event in the list and press **Load Event**. The events are grouped into in
+   progress, upcoming and completed, each with its game, entrants, start date and whether
+   it's online or offline. The left side narrows the list down by text, status or game.
 
 The game is selected from the event. The top bar then shows the tournament and event; click
 it for **Repull Entrants**, **Load a different tournament…** and **Unload Tournament**, with

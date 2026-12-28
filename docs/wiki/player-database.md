@@ -4,7 +4,7 @@ HyperDrive keeps the players you save in a local database (`user_data/players.db
 their real name, pronouns, location, socials and mains are filled in whenever you type their
 tag, with or without a tournament loaded.
 
-Open it from ☰ › [Player database](hyperdrive://open/player-database). It has six tabs.
+Open it from ☰ › [Player database](hyperdrive://open/player-database). Its six pages are listed down the left.
 
 ## Players
 
@@ -45,7 +45,7 @@ type a sponsor and tag for someone who isn't in the database.
   Each file reaches the layouts by its name: `bio.txt` becomes `custom.bio`. **New text…**
   writes one here; **Add files…** copies files in; **Open Folder** opens the player's folder.
 
-Changes show up on stream within a second. The scoreboard's **Media…** button opens this tab
+Changes show up on stream within a second. The scoreboard's **Media…** button opens this page
 for a player.
 
 Custom data can be turned off in
@@ -59,13 +59,13 @@ layout side is described in `docs/layout-data.md`, under *Custom player data*.
   one's.
 - **Team Logos**: a team on the scoreboard gets the logo named after its team name.
 
-Drop images on either tab (or **Add...**) to add them; **Rename...**, **Delete** and
+Drop images on either page (or **Add...**) to add them; **Rename...**, **Delete** and
 **Open Folder** manage the rest.
 
 ## Custom flags
 
 Flags of your own (a region, a community, a pride flag...), listed by name after the countries
-wherever a country is picked. The tab works like the logo tabs; names need at least 3
+wherever a country is picked. The page works like the logo pages; names need at least 3
 characters, so they can't be mistaken for a country code.
 
 ## Where the files are
