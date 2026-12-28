@@ -545,6 +545,38 @@ class ThemedIconEngine(QIconEngine):
         return pixmap
 
 
+class _PopupBox(QObject):
+    """Paints a pop-up's rounded box, in the theme's colors, under what's in it"""
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Type.Paint:
+            colors = Theme.Colors()
+            painter = QPainter(obj)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(colors["border"])
+            painter.setBrush(colors["window"])
+            radius = Theme.Radius() + 4
+            painter.drawRoundedRect(
+                QRectF(obj.rect()).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius
+            )
+            painter.end()
+        return False
+
+
+def RoundPopup(popup):
+    """Rounds the corners of a pop-up window (a QFrame): the window itself
+    is see-through, and its box is painted with rounded corners."""
+    popup.setWindowFlags(
+        popup.windowFlags()
+        | Qt.WindowType.FramelessWindowHint
+        # The system's shadow would still be a rectangle
+        | Qt.WindowType.NoDropShadowWindowHint
+    )
+    popup.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+    popup.setFrameShape(QFrame.Shape.NoFrame)
+    popup.installEventFilter(_PopupBox(popup))
+
+
 def ThemedIcon(path, badge=None, color="text", shift=0):
     """An icon from assets/icons that follows the theme's colors. badge is
     another icon drawn on its top right corner, color the theme color it's

@@ -15,7 +15,7 @@ from qtpy.QtWidgets import *
 from .GameAssetManager import GameAssetManager
 from .Helpers.CharacterIconHelper import PlaceholderPixmap
 from .SettingsManager import SettingsManager
-from .Theme import ThemedIcon
+from .Theme import RoundPopup, ThemedIcon
 
 # The characters picked last, by game: {game codename: [en_name, ...]}
 RECENT_KEY = "character_picker.recent"
@@ -288,7 +288,7 @@ class CharacterPickerPopup(QFrame):
     def __init__(self, characterCombo, skinCombo=None, variantCombo=None):
         super().__init__(characterCombo, Qt.WindowType.Popup)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        self.setFrameShape(QFrame.Shape.StyledPanel)
+        RoundPopup(self)
         self.characterCombo = characterCombo
         self.skinCombo = skinCombo
         self.variantCombo = variantCombo

@@ -9,6 +9,7 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .SettingsManager import SettingsManager
+from .Theme import RoundPopup
 
 CUSTOM_COLORS_KEY = "color_picker.custom_colors"
 CUSTOM_COLORS_MAX = 24
@@ -125,7 +126,7 @@ class ColorPicker(QFrame):
 
     def __init__(self, current=None, groups=None, alpha=False, parent=None):
         super().__init__(parent, Qt.WindowType.Popup)
-        self.setFrameShape(QFrame.Shape.StyledPanel)
+        RoundPopup(self)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
         self.current = QColor(current) if current else QColor()
         self.alpha = alpha

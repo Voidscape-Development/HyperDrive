@@ -39,7 +39,7 @@ from .Scheduler import (
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatusBar import ShowStatus
-from .Theme import CountSpin, TextIcon, Theme, ThemedIcon
+from .Theme import CountSpin, RoundPopup, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 SAVE_PATH = "./user_data/bracket_tournament.json"
@@ -143,6 +143,7 @@ class SourcePopup(QFrame):
     def __init__(self, parent):
         super().__init__(parent, Qt.WindowType.Popup)
         self.setObjectName("sourcePopup")
+        RoundPopup(self)
         self.setMinimumWidth(340)
 
     def ShowUnder(self, button: QWidget):
