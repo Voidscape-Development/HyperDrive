@@ -665,6 +665,17 @@ def ApplyUIScale():
         os.environ["QT_SCALE_FACTOR"] = str(scale / 100)
 
 
+class _NoPaint(QObject):
+    """Keeps a combo box's pop-up from painting its square panel behind the
+    rounded list in it"""
+
+    def eventFilter(self, obj, event):
+        return event.type() == QEvent.Type.Paint
+
+
+_noPaint = _NoPaint()
+
+
 class AppStyle(QProxyStyle):
     """Fusion, with tooltips that show almost as soon as the mouse stops"""
 
@@ -679,6 +690,23 @@ class AppStyle(QProxyStyle):
         # CHARACTERS of a player card added later) until its style changes
         if isinstance(widget, QGroupBox):
             QApplication.postEvent(widget, QEvent(QEvent.Type.StyleChange))
+        # Menus and the lists of combo boxes: see-through windows, so the
+        # rounded corners the style sheet gives them show
+        # (changing the flags polishes the widget again)
+        if (
+            # (the style is also asked to polish the application and palettes)
+            isinstance(widget, QWidget)
+            and (isinstance(widget, QMenu) or widget.inherits("QComboBoxPrivateContainer"))
+            and not widget.windowFlags() & Qt.WindowType.FramelessWindowHint
+        ):
+            widget.setWindowFlags(
+                widget.windowFlags()
+                | Qt.WindowType.FramelessWindowHint
+                | Qt.WindowType.NoDropShadowWindowHint
+            )
+            widget.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+            if not isinstance(widget, QMenu):
+                widget.installEventFilter(_noPaint)
         return super().polish(widget)
 
 
@@ -1077,7 +1105,7 @@ class Theme:
         QComboBox::drop-down {{ border: none; width: 22px; }}
         QComboBox QAbstractItemView {{
             background: {c["surface"]}; color: {c["text"]};
-            border: 1px solid {c["border"]}; border-radius: {r}px; padding: 2px;
+            border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: 3px;
             selection-background-color: {c["accentSoft"]}; selection-color: {c["text"]};
             outline: none;
         }}
