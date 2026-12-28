@@ -18,6 +18,3 @@ Changes from upstream:
   in Chromium at 800px wide; two flags (`hr`, `nu`) only get the width and height below.
 - Each `<svg>` gets `width="100"` and a matching `height`, so a layout that doesn't
   size its `<img>` shows the flag at the same 100px width as the old PNGs.
-
-The `.png` flags are the previous set. HyperDrive no longer uses them, and they're kept for one
-release so layouts that hardcode `country_flag/<code>.png` keep working.

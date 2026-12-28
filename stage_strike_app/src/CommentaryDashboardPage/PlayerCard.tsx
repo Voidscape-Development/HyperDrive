@@ -44,7 +44,7 @@ export function PlayerIdentity({person, color, aside}: {person: Person; color?: 
                 {location ? <div className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
                     {countryCode ? <img
                         alt=""
-                        src={`${BASE_URL}/assets/country_flag/${countryCode.toLowerCase()}.png`}
+                        src={`${BASE_URL}/assets/country_flag/${countryCode.toLowerCase()}.svg`}
                         className="h-3.5 w-auto"
                         onError={(e) => (e.currentTarget.style.display = "none")}
                     /> : null}
