@@ -391,7 +391,6 @@ class PlayersTab(QWidget):
                 tagItem.setIcon(dbItem.icon())
                 tagItem.setData(player, Qt.ItemDataRole.UserRole)
                 country = player.get("country_code") or ""
-                country = (CountryHelper.countries.get(country) or {}).get("display_name", country)
                 if player.get("state_code"):
                     country += " / " + str(player.get("state_code"))
                 socials = SocialsHelper.Get(player)
@@ -1078,7 +1077,7 @@ class PlayerDBWindow(QDialog):
         self.teamLogosTab = Page(
             TeamLogosTab(), "./assets/icons/people.svg", QApplication.translate("app", "Team Logos")
         )
-        Page(FlagsTab(), "./assets/icons/globe.svg", QApplication.translate("app", "Custom Flags"))
+        Page(FlagsTab(), "./assets/icons/flag.svg", QApplication.translate("app", "Custom Flags"))
         self.nav.currentItemChanged.connect(
             lambda item, _=None: (
                 item and self.stack.setCurrentWidget(item.data(Qt.ItemDataRole.UserRole))
