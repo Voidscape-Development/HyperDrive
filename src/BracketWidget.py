@@ -39,7 +39,7 @@ from .Scheduler import (
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatusBar import ShowStatus
-from .Theme import CountSpin, RoundPopup, TextIcon, Theme, ThemedIcon
+from .Theme import CountSpin, PartStyle, RoundPopup, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 SAVE_PATH = "./user_data/bracket_tournament.json"
@@ -155,6 +155,33 @@ class SourcePopup(QFrame):
             pos.setX(max(screen.left(), min(pos.x(), screen.right() - self.width())))
         self.move(pos)
         self.show()
+
+
+@PartStyle("BracketWidget")
+def _Style(colors, r):
+    c = {k: v.name() for k, v in colors.items()}
+    return f"""
+    QFrame#bracketHeader {{ border-bottom: 1px solid {c["raised"]}; }}
+    QFrame#bracketOnStream {{ background: {c["surface"]}; border-bottom: 1px solid {c["raised"]}; }}
+    QToolButton#phaseButton {{
+        background: transparent; border: 1px solid transparent; padding: 2px 20px 2px 6px;
+    }}
+    QToolButton#phaseButton:hover {{ background: {c["raised"]}; border-color: {c["border"]}; }}
+    QToolButton#phaseButton::menu-indicator {{
+        subcontrol-origin: padding; subcontrol-position: right center; right: 4px;
+    }}
+    QLabel#phaseTypeLabel {{
+        background: {c["raised"]}; color: {c["muted"]}; border-radius: 8px; padding: 1px 8px;
+    }}
+    QToolButton#sourceChip {{
+        background: {c["surface"]}; border: 1px solid {c["border"]};
+        border-radius: 13px; padding: 3px 10px;
+    }}
+    QToolButton#sourceChip:hover {{ border-color: {c["accent"]}; }}
+    QFrame#sourcePopup, QFrame#viewOverlay {{
+        background: {c["surface"]}; border: 1px solid {c["border"]}; border-radius: {r + 2}px;
+    }}
+    """
 
 
 class BracketWidget(QDockWidget):
@@ -826,43 +853,8 @@ class BracketWidget(QDockWidget):
 
     def ApplyStyle(self):
         c = {k: v.name() for k, v in Theme.Colors().items()}
-        radius = Theme.Radius()
-        self.header.setStyleSheet(
-            f"QFrame#bracketHeader {{ border-bottom: 1px solid {c['raised']}; }}"
-        )
         self.headerSeparator.setStyleSheet(f"background: {c['border']};")
-        self.onStream.setStyleSheet(
-            f"QFrame#bracketOnStream {{ background: {c['surface']};"
-            f" border-bottom: 1px solid {c['raised']}; }}"
-        )
-        self.phaseButton.setStyleSheet(
-            f"QToolButton#phaseButton {{ background: transparent; border: 1px solid transparent;"
-            f" padding: 2px 20px 2px 6px; }}"
-            f" QToolButton#phaseButton:hover {{ background: {c['raised']}; border-color: {c['border']}; }}"
-            " QToolButton#phaseButton::menu-indicator {"
-            " subcontrol-origin: padding; subcontrol-position: right center; right: 4px; }"
-        )
-        self.phaseTypeLabel.setStyleSheet(
-            f"QLabel#phaseTypeLabel {{ background: {c['raised']}; color: {c['muted']};"
-            f" border-radius: 8px; padding: 1px 8px; }}"
-        )
-        self.btSource.setStyleSheet(
-            f"QToolButton#sourceChip {{ background: {c['surface']}; border: 1px solid {c['border']};"
-            f" border-radius: 13px; padding: 3px 10px; }}"
-            f" QToolButton#sourceChip:hover {{ border-color: {c['accent']}; }}"
-        )
-        self.sourcePopup.setStyleSheet(
-            f"QFrame#sourcePopup {{ background: {c['surface']}; border: 1px solid {c['border']};"
-            f" border-radius: {radius + 2}px; }}"
-        )
         self.sourceNote.setStyleSheet(f"color: {c['muted']};")
-        overlay = (
-            f"QFrame#viewOverlay {{ background: {c['surface']}; border: 1px solid {c['border']};"
-            f" border-radius: {radius + 2}px; }}"
-        )
-        self.updateBar.setStyleSheet(overlay)
-        self.zoomBar.setStyleSheet(overlay)
-        self.editsNotice.setStyleSheet(overlay)
         self.updateSeparator.setStyleSheet(f"background: {c['border']};")
         self.labelAutoUpdateTimer.setStyleSheet(f"color: {c['muted']};")
         self.zoomLabel.setStyleSheet(f"color: {c['muted']};")

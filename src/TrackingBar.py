@@ -5,9 +5,9 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
-from .SelectSetWindow import ScaledFont, ThemeColors
+from .SelectSetWindow import ScaledFont
 from .SelectStationWindow import QueueFor, QueueSets, SetLine, SetTitle
-from .Theme import TextIcon, Theme
+from .Theme import PartStyle, TextIcon, Theme
 
 MODE_SET = "set"
 MODE_STREAM = "stream"
@@ -56,6 +56,19 @@ def QueueOf(mode, name, streamQueues, stationQueue):
     if mode == MODE_STATION:
         return QueueSets(stationQueue)
     return []
+
+
+@PartStyle()
+def _Style(colors, r):
+    c = {k: v.name() for k, v in colors.items()}
+    return f"""
+    QFrame#trackingBar {{
+        background: {c["accentSoft"]}; border: 1px solid {c["accent"]}; border-radius: {r + 2}px;
+    }}
+    QFrame#nextSetNotice {{
+        background: {c["surface"]}; border: 1px solid {c["border"]}; border-radius: {r}px;
+    }}
+    """
 
 
 class TrackingBar(QFrame):
@@ -146,25 +159,7 @@ class TrackingBar(QFrame):
         self.SetSets(None, None)
 
     def ApplyStyle(self):
-        colors = ThemeColors()
-        # Styling it changes its palette again: only once per theme
-        if colors == getattr(self, "colors", None):
-            return
-        # Before styling, which sends the palette change straight away
-        self.colors = colors
-        radius = Theme.Radius()
-        self.setStyleSheet(f"""
-            QFrame#trackingBar {{
-                background: {colors["selected"].name()};
-                border: 1px solid {colors["accent"].name()};
-                border-radius: {radius + 2}px;
-            }}
-            QFrame#nextSetNotice {{
-                background: {colors["surface"].name()};
-                border: 1px solid {colors["border"].name()};
-                border-radius: {radius}px;
-            }}
-        """)
+        colors = Theme.Colors()
         self.dot.setStyleSheet(f"background: {colors['accent'].name()}; border-radius: 4px;")
         self.countdownLabel.setStyleSheet(f"color: {colors['text'].name()};")
         self.nowName.setStyleSheet(f"color: {colors['accentText'].name()};")

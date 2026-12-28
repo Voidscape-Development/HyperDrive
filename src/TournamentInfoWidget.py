@@ -17,7 +17,7 @@ from qtpy.QtWidgets import *
 from .Helpers.LocaleHelper import LocaleHelper
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import Blend, TextIcon, Theme, ThemedIcon
+from .Theme import Blend, PartStyle, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 LOGO_PATH = "./layout/logo.png"
@@ -124,6 +124,56 @@ class LogoTile(QLabel):
         if path:
             event.acceptProposedAction()
             self.fileDropped.emit(path)
+
+
+@PartStyle("TournamentInfoWidget")
+def _Style(colors, r):
+    c = {k: v.name() for k, v in colors.items()}
+    previewBackground = Blend(colors["window"], QColor("#000000"), 0.45).name()
+    return f"""
+    QFrame#header {{ border-bottom: 1px solid {c["raised"]}; }}
+    QFrame#card {{
+        background: {c["surface"]}; border: 1px solid {c["raised"]};
+        border-radius: {r + 4}px;
+    }}
+    QLabel#cardTitle {{ font-weight: bold; }}
+    QLabel#fieldLabel {{ font-weight: bold; color: {c["muted"]}; }}
+    QLabel#muted {{ color: {c["muted"]}; }}
+    QLabel#editedBadge {{
+        background: {c["accent"]}; color: {c["onAccent"]};
+        border-radius: 4px; font-weight: bold;
+    }}
+    QToolButton#linkButton {{
+        background: transparent; border: none; padding: 0px; color: {c["accentText"]};
+    }}
+    QToolButton#linkButton:hover {{ text-decoration: underline; }}
+    QLabel#previewTagline {{ color: {c["text"]}; font-weight: bold; }}
+    QLineEdit[edited="true"], QAbstractSpinBox[edited="true"],
+    QComboBox[edited="true"] {{
+        border-color: {c["accent"]};
+    }}
+    QLabel#logoTile {{
+        background: {c["raised"]}; border: 1px solid {c["border"]};
+        border-radius: {r + 4}px;
+    }}
+    QLabel#logoTile[dragging="true"] {{ border: 2px dashed {c["accent"]}; }}
+    QLabel#bannerView {{
+        background: {c["raised"]}; border: 1px dashed {c["border"]};
+        border-radius: {r + 2}px; color: {c["muted"]};
+    }}
+    QFrame#preview {{
+        background: {previewBackground}; border: 1px solid {c["raised"]};
+        border-radius: {r + 2}px;
+    }}
+    QFrame#lowerThird {{
+        background: {c["surface"]}; border: 1px solid {c["border"]};
+        border-radius: {r}px;
+    }}
+    QLabel#chip {{
+        background: {c["accent"]}; color: {c["onAccent"]};
+        border-radius: 4px; font-weight: bold;
+    }}
+    """
 
 
 class TournamentInfoWidget(QDockWidget):
@@ -907,56 +957,6 @@ class TournamentInfoWidget(QDockWidget):
     # STYLE
     # =====================================================
     def ApplyStyle(self):
-        colors = Theme.Colors()
-        c = {k: v.name() for k, v in colors.items()}
-        r = Theme.Radius()
-        previewBackground = Blend(colors["window"], QColor("#000000"), 0.45).name()
-        self.contents.setStyleSheet(
-            f"""
-            QFrame#header {{ border-bottom: 1px solid {c["raised"]}; }}
-            QFrame#card {{
-                background: {c["surface"]}; border: 1px solid {c["raised"]};
-                border-radius: {r + 4}px;
-            }}
-            QLabel#cardTitle {{ font-weight: bold; }}
-            QLabel#fieldLabel {{ font-weight: bold; color: {c["muted"]}; }}
-            QLabel#muted {{ color: {c["muted"]}; }}
-            QLabel#editedBadge {{
-                background: {c["accent"]}; color: {c["onAccent"]};
-                border-radius: 4px; font-weight: bold;
-            }}
-            QToolButton#linkButton {{
-                background: transparent; border: none; padding: 0px; color: {c["accentText"]};
-            }}
-            QToolButton#linkButton:hover {{ text-decoration: underline; }}
-            QLabel#previewTagline {{ color: {c["text"]}; font-weight: bold; }}
-            QLineEdit[edited="true"], QAbstractSpinBox[edited="true"],
-            QComboBox[edited="true"] {{
-                border-color: {c["accent"]};
-            }}
-            QLabel#logoTile {{
-                background: {c["raised"]}; border: 1px solid {c["border"]};
-                border-radius: {r + 4}px;
-            }}
-            QLabel#logoTile[dragging="true"] {{ border: 2px dashed {c["accent"]}; }}
-            QLabel#bannerView {{
-                background: {c["raised"]}; border: 1px dashed {c["border"]};
-                border-radius: {r + 2}px; color: {c["muted"]};
-            }}
-            QFrame#preview {{
-                background: {previewBackground}; border: 1px solid {c["raised"]};
-                border-radius: {r + 2}px;
-            }}
-            QFrame#lowerThird {{
-                background: {c["surface"]}; border: 1px solid {c["border"]};
-                border-radius: {r}px;
-            }}
-            QLabel#chip {{
-                background: {c["accent"]}; color: {c["onAccent"]};
-                border-radius: 4px; font-weight: bold;
-            }}
-            """
-        )
         self.UpdateHeader()
         self.RefreshSummary()
 

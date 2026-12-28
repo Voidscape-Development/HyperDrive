@@ -31,7 +31,7 @@ from .RulesetEditor import (
 from .ScoreboardManager import ScoreboardManager
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import STATUS_OK_COLOR, TextIcon, Theme, ThemedIcon
+from .Theme import STATUS_OK_COLOR, PartStyle, TextIcon, Theme, ThemedIcon
 
 # Below this width, the rules column goes under the stages
 NARROW_WIDTH = 1000
@@ -75,6 +75,64 @@ class Ruleset:
             sort_keys=True,
             default=str,
         )
+
+
+@PartStyle("ScoreboardStageWidget")
+def _Style(colors, r):
+    c = {k: v.name() for k, v in colors.items()}
+    ok = STATUS_OK_COLOR
+    error = ErrorColor(colors).name()
+    return f"""
+    QFrame#bar {{ border-bottom: 1px solid {c["raised"]}; }}
+    QFrame#card {{
+        background: {c["surface"]}; border: 1px solid {c["raised"]};
+        border-radius: {r + 4}px;
+    }}
+    QLabel#cardTitle {{ font-weight: bold; }}
+    QLabel#fieldLabel {{ font-weight: bold; color: {c["muted"]}; }}
+    QLabel#muted {{ color: {c["muted"]}; }}
+    QLabel#countLabel {{ font-weight: bold; }}
+    QLabel#dirtyLabel {{ color: {c["accentText"]}; }}
+    QLabel#validationPill {{
+        border-radius: 12px; font-weight: bold;
+        border: 1px solid {c["border"]}; color: {c["muted"]};
+    }}
+    QLabel#validationPill[status="ok"] {{ border-color: {ok}; color: {ok}; }}
+    QLabel#validationPill[status="bad"] {{ border-color: {error}; color: {error}; }}
+    QFrame#segmented {{
+        background: {c["window"]}; border: 1px solid {c["raised"]};
+        border-radius: {r + 2}px;
+    }}
+    QPushButton#segment {{
+        background: transparent; border: 1px solid transparent; color: {c["muted"]};
+        font-weight: bold; padding: 3px 10px;
+    }}
+    QPushButton#segment:hover {{ color: {c["text"]}; }}
+    QPushButton#segment:checked {{
+        background: {c["raised"]}; border-color: {c["border"]}; color: {c["text"]};
+    }}
+    QFrame#strikeRow {{
+        background: {c["window"]}; border: 1px solid {c["raised"]};
+        border-radius: {r + 2}px;
+    }}
+    QLabel#strikerA {{
+        background: {c["text"]}; color: {c["window"]}; border-radius: 5px;
+        font-weight: bold;
+    }}
+    QLabel#strikerB {{
+        background: {c["raised"]}; color: {c["text"]}; border: 1px solid {c["muted"]};
+        border-radius: 5px; font-weight: bold;
+    }}
+    QLabel#stepValue {{ font-weight: bold; }}
+    QToolButton#stepButton {{ min-width: 18px; font-weight: bold; }}
+    QToolButton#flatButton {{ background: transparent; border: 1px solid transparent; }}
+    QToolButton#flatButton:hover {{ border-color: {c["border"]}; }}
+    QPushButton#dashedButton {{
+        background: transparent; border: 1px dashed {c["border"]}; color: {c["muted"]};
+    }}
+    QPushButton#dashedButton:hover {{ border-color: {c["accent"]}; color: {c["text"]}; }}
+    QListView {{ background: transparent; border: none; }}
+    """
 
 
 class ScoreboardStageWidget(QDockWidget):
@@ -403,65 +461,8 @@ class ScoreboardStageWidget(QDockWidget):
     # =====================================================
     def ApplyStyle(self):
         colors = Theme.Colors()
-        c = {k: v.name() for k, v in colors.items()}
-        r = Theme.Radius()
-        ok = STATUS_OK_COLOR
-        error = ErrorColor(colors).name()
         counterpick = CounterpickColor(colors).name()
-        self.innerWidget.setStyleSheet(
-            f"""
-            QFrame#bar {{ border-bottom: 1px solid {c["raised"]}; }}
-            QFrame#card {{
-                background: {c["surface"]}; border: 1px solid {c["raised"]};
-                border-radius: {r + 4}px;
-            }}
-            QLabel#cardTitle {{ font-weight: bold; }}
-            QLabel#fieldLabel {{ font-weight: bold; color: {c["muted"]}; }}
-            QLabel#muted {{ color: {c["muted"]}; }}
-            QLabel#countLabel {{ font-weight: bold; }}
-            QLabel#dirtyLabel {{ color: {c["accentText"]}; }}
-            QLabel#validationPill {{
-                border-radius: 12px; font-weight: bold;
-                border: 1px solid {c["border"]}; color: {c["muted"]};
-            }}
-            QLabel#validationPill[status="ok"] {{ border-color: {ok}; color: {ok}; }}
-            QLabel#validationPill[status="bad"] {{ border-color: {error}; color: {error}; }}
-            QFrame#segmented {{
-                background: {c["window"]}; border: 1px solid {c["raised"]};
-                border-radius: {r + 2}px;
-            }}
-            QPushButton#segment {{
-                background: transparent; border: 1px solid transparent; color: {c["muted"]};
-                font-weight: bold; padding: 3px 10px;
-            }}
-            QPushButton#segment:hover {{ color: {c["text"]}; }}
-            QPushButton#segment:checked {{
-                background: {c["raised"]}; border-color: {c["border"]}; color: {c["text"]};
-            }}
-            QFrame#strikeRow {{
-                background: {c["window"]}; border: 1px solid {c["raised"]};
-                border-radius: {r + 2}px;
-            }}
-            QLabel#strikerA {{
-                background: {c["text"]}; color: {c["window"]}; border-radius: 5px;
-                font-weight: bold;
-            }}
-            QLabel#strikerB {{
-                background: {c["raised"]}; color: {c["text"]}; border: 1px solid {c["muted"]};
-                border-radius: 5px; font-weight: bold;
-            }}
-            QLabel#stepValue {{ font-weight: bold; }}
-            QToolButton#stepButton {{ min-width: 18px; font-weight: bold; }}
-            QToolButton#flatButton {{ background: transparent; border: 1px solid transparent; }}
-            QToolButton#flatButton:hover {{ border-color: {c["border"]}; }}
-            QPushButton#dashedButton {{
-                background: transparent; border: 1px dashed {c["border"]}; color: {c["muted"]};
-            }}
-            QPushButton#dashedButton:hover {{ border-color: {c["accent"]}; color: {c["text"]}; }}
-            QListView {{ background: transparent; border: none; }}
-            """
-        )
-        self.stageCounts[STAGE_NEUTRAL].setStyleSheet(f"color: {c['accentText']};")
+        self.stageCounts[STAGE_NEUTRAL].setStyleSheet(f"color: {colors['accentText'].name()};")
         self.stageCounts[STAGE_COUNTERPICK].setStyleSheet(f"color: {counterpick};")
         self.stageGrid.SetColors(colors)
         self.strikeEditor.Refresh()

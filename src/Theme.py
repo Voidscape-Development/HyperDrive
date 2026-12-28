@@ -6,6 +6,7 @@
 # and are edited on the Appearance page of the settings window.
 import json
 import os
+import re
 
 from qtpy.QtCore import *
 from qtpy.QtGui import *
@@ -36,6 +37,9 @@ DEFAULT_UI_SCALE = 100
 UI_SCALES = [80, 90, 100, 110, 125, 150, 175, 200]
 # Qt waits 700 ms before showing a tooltip
 TOOLTIP_DELAY_MS = 100
+# After a theme is applied, before the widgets that don't show are styled:
+# time for the window to be painted
+RESTYLE_HIDDEN_MS = 50
 
 # The colors a theme sets. Hover and disabled shades are worked out from them.
 COLOR_KEYS = ["window", "surface", "raised", "border", "text", "muted", "accent"]
@@ -752,6 +756,33 @@ class AppStyle(QProxyStyle):
         return super().polish(widget)
 
 
+# Rules of one part of the window, for the application's style sheet. A
+# widget with a style sheet of its own has every widget in it styled several
+# times over when the theme changes, so a part with many widgets gives its
+# rules here instead: a function of the theme's colors and radius, registered
+# when its module is imported. Each selector is kept to what's in `scope`.
+_PART_STYLES = []
+
+
+def PartStyle(scope=""):
+    def register(rules):
+        _PART_STYLES.append((scope, rules))
+        return rules
+
+    return register
+
+
+def _PartStyles(colors, radius):
+    return "".join(
+        re.sub(
+            r"[^{}]+(?={)",
+            lambda m: ",".join(f"\n{scope} {s.strip()}" for s in m[0].split(",")),
+            rules(colors, radius),
+        )
+        for scope, rules in _PART_STYLES
+    )
+
+
 # =====================================================
 # APPLYING THEMES
 # =====================================================
@@ -761,6 +792,8 @@ class Theme:
     _style = None  # kept alive: the application doesn't own it from Python
     _colors = {}
     _capDrop = (None, 0)
+    _applied = 0  # themes applied so far: a later one takes over what's left to style
+    _sizes = None  # of the theme applied: its radius, spacing and font
 
     # =====================================================
     # CUSTOM THEMES
@@ -952,11 +985,31 @@ class Theme:
         for widget in app.allWidgets():
             if isinstance(widget, QComboBox) and isinstance(widget.view(), QListView):
                 widget.view().setUniformItemSizes(True)
-        # Replacing a style sheet styles each widget once for every widget
-        # it's inside of, about 10 times each. Setting one where there's
-        # none styles each once, and only those that have been shown.
-        app.setStyleSheet("")
+        # Given another style sheet, Qt styles each widget it has the rules
+        # of once for every widget it's inside of, about 10 times each. So
+        # it's made to forget the rules (unpolish), which leaves it nothing
+        # to style, and each widget is styled once here.
+        restyle = bool(app.styleSheet())
+        if restyle:
+            app.style().unpolish(app)
         app.setStyleSheet(Theme.StyleSheet(colors, theme))
+        sizes = (theme["radius"], theme["spacing"], theme["font"])
+        if restyle:
+            app.style().polish(app)
+            Theme._applied += 1
+            applied = Theme._applied
+            if sizes != Theme._sizes:
+                # Widgets that show measure those in them that don't
+                Theme._Restyle(())
+            else:
+                # Only colors change: the widgets that show now, the others
+                # (most of them) once the window has been painted
+                shown = Theme._Restyle()
+                QTimer.singleShot(
+                    RESTYLE_HIDDEN_MS,
+                    lambda: applied == Theme._applied and Theme._Restyle(shown),
+                )
+        Theme._sizes = sizes
         Theme.RefreshLinks()
 
         if not Theme._systemSignalConnected:
@@ -966,6 +1019,27 @@ class Theme:
                     lambda scheme: Theme.Apply() if Theme.Mode() == THEME_SYSTEM else None
                 )
                 Theme._systemSignalConnected = True
+
+    @staticmethod
+    def _Restyle(skip=None):
+        """Styles the widgets that show, or those not in skip, with the
+        application's style sheet. Returns them."""
+        app = QApplication.instance()
+        # A widget before those in it
+        widgets = [w for w in app.allWidgets() if not w.parentWidget()]
+        for widget in widgets:
+            widgets += widget.findChildren(
+                QWidget, options=Qt.FindChildOption.FindDirectChildrenOnly
+            )
+        styled = [w for w in widgets if (w.isVisible() if skip is None else w not in skip)]
+        for widget in styled:
+            widget.style().polish(widget)
+        # Once they're all styled, as Qt does: they measure each other
+        change = QEvent(QEvent.Type.StyleChange)
+        for widget in styled:
+            app.sendEvent(widget, change)
+            widget.update()
+        return set(styled)
 
     @staticmethod
     def RefreshLinks():
@@ -1050,7 +1124,7 @@ class Theme:
             "close": ThemeIcon("close", c["muted"]),
             "closeHover": ThemeIcon("close", c["text"]),
         }
-        c = {k: v.name() for k, v in c.items()}
+        colors, c = c, {k: v.name() for k, v in c.items()}
         return (
             fontRule
             + f"""
@@ -1315,4 +1389,5 @@ class Theme:
         QFrame#settingsSidebar QListWidget::item:selected {{ color: {c["accentText"]}; }}
         QFrame#settingsSidebar QListWidget::item:disabled {{ color: {c["muted"]}; background: transparent; }}
         """
+            + _PartStyles(colors, r)
         )

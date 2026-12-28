@@ -16,7 +16,7 @@ from .BracketView import BracketView
 from .FlowLayout import FlowLayout
 from .Helpers.BracketFocusHelper import *
 from .SettingsManager import SettingsManager
-from .Theme import Theme
+from .Theme import PartStyle, Theme
 
 
 class ElidedLabel(QLabel):
@@ -52,6 +52,27 @@ class ElidedLabel(QLabel):
         super().setText(
             self.fontMetrics().elidedText(self._text, Qt.TextElideMode.ElideRight, width)
         )
+
+
+@PartStyle("BracketFocusBar")
+def _Style(colors, r):
+    c = {k: v.name() for k, v in colors.items()}
+    return f"""
+    QWidget#focusSegments {{
+        background: {c["window"]}; border: 1px solid {c["border"]}; border-radius: {r + 1}px;
+    }}
+    QToolButton[segment="true"] {{
+        background: transparent; color: {c["muted"]}; border: 1px solid transparent;
+        border-radius: {max(r - 1, 2)}px; padding: 3px 8px;
+    }}
+    QToolButton[segment="true"]:hover {{ color: {c["text"]}; background: {c["raised"]}; }}
+    QToolButton[segment="true"]:checked {{
+        color: {c["accentText"]}; background: {c["accentSoft"]};
+        border-color: {c["accent"]}; font-weight: bold;
+    }}
+    QToolButton[segment="true"]:disabled {{ color: {c["disabled"]}; }}
+    QFrame#focusStatus {{ background: {c["accentSoft"]}; border-radius: 14px; }}
+    """
 
 
 class BracketFocusBar(QWidget):
@@ -281,31 +302,8 @@ class BracketFocusBar(QWidget):
         self.UpdateFocus()
 
     def ApplyStyle(self):
-        colors = Theme.Colors()
-        c = {k: v.name() for k, v in colors.items()}
-        radius = Theme.Radius()
+        c = {k: v.name() for k, v in Theme.Colors().items()}
         self.title.setStyleSheet(f"color: {c['muted']}; font-weight: bold;")
-        segmentsStyle = f"""
-            QWidget#focusSegments {{
-                background: {c["window"]}; border: 1px solid {c["border"]};
-                border-radius: {radius + 1}px;
-            }}
-            QToolButton[segment="true"] {{
-                background: transparent; color: {c["muted"]}; border: 1px solid transparent;
-                border-radius: {max(radius - 1, 2)}px; padding: 3px 8px;
-            }}
-            QToolButton[segment="true"]:hover {{ color: {c["text"]}; background: {c["raised"]}; }}
-            QToolButton[segment="true"]:checked {{
-                color: {c["accentText"]}; background: {c["accentSoft"]};
-                border-color: {c["accent"]}; font-weight: bold;
-            }}
-            QToolButton[segment="true"]:disabled {{ color: {c["disabled"]}; }}
-            """
-        self.segments.setStyleSheet(segmentsStyle)
-        self.sides.setStyleSheet(segmentsStyle)
-        self.statusPill.setStyleSheet(
-            f"QFrame#focusStatus {{ background: {c['accentSoft']}; border-radius: 14px; }}"
-        )
         self.status.setStyleSheet(f"color: {c['accentText']}; background: transparent;")
 
     def changeEvent(self, event):

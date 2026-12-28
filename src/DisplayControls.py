@@ -24,7 +24,7 @@ from .Helpers.DisplayControlsHelper import (
 from .Settings.Controls import SearchField
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import STATUS_OK_COLOR, Theme, ThemedIcon
+from .Theme import STATUS_OK_COLOR, PartStyle, Theme, ThemedIcon
 
 SETTINGS_KEY = "display_controls"
 # Tiles in a row of the window, a tile's padding at its sides and the gap
@@ -284,6 +284,25 @@ def LinksMenu(parent, kind=None, name=None):
     return menu
 
 
+@PartStyle()
+def _Style(colors, r):
+    c = {k: v.name() for k, v in colors.items()}
+    return f"""
+        QWidget#displayControlsBody {{ background: transparent; }}
+        QLabel#displayHeading, QLabel#displayStatus {{ color: {c["muted"]}; }}
+        QFrame#displayTile {{ border: 1px solid {c["border"]}; border-radius: {r}px; }}
+        QFrame#displayTile[shown="true"] {{
+            border-color: {c["accent"]}; background: {c["accentSoft"]};
+        }}
+        QFrame#displayTile QToolButton {{
+            border: none; background: transparent; padding: 5px 6px; color: {c["muted"]};
+            text-align: left;
+        }}
+        QFrame#displayTile QToolButton:checked {{ color: {c["text"]}; }}
+        QFrame#displayTile QToolButton::menu-indicator {{ image: none; }}
+    """
+
+
 class DisplayControlsWidget(QDockWidget):
     def __init__(self, *args):
         super().__init__(*args)
@@ -393,27 +412,8 @@ class DisplayControlsWidget(QDockWidget):
 
     def showEvent(self, event):
         # The theme may have changed while this was closed
-        self.ApplyStyle()
-        super().showEvent(event)
-
-    def ApplyStyle(self):
-        c = {k: v.name() for k, v in Theme.Colors().items()}
-        r = Theme.Radius()
-        self.widget().setStyleSheet(f"""
-            QWidget#displayControlsBody {{ background: transparent; }}
-            QLabel#displayHeading, QLabel#displayStatus {{ color: {c["muted"]}; }}
-            QFrame#displayTile {{ border: 1px solid {c["border"]}; border-radius: {r}px; }}
-            QFrame#displayTile[shown="true"] {{
-                border-color: {c["accent"]}; background: {c["accentSoft"]};
-            }}
-            QFrame#displayTile QToolButton {{
-                border: none; background: transparent; padding: 5px 6px; color: {c["muted"]};
-                text-align: left;
-            }}
-            QFrame#displayTile QToolButton:checked {{ color: {c["text"]}; }}
-            QFrame#displayTile QToolButton::menu-indicator {{ image: none; }}
-        """)
         self.Update()
+        super().showEvent(event)
 
     # =====================================================
     # TILES
