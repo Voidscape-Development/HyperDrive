@@ -24,7 +24,6 @@ dependencies = [
     "qasync==0.27.1",
     "qtpy",
     "requests",
-    "sqladmin>=0.32.0",
     "sqlmodel>=0.0.47",
     "termcolor==2.5.0",
     "tqdm==2.2.3",

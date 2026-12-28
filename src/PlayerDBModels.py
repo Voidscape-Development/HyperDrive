@@ -1,7 +1,6 @@
 """SQLite storage of the local player database, as SQLModel tables.
 
-PlayerDB keeps the players in memory and saves them here. The admin page
-(/admin, see WebServer) edits these tables directly.
+PlayerDB keeps the players in memory and saves them here.
 """
 
 import os

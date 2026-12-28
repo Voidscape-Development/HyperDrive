@@ -21,8 +21,6 @@ player card. To keep the database from being changed by sets you load, turn on *
 already in the player database* in
 [Settings › Scoreboard](hyperdrive://open/settings/scoreboard).
 
-The database can also be edited from a browser at `http://<address>:5500/admin`.
-
 ## Seeds
 
 Open it directly from ☰ › [Seed editor](hyperdrive://open/seed-editor).

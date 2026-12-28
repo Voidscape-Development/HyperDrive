@@ -13,7 +13,6 @@ can help run the stream. Open these at `http://<HyperDrive's address>:5500`:
 | `/commentary-dashboard` | For the commentators: the players, their stats and what's up next (see [Commentary](commentary.md#commentary-dashboard)) |
 | `/report` | A reporting station: players send their sets' results (see [Web reporting](web-reporting.md)) |
 | `/report-admin`, `/report-approval` | Reporting sets to Start.GG, and approving the players' results (see [Web reporting](web-reporting.md)) |
-| `/admin` | Player database editor (see [Player database](player-database.md)) |
 | `/wiki` | This guide |
 | `/api/docs` | Every endpoint of the web server, for developers |
 
@@ -35,7 +34,6 @@ The sidebar on the left has:
   List and Tournament Info.
 - **Start.GG reporting**: Reporting, Approval and Player reporting (see
   [Web reporting](web-reporting.md)).
-- At the bottom, **Player Database** opens `/admin` in a new tab.
 
 The eye next to a section hides it in this browser only, e.g. so a commentator's tablet
 shows just Commentary. **Ctrl+B** collapses the sidebar to icons. On a phone, ☰ opens it.

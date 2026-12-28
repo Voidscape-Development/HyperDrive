@@ -13,12 +13,11 @@ import socketio
 import uvicorn
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from loguru import logger
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
-from sqladmin import Admin, ModelView
 from starlette.concurrency import run_in_threadpool
 from starlette.convertors import Convertor, register_url_convertor
 
@@ -26,8 +25,6 @@ from . import WebDashboard
 from .CommentaryWidget import CommentaryWidget
 from .GameAssetManager import StageKeyPath
 from .LayoutList import ListLayouts
-from .PlayerDB import PlayerDB
-from .PlayerDBModels import GetEngine, Player
 from .ScoreboardManager import ScoreboardManager
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
@@ -210,34 +207,6 @@ async def log_requests(request: Request, call_next):
 @api.exception_handler(ActionError)
 async def handle_action_error(request: Request, e: ActionError):
     return HTMLResponse(str(e), status_code=e.status)
-
-
-class PlayerAdmin(ModelView, model=Player):
-    name = "Player"
-    name_plural = "Players"
-    icon = "fa-solid fa-user"
-    column_list = [
-        Player.tag,
-        Player.name,
-        Player.twitter,
-        Player.socials,
-        Player.country_code,
-        Player.state_code,
-        Player.pronoun,
-    ]
-    column_searchable_list = [Player.tag, Player.name, Player.twitter]
-    column_sortable_list = [Player.tag, Player.name, Player.country_code]
-    column_default_sort = "tag"
-    # Made from prefix and gamerTag when saving
-    form_excluded_columns = [Player.tag]
-    page_size = 50
-
-    # The program keeps the players in memory: load them again after a change
-    async def after_model_change(self, data, model, is_created, request):
-        await run_in_threadpool(PlayerDB.ReloadDB)
-
-    async def after_model_delete(self, model, request):
-        await run_in_threadpool(PlayerDB.ReloadDB)
 
 
 # =====================================================
@@ -667,21 +636,6 @@ class WebServer(QThread):
 
         if not WebServer.routesAdded:
             WebServer.routesAdded = True
-            # Before the file route below, which matches every path
-            Admin(
-                api,
-                engine=GetEngine(),
-                title="HyperDrive Player DB",
-                logo_url="/assets/icons/icon.png",
-                logo_width=32,
-                logo_height=32,
-                favicon_url="/favicon.ico",
-            ).add_view(PlayerAdmin)
-            # The admin mount only matches /admin/..., and the file route
-            # would take /admin before Starlette's slash redirect
-            api.add_api_route(
-                "/admin", lambda: RedirectResponse("/admin/"), include_in_schema=False
-            )
             # The web dashboard's API and pages
             WebDashboard.Setup(api, parent)
             api.add_api_route("/{filename:path}", file_request, methods=["GET", "POST"])
