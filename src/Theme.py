@@ -553,8 +553,6 @@ class _PopupBox(QObject):
         self.color = color
         # More than the theme's
         self.radius = radius
-        # Of a list's rows when their corners were last cut, see below
-        self.clipped = None
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Type.Paint:
@@ -568,12 +566,6 @@ class _PopupBox(QObject):
                 QRectF(obj.rect()).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius
             )
             painter.end()
-            # A list's highlighted first or last row would stick out of the corners
-            if isinstance(obj, QAbstractItemView) and self.clipped != obj.viewport().size():
-                self.clipped = obj.viewport().size()
-                path = QPainterPath()
-                path.addRoundedRect(QRectF(obj.viewport().rect()), radius - 1, radius - 1)
-                obj.viewport().setMask(QRegion(path.toFillPolygon().toPolygon()))
         return False
 
 
@@ -727,11 +719,23 @@ class AppStyle(QProxyStyle):
                 | Qt.WindowType.NoDropShadowWindowHint
             )
             widget.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+            # Qt's own delegates for these lists don't draw rows as the style
+            # sheet says (rounded); a delegate of ours is left alone
+            view = widget if isinstance(widget, QAbstractItemView) else widget.findChild(QListView)
+            if view is not None and view.itemDelegate().metaObject().className() in (
+                "QComboBoxDelegate",
+                "QComboMenuDelegate",
+                "QCompleterItemDelegate",
+            ):
+                view.setItemDelegate(QStyledItemDelegate(view))
             if widget.inherits("QComboBoxPrivateContainer"):
                 widget.installEventFilter(_noPaint)
             elif not isinstance(widget, QMenu):
-                # A see-through window doesn't get the style sheet's box
+                # A see-through window doesn't get the style sheet's box. Its
+                # rows are kept off the rounded corners (only sideways: the
+                # completer makes the list just as tall as its rows).
                 widget.installEventFilter(_PopupBox(widget, "surface", 2))
+                widget.setProperty("suggestions", True)
         return super().polish(widget)
 
 
@@ -1130,7 +1134,7 @@ class Theme:
         QComboBox::drop-down {{ border: none; width: 22px; }}
         QComboBox QAbstractItemView {{
             background: {c["surface"]}; color: {c["text"]};
-            border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: 3px;
+            border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: 4px;
             selection-background-color: {c["accentSoft"]}; selection-color: {c["text"]};
             outline: none;
         }}
@@ -1148,7 +1152,8 @@ class Theme:
             border: 1px solid {c["border"]}; border-radius: {r}px;
             outline: none;
         }}
-        QListView::item {{ padding: {pad["item"]}; }}
+        QListView::item {{ padding: {pad["item"]}; border-radius: {max(r - 2, 0)}px; }}
+        QAbstractItemView[suggestions="true"] {{ padding: 0px 3px; }}
         QAbstractItemView::item:hover {{ background: {c["raised"]}; }}
         QAbstractItemView::item:selected {{ background: {c["accentSoft"]}; color: {c["text"]}; }}
         QHeaderView::section {{
