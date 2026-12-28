@@ -178,7 +178,7 @@ def TestInstallAndRemove():
             files,
             lambda done, total: progress.append((done, total)),
             lambda: False,
-            onUnpack=lambda: unpacked.append(True),
+            onUnpack=unpacked.append,
             gamesDir=gamesDir,
         )
         assert ok
@@ -188,7 +188,7 @@ def TestInstallAndRemove():
         total = sum(len(p) for p in parts)
         assert progress[-1] == (total, total)
         assert all(a[0] <= b[0] for a, b in zip(progress, progress[1:]))
-        assert unpacked == [True]
+        assert unpacked[0] == 0 and unpacked[-1] == 1 and unpacked == sorted(unpacked)
         # Nothing left from the download
         assert not os.path.exists(os.path.join(gamesDir, DOWNLOADS_DIR))
 

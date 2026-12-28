@@ -39,8 +39,10 @@ class DownloadJob:
         self.state = JOB_QUEUED
         self.total = sum(f["size"] for f in files)
         self.done = 0
-        # Files downloaded: a big pack comes in parts
-        self.partsDone = 0
+        # A big pack comes in parts: (bytes, finished) of each, None before it starts
+        self.parts = [None] * len(files)
+        # How far unpacking is, 0 to 1
+        self.unpacked = 0
         # Bytes per second, smoothed
         self.speed = 0.0
         self.error = ""
@@ -264,7 +266,8 @@ class AssetDownloader(QObject):
     def _Start(self, job):
         job.state = JOB_DOWNLOADING
         job.done = 0
-        job.partsDone = 0
+        job.parts = [None] * len(job.files)
+        job.unpacked = 0
         job.speed = 0.0
         job._sample = None
 
@@ -275,8 +278,9 @@ class AssetDownloader(QObject):
                 job.files,
                 progress_callback,
                 cancel_event.is_set,
-                onUnpack=lambda: gui_thread_async(self._JobUnpacking)(job),
-                onPart=lambda n: gui_thread_async(self._JobPart)(job, n),
+                onUnpack=lambda fraction: gui_thread_async(self._JobUnpacking)(job, fraction),
+                # Read when the progress that follows arrives
+                onPart=lambda i, done, finished: job.parts.__setitem__(i, (done, finished)),
             )
 
         worker = Worker(Run)
@@ -304,11 +308,9 @@ class AssetDownloader(QObject):
                 job._sample = (now, done)
         self.signals.jobProgress.emit(job)
 
-    def _JobPart(self, job, done):
-        job.partsDone = done
+    def _JobUnpacking(self, job, fraction):
+        job.unpacked = fraction
         self.signals.jobProgress.emit(job)
-
-    def _JobUnpacking(self, job):
         if job.state == JOB_DOWNLOADING:
             job.state = JOB_UNPACKING
             self.signals.jobsChanged.emit()
