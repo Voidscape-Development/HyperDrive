@@ -545,14 +545,21 @@ class ThemedIconEngine(QIconEngine):
         return pixmap
 
 
+# Around the rows of a suggestion list, as in a combo box's list
+SUGGESTIONS_PADDING = 4
+
+
 class _PopupBox(QObject):
     """Paints a pop-up's rounded box, in the theme's colors, under what's in it"""
 
-    def __init__(self, parent, color="window", radius=4):
+    def __init__(self, parent, color="window", radius=4, grow=0):
         super().__init__(parent)
         self.color = color
         # More than the theme's
         self.radius = radius
+        # How much taller than it's made the pop-up is to be, and its height then
+        self.grow = grow
+        self.grown = None
 
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Type.Paint:
@@ -566,6 +573,9 @@ class _PopupBox(QObject):
                 QRectF(obj.rect()).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius
             )
             painter.end()
+        elif event.type() == QEvent.Type.Resize and self.grow and obj.height() != self.grown:
+            self.grown = obj.height() + self.grow
+            obj.resize(obj.width(), self.grown)
         return False
 
 
@@ -731,10 +741,11 @@ class AppStyle(QProxyStyle):
             if widget.inherits("QComboBoxPrivateContainer"):
                 widget.installEventFilter(_noPaint)
             elif not isinstance(widget, QMenu):
-                # A see-through window doesn't get the style sheet's box. Its
-                # rows are kept off the rounded corners (only sideways: the
-                # completer makes the list just as tall as its rows).
-                widget.installEventFilter(_PopupBox(widget, "surface", 2))
+                # A see-through window doesn't get the style sheet's box. A
+                # completer makes its list just as tall as the rows, without
+                # the padding that keeps them off the box: it's added.
+                pad = 2 * SUGGESTIONS_PADDING
+                widget.installEventFilter(_PopupBox(widget, "surface", 2, pad))
                 widget.setProperty("suggestions", True)
         return super().polish(widget)
 
@@ -1134,7 +1145,7 @@ class Theme:
         QComboBox::drop-down {{ border: none; width: 22px; }}
         QComboBox QAbstractItemView {{
             background: {c["surface"]}; color: {c["text"]};
-            border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: 4px;
+            border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: {SUGGESTIONS_PADDING}px;
             selection-background-color: {c["accentSoft"]}; selection-color: {c["text"]};
             outline: none;
         }}
@@ -1153,7 +1164,7 @@ class Theme:
             outline: none;
         }}
         QListView::item {{ padding: {pad["item"]}; border-radius: {max(r - 2, 0)}px; }}
-        QAbstractItemView[suggestions="true"] {{ padding: 0px 3px; }}
+        QAbstractItemView[suggestions="true"] {{ padding: {SUGGESTIONS_PADDING}px; }}
         QAbstractItemView::item:hover {{ background: {c["raised"]}; }}
         QAbstractItemView::item:selected {{ background: {c["accentSoft"]}; color: {c["text"]}; }}
         QHeaderView::section {{
