@@ -413,7 +413,6 @@ class PlayersTab(QWidget):
                 tag = dbItem.text()
 
                 tagItem = QStandardItem(tag)
-                tagItem.setIcon(dbItem.icon())
                 tagItem.setData(player, Qt.ItemDataRole.UserRole)
                 country = player.get("country_code") or ""
                 if player.get("state_code"):
