@@ -15,7 +15,7 @@ pack to read them in full). A game's *Base files* hold its characters and stages
 other pack needs them, so they're added for you when you pick a pack of a game you don't
 have yet. You can tick packs of several games before downloading.
 
-Downloads run one after the other in the **Downloads** panel at the bottom of the window,
+Up to three packs download at a time, while finished ones unpack, in the **Downloads** panel at the bottom of the window,
 with their progress and time left. Cancel one with ✕, or try a failed one again with
 **Retry**. HyperDrive stays usable meanwhile, and downloads keep going if you close the
 window.

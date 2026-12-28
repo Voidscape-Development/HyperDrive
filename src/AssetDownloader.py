@@ -22,10 +22,13 @@ JOB_DONE = "done"
 JOB_FAILED = "failed"
 JOB_CANCELLED = "cancelled"
 ACTIVE_STATES = (JOB_QUEUED, JOB_DOWNLOADING, JOB_UNPACKING)
+# Packs downloading at a time
+MAX_DOWNLOADS = 3
 
 
 class DownloadJob:
-    """One pack to download and install. Jobs run one at a time, in order."""
+    """One pack to download and install. A few download at a time, in order,
+    and a pack that's unpacking makes room for the next download."""
 
     def __init__(self, game, pack, gameName, packName, files):
         self.game = game
@@ -70,6 +73,8 @@ class AssetDownloader(QObject):
     def __init__(self) -> None:
         super().__init__()
         self.threadpool = QThreadPool()
+        # Packs downloading, and as many unpacking
+        self.threadpool.setMaxThreadCount(max(self.threadpool.maxThreadCount(), 2 * MAX_DOWNLOADS))
         # Logos are many small requests: kept apart so they never wait on a download
         self.logoPool = QThreadPool()
         self.logoPool.setMaxThreadCount(4)
@@ -85,7 +90,6 @@ class AssetDownloader(QObject):
         self.logoWaiters = {}
 
         self.jobs = []
-        self.runningJob = None
         self.installedSomething = False
         self.window = None
 
@@ -241,21 +245,25 @@ class AssetDownloader(QObject):
         self._StartNext()
 
     def _StartNext(self):
-        if self.runningJob is not None:
-            return
-        job = next((j for j in self.jobs if j.state == JOB_QUEUED), None)
-        if job is None:
-            if self.installedSomething:
-                self.installedSomething = False
-                # Picks up what was installed, then EmitUpdates runs again
-                GameAssetManager.instance.LoadGames()
-            return
+        for job in self.jobs:
+            if sum(j.state == JOB_DOWNLOADING for j in self.jobs) >= MAX_DOWNLOADS:
+                return
+            # A game's packs wait for its base files, which they need
+            if job.state == JOB_QUEUED and not (
+                job.pack != AssetCatalog.BASE_FILES
+                and self.ActiveJob(job.game, AssetCatalog.BASE_FILES)
+            ):
+                self._Start(job)
+        if self.installedSomething and not any(j.active for j in self.jobs):
+            self.installedSomething = False
+            # Picks up what was installed, then EmitUpdates runs again
+            GameAssetManager.instance.LoadGames()
 
+    def _Start(self, job):
         job.state = JOB_DOWNLOADING
         job.done = 0
         job.speed = 0.0
         job._sample = None
-        self.runningJob = job
 
         def Run(progress_callback, cancel_event):
             return AssetCatalog.InstallPack(
@@ -296,6 +304,7 @@ class AssetDownloader(QObject):
         if job.state == JOB_DOWNLOADING:
             job.state = JOB_UNPACKING
             self.signals.jobsChanged.emit()
+            self._StartNext()
 
     def _JobResult(self, job, ok):
         if ok:
@@ -314,7 +323,6 @@ class AssetDownloader(QObject):
         if job.active:
             # Neither result nor error arrived: count it as failed, not stuck
             job.state = JOB_FAILED
-        self.runningJob = None
         self.signals.jobsChanged.emit()
         self._StartNext()
 

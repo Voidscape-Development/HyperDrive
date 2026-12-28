@@ -10,7 +10,9 @@ config and is needed by every other pack."""
 import datetime
 import os
 import shutil
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import py7zr
 import requests
@@ -28,6 +30,9 @@ LOGO_CACHE_MAX_AGE = 30 * 24 * 60 * 60
 BASE_FILES = "base_files"
 # Partial downloads go here, so a cancelled or failed one never reaches a game folder
 DOWNLOADS_DIR = ".downloads"
+# Parts of one pack downloaded at a time
+PART_DOWNLOADS = 3
+_downloadsLock = threading.Lock()
 CHUNK_SIZE = 1024 * 1024
 TIMEOUT = 30
 
@@ -234,24 +239,38 @@ def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=
     Nothing is left in the downloads folder either way."""
     workDir = os.path.join(gamesDir, DOWNLOADS_DIR, f"{game}.{pack}")
     shutil.rmtree(workDir, ignore_errors=True)
-    os.makedirs(workDir)
+    # Not while another pack's install removes the downloads folder
+    with _downloadsLock:
+        os.makedirs(workDir)
 
     try:
         total = sum(f["size"] for f in files)
         done = 0
-        paths = []
-        for f in files:
-            path = os.path.join(workDir, os.path.basename(f["name"]))
-            paths.append(path)
+        lock = threading.Lock()
+        paths = [os.path.join(workDir, os.path.basename(f["name"])) for f in files]
+        # Set by a part that failed, so the others stop
+        failed = threading.Event()
+
+        def Download(f, path):
+            nonlocal done
             with requests.get(f["url"], stream=True, timeout=TIMEOUT) as response:
                 response.raise_for_status()
                 with open(path, "wb") as out:
                     for chunk in response.iter_content(chunk_size=CHUNK_SIZE):
-                        if cancelled():
-                            return False
+                        if cancelled() or failed.is_set():
+                            return
                         out.write(chunk)
-                        done += len(chunk)
-                        progress(done, max(total, done))
+                        with lock:
+                            done += len(chunk)
+                            progress(done, max(total, done))
+
+        # A pack in parts gets several of them at a time
+        with ThreadPoolExecutor(PART_DOWNLOADS) as pool:
+            parts = [pool.submit(Download, f, p) for f, p in zip(files, paths)]
+            for part in parts:
+                part.add_done_callback(lambda p: p.exception() and failed.set())
+        for part in parts:
+            part.result()
 
         if cancelled():
             return False
@@ -279,10 +298,11 @@ def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=
     finally:
         shutil.rmtree(workDir, ignore_errors=True)
         # Gone once nothing else is downloading, so it's never taken for a game
-        try:
-            os.rmdir(os.path.dirname(workDir))
-        except OSError:
-            pass
+        with _downloadsLock:
+            try:
+                os.rmdir(os.path.dirname(workDir))
+            except OSError:
+                pass
 
 
 def RemovePack(game, pack, gamesDir=GAMES_DIR):

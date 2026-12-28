@@ -642,9 +642,9 @@ class DownloadsPanel(QFrame):
             text = QApplication.translate("app", "{0} in progress · {1} left").format(
                 len(active), AssetCatalog.FormatSize(left)
             )
-            running = self.window.downloader.runningJob
-            if running is not None and running.speed > 0:
-                text += " · " + FormatDuration(left / running.speed)
+            speed = sum(j.speed for j in active if j.state == JOB_DOWNLOADING)
+            if speed > 0:
+                text += " · " + FormatDuration(left / speed)
         else:
             text = QApplication.translate("app", "All done")
         self.summary.setText(text)
