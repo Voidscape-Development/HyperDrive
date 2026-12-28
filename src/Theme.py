@@ -548,18 +548,32 @@ class ThemedIconEngine(QIconEngine):
 class _PopupBox(QObject):
     """Paints a pop-up's rounded box, in the theme's colors, under what's in it"""
 
+    def __init__(self, parent, color="window", radius=4):
+        super().__init__(parent)
+        self.color = color
+        # More than the theme's
+        self.radius = radius
+        # Of a list's rows when their corners were last cut, see below
+        self.clipped = None
+
     def eventFilter(self, obj, event):
         if event.type() == QEvent.Type.Paint:
             colors = Theme.Colors()
             painter = QPainter(obj)
             painter.setRenderHint(QPainter.RenderHint.Antialiasing)
             painter.setPen(colors["border"])
-            painter.setBrush(colors["window"])
-            radius = Theme.Radius() + 4
+            painter.setBrush(colors[self.color])
+            radius = Theme.Radius() + self.radius
             painter.drawRoundedRect(
                 QRectF(obj.rect()).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius
             )
             painter.end()
+            # A list's highlighted first or last row would stick out of the corners
+            if isinstance(obj, QAbstractItemView) and self.clipped != obj.viewport().size():
+                self.clipped = obj.viewport().size()
+                path = QPainterPath()
+                path.addRoundedRect(QRectF(obj.viewport().rect()), radius - 1, radius - 1)
+                obj.viewport().setMask(QRegion(path.toFillPolygon().toPolygon()))
         return False
 
 
@@ -696,7 +710,15 @@ class AppStyle(QProxyStyle):
         if (
             # (the style is also asked to polish the application and palettes)
             isinstance(widget, QWidget)
-            and (isinstance(widget, QMenu) or widget.inherits("QComboBoxPrivateContainer"))
+            and (
+                isinstance(widget, QMenu)
+                or widget.inherits("QComboBoxPrivateContainer")
+                # The suggestions under a field being typed in
+                or (
+                    isinstance(widget, QAbstractItemView)
+                    and widget.windowType() == Qt.WindowType.Popup
+                )
+            )
             and not widget.windowFlags() & Qt.WindowType.FramelessWindowHint
         ):
             widget.setWindowFlags(
@@ -705,8 +727,11 @@ class AppStyle(QProxyStyle):
                 | Qt.WindowType.NoDropShadowWindowHint
             )
             widget.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
-            if not isinstance(widget, QMenu):
+            if widget.inherits("QComboBoxPrivateContainer"):
                 widget.installEventFilter(_noPaint)
+            elif not isinstance(widget, QMenu):
+                # A see-through window doesn't get the style sheet's box
+                widget.installEventFilter(_PopupBox(widget, "surface", 2))
         return super().polish(widget)
 
 
