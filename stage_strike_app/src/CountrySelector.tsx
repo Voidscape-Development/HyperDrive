@@ -5,7 +5,7 @@ import type {ReduxState} from "./redux/store";
 import type {HDCountryInfo} from "./backendDataTypes";
 
 const flagUrl = (country: HDCountryInfo) => country?.code?.toLowerCase
-    ? `${PROTOCOL}//${window.location.hostname}:${BACKEND_PORT}/assets/country_flag/${country.code.toLowerCase()}.png`
+    ? `${PROTOCOL}//${window.location.hostname}:${BACKEND_PORT}/assets/country_flag/${country.code.toLowerCase()}.svg`
     : null;
 
 /** A flag, removed if there's no picture of it */
