@@ -35,6 +35,7 @@ from .Settings.Controls import (
     Sidebar,
 )
 from .SettingsManager import SettingsManager
+from .SocialsWidget import SetPlatformIcon
 from .Theme import TextIcon, Theme, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
@@ -298,15 +299,12 @@ class PlayersTab(QWidget):
         )
         self.state.setIconSize(QSize(24, 16))
 
-        group = SettingsGroup()
-        form.addWidget(group)
-        self.twitter = Field(group, SocialsHelper.Label("twitter"), QLineEdit(), "twitter")
         self.customText = Field(
             group, QApplication.translate("app", "Custom Text"), QPlainTextEdit(), "custom_textbox"
         )
         self.customText.setMaximumHeight(70)
 
-        # The other socials, a row each, under a header that folds them away
+        # The socials, a row each, under a header that folds them away
         self.socialsGroup = SettingsGroup()
         form.addWidget(self.socialsGroup)
         self.socialsToggle = QToolButton()
@@ -318,13 +316,16 @@ class PlayersTab(QWidget):
         self.socialsToggle.setFont(bold)
         self.socialsToggle.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
         self.socialsGroup.layout.addWidget(self.socialsToggle)
-        self.socialEdits = {
-            platform: Field(
-                self.socialsGroup, SocialsHelper.Label(platform), QLineEdit(), "social." + platform
-            )
-            for platform in SocialsHelper.PLATFORM_KEYS
-            if platform != "twitter"
-        }
+        self.socialEdits = {}
+        for platform in SocialsHelper.PLATFORM_KEYS:
+            name = SocialsHelper.Label(platform)
+            # Twitter is also a field of its own in the database
+            key = "twitter" if platform == "twitter" else "social." + platform
+            edit = self.socialEdits[platform] = Field(self.socialsGroup, name, QLineEdit(), key)
+            icon = QLabel()
+            if SetPlatformIcon(icon, platform):
+                edit.parentWidget().titleLine.insertWidget(0, icon)
+        self.twitter = self.socialEdits["twitter"]
         # The player's socials on platforms without a row, kept as they are
         self.otherSocials = {}
         self.socialsToggle.toggled.connect(self.ShowSocials)
@@ -354,7 +355,7 @@ class PlayersTab(QWidget):
         self.saveBt.clicked.connect(self.Save)
         buttons.addWidget(self.saveBt)
 
-        edits = [self.prefix, self.gamerTag, self.realName, self.pronoun, self.twitter]
+        edits = [self.prefix, self.gamerTag, self.realName, self.pronoun]
         for edit in edits + list(self.socialEdits.values()):
             edit.textEdited.connect(lambda _: self.SetDirty())
         for combo in [self.country, self.state]:
@@ -682,7 +683,6 @@ class PlayersTab(QWidget):
             self.gamerTag.setText(player.get("gamerTag") or "")
             self.realName.setText(player.get("name") or "")
             self.pronoun.setText(player.get("pronoun") or "")
-            self.twitter.setText(player.get("twitter") or "")
             socials = SocialsHelper.Get(player)
             for platform, edit in self.socialEdits.items():
                 edit.setText(socials.get(platform, ""))
@@ -729,7 +729,6 @@ class PlayersTab(QWidget):
             "twitter": self.twitter.text().strip(),
             "socials": SocialsHelper.Clean(
                 {
-                    "twitter": self.twitter.text(),
                     **self.otherSocials,
                     **{p: edit.text() for p, edit in self.socialEdits.items()},
                 }
@@ -775,9 +774,7 @@ class PlayersTab(QWidget):
         )
         changed = {k for k in data.keys() | loaded.keys() if data.get(k) != loaded.get(k)}
         filled = sum(bool(edit.text().strip()) for edit in self.socialEdits.values())
-        self.socialsToggle.setText(
-            QApplication.translate("app", "Other Socials ({0})").format(filled)
-        )
+        self.socialsToggle.setText(QApplication.translate("app", "Socials ({0})").format(filled))
         for row, keys in self.rows.items():
             row.SetChanged(not changed.isdisjoint(keys))
         if len(changed) == 1:
