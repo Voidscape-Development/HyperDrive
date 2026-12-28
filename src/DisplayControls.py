@@ -27,10 +27,11 @@ from .StateManager import StateManager
 from .Theme import STATUS_OK_COLOR, Theme, ThemedIcon
 
 SETTINGS_KEY = "display_controls"
-# Tiles in a row of the window, and what a tile's button has beside its
-# name and icon (padding and the gap between the two)
+# Tiles in a row of the window, a tile's padding at its sides and the gap
+# between its eye and its name
 TILE_COLUMNS = 2
-TILE_TEXT_MARGIN = 24
+TILE_PADDING = 8
+TILE_GAP = 6
 
 
 class DisplayControlsSignals(QObject):
@@ -171,6 +172,46 @@ def DisplayURL(path):
     return f"http://127.0.0.1:{port}{QUrl.toPercentEncoding(path, b'/').data().decode()}"
 
 
+class _TileButton(QToolButton):
+    """A tile's eye and name, drawn here: the name's letters in the middle
+    with the eye (a font's line isn't even around them), cut short with …
+    when it doesn't fit, then whole in the tooltip"""
+
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
+        self.setCheckable(True)
+        self.setText(name)
+        # As wide as the tile lets it be, whatever the name's length
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+
+    def Room(self):
+        return self.width() - 2 * TILE_PADDING - self.iconSize().width() - TILE_GAP
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        fits = self.fontMetrics().horizontalAdvance(self.name) <= self.Room()
+        self.setToolTip("" if fits else self.name)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        size = self.iconSize()
+        self.icon().paint(
+            painter, QRect(QPoint(TILE_PADDING, round((self.height() - size.height()) / 2)), size)
+        )
+        colors = Theme.Colors()
+        painter.setPen(colors["text" if self.isChecked() else "muted"])
+        metrics = self.fontMetrics()
+        painter.drawText(
+            QPointF(
+                TILE_PADDING + size.width() + TILE_GAP,
+                # By the small letters, which folder names are made of
+                round(self.height() / 2 + metrics.xHeight() / 2),
+            ),
+            metrics.elidedText(self.name, Qt.TextElideMode.ElideRight, max(0, self.Room())),
+        )
+
+
 class DisplayTile(QFrame):
     """A layout folder or group: a button that shows or hides it, with an eye
     and its name (cut short with … and whole in the tooltip when it doesn't
@@ -185,11 +226,7 @@ class DisplayTile(QFrame):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
 
-        self.toggle = QToolButton()
-        self.toggle.setCheckable(True)
-        self.toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
-        # As wide as the tile lets it be, whatever the name's length
-        self.toggle.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+        self.toggle = _TileButton(name)
         self.toggle.clicked.connect(
             lambda shown: DisplayControls.instance.Set(
                 kind, name, ACTION_SHOW if shown else ACTION_HIDE
@@ -213,21 +250,6 @@ class DisplayTile(QFrame):
         self.setProperty("shown", shown)
         self.style().unpolish(self)
         self.style().polish(self)
-
-    def resizeEvent(self, event):
-        super().resizeEvent(event)
-        metrics = self.toggle.fontMetrics()
-        # (the button itself is only resized after this)
-        room = (
-            self.width()
-            - self.links.sizeHint().width()
-            - self.toggle.iconSize().width()
-            - TILE_TEXT_MARGIN
-        )
-        text = metrics.elidedText(self.name, Qt.TextElideMode.ElideRight, max(0, room))
-        # A space, as the gap after the eye
-        self.toggle.setText(" " + text)
-        self.toggle.setToolTip(self.name if text != self.name else "")
 
 
 def LinksMenu(parent, kind=None, name=None):
