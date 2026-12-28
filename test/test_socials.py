@@ -20,7 +20,7 @@ for name, path in [
     sys.modules[name] = package
 
 from qtpy.QtCore import QObject, Signal
-from qtpy.QtWidgets import QApplication, QFormLayout, QGridLayout, QLineEdit, QWidget
+from qtpy.QtWidgets import QApplication, QGridLayout, QLineEdit, QWidget
 
 from src.Helpers.QtHelper import init_gui_executor
 
@@ -63,7 +63,7 @@ from src.Helpers import SocialsHelper
 from src.PlayerDB import PlayerDB
 from src.PlayerDBModels import GetEngine, ResetEngine
 from src.SettingsManager import SettingsManager
-from src.SocialsWidget import SocialsButton
+from src.SocialsWidget import SocialsChips
 
 
 def TestHelper():
@@ -188,39 +188,67 @@ def TestSaveAndMerge():
     print("TestSaveAndMerge: OK")
 
 
-def TestButton():
+def TestChips():
     # In a grid, like the player widgets' .ui
     parent = QWidget()
     grid = QGridLayout(parent)
     twitter = QLineEdit()
     twitter.setObjectName("twitter")
     grid.addWidget(twitter, 3, 1)
-    button = SocialsButton.Attach(twitter)
-    assert parent.findChild(QWidget, "socials") is button
-    assert grid.itemAtPosition(3, 1).layout().indexOf(twitter) == 0
+    chips = SocialsChips.Attach(twitter)
+    assert parent.findChild(QWidget, "socials") is chips
+    # The chips took the field's place; the field stays, hidden, as Twitter's store
+    assert grid.itemAtPosition(3, 1).widget() is chips and twitter.isHidden()
+
+    def Texts():
+        # Without its icon (there are none in this folder) a chip names its platform
+        texts = [chips.flow.itemAt(i).widget().text() for i in range(chips.flow.count())]
+        return [text.split(": ")[-1].strip() for text in texts]
 
     changes = []
-    button.changed.connect(lambda: changes.append(button.Socials()))
+    chips.changed.connect(lambda: changes.append(chips.Socials()))
     twitter.setText("beast")
     twitter.editingFinished.emit()
     assert changes[-1] == {"twitter": "beast"}
 
-    button.MergeOthers({"twitter": "ignored", "twitch": "beasttv"})
-    button.MergeOthers({"youtube": "yt"})
-    assert button.Socials() == {"twitter": "beast", "twitch": "beasttv", "youtube": "yt"}
-    assert button.text() == "+2"
-    button.Clear()
-    assert button.Socials() == {"twitter": "beast"} and button.text() == "+"
+    chips.MergeOthers({"twitter": "ignored", "twitch": "beasttv"})
+    chips.MergeOthers({"youtube": "yt"})
+    assert chips.Socials() == {"twitter": "beast", "twitch": "beasttv", "youtube": "yt"}
+    assert Texts() == ["beast", "beasttv", "yt", "+"]
 
-    # In a form, like the player DB editor
-    formParent = QWidget()
-    form = QFormLayout(formParent)
-    edit = QLineEdit()
-    form.addRow("Twitter", edit)
-    formButton = SocialsButton.Attach(edit)
-    row, _ = form.getLayoutPosition(form.itemAt(0, QFormLayout.ItemRole.FieldRole).layout())
-    assert row == 0 and formButton.parentWidget() is formParent
-    print("TestButton: OK")
+    # A chip turns into a field; what's typed is taken over once
+    chips.Edit("twitch")
+    assert chips.editor.text() == "beasttv" and Texts()[1] == "beasttv"
+    chips.editor.setText("newtv")
+    chips.editor.editingFinished.emit()
+    assert chips.editor is None and chips.Others() == {"twitch": "newtv", "youtube": "yt"}
+    assert changes[-1]["twitch"] == "newtv"
+
+    # Twitter's chip writes the field the widgets export
+    finished = []
+    twitter.editingFinished.connect(lambda: finished.append(twitter.text()))
+    chips.Edit("twitter")
+    chips.editor.setText("beast2")
+    chips.Commit()
+    assert twitter.text() == "beast2" and finished == ["beast2"]
+
+    # Adding a platform, then another without finishing the first
+    chips.Edit("kick")
+    chips.editor.setText("kicker")
+    chips.Edit("steam")
+    assert chips.Others()["kick"] == "kicker" and chips.editing == "steam"
+    # Left empty, it isn't added; emptied, one is removed
+    chips.Commit()
+    assert "steam" not in chips.Socials()
+    chips.Edit("youtube")
+    chips.Set("youtube", "")
+    assert "youtube" not in chips.Socials()
+
+    chips.Clear()
+    assert chips.Socials() == {"twitter": "beast2"} and Texts() == ["beast2", "+"]
+    chips.FillMenu()
+    assert len(chips.addButton.menu().actions()) == len(SocialsHelper.PLATFORM_KEYS) - 1
+    print("TestChips: OK")
 
 
 def Provider(profiles):
@@ -313,7 +341,7 @@ if __name__ == "__main__":
         TestIcons()
         TestAddColumnToOldDB()
         TestSaveAndMerge()
-        TestButton()
+        TestChips()
         TestFillFromLocalDB()
         TestParseSet()
     finally:

@@ -1,5 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
-from PyInstaller.utils.hooks import collect_data_files, collect_submodules
+from PyInstaller.utils.hooks import collect_submodules
 
 block_cipher = None
 
@@ -25,8 +25,6 @@ a = Analysis(
         ('../src/TournamentDataProvider/*.txt', 'src/TournamentDataProvider'),
         # The in-app guide, also shipped next to the executable
         ('../docs/wiki', 'docs/wiki'),
-        # The player database admin page's templates and static files
-        *collect_data_files('sqladmin'),
     ],
     hookspath=[],
     runtime_hooks=[],

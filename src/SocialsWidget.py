@@ -4,12 +4,17 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
+from .FlowLayout import FlowLayout
 from .Helpers import SocialsHelper
 from .Theme import SetLabelIcon, ThemedIcon
 
 # A copy of the icons is in layout/icons for the layouts; the app doesn't
 # load files from the layout folder
 ICONS_DIR = "./assets/icons/socials"
+# Of the field a chip turns into while its handle is typed: at least this
+# wide, and this much wider than the handle (its icon, remove button and room to type)
+EDITOR_WIDTH = 130
+EDITOR_EXTRA = 80
 
 
 def PlatformIcon(platform):
@@ -28,52 +33,11 @@ def SetPlatformIcon(label: QLabel, platform):
     return True
 
 
-class SocialsDialog(QDialog):
-    """Edits a player's socials, one field per platform."""
-
-    def __init__(self, socials, parent=None):
-        super().__init__(parent)
-        self.setWindowTitle(QApplication.translate("app", "Socials"))
-        self.setMinimumWidth(320)
-
-        socials = SocialsHelper.Clean(socials)
-        layout = QVBoxLayout(self)
-        form = QFormLayout()
-        layout.addLayout(form)
-
-        self.edits = {}
-        # The known platforms, then any other one the player has
-        platforms = SocialsHelper.PLATFORM_KEYS + [
-            p for p in socials if p not in SocialsHelper.PLATFORM_KEYS
-        ]
-        for platform in platforms:
-            name = SocialsHelper.Label(platform)
-            edit = QLineEdit(socials.get(platform, ""))
-            edit.setObjectName(f"social_{platform}")
-            edit.setPlaceholderText(name)
-            edit.setToolTip(name)
-
-            # The platform's icon, or its name for one without an icon
-            label = QLabel(name)
-            SetPlatformIcon(label, platform)
-            label.setBuddy(edit)
-            form.addRow(label, edit)
-            self.edits[platform] = edit
-
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
-        )
-        buttons.accepted.connect(self.accept)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
-
-    def Socials(self):
-        return SocialsHelper.Clean({p: edit.text() for p, edit in self.edits.items()})
-
-
-class SocialsButton(QToolButton):
-    """The button next to a player's Twitter field that edits their other
-    socials. Twitter stays in its own field; this keeps the others.
+class SocialsChips(QWidget):
+    """A player's socials as a row of chips, one per account: click one to
+    retype its handle, + adds another platform. Twitter's handle stays in
+    twitterEdit, the hidden field the player widgets export; this keeps the
+    others.
 
     changed is emitted when any of them, Twitter included, changes."""
 
@@ -84,47 +48,38 @@ class SocialsButton(QToolButton):
         self.setObjectName("socials")
         self.twitterEdit = twitterEdit
         self.others = {}
+        # The platform whose handle is being typed, and its field
+        self.editing = None
+        self.editor = None
 
-        self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
-        self.setMinimumWidth(28)
-        self.clicked.connect(self.Edit)
+        self.flow = FlowLayout(self, spacing=4)
+        self.flow.setContentsMargins(0, 0, 0, 0)
+        policy = QSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
+        policy.setHeightForWidth(True)
+        self.setSizePolicy(policy)
+
+        # Kept through every rebuild: it's the one with the menu open
+        self.addButton = QToolButton()
+        self.addButton.setText("+")
+        self.addButton.setToolTip(QApplication.translate("app", "Add a Social"))
+        self.addButton.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.addButton.setStyleSheet("QToolButton::menu-indicator { image: none; }")
+        self.addButton.setMenu(QMenu(self.addButton))
+        self.addButton.menu().aboutToShow.connect(self.FillMenu)
+
+        twitterEdit.hide()
         twitterEdit.editingFinished.connect(self.Changed)
-        self.UpdateText()
+        twitterEdit.textChanged.connect(lambda _: self.Rebuild())
+        self.Rebuild()
 
-    # =====================================================
-    # PLACING THE BUTTON
-    # =====================================================
     @staticmethod
     def Attach(twitterEdit: QLineEdit):
-        """Creates a button and places it right of twitterEdit, wherever that
-        is in its parent's layout."""
-        button = SocialsButton(twitterEdit, twitterEdit.parentWidget())
-        row = QHBoxLayout()
-        row.setContentsMargins(0, 0, 0, 0)
-        row.setSpacing(4)
-
-        layout = twitterEdit.parentWidget().layout()
-        container = SocialsButton._FindLayout(layout, twitterEdit)
-        if container is None:
-            return button
-
-        if isinstance(container, QGridLayout):
-            index = container.indexOf(twitterEdit)
-            r, c, rs, cs = container.getItemPosition(index)
-            container.removeWidget(twitterEdit)
-            container.addLayout(row, r, c, rs, cs)
-        elif isinstance(container, QFormLayout):
-            r, role = container.getWidgetPosition(twitterEdit)
-            container.removeWidget(twitterEdit)
-            container.setLayout(r, role, row)
-        elif isinstance(container, QBoxLayout):
-            index = container.indexOf(twitterEdit)
-            stretch = container.stretch(index)
-            container.removeWidget(twitterEdit)
-            container.insertLayout(index, row, stretch)
-        row.addWidget(twitterEdit)
-        row.addWidget(button)
-        return button
+        """Creates the chips in twitterEdit's place in its parent's layout."""
+        chips = SocialsChips(twitterEdit, twitterEdit.parentWidget())
+        layout = SocialsChips._FindLayout(twitterEdit.parentWidget().layout(), twitterEdit)
+        if layout is not None:
+            layout.replaceWidget(twitterEdit, chips)
+        return chips
 
     @staticmethod
     def _FindLayout(layout, widget):
@@ -134,8 +89,7 @@ class SocialsButton(QToolButton):
         if layout.indexOf(widget) >= 0:
             return layout
         for i in range(layout.count()):
-            child = layout.itemAt(i).layout()
-            found = SocialsButton._FindLayout(child, widget)
+            found = SocialsChips._FindLayout(layout.itemAt(i).layout(), widget)
             if found is not None:
                 return found
         return None
@@ -168,29 +122,99 @@ class SocialsButton(QToolButton):
     def Clear(self):
         self.SetOthers({})
 
+    def Changed(self):
+        self.Rebuild()
+        self.changed.emit()
+
+    # =====================================================
+    # CHIPS
+    # =====================================================
+    def Rebuild(self):
+        while self.flow.count():
+            widget = self.flow.takeAt(0).widget()
+            if widget is not self.addButton:
+                widget.deleteLater()
+        self.editor = None
+        socials = self.Socials()
+        # The one being added comes last, an existing one keeps its place
+        for platform in dict.fromkeys(list(socials) + [self.editing or "twitter"]):
+            if platform == self.editing:
+                self.flow.addWidget(self.Editor(platform, socials.get(platform, "")))
+            elif platform in socials:
+                self.flow.addWidget(self.Chip(platform, socials[platform]))
+        self.flow.addWidget(self.addButton)
+        self.updateGeometry()
+        if self.editor is not None:
+            self.editor.show()
+            self.editor.setFocus()
+
+    def Chip(self, platform, handle):
+        name = SocialsHelper.Label(platform)
+        icon = PlatformIcon(platform)
+        chip = QToolButton()
+        chip.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        if icon is not None:
+            chip.setIcon(icon)
+        # The space keeps the handle off its icon
+        chip.setText(f" {handle}" if icon is not None else f"{name}: {handle}")
+        chip.setToolTip(name)
+        chip.clicked.connect(lambda _=False: self.Edit(platform))
+        return chip
+
+    def Editor(self, platform, handle):
+        name = SocialsHelper.Label(platform)
+        self.editor = QLineEdit(handle)
+        self.editor.setObjectName(f"social_{platform}")
+        self.editor.setPlaceholderText(name)
+        self.editor.setToolTip(name)
+        # About as wide as its chip, so the other chips mostly stay where they are
+        typed = self.editor.fontMetrics().horizontalAdvance(handle)
+        self.editor.setFixedWidth(max(EDITOR_WIDTH, typed + EDITOR_EXTRA))
+        icon = PlatformIcon(platform)
+        if icon is not None:
+            self.editor.addAction(icon, QLineEdit.ActionPosition.LeadingPosition)
+        remove = self.editor.addAction(
+            ThemedIcon("assets/icons/cancel.svg"), QLineEdit.ActionPosition.TrailingPosition
+        )
+        remove.setToolTip(QApplication.translate("app", "Remove"))
+        remove.triggered.connect(lambda: self.Set(platform, ""))
+        self.editor.editingFinished.connect(self.Commit)
+        return self.editor
+
+    def FillMenu(self):
+        self.Commit()
+        menu = self.addButton.menu()
+        menu.clear()
+        for platform in SocialsHelper.PLATFORM_KEYS:
+            if platform not in self.Socials():
+                action = menu.addAction(SocialsHelper.Label(platform))
+                action.setIcon(PlatformIcon(platform) or QIcon())
+                action.triggered.connect(lambda _=False, p=platform: self.Edit(p))
+
     # =====================================================
     # EDITING
     # =====================================================
-    def Edit(self):
-        dialog = SocialsDialog(self.Socials(), self.window())
-        if dialog.exec() != QDialog.DialogCode.Accepted:
+    def Edit(self, platform):
+        """Turns the platform's chip into a field, or adds one for it."""
+        self.Commit()
+        self.editing = platform
+        self.Rebuild()
+
+    def Commit(self):
+        """Takes over what's typed in the field, if one is open."""
+        if self.editor is not None:
+            self.Set(self.editing, self.editor.text())
+
+    def Set(self, platform, handle):
+        # Enter and then losing the focus both finish the field
+        if platform is None or platform != self.editing:
             return
-        socials = dialog.Socials()
-        twitter = socials.pop("twitter", "")
-        self.others = socials
-        if twitter != self.twitterEdit.text():
-            self.twitterEdit.setText(twitter)
+        self.editing = None
+        if platform == "twitter":
+            if SocialsHelper.CleanHandle(handle) != self.twitterEdit.text():
+                self.twitterEdit.setText(SocialsHelper.CleanHandle(handle))
             # Exports twitter, and Changed() through the connection above
             self.twitterEdit.editingFinished.emit()
         else:
+            self.others = SocialsHelper.Clean({**self.others, platform: handle})
             self.Changed()
-
-    def Changed(self):
-        self.UpdateText()
-        self.changed.emit()
-
-    def UpdateText(self):
-        self.setText(f"+{len(self.others)}" if self.others else "+")
-        lines = [f"{SocialsHelper.Label(p)}: {handle}" for p, handle in self.Socials().items()]
-        tip = QApplication.translate("app", "Other Socials (Twitch, YouTube, Instagram...)")
-        self.setToolTip("\n".join([tip] + lines))

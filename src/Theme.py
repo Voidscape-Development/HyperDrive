@@ -545,6 +545,56 @@ class ThemedIconEngine(QIconEngine):
         return pixmap
 
 
+# Of a combo box's arrow, at the right of its text
+COMBO_ARROW_WIDTH = 22
+# Around the rows of a suggestion list, as in a combo box's list
+SUGGESTIONS_PADDING = 4
+
+
+class _PopupBox(QObject):
+    """Paints a pop-up's rounded box, in the theme's colors, under what's in it"""
+
+    def __init__(self, parent, color="window", radius=4, grow=0):
+        super().__init__(parent)
+        self.color = color
+        # More than the theme's
+        self.radius = radius
+        # How much taller than it's made the pop-up is to be, and its height then
+        self.grow = grow
+        self.grown = None
+
+    def eventFilter(self, obj, event):
+        if event.type() == QEvent.Type.Paint:
+            colors = Theme.Colors()
+            painter = QPainter(obj)
+            painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+            painter.setPen(colors["border"])
+            painter.setBrush(colors[self.color])
+            radius = Theme.Radius() + self.radius
+            painter.drawRoundedRect(
+                QRectF(obj.rect()).adjusted(0.5, 0.5, -0.5, -0.5), radius, radius
+            )
+            painter.end()
+        elif event.type() == QEvent.Type.Resize and self.grow and obj.height() != self.grown:
+            self.grown = obj.height() + self.grow
+            obj.resize(obj.width(), self.grown)
+        return False
+
+
+def RoundPopup(popup):
+    """Rounds the corners of a pop-up window (a QFrame): the window itself
+    is see-through, and its box is painted with rounded corners."""
+    popup.setWindowFlags(
+        popup.windowFlags()
+        | Qt.WindowType.FramelessWindowHint
+        # The system's shadow would still be a rectangle
+        | Qt.WindowType.NoDropShadowWindowHint
+    )
+    popup.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+    popup.setFrameShape(QFrame.Shape.NoFrame)
+    popup.installEventFilter(_PopupBox(popup))
+
+
 def ThemedIcon(path, badge=None, color="text", shift=0):
     """An icon from assets/icons that follows the theme's colors. badge is
     another icon drawn on its top right corner, color the theme color it's
@@ -633,6 +683,17 @@ def ApplyUIScale():
         os.environ["QT_SCALE_FACTOR"] = str(scale / 100)
 
 
+class _NoPaint(QObject):
+    """Keeps a combo box's pop-up from painting its square panel behind the
+    rounded list in it"""
+
+    def eventFilter(self, obj, event):
+        return event.type() == QEvent.Type.Paint
+
+
+_noPaint = _NoPaint()
+
+
 class AppStyle(QProxyStyle):
     """Fusion, with tooltips that show almost as soon as the mouse stops"""
 
@@ -647,6 +708,47 @@ class AppStyle(QProxyStyle):
         # CHARACTERS of a player card added later) until its style changes
         if isinstance(widget, QGroupBox):
             QApplication.postEvent(widget, QEvent(QEvent.Type.StyleChange))
+        # Menus and the lists of combo boxes: see-through windows, so the
+        # rounded corners the style sheet gives them show
+        # (changing the flags polishes the widget again)
+        if (
+            # (the style is also asked to polish the application and palettes)
+            isinstance(widget, QWidget)
+            and (
+                isinstance(widget, QMenu)
+                or widget.inherits("QComboBoxPrivateContainer")
+                # The suggestions under a field being typed in
+                or (
+                    isinstance(widget, QAbstractItemView)
+                    and widget.windowType() == Qt.WindowType.Popup
+                )
+            )
+            and not widget.windowFlags() & Qt.WindowType.FramelessWindowHint
+        ):
+            widget.setWindowFlags(
+                widget.windowFlags()
+                | Qt.WindowType.FramelessWindowHint
+                | Qt.WindowType.NoDropShadowWindowHint
+            )
+            widget.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
+            # Qt's own delegates for these lists don't draw rows as the style
+            # sheet says (rounded); a delegate of ours is left alone
+            view = widget if isinstance(widget, QAbstractItemView) else widget.findChild(QListView)
+            if view is not None and view.itemDelegate().metaObject().className() in (
+                "QComboBoxDelegate",
+                "QComboMenuDelegate",
+                "QCompleterItemDelegate",
+            ):
+                view.setItemDelegate(QStyledItemDelegate(view))
+            if widget.inherits("QComboBoxPrivateContainer"):
+                widget.installEventFilter(_noPaint)
+            elif not isinstance(widget, QMenu):
+                # A see-through window doesn't get the style sheet's box. A
+                # completer makes its list just as tall as the rows, without
+                # the padding that keeps them off the box: it's added.
+                pad = 2 * SUGGESTIONS_PADDING
+                widget.installEventFilter(_PopupBox(widget, "surface", 2, pad))
+                widget.setProperty("suggestions", True)
         return super().polish(widget)
 
 
@@ -1042,10 +1144,10 @@ class Theme:
         QAbstractSpinBox {{ padding-top: {spinTop}px; padding-bottom: {spinBottom}px; }}
         QComboBox {{ padding-bottom: {max(inputV - 1, 0)}px; }}
         QComboBox QLineEdit {{ border: none; padding: 0px; background: transparent; }}
-        QComboBox::drop-down {{ border: none; width: 22px; }}
+        QComboBox::drop-down {{ border: none; width: {COMBO_ARROW_WIDTH}px; }}
         QComboBox QAbstractItemView {{
             background: {c["surface"]}; color: {c["text"]};
-            border: 1px solid {c["border"]}; border-radius: {r}px; padding: 2px;
+            border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: {SUGGESTIONS_PADDING}px;
             selection-background-color: {c["accentSoft"]}; selection-color: {c["text"]};
             outline: none;
         }}
@@ -1063,7 +1165,8 @@ class Theme:
             border: 1px solid {c["border"]}; border-radius: {r}px;
             outline: none;
         }}
-        QListView::item {{ padding: {pad["item"]}; }}
+        QListView::item {{ padding: {pad["item"]}; border-radius: {max(r - 2, 0)}px; }}
+        QAbstractItemView[suggestions="true"] {{ padding: {SUGGESTIONS_PADDING}px; }}
         QAbstractItemView::item:hover {{ background: {c["raised"]}; }}
         QAbstractItemView::item:selected {{ background: {c["accentSoft"]}; color: {c["text"]}; }}
         QHeaderView::section {{
@@ -1204,6 +1307,9 @@ class Theme:
         QPushButton#primaryButton:hover {{ background: {c["accentHover"]}; }}
         QFrame#settingsSidebar {{ background: {c["surface"]}; border: none; border-right: 1px solid {c["border"]}; }}
         QFrame#settingsAside {{ background: {c["surface"]}; border: none; border-left: 1px solid {c["border"]}; }}
+        QFrame#settingsAside QFrame#settingsGroup {{ background: {c["window"]}; }}
+        QToolButton#sectionToggle {{ background: transparent; border: none; padding: 6px 8px; text-align: left; }}
+        QFrame#settingsAside QScrollArea, QFrame#settingsAside QScrollArea > QWidget > QWidget {{ background: transparent; }}
         QFrame#settingsSidebar QListWidget {{ background: transparent; border: none; }}
         QFrame#settingsSidebar QListWidget::item {{ padding: 5px 8px; border-radius: {r}px; }}
         QFrame#settingsSidebar QListWidget::item:selected {{ color: {c["accentText"]}; }}

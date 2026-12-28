@@ -21,11 +21,17 @@ from .Helpers.DisplayControlsHelper import (
     NormalizeGroupName,
     Resolve,
 )
+from .Settings.Controls import SearchField
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import ThemedIcon
+from .Theme import STATUS_OK_COLOR, Theme, ThemedIcon
 
 SETTINGS_KEY = "display_controls"
+# Tiles in a row of the window, a tile's padding at its sides and the gap
+# between its eye and its name
+TILE_COLUMNS = 2
+TILE_PADDING = 8
+TILE_GAP = 6
 
 
 class DisplayControlsSignals(QObject):
@@ -166,6 +172,118 @@ def DisplayURL(path):
     return f"http://127.0.0.1:{port}{QUrl.toPercentEncoding(path, b'/').data().decode()}"
 
 
+class _TileButton(QToolButton):
+    """A tile's eye and name, drawn here: the name's letters in the middle
+    with the eye (a font's line isn't even around them), cut short with …
+    when it doesn't fit, then whole in the tooltip"""
+
+    def __init__(self, name):
+        super().__init__()
+        self.name = name
+        self.setCheckable(True)
+        self.setText(name)
+        # As wide as the tile lets it be, whatever the name's length
+        self.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Fixed)
+
+    def Room(self):
+        return self.width() - 2 * TILE_PADDING - self.iconSize().width() - TILE_GAP
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        fits = self.fontMetrics().horizontalAdvance(self.name) <= self.Room()
+        self.setToolTip("" if fits else self.name)
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        size = self.iconSize()
+        self.icon().paint(
+            painter, QRect(QPoint(TILE_PADDING, round((self.height() - size.height()) / 2)), size)
+        )
+        colors = Theme.Colors()
+        painter.setPen(colors["text" if self.isChecked() else "muted"])
+        metrics = self.fontMetrics()
+        painter.drawText(
+            QPointF(
+                TILE_PADDING + size.width() + TILE_GAP,
+                # By the small letters, which folder names are made of
+                round(self.height() / 2 + metrics.xHeight() / 2),
+            ),
+            metrics.elidedText(self.name, Qt.TextElideMode.ElideRight, max(0, self.Room())),
+        )
+
+
+class DisplayTile(QFrame):
+    """A layout folder or group: a button that shows or hides it, with an eye
+    and its name (cut short with … and whole in the tooltip when it doesn't
+    fit), and one with its links for a Stream Deck."""
+
+    def __init__(self, kind, name):
+        super().__init__()
+        self.kind = kind
+        self.name = name
+        self.setObjectName("displayTile")
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+
+        self.toggle = _TileButton(name)
+        self.toggle.clicked.connect(
+            lambda shown: DisplayControls.instance.Set(
+                kind, name, ACTION_SHOW if shown else ACTION_HIDE
+            )
+        )
+        layout.addWidget(self.toggle, 1)
+
+        self.links = QToolButton()
+        self.links.setIcon(ThemedIcon("./assets/icons/link.svg"))
+        self.links.setToolTip(QApplication.translate("app", "Links for a Stream Deck"))
+        self.links.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
+        self.links.setMenu(LinksMenu(self.links, kind, name))
+        layout.addWidget(self.links)
+
+    def SetShown(self, shown):
+        self.toggle.setChecked(shown)
+        self.toggle.setIcon(
+            ThemedIcon("./assets/icons/eye.svg" if shown else "./assets/icons/eye_off.svg")
+        )
+        # The tile's own look follows (see the widget's style sheet)
+        self.setProperty("shown", shown)
+        self.style().unpolish(self)
+        self.style().polish(self)
+
+
+def LinksMenu(parent, kind=None, name=None):
+    """The links that show, hide or toggle a folder or group (everything
+    without one), and what else can be done with a group"""
+    menu = QMenu(parent)
+    base = f"/display/{kind}/{name}" if kind else "/display/all"
+    for action, label in (
+        (ACTION_TOGGLE, QApplication.translate("app", "Copy Toggle Link")),
+        (ACTION_SHOW, QApplication.translate("app", "Copy Show Link")),
+        (ACTION_HIDE, QApplication.translate("app", "Copy Hide Link")),
+    ):
+        menu.addAction(
+            label,
+            lambda url=DisplayURL(f"{base}/{action}"): QApplication.clipboard().setText(url),
+        )
+    if kind:
+        menu.addAction(
+            QApplication.translate("app", "Copy State Link"),
+            lambda url=DisplayURL(base): QApplication.clipboard().setText(url),
+        )
+    if kind == KIND_GROUP:
+        menu.addSeparator()
+        menu.addAction(
+            QApplication.translate("app", "Copy Layout URL Parameter"),
+            lambda: QApplication.clipboard().setText(f"?display={name}"),
+        )
+        menu.addAction(
+            QApplication.translate("app", "Remove Group"),
+            lambda: DisplayControls.instance.RemoveGroup(name),
+        )
+    return menu
+
+
 class DisplayControlsWidget(QDockWidget):
     def __init__(self, *args):
         super().__init__(*args)
@@ -173,11 +291,22 @@ class DisplayControlsWidget(QDockWidget):
         self.setAllowedAreas(Qt.DockWidgetArea.AllDockWidgetAreas)
 
         contents = QWidget()
-        contents.setLayout(QVBoxLayout())
+        contents.setObjectName("displayControls")
+        layout = QVBoxLayout(contents)
         self.setWidget(contents)
 
+        # How much is shown, and everything at once
         top = QHBoxLayout()
-        contents.layout().addLayout(top)
+        top.setSpacing(6)
+        layout.addLayout(top)
+        self.dot = QLabel()
+        self.dot.setFixedSize(8, 8)
+        top.addWidget(self.dot)
+        self.summary = QLabel()
+        font = self.summary.font()
+        font.setBold(True)
+        self.summary.setFont(font)
+        top.addWidget(self.summary, 1)
         self.btShowAll = QPushButton(QApplication.translate("app", "Show All"))
         self.btShowAll.clicked.connect(lambda: DisplayControls.instance.SetAll(ACTION_SHOW))
         top.addWidget(self.btShowAll)
@@ -185,151 +314,164 @@ class DisplayControlsWidget(QDockWidget):
         self.btHideAll.clicked.connect(lambda: DisplayControls.instance.SetAll(ACTION_HIDE))
         top.addWidget(self.btHideAll)
         self.btRefresh = QPushButton()
-        self.btRefresh.setIcon(ThemedIcon("./assets/icons/undo.svg"))
+        self.btRefresh.setIcon(ThemedIcon("./assets/icons/refresh.svg"))
         self.btRefresh.setToolTip(QApplication.translate("app", "Look for New Layout Folders"))
         self.btRefresh.clicked.connect(lambda: DisplayControls.instance.RefreshFolders())
         top.addWidget(self.btRefresh)
 
-        self.filter = QLineEdit()
-        self.filter.setPlaceholderText(QApplication.translate("app", "Filter"))
-        self.filter.setClearButtonEnabled(True)
+        self.filter = SearchField(QApplication.translate("app", "Filter layouts and groups"))
         self.filter.textChanged.connect(self.ApplyFilter)
-        contents.layout().addWidget(self.filter)
+        layout.addWidget(self.filter)
 
-        self.tree = QTreeWidget()
-        self.tree.setHeaderHidden(True)
-        # Rows a bit taller than the checkboxes, which otherwise touch the
-        # ones above and below
-        self.tree.setStyleSheet("QTreeView::item { padding: 3px 0px; }")
-        self.tree.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
-        self.tree.customContextMenuRequested.connect(self.ContextMenu)
-        self.tree.itemChanged.connect(self.ItemChanged)
-        self.tree.setToolTip(
-            QApplication.translate(
-                "app",
-                "Checked layouts are shown. Right click to copy links for a Stream Deck.",
-            )
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        layout.addWidget(scroll, 1)
+        body = QWidget()
+        body.setObjectName("displayControlsBody")
+        scroll.setWidget(body)
+        # Right click outside a tile: the links for everything
+        body.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        body.customContextMenuRequested.connect(
+            lambda pos: LinksMenu(body).exec(body.mapToGlobal(pos))
         )
-        contents.layout().addWidget(self.tree)
+        sections = QVBoxLayout(body)
+        sections.setContentsMargins(0, 0, 0, 0)
+        sections.setSpacing(6)
 
-        self.groupsItem = QTreeWidgetItem([QApplication.translate("app", "Groups")])
-        self.groupsItem.setToolTip(
-            0,
-            QApplication.translate(
-                "app", "Layouts with ?display=<group> in their URL are also hidden with their group"
+        # {kind: (heading, grid, {name: tile})}
+        self.sections = {}
+        for kind, title, tip in (
+            (
+                KIND_GROUP,
+                QApplication.translate("app", "Groups"),
+                QApplication.translate(
+                    "app",
+                    "Layouts with ?display=<group> in their URL are also hidden with their group",
+                ),
             ),
+            (KIND_FOLDER, QApplication.translate("app", "Layouts"), ""),
+        ):
+            row = QHBoxLayout()
+            sections.addLayout(row)
+            heading = QLabel()
+            heading.setObjectName("displayHeading")
+            heading.setToolTip(tip)
+            row.addWidget(heading, 1)
+            if kind == KIND_GROUP:
+                self.btAddGroup = QToolButton()
+                self.btAddGroup.setText(QApplication.translate("app", "Group"))
+                self.btAddGroup.setIcon(ThemedIcon("./assets/icons/plus.svg"))
+                self.btAddGroup.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+                self.btAddGroup.setToolTip(QApplication.translate("app", "Add Group"))
+                self.btAddGroup.clicked.connect(self.StartGroup)
+                row.addWidget(self.btAddGroup)
+                self.groupName = QLineEdit()
+                self.groupName.setPlaceholderText(QApplication.translate("app", "New group"))
+                self.groupName.returnPressed.connect(self.AddGroup)
+                self.groupName.editingFinished.connect(self.groupName.hide)
+                self.groupName.hide()
+                sections.addWidget(self.groupName)
+            grid = QGridLayout()
+            grid.setSpacing(6)
+            for column in range(TILE_COLUMNS):
+                grid.setColumnStretch(column, 1)
+            sections.addLayout(grid)
+            sections.addSpacing(6)
+            self.sections[kind] = (heading, title, grid, {})
+        sections.addStretch()
+
+        self.status = QLabel(
+            QApplication.translate("app", "Hidden layouts stay hidden after a restart.")
         )
-        self.foldersItem = QTreeWidgetItem([QApplication.translate("app", "Layouts")])
-        for item in (self.groupsItem, self.foldersItem):
-            item.setFlags(Qt.ItemFlag.ItemIsEnabled)
-            self.tree.addTopLevelItem(item)
-            item.setExpanded(True)
+        self.status.setObjectName("displayStatus")
+        layout.addWidget(self.status)
 
-        addGroup = QHBoxLayout()
-        contents.layout().addLayout(addGroup)
-        self.groupName = QLineEdit()
-        self.groupName.setPlaceholderText(QApplication.translate("app", "New group"))
-        self.groupName.returnPressed.connect(self.AddGroup)
-        addGroup.addWidget(self.groupName)
-        self.btAddGroup = QPushButton(QApplication.translate("app", "Add Group"))
-        self.btAddGroup.clicked.connect(self.AddGroup)
-        addGroup.addWidget(self.btAddGroup)
-
-        self.updating = False
         DisplayControls.signals.changed.connect(self.Update)
         self.Update()
 
+    def showEvent(self, event):
+        # The theme may have changed while this was closed
+        self.ApplyStyle()
+        super().showEvent(event)
+
+    def ApplyStyle(self):
+        c = {k: v.name() for k, v in Theme.Colors().items()}
+        r = Theme.Radius()
+        self.widget().setStyleSheet(f"""
+            QWidget#displayControlsBody {{ background: transparent; }}
+            QLabel#displayHeading, QLabel#displayStatus {{ color: {c["muted"]}; }}
+            QFrame#displayTile {{ border: 1px solid {c["border"]}; border-radius: {r}px; }}
+            QFrame#displayTile[shown="true"] {{
+                border-color: {c["accent"]}; background: {c["accentSoft"]};
+            }}
+            QFrame#displayTile QToolButton {{
+                border: none; background: transparent; padding: 5px 6px; color: {c["muted"]};
+                text-align: left;
+            }}
+            QFrame#displayTile QToolButton:checked {{ color: {c["text"]}; }}
+            QFrame#displayTile QToolButton::menu-indicator {{ image: none; }}
+        """)
+        self.Update()
+
     # =====================================================
-    # LIST
+    # TILES
     # =====================================================
     def Update(self):
         controls = DisplayControls.instance
         if controls is None:
             return
         state = controls.State()
-        self.updating = True
-        try:
-            for parent, kind, values in (
-                (self.groupsItem, KIND_GROUP, state["groups"]),
-                (self.foldersItem, KIND_FOLDER, state["folders"]),
-            ):
-                items = {
-                    parent.child(i).text(0): parent.child(i) for i in range(parent.childCount())
-                }
-                for name in list(items):
-                    if name not in values:
-                        parent.removeChild(items.pop(name))
-                for index, (name, shown) in enumerate(
-                    sorted(values.items(), key=lambda v: v[0].lower())
-                ):
-                    item = items.get(name)
-                    if item is None:
-                        item = QTreeWidgetItem([name])
-                        item.setData(0, Qt.ItemDataRole.UserRole, kind)
-                        item.setFlags(Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsUserCheckable)
-                        parent.insertChild(index, item)
-                    item.setCheckState(
-                        0, Qt.CheckState.Checked if shown else Qt.CheckState.Unchecked
-                    )
-        finally:
-            self.updating = False
+        for kind, values in ((KIND_GROUP, state["groups"]), (KIND_FOLDER, state["folders"])):
+            heading, title, _grid, tiles = self.sections[kind]
+            heading.setText(f"{title.upper()}  {len(values)}")
+            for name in list(tiles):
+                if name not in values:
+                    tiles.pop(name).deleteLater()
+            for name, shown in values.items():
+                if name not in tiles:
+                    tiles[name] = DisplayTile(kind, name)
+                tiles[name].SetShown(shown)
+        values = list(state["groups"].values()) + list(state["folders"].values())
+        shown = sum(values)
+        self.summary.setText(
+            QApplication.translate("app", "Everything shown")
+            if shown == len(values)
+            else QApplication.translate("app", "{0} of {1} shown").format(shown, len(values))
+        )
+        colors = Theme.Colors()
+        color = (
+            STATUS_OK_COLOR
+            if shown == len(values)
+            else colors["accent" if shown else "muted"].name()
+        )
+        self.dot.setStyleSheet(f"background: {color}; border-radius: 4px;")
         self.ApplyFilter()
 
     def ApplyFilter(self):
+        """Lays out the tiles the filter leaves, by name"""
         text = self.filter.text().strip().lower()
-        for parent in (self.groupsItem, self.foldersItem):
-            for i in range(parent.childCount()):
-                item = parent.child(i)
-                item.setHidden(bool(text) and text not in item.text(0).lower())
-
-    def ItemChanged(self, item, column):
-        if self.updating:
-            return
-        kind = item.data(0, Qt.ItemDataRole.UserRole)
-        if kind not in (KIND_FOLDER, KIND_GROUP):
-            return
-        shown = item.checkState(0) == Qt.CheckState.Checked
-        DisplayControls.instance.Set(kind, item.text(0), ACTION_SHOW if shown else ACTION_HIDE)
+        for _heading, _title, grid, tiles in self.sections.values():
+            while grid.count():
+                grid.takeAt(0)
+            index = 0
+            for name in sorted(tiles, key=str.lower):
+                tiles[name].setVisible(text in name.lower())
+                if text in name.lower():
+                    grid.addWidget(tiles[name], index // TILE_COLUMNS, index % TILE_COLUMNS)
+                    index += 1
 
     # =====================================================
     # GROUPS
     # =====================================================
+    def StartGroup(self):
+        self.groupName.show()
+        self.groupName.setFocus()
+
     def AddGroup(self):
         name = NormalizeGroupName(self.groupName.text())
         if name:
             DisplayControls.instance.AddGroups([name])
         self.groupName.clear()
-
-    def ContextMenu(self, pos):
-        item = self.tree.itemAt(pos)
-        menu = QMenu(self)
-        kind = item.data(0, Qt.ItemDataRole.UserRole) if item else None
-        if kind in (KIND_FOLDER, KIND_GROUP):
-            base = f"/display/{kind}/{item.text(0)}"
-        else:
-            base = "/display/all"
-        for action, label in (
-            (ACTION_TOGGLE, QApplication.translate("app", "Copy Toggle Link")),
-            (ACTION_SHOW, QApplication.translate("app", "Copy Show Link")),
-            (ACTION_HIDE, QApplication.translate("app", "Copy Hide Link")),
-        ):
-            menu.addAction(
-                label,
-                lambda url=DisplayURL(f"{base}/{action}"): QApplication.clipboard().setText(url),
-            )
-        if kind in (KIND_FOLDER, KIND_GROUP):
-            menu.addAction(
-                QApplication.translate("app", "Copy State Link"),
-                lambda url=DisplayURL(base): QApplication.clipboard().setText(url),
-            )
-        if kind == KIND_GROUP:
-            menu.addSeparator()
-            menu.addAction(
-                QApplication.translate("app", "Copy Layout URL Parameter"),
-                lambda: QApplication.clipboard().setText(f"?display={item.text(0)}"),
-            )
-            menu.addAction(
-                QApplication.translate("app", "Remove Group"),
-                lambda: DisplayControls.instance.RemoveGroup(item.text(0)),
-            )
-        menu.exec(self.tree.viewport().mapToGlobal(pos))
+        self.groupName.hide()

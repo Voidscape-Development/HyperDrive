@@ -18,7 +18,7 @@ from .Helpers.PronounHelper import PronounHelper
 from .PlayerDB import PlayerDB
 from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
-from .SocialsWidget import SetPlatformIcon, SocialsButton
+from .SocialsWidget import SocialsChips
 from .StateManager import StateManager
 from .TeamBattleModeEnum import TeamBattleModeEnum
 from .Theme import SetLabelIcon, ThemedIcon
@@ -57,15 +57,15 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         uic.loadUi(ResolvePath("src/layout/TeamPlayer.ui"), self)
 
-        # Twitter keeps its field, the other socials are edited from here
-        self.socialsButton = SocialsButton.Attach(self.findChild(QLineEdit, "twitter"))
-        SetPlatformIcon(self.findChild(QLabel, "twitterLabel"), "twitter")
+        # The socials are chips in the place of the Twitter field, which stays as their hidden store
+        self.socialsChips = SocialsChips.Attach(self.findChild(QLineEdit, "twitter"))
+        self.findChild(QLabel, "twitterLabel").hide()
         SetLabelIcon(
             self.findChild(QLabel, "locationLabel"),
             "assets/icons/location.svg",
             QApplication.translate("app", "Location"),
         )
-        self.socialsButton.changed.connect(self.ExportSocials)
+        self.socialsChips.changed.connect(self.ExportSocials)
 
         self.dynamicSpinner = self.findChild(QSpinBox, "dynamicSpinner")
 
@@ -518,7 +518,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
                         data["online_avatar"] = StateManager.Get(f"{w.path}.online_avatar")
                         data["id"] = StateManager.Get(f"{w.path}.id")
                         data["city"] = StateManager.Get(f"{w.path}.city")
-                        data["_socials"] = w.socialsButton.Others()
+                        data["_socials"] = w.socialsChips.Others()
                         tmpData.append(data)
 
                     # Load state
@@ -541,7 +541,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
                         w.ExportPlayerImages(tmpData[i]["online_avatar"])
                         # w.ExportPlayerId(tmpData[i]["id"])
                         StateManager.Set(f"{w.path}.city", tmpData[i]["city"])
-                        w.socialsButton.SetOthers(tmpData[i]["_socials"])
+                        w.socialsChips.SetOthers(tmpData[i]["_socials"])
                         w.ExportActiveStatus()
                         w.ExportEliminatedStatus()
         finally:
@@ -606,7 +606,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if data.get("socials"):
                 # Added to the ones loaded from the DB before, so accounts
                 # only typed in locally are kept
-                self.socialsButton.MergeOthers(
+                self.socialsChips.MergeOthers(
                     {
                         platform: BadWordFilter.Censor(handle, data.get("country_code"))
                         for platform, handle in SocialsHelper.Clean(data.get("socials")).items()
@@ -699,7 +699,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
                 else:
                     c.setCurrentIndex(0)
 
-            self.socialsButton.Clear()
+            self.socialsChips.Clear()
 
     # =====================================================
     # EXPORT CALLS
@@ -715,7 +715,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         return
 
     def ExportSocials(self):
-        StateManager.Set(f"{self.path}.socials", self.socialsButton.Socials())
+        StateManager.Set(f"{self.path}.socials", self.socialsChips.Socials())
 
     def CharactersChanged(self, includeMains=False):
         with self.dataLock:

@@ -28,6 +28,8 @@ SIZE_WIDTH = 84
 STATUS_WIDTH = 250
 # Rows the downloads panel shows before it scrolls
 DOWNLOAD_ROWS_SHOWN = 4
+# Of a download's parts, from its name
+PART_INSET = 14
 
 FILTER_ALL = "all"
 FILTER_INSTALLED = "installed"
@@ -252,9 +254,6 @@ class PackRow(QFrame):
         info = window.catalog[game]["assets"][pack]
 
         self.setObjectName("packRow")
-        self.setStyleSheet(
-            f"QFrame#packRow {{ border-bottom: 1px solid {colors['raised'].name()}; }}"
-        )
         layout = QHBoxLayout(self)
         layout.setContentsMargins(16, 10, 16, 10)
         layout.setSpacing(12)
@@ -342,6 +341,7 @@ class PackRow(QFrame):
         self.progress = QProgressBar()
         self.progress.setTextVisible(False)
         self.progress.setFixedHeight(5)
+        self.progress.setRange(0, 1000)
         statusColumn.addWidget(self.progress)
 
         self.updateButton = Button(QApplication.translate("app", "Update"))
@@ -423,8 +423,12 @@ class PackRow(QFrame):
         elif job.state == JOB_QUEUED:
             self.SetStatus(QApplication.translate("app", "Waiting in queue"), colors["muted"], "")
         elif job.state == JOB_UNPACKING:
-            self.SetStatus(QApplication.translate("app", "Unpacking…"), colors["text"], "")
-            self.progress.setRange(0, 0)
+            self.SetStatus(
+                QApplication.translate("app", "Unpacking · {0}%").format(round(100 * job.unpacked)),
+                colors["text"],
+                "",
+            )
+            self.progress.setValue(round(1000 * job.unpacked))
         elif job.state == JOB_DOWNLOADING:
             percent = round(100 * job.done / job.total) if job.total else 0
             self.SetStatus(
@@ -432,7 +436,6 @@ class PackRow(QFrame):
                 colors["text"],
                 "",
             )
-            self.progress.setRange(0, 1000)
             self.progress.setValue(round(1000 * job.done / job.total) if job.total else 0)
 
     def SetStatus(self, text, color, detail):
@@ -454,9 +457,12 @@ class DownloadRow(QWidget):
         self.colors = colors
         downloader = window.downloader
 
-        layout = QHBoxLayout(self)
-        layout.setContentsMargins(20, 6, 20, 6)
+        rows = QVBoxLayout(self)
+        rows.setContentsMargins(20, 6, 20, 6)
+        rows.setSpacing(3)
+        layout = QHBoxLayout()
         layout.setSpacing(14)
+        rows.addLayout(layout)
 
         self.logo = LogoTile(48, 28, colors)
         logo = window.GameLogo(job.game, 42, 20)
@@ -467,7 +473,8 @@ class DownloadRow(QWidget):
         column = QVBoxLayout()
         column.setSpacing(2)
         layout.addLayout(column, 1)
-        column.addWidget(ElidedLabel(f"{job.packName} · {job.gameName}"))
+        self.title = ElidedLabel()
+        column.addWidget(self.title)
         self.detail = ElidedLabel("", colors["muted"], scale=0.9)
         column.addWidget(self.detail)
 
@@ -492,6 +499,26 @@ class DownloadRow(QWidget):
         self.doneLabel = Label("✓", colors["ok"], bold=True)
         self.doneLabel.setAccessibleName(QApplication.translate("app", "Installed"))
         layout.addWidget(self.doneLabel)
+
+        # The parts of a big pack being downloaded, under its name: a line
+        # each, with its bar under the pack's
+        self.partLines = []
+        for _ in range(
+            min(len(job.files), AssetCatalog.PART_DOWNLOADS) if len(job.files) > 1 else 0
+        ):
+            line = QWidget()
+            lineLayout = QHBoxLayout(line)
+            lineLayout.setContentsMargins(48 + 14 + PART_INSET, 0, 0, 0)
+            lineLayout.setSpacing(14)
+            label = ElidedLabel("", colors["muted"], scale=0.85)
+            lineLayout.addWidget(label, 1)
+            bar = QProgressBar()
+            bar.setTextVisible(False)
+            bar.setFixedSize(260, 4)
+            lineLayout.addWidget(bar)
+            lineLayout.addSpacing(14 + self.cancelButton.sizeHint().width())
+            rows.addWidget(line)
+            self.partLines.append((line, label, bar))
 
         self.Refresh()
 
@@ -519,8 +546,10 @@ class DownloadRow(QWidget):
             detail = " · ".join(parts)
             self.progress.setValue(round(1000 * job.done / job.total) if job.total else 0)
         elif job.state == JOB_UNPACKING:
-            detail = QApplication.translate("app", "Unpacking {0}…").format(size)
-            self.progress.setRange(0, 0)
+            detail = QApplication.translate("app", "Unpacking {0} · {1}%").format(
+                size, round(100 * job.unpacked)
+            )
+            self.progress.setValue(round(1000 * job.unpacked))
         elif job.state == JOB_DONE:
             detail = QApplication.translate("app", "Installed")
             detailColor = colors["ok"]
@@ -533,6 +562,28 @@ class DownloadRow(QWidget):
             detail = QApplication.translate("app", "Cancelled")
             self.progress.setValue(0)
 
+        name = job.packName
+        downloading = job.state == JOB_DOWNLOADING and not job.cancelRequested
+        if len(job.files) > 1 and downloading:
+            name += " " + QApplication.translate("app", "({0} of {1} parts)").format(
+                sum(1 for p in job.parts if p and p[1]), len(job.files)
+            )
+        running = [i for i, p in enumerate(job.parts) if p and not p[1]] if downloading else []
+        for n, (line, label, bar) in enumerate(self.partLines):
+            line.setVisible(n < len(running))
+            if n < len(running):
+                index = running[n]
+                partSize = job.files[index]["size"]
+                label.setText(
+                    QApplication.translate("app", "Part {0} · {1} of {2}").format(
+                        index + 1,
+                        AssetCatalog.FormatSize(job.parts[index][0]),
+                        AssetCatalog.FormatSize(partSize),
+                    )
+                )
+                bar.setRange(0, max(partSize, 1))
+                bar.setValue(min(job.parts[index][0], partSize))
+        self.title.setText(f"{name} · {job.gameName}")
         self.detail.setText(detail)
         self.detail.setToolTip(job.error if job.state == JOB_FAILED else "")
         self.detail.setStyleSheet(f"color: {detailColor.name()};")
@@ -622,15 +673,21 @@ class DownloadsPanel(QFrame):
             self.listLayout.insertWidget(i, row)
             row.Refresh()
 
-        rowHeight = max((r.sizeHint().height() for r in self.rows.values()), default=0)
-        self.scroll.setFixedHeight(rowHeight * min(len(jobs), DOWNLOAD_ROWS_SHOWN) + 4)
         self.setVisible(len(jobs) > 0)
+        self.FitHeight()
         self.RefreshSummary()
+
+    def FitHeight(self):
+        """As tall as the rows, which grow with the parts they show, up to a few"""
+        heights = [r.sizeHint().height() for r in self.rows.values()]
+        limit = DOWNLOAD_ROWS_SHOWN * max(heights, default=0)
+        self.scroll.setFixedHeight(min(sum(heights), limit) + 4)
 
     def UpdateJob(self, job):
         row = self.rows.get(job)
         if row is not None:
             row.Refresh()
+        self.FitHeight()
         self.RefreshSummary()
 
     def RefreshSummary(self):
@@ -642,9 +699,9 @@ class DownloadsPanel(QFrame):
             text = QApplication.translate("app", "{0} in progress · {1} left").format(
                 len(active), AssetCatalog.FormatSize(left)
             )
-            running = self.window.downloader.runningJob
-            if running is not None and running.speed > 0:
-                text += " · " + FormatDuration(left / running.speed)
+            speed = sum(j.speed for j in active if j.state == JOB_DOWNLOADING)
+            if speed > 0:
+                text += " · " + FormatDuration(left / speed)
         else:
             text = QApplication.translate("app", "All done")
         self.summary.setText(text)
@@ -1342,6 +1399,16 @@ class AssetDownloaderWindow(QDialog):
         layout.setContentsMargins(8, 0, 8, 0)
         layout.setSpacing(0)
         for pack in AssetCatalog.MatchingPacks(self.catalog, game, self.search.text()):
+            if self.packRows:
+                # A short line between packs, in the middle
+                line = QFrame()
+                line.setFixedHeight(1)
+                line.setStyleSheet(f"background: {self.colors['border'].name()};")
+                divider = QHBoxLayout()
+                divider.addStretch(1)
+                divider.addWidget(line, 18)
+                divider.addStretch(1)
+                layout.addLayout(divider)
             row = PackRow(self, game, pack)
             self.packRows[pack] = row
             layout.addWidget(row)

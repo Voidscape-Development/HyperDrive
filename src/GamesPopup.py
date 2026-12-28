@@ -22,7 +22,7 @@ from .GameReportController import (
     LiveUpdates,
 )
 from .GamesTracker import GamesTracker
-from .Theme import Theme, ThemedIcon
+from .Theme import RoundPopup, Theme, ThemedIcon
 
 CHARACTER_ICON = QSize(24, 24)
 # Widest a team's name is shown on the one-game pop-up's winner buttons
@@ -282,7 +282,7 @@ class _Popup(QFrame):
     def __init__(self, controller, parent=None):
         super().__init__(parent, Qt.WindowType.Popup)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        self.setFrameShape(QFrame.Shape.StyledPanel)
+        RoundPopup(self)
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.controller = controller
         controller.signals.gamesChanged.connect(self.GamesChanged)

@@ -277,6 +277,8 @@ class SettingsPage(QScrollArea):
         self.body = QVBoxLayout(inner)
         self.body.setContentsMargins(24, 18, 24, 18)
         self.body.setSpacing(12)
+        # Buttons right of the title, see AddAction
+        self.actions = QHBoxLayout()
         if title:
             heading = QLabel(title)
             heading.setObjectName("settingsPageTitle")
@@ -287,9 +289,13 @@ class SettingsPage(QScrollArea):
             header = QVBoxLayout()
             header.setSpacing(3)
             header.addWidget(heading)
-            if description:
-                header.addWidget(Description(description))
-            self.body.addLayout(header)
+            self.description = Description(description or "")
+            self.description.setVisible(bool(description))
+            header.addWidget(self.description)
+            top = QHBoxLayout()
+            top.addLayout(header, 1)
+            top.addLayout(self.actions)
+            self.body.addLayout(top)
         self.setWidget(inner)
         self.finished = False
 
@@ -304,6 +310,13 @@ class SettingsPage(QScrollArea):
         self.body.addLayout(layout, stretch)
         return layout
 
+    def AddAction(self, button, primary=False):
+        """A button right of the page's title; primary is the page's main one"""
+        if primary:
+            button.setObjectName("primaryButton")
+        self.actions.addWidget(button, 0, Qt.AlignmentFlag.AlignTop)
+        return button
+
     def Finish(self):
         """Keeps the groups at the top of a tall window"""
         if not self.finished:
@@ -317,6 +330,94 @@ class SettingsPage(QScrollArea):
     def ShowRow(self, row):
         self.ensureWidgetVisible(row, 0, 48)
         row.Highlight()
+
+
+def Sidebar(width):
+    """The frame down the left of a window with pages, and its layout"""
+    frame = QFrame()
+    frame.setObjectName("settingsSidebar")
+    frame.setFixedWidth(width)
+    layout = QVBoxLayout(frame)
+    layout.setContentsMargins(10, 12, 10, 12)
+    layout.setSpacing(8)
+    return frame, layout
+
+
+def Aside(width):
+    """The pane right of a page, about what's selected in it: its frame, the
+    layout of its scrolling body and the layout of the buttons under it"""
+    frame = QFrame()
+    frame.setObjectName("settingsAside")
+    frame.setFixedWidth(width)
+    layout = QVBoxLayout(frame)
+    layout.setContentsMargins(0, 0, 0, 0)
+    layout.setSpacing(0)
+    scroll = QScrollArea()
+    scroll.setWidgetResizable(True)
+    scroll.setFrameShape(QFrame.Shape.NoFrame)
+    scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    inner = QWidget()
+    body = QVBoxLayout(inner)
+    body.setContentsMargins(14, 16, 14, 14)
+    body.setSpacing(10)
+    scroll.setWidget(inner)
+    layout.addWidget(scroll, 1)
+    footer = QHBoxLayout()
+    footer.setContentsMargins(14, 10, 14, 12)
+    footer.setSpacing(8)
+    layout.addLayout(footer)
+    return frame, body, footer
+
+
+def SearchField(placeholder):
+    field = QLineEdit()
+    field.setPlaceholderText(placeholder)
+    field.setClearButtonEnabled(True)
+    field.addAction(ThemedIcon("assets/icons/search.svg"), QLineEdit.ActionPosition.LeadingPosition)
+    return field
+
+
+class NavList(QListWidget):
+    """A sidebar's list: items under headings, with an optional count on
+    the right of an item (its COUNT_ROLE)"""
+
+    COUNT_ROLE = Qt.ItemDataRole.UserRole + 20
+
+    class Delegate(QStyledItemDelegate):
+        def paint(self, painter, option, index):
+            super().paint(painter, option, index)
+            count = index.data(NavList.COUNT_ROLE)
+            if count is not None:
+                painter.setPen(Theme.Colors()["muted"])
+                painter.drawText(
+                    option.rect.adjusted(0, 0, -8, 0),
+                    Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter,
+                    str(count),
+                )
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.setIconSize(QSize(16, 16))
+        self.setItemDelegate(NavList.Delegate(self))
+
+    def AddHeading(self, text):
+        item = QListWidgetItem(text.upper())
+        item.setFlags(Qt.ItemFlag.NoItemFlags)
+        font = item.font()
+        font.setBold(True)
+        font.setPointSizeF(font.pointSizeF() * 0.8)
+        font.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 106)
+        item.setFont(font)
+        if self.count():
+            item.setSizeHint(QSize(0, 34))
+        self.addItem(item)
+
+    def AddItem(self, text, data=None, icon=None, count=None):
+        item = QListWidgetItem(icon, text) if icon else QListWidgetItem(text)
+        item.setData(Qt.ItemDataRole.UserRole, data)
+        item.setData(NavList.COUNT_ROLE, count)
+        self.addItem(item)
+        return item
 
 
 class Banner(QFrame):

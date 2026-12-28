@@ -14,10 +14,12 @@ disappearing. It's also in the [web dashboard](web-pages.md#the-dashboard).
   together. **Look for New Layout Folders** refreshes the list.
 - **Groups**: add `?display=<group>` (or several, `?display=main,top8`) to a layout's URL in
   OBS, and that page is also turned off with its group. Groups show up once a page using
-  them is open, or add one with **New group** › **Add Group**.
+  them is open, or add one with **+ Group**.
 
-A page is shown while its folder and all of its groups are on. Checked means shown.
-**Show All** and **Hide All** turn everything on or off. **Filter** narrows the lists.
+Each layout and group is a tile: click it to show or hide it. A highlighted tile with an
+eye is shown, an outlined one with a crossed eye is hidden. A page is shown while its
+folder and all of its groups are on. **Show All** and **Hide All** turn everything on or
+off, and the filter narrows the tiles.
 
 ## Controlling it from other tools
 
@@ -25,9 +27,10 @@ The [Stream Deck plugin](stream-deck.md) has a Display Controls action that ligh
 its layout is shown.
 
 For other tools (Stream Deck's *Website* or *API Ninja* actions, Bitfocus Companion…),
-right-click an entry and **Copy Toggle Link**, **Copy Show Link**, **Copy Hide Link** or
+click a tile's link button and **Copy Toggle Link**, **Copy Show Link**, **Copy Hide Link** or
 **Copy State Link**. A group's menu also has **Copy Layout URL Parameter** (its
-`?display=<group>`) and **Remove Group**. The links are:
+`?display=<group>`) and **Remove Group**. Right-click outside the tiles for the links that
+show or hide everything. The links are:
 
 | Link | |
 | - | - |

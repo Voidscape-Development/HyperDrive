@@ -23,7 +23,7 @@ from ..Scheduler import (
 from ..SettingsManager import SettingsManager
 from ..Theme import ThemedIcon
 from .AppearanceSettings import AppearanceSettings
-from .Controls import Banner, Description, NoDefaultButtons, SettingsPage
+from .Controls import Banner, Description, NavList, NoDefaultButtons, SettingsPage
 from .PronounSettings import PronounSettings
 from .SettingsWidget import (
     TYPE_NUMBER,
@@ -117,8 +117,7 @@ class SettingsWindow(QDialog):
         sideLayout.addWidget(self.search)
 
         self.navStack = QStackedWidget()
-        self.nav = QListWidget()
-        self.nav.setIconSize(QSize(16, 16))
+        self.nav = NavList()
         self.nav.currentItemChanged.connect(self.PageSelected)
         self.navStack.addWidget(self.nav)
         self.results = QListWidget()
@@ -159,16 +158,7 @@ class SettingsWindow(QDialog):
         self.resize(1080, 680)
 
     def Heading(self, text):
-        item = QListWidgetItem(text.upper())
-        item.setFlags(Qt.ItemFlag.NoItemFlags)
-        font = item.font()
-        font.setBold(True)
-        font.setPointSizeF(font.pointSizeF() * 0.8)
-        font.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 106)
-        item.setFont(font)
-        if self.nav.count():
-            item.setSizeHint(QSize(0, 34))
-        self.nav.addItem(item)
+        self.nav.AddHeading(text)
 
     def AddPage(self, key, title, icon, page):
         if isinstance(page, SettingsPage):

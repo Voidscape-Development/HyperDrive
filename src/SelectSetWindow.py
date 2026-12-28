@@ -131,6 +131,16 @@ def TeamMembers(s):
     return members
 
 
+def ShortName(s, side):
+    """A side's name without a player's sponsor (the details show it whole)"""
+    name = s.get(f"p{side + 1}_name") or ""
+    entrants = s.get("entrants") or []
+    team = entrants[side] if side < len(entrants) else []
+    if len(team) == 1 and isinstance(team[0], dict) and team[0].get("gamerTag"):
+        return team[0]["gamerTag"]
+    return name.split(" | ")[-1]
+
+
 def HasEmptySlot(s):
     return not s.get("p1_name") or not s.get("p2_name")
 
@@ -277,18 +287,23 @@ def DrawPill(painter, rect, text, font, background, foreground, border=None, ico
     iconRoom = iconSize + 4 if icon is not None else 0
     width = metrics.horizontalAdvance(text) + 16 + iconRoom
     height = metrics.height() + 4
-    pill = QRectF(rect.left(), rect.center().y() - height / 2 + 1, width, height)
+    # On whole pixels, so the icon (as tall less 6) is right in the middle
+    pill = QRectF(rect.left(), rect.top() + (rect.height() - height) // 2 + 1, width, height)
     painter.setPen(QPen(border, 1) if border is not None else Qt.PenStyle.NoPen)
     painter.setBrush(background if background is not None else Qt.BrushStyle.NoBrush)
     painter.drawRoundedRect(pill.adjusted(0.5, 0.5, -0.5, -0.5), height / 2, height / 2)
     if icon is not None:
-        iconRect = QRect(
-            round(pill.left() + 8), round(pill.center().y() - iconSize / 2), iconSize, iconSize
-        )
-        icon.paint(painter, iconRect)
+        icon.paint(painter, QRect(int(pill.left()) + 8, int(pill.top()) + 3, iconSize, iconSize))
     painter.setPen(foreground)
     painter.setFont(font)
-    painter.drawText(pill.adjusted(iconRoom, 0, 0, 0), Qt.AlignmentFlag.AlignCenter, text)
+    # The capitals in the middle, as the icon: a font's line isn't even around them
+    painter.drawText(
+        QPointF(
+            pill.left() + iconRoom + (width - iconRoom - metrics.horizontalAdvance(text)) / 2,
+            pill.center().y() + metrics.capHeight() / 2,
+        ),
+        text,
+    )
     return width
 
 
@@ -438,7 +453,7 @@ class SetRowDelegate(QStyledItemDelegate):
         )
 
     def PaintMatchup(self, painter, rect, s, colors, nameFont, seedFont):
-        names = [s.get("p1_name") or "", s.get("p2_name") or ""]
+        names = [ShortName(s, 0), ShortName(s, 1)]
         seeds = [SeedText(s.get("p1_seed")), SeedText(s.get("p2_seed"))]
         vs = " " + QApplication.translate("app", "vs") + " "
         nameMetrics, seedMetrics = QFontMetrics(nameFont), QFontMetrics(seedFont)

@@ -126,10 +126,9 @@ class CountryHelper(QObject):
                 item.setIcon(QIcon(f"./assets/country_flag/{country_code.lower()}.svg"))
                 countryData = CountryHelper.GetBasicCountryInfo(country_code)
                 item.setData(countryData, Qt.ItemDataRole.UserRole)
-                item.setData(
-                    f"{CountryHelper.countries[country_code]['display_name']} / {CountryHelper.countries[country_code]['en_name']} ({country_code})",
-                    Qt.ItemDataRole.EditRole,
-                )
+                # The English name too, so it's found by either, unless they're the same
+                names = dict.fromkeys([countryData["display_name"], countryData["en_name"]])
+                item.setData(f"{' / '.join(names)} ({country_code})", Qt.ItemDataRole.EditRole)
                 CountryHelper.countryModel.appendRow(item)
 
             # Cities - states for reverse search

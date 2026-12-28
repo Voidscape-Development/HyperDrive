@@ -21,10 +21,21 @@ from .Helpers.MediaHelper import (
 )
 from .Helpers.SponsorHelper import SponsorHelper
 from .PlayerDB import PlayerDB
+from .Settings.Controls import (
+    Aside,
+    Description,
+    SearchField,
+    SettingRow,
+    SettingsGroup,
+    SettingsPage,
+)
 from .Theme import TextIcon
 
 PersonRole = Qt.ItemDataRole.UserRole + 1
 PathRole = Qt.ItemDataRole.UserRole + 2
+# Of the pane about the selected player, and of the fields in it
+ASIDE_WIDTH = 400
+FIELD_WIDTH = 210
 
 
 def OpenFolder(folder: str):
@@ -124,24 +135,26 @@ class PlayerMediaTab(QWidget):
         self.dirty = False
         self.loadingText = False
 
-        layout = QHBoxLayout()
-        self.setLayout(layout)
-        splitter = QSplitter()
-        layout.addWidget(splitter)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
         # People
-        listWidget = QWidget()
-        listWidget.setLayout(QVBoxLayout())
-        listWidget.layout().setContentsMargins(0, 0, 0, 0)
-        splitter.addWidget(listWidget)
+        page = SettingsPage(
+            QApplication.translate("app", "Player Media"),
+            QApplication.translate(
+                "app",
+                "Players in the database and anyone with files. Type a sponsor and tag on the "
+                "right for someone else.",
+            ),
+        )
+        layout.addWidget(page, 1)
 
-        self.search = QLineEdit()
-        self.search.setPlaceholderText(QApplication.translate("app", "Search players..."))
-        self.search.setClearButtonEnabled(True)
-        listWidget.layout().addWidget(self.search)
-
+        self.search = SearchField(QApplication.translate("app", "Search players..."))
         self.onlyWithFiles = QCheckBox(QApplication.translate("app", "Only People with Files"))
-        listWidget.layout().addWidget(self.onlyWithFiles)
+        filterRow = page.AddLayout(QHBoxLayout())
+        filterRow.addWidget(self.search, 1)
+        filterRow.addWidget(self.onlyWithFiles)
 
         self.model = QStandardItemModel()
         self.proxy = QSortFilterProxyModel()
@@ -156,33 +169,32 @@ class PlayerMediaTab(QWidget):
         self.list.setIconSize(QSize(24, 24))
         self.list.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         self.list.selectionModel().currentChanged.connect(self.PersonSelected)
-        listWidget.layout().addWidget(self.list)
-
-        listHint = QLabel(
-            QApplication.translate(
-                "app",
-                "Players in the database and anyone with files. Type a sponsor and tag on the "
-                "right for someone else.",
-            )
-        )
-        listHint.setWordWrap(True)
-        listWidget.layout().addWidget(listHint)
+        page.AddWidget(self.list, 1)
 
         # The person's media
-        scroll = QScrollArea()
-        scroll.setWidgetResizable(True)
-        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        splitter.addWidget(scroll)
-        right = QWidget()
-        right.setLayout(QVBoxLayout())
-        scroll.setWidget(right)
+        aside, right, _ = Aside(ASIDE_WIDTH)
+        layout.addWidget(aside)
 
-        form = QFormLayout()
-        right.layout().addLayout(form)
+        def Card(title=None):
+            """A card of the pane, and the layout of what's in it"""
+            group = SettingsGroup(title)
+            box = QVBoxLayout()
+            box.setContentsMargins(12, 6, 12, 10)
+            box.setSpacing(8)
+            group.layout.addLayout(box)
+            right.addWidget(group)
+            return box
+
+        group = SettingsGroup()
+        right.addWidget(group)
         self.sponsor = QLineEdit()
-        form.addRow(QApplication.translate("app", "Sponsor"), self.sponsor)
+        group.AddRow(
+            SettingRow(QApplication.translate("app", "Sponsor"), self.sponsor, reset=False)
+        )
         self.tag = QLineEdit()
-        form.addRow(QApplication.translate("app", "Tag"), self.tag)
+        group.AddRow(SettingRow(QApplication.translate("app", "Tag"), self.tag, reset=False))
+        for field in [self.sponsor, self.tag]:
+            field.setFixedWidth(FIELD_WIDTH)
 
         # Reloads once typing stops
         self.reloadTimer = QTimer(self)
@@ -193,16 +205,17 @@ class PlayerMediaTab(QWidget):
         self.tag.textEdited.connect(lambda _: self.reloadTimer.start())
 
         # Avatar
-        avatarBox = QGroupBox(QApplication.translate("app", "Avatar"))
-        avatarBox.setLayout(QHBoxLayout())
-        right.layout().addWidget(avatarBox)
+        avatarBox = QHBoxLayout()
+        avatarBox.setSpacing(12)
+        Card(QApplication.translate("app", "Avatar")).addLayout(avatarBox)
         self.avatarPreview = ImagePreview(
-            emptyText=QApplication.translate("app", "No avatar.\nDrop an image here.")
+            size=120, emptyText=QApplication.translate("app", "No avatar.\nDrop an image here.")
         )
         FileDropFilter(self.avatarPreview, lambda paths: self.SetAvatar(paths[0]), imagesOnly=True)
-        avatarBox.layout().addWidget(self.avatarPreview)
+        avatarBox.addWidget(self.avatarPreview, 0, Qt.AlignmentFlag.AlignTop)
         avatarSide = QVBoxLayout()
-        avatarBox.layout().addLayout(avatarSide)
+        avatarSide.setSpacing(8)
+        avatarBox.addLayout(avatarSide)
         self.avatarLabel = QLabel()
         self.avatarLabel.setWordWrap(True)
         self.avatarLabel.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
@@ -219,25 +232,21 @@ class PlayerMediaTab(QWidget):
         avatarSide.addStretch()
 
         # Sponsor logos
-        sponsorBox = QGroupBox(QApplication.translate("app", "Sponsor Logos"))
-        sponsorBox.setLayout(QVBoxLayout())
-        right.layout().addWidget(sponsorBox)
+        sponsorBox = Card(QApplication.translate("app", "Sponsor Logos"))
         self.sponsorLogos = QHBoxLayout()
-        sponsorBox.layout().addLayout(self.sponsorLogos)
+        sponsorBox.addLayout(self.sponsorLogos)
         self.sponsorLabel = QLabel()
         self.sponsorLabel.setWordWrap(True)
-        sponsorBox.layout().addWidget(self.sponsorLabel)
+        sponsorBox.addWidget(self.sponsorLabel)
         self.sponsorAddBt = QPushButton()
         self.sponsorAddBt.clicked.connect(self.ChooseSponsorLogo)
-        sponsorBox.layout().addWidget(self.sponsorAddBt, 0, Qt.AlignmentFlag.AlignLeft)
+        sponsorBox.addWidget(self.sponsorAddBt, 0, Qt.AlignmentFlag.AlignLeft)
 
         # Custom data
-        customBox = QGroupBox(QApplication.translate("app", "Custom Data"))
-        customBox.setLayout(QVBoxLayout())
-        right.layout().addWidget(customBox)
+        customBox = Card(QApplication.translate("app", "Custom Data"))
         self.customLabel = QLabel()
         self.customLabel.setWordWrap(True)
-        customBox.layout().addWidget(self.customLabel)
+        customBox.addWidget(self.customLabel)
 
         self.files = QListWidget()
         self.files.setIconSize(QSize(32, 32))
@@ -245,30 +254,31 @@ class PlayerMediaTab(QWidget):
         self.files.setMaximumHeight(150)
         self.files.currentItemChanged.connect(self.FileSelected)
         FileDropFilter(self.files.viewport(), self.AddFiles)
-        customBox.layout().addWidget(self.files)
+        customBox.addWidget(self.files)
 
-        fileButtons = QHBoxLayout()
-        customBox.layout().addLayout(fileButtons)
+        fileButtons = QGridLayout()
+        fileButtons.setSpacing(6)
+        customBox.addLayout(fileButtons)
         self.newTextBt = QPushButton(QApplication.translate("app", "New text..."))
         self.newTextBt.clicked.connect(self.NewTextFile)
-        fileButtons.addWidget(self.newTextBt)
+        fileButtons.addWidget(self.newTextBt, 0, 0)
         self.addFilesBt = QPushButton(QApplication.translate("app", "Add files..."))
         self.addFilesBt.clicked.connect(self.ChooseFiles)
-        fileButtons.addWidget(self.addFilesBt)
+        fileButtons.addWidget(self.addFilesBt, 0, 1)
         self.renameBt = QPushButton(QApplication.translate("app", "Rename..."))
         self.renameBt.clicked.connect(self.RenameFile)
-        fileButtons.addWidget(self.renameBt)
+        fileButtons.addWidget(self.renameBt, 0, 2)
         self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
         self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.DeleteFile)
-        fileButtons.addWidget(self.deleteBt)
+        fileButtons.addWidget(self.deleteBt, 1, 0)
         self.openFolderBt = QPushButton(QApplication.translate("app", "Open Folder"))
         self.openFolderBt.clicked.connect(lambda: OpenFolder(self.CustomFolder()))
-        fileButtons.addWidget(self.openFolderBt)
+        fileButtons.addWidget(self.openFolderBt, 1, 1, 1, 2)
 
         # The selected file: its text to edit, or a preview
         self.editorStack = QStackedWidget()
-        customBox.layout().addWidget(self.editorStack)
+        customBox.addWidget(self.editorStack)
 
         self.editorEmpty = QLabel(
             QApplication.translate(
@@ -305,11 +315,7 @@ class PlayerMediaTab(QWidget):
         self.fileInfo.setWordWrap(True)
         self.editorStack.addWidget(self.fileInfo)
 
-        right.layout().addStretch()
-
-        splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 2)
-        splitter.setSizes([320, 680])
+        right.addStretch()
 
         self.textSaveShortcut = QShortcut(QKeySequence.StandardKey.Save, self.textEdit)
         self.textSaveShortcut.activated.connect(self.SaveText)
@@ -769,28 +775,24 @@ class PlayerMediaTab(QWidget):
         return False
 
 
-class LogoGridTab(QWidget):
+class LogoGridTab(SettingsPage):
     """The images in a logo folder (sponsor logos, team logos): add, rename
     and delete them"""
 
-    def __init__(self, folder: str, pathFor: Callable[[str], str], hint: str, parent=None):
-        super().__init__(parent)
+    def __init__(
+        self, title: str, folder: str, pathFor: Callable[[str], str], hint: str, parent=None
+    ):
+        super().__init__(title, hint, parent)
         self.folder = folder
         self.pathFor = pathFor
 
-        self.setLayout(QVBoxLayout())
-
-        top = QHBoxLayout()
-        self.layout().addLayout(top)
-        self.search = QLineEdit()
-        self.search.setPlaceholderText(QApplication.translate("app", "Search..."))
-        self.search.setClearButtonEnabled(True)
+        top = self.AddLayout(QHBoxLayout())
+        self.search = SearchField(QApplication.translate("app", "Search..."))
         self.search.textChanged.connect(self.Filter)
-        top.addWidget(self.search)
-
-        hintLabel = QLabel(hint)
-        hintLabel.setWordWrap(True)
-        self.layout().addWidget(hintLabel)
+        top.addWidget(self.search, 1)
+        self.countLabel = Description("")
+        self.countLabel.setWordWrap(False)
+        top.addWidget(self.countLabel)
 
         self.grid = QListWidget()
         self.grid.setViewMode(QListView.ViewMode.IconMode)
@@ -803,26 +805,17 @@ class LogoGridTab(QWidget):
         self.grid.itemSelectionChanged.connect(self.UpdateButtons)
         self.grid.itemDoubleClicked.connect(lambda _: self.Rename())
         FileDropFilter(self.grid.viewport(), self.AddImages, imagesOnly=True)
-        self.layout().addWidget(self.grid)
+        self.AddWidget(self.grid, 1)
 
-        buttons = QHBoxLayout()
-        self.layout().addLayout(buttons)
-        self.countLabel = QLabel()
-        buttons.addWidget(self.countLabel)
-        buttons.addStretch()
-        self.addBt = QPushButton(QApplication.translate("app", "Add..."))
-        self.addBt.clicked.connect(self.ChooseImages)
-        buttons.addWidget(self.addBt)
-        self.renameBt = QPushButton(QApplication.translate("app", "Rename..."))
+        self.renameBt = self.AddAction(QPushButton(QApplication.translate("app", "Rename...")))
         self.renameBt.clicked.connect(self.Rename)
-        buttons.addWidget(self.renameBt)
-        self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
+        self.deleteBt = self.AddAction(QPushButton(QApplication.translate("app", "Delete")))
         self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.deleteBt.clicked.connect(self.Delete)
-        buttons.addWidget(self.deleteBt)
-        openBt = QPushButton(QApplication.translate("app", "Open Folder"))
+        openBt = self.AddAction(QPushButton(QApplication.translate("app", "Open Folder")))
         openBt.clicked.connect(lambda: OpenFolder(self.folder))
-        buttons.addWidget(openBt)
+        self.addBt = self.AddAction(QPushButton(QApplication.translate("app", "Add...")), True)
+        self.addBt.clicked.connect(self.ChooseImages)
 
         self.UpdateButtons()
 
@@ -942,6 +935,7 @@ class LogoGridTab(QWidget):
 
 def SponsorLogosTab():
     return LogoGridTab(
+        QApplication.translate("app", "Sponsor Logos"),
         SPONSOR_LOGO_DIR,
         MediaHelper.SponsorLogoPath,
         QApplication.translate(
@@ -955,6 +949,7 @@ def SponsorLogosTab():
 
 def TeamLogosTab():
     return LogoGridTab(
+        QApplication.translate("app", "Team Logos"),
         TEAM_LOGO_DIR,
         MediaHelper.TeamLogoPath,
         QApplication.translate(
@@ -970,6 +965,7 @@ class FlagsTab(LogoGridTab):
 
     def __init__(self, parent=None):
         super().__init__(
+            QApplication.translate("app", "Custom Flags"),
             CountryHelper.FLAGS_DIR,
             lambda name: f"{CountryHelper.FLAGS_DIR}/{MediaHelper.Sanitize(name)}.png",
             QApplication.translate(

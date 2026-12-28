@@ -60,6 +60,7 @@ from src.AssetDownloader import (
     JOB_CANCELLED,
     JOB_DONE,
     JOB_FAILED,
+    JOB_QUEUED,
     AssetDownloader,
 )
 from src.Helpers import AssetCatalog
@@ -107,8 +108,10 @@ failing = set()
 gate = threading.Event()
 
 
-def FakeInstall(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=None):
+def FakeInstall(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=None, onPart=None):
     total = sum(f["size"] for f in files)
+    if onPart:
+        onPart(0, total, True)
     progress(total // 2, total)
     while not gate.wait(0.01):
         if cancelled():
@@ -118,7 +121,7 @@ def FakeInstall(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=
     if (game, pack) in failing:
         raise OSError("disk full")
     if onUnpack:
-        onUnpack()
+        onUnpack(0)
     installs.append((game, pack))
     progress(total, total)
     return True
@@ -199,13 +202,13 @@ def TestQueueAddsBaseFilesFirst():
     downloader.Enqueue([("ggst", "chibi")])
     assert len(downloader.jobs) == 3
 
-    WaitFor(lambda: downloader.jobs[0].done > 0)
-    # One at a time
-    assert downloader.runningJob is downloader.jobs[0]
-    assert all(j.done == 0 for j in downloader.jobs[1:])
+    # At the same time, but a game's packs after its base files
+    WaitFor(lambda: downloader.jobs[0].parts[0] == (1000, True) and downloader.jobs[2].done > 0)
+    assert downloader.jobs[1].state == JOB_QUEUED
     gate.set()
     WaitFor(lambda: all(j.state == JOB_DONE for j in downloader.jobs) and loads)
-    assert installs == [("ggst", "base_files"), ("ggst", "chibi"), ("ssbu", "webm")]
+    assert sorted(installs) == [("ggst", "base_files"), ("ggst", "chibi"), ("ssbu", "webm")]
+    assert installs.index(("ggst", "base_files")) < installs.index(("ggst", "chibi"))
     # The games are loaded again once, when the queue is done
     assert len(loads) == 1
     assert downloader.JustInstalled("ggst", "chibi")
@@ -224,12 +227,12 @@ def TestCancelRetryAndFailure():
     assert chibi.state == JOB_CANCELLED
     downloader.Cancel(base)
     WaitFor(lambda: base.state == JOB_CANCELLED)
-    # The next one starts
-    WaitFor(lambda: downloader.runningJob is webm)
+    # The other game's pack is downloading meanwhile
+    WaitFor(lambda: webm.done > 0)
 
     failing.add(("ssbu", "webm"))
     gate.set()
-    WaitFor(lambda: webm.state == JOB_FAILED and downloader.runningJob is None)
+    WaitFor(lambda: webm.state == JOB_FAILED)
     assert "disk full" in webm.error
     # Nothing was installed: the games aren't loaded again
     assert loads == []

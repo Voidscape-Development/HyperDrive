@@ -1,4 +1,4 @@
-import {Database, Eye, EyeOff, Lock, PanelLeftClose, PanelLeftOpen} from "lucide-react";
+import {Eye, EyeOff, Lock, PanelLeftClose, PanelLeftOpen} from "lucide-react";
 import {NavLink, useLocation} from "react-router-dom";
 import {useSelector} from "react-redux";
 import {BASE_URL} from "../env";
@@ -42,16 +42,6 @@ function Footer({collapsed}: {collapsed: boolean}) {
 
     return (
         <div className={cn("flex shrink-0 flex-col gap-0.5 border-t p-2", collapsed && "items-center")}>
-            <a
-                href="/admin/"
-                target="_blank"
-                rel="noreferrer"
-                title="Player Database (opens in a new tab)"
-                className={cn(NAV_ITEM, "flex-none hover:bg-accent", collapsed && "justify-center px-0")}
-            >
-                <Database/>
-                {!collapsed && <><span className="flex-1">Player Database</span><span className="text-xs text-muted-foreground">↗</span></>}
-            </a>
             <div className={cn("flex min-h-9 items-center gap-2 pl-2.5 text-xs text-muted-foreground", collapsed && "justify-center pl-0")}>
                 <span aria-hidden className={cn("size-2 shrink-0 rounded-full", connected ? "bg-live" : "bg-warning")}/>
                 {collapsed ? <span className="sr-only">{connection}</span> : <span className="flex-1">{connection}</span>}

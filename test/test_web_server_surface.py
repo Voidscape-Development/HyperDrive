@@ -26,8 +26,8 @@ from src.WebServer import WebServer, api, sio
 FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures")
 FIXTURE = os.path.join(FIXTURE, "web_server_surface.json")
 
-# Adds the routes registered when the server is created (the player database
-# admin, the dashboard and the files)
+# Adds the routes registered when the server is created (the dashboard and
+# the files)
 server = WebServer()
 
 

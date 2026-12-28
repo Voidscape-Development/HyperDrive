@@ -10,7 +10,9 @@ config and is needed by every other pack."""
 import datetime
 import os
 import shutil
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import py7zr
 import requests
@@ -28,6 +30,9 @@ LOGO_CACHE_MAX_AGE = 30 * 24 * 60 * 60
 BASE_FILES = "base_files"
 # Partial downloads go here, so a cancelled or failed one never reaches a game folder
 DOWNLOADS_DIR = ".downloads"
+# Parts of one pack downloaded at a time
+PART_DOWNLOADS = 3
+_downloadsLock = threading.Lock()
 CHUNK_SIZE = 1024 * 1024
 TIMEOUT = 30
 
@@ -225,38 +230,82 @@ def FreeSpace(gamesDir=GAMES_DIR):
     return shutil.disk_usage(path).free
 
 
-def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=GAMES_DIR):
+class _UnpackProgress(py7zr.callbacks.ExtractCallback):
+    """Tells how far unpacking is, a hundredth at a time"""
+
+    def __init__(self, total, report):
+        self.total = total
+        self.report = report
+        self.done = 0
+
+    def report_end(self, processing_file_path, wrote_bytes):
+        before = self.done
+        self.done += int(wrote_bytes)
+        if self.total and self.done * 100 // self.total != before * 100 // self.total:
+            self.report(min(1, self.done / self.total))
+
+    def report_start_preparation(self): ...
+    def report_start(self, processing_file_path, processing_bytes): ...
+    def report_update(self, decompressed_bytes): ...
+    def report_postprocess(self): ...
+    def report_warning(self, message): ...
+
+
+def InstallPack(
+    game, pack, files, progress, cancelled, onUnpack=None, gamesDir=GAMES_DIR, onPart=None
+):
     """Downloads a pack's files and unpacks them into the game's folder.
 
     progress(done, total) is called with the bytes downloaded so far,
-    cancelled() is checked between chunks, and onUnpack() is called once the
-    download is done and unpacking starts. Returns False if it was cancelled.
+    cancelled() is checked between chunks, onPart(index, done, finished) is
+    called with the bytes of one of the files, and onUnpack(fraction) once the
+    download is done and as unpacking goes, from 0 to 1. Returns False if it was cancelled.
     Nothing is left in the downloads folder either way."""
     workDir = os.path.join(gamesDir, DOWNLOADS_DIR, f"{game}.{pack}")
     shutil.rmtree(workDir, ignore_errors=True)
-    os.makedirs(workDir)
+    # Not while another pack's install removes the downloads folder
+    with _downloadsLock:
+        os.makedirs(workDir)
 
     try:
         total = sum(f["size"] for f in files)
         done = 0
-        paths = []
-        for f in files:
-            path = os.path.join(workDir, os.path.basename(f["name"]))
-            paths.append(path)
+        lock = threading.Lock()
+        paths = [os.path.join(workDir, os.path.basename(f["name"])) for f in files]
+        # Set by a part that failed, so the others stop
+        failed = threading.Event()
+        onPart = onPart or (lambda index, done, finished: None)
+        onUnpack = onUnpack or (lambda fraction: None)
+
+        def Download(index, f, path):
+            nonlocal done
+            got = 0
+            onPart(index, 0, False)
             with requests.get(f["url"], stream=True, timeout=TIMEOUT) as response:
                 response.raise_for_status()
                 with open(path, "wb") as out:
                     for chunk in response.iter_content(chunk_size=CHUNK_SIZE):
-                        if cancelled():
-                            return False
+                        if cancelled() or failed.is_set():
+                            return
                         out.write(chunk)
-                        done += len(chunk)
-                        progress(done, max(total, done))
+                        got += len(chunk)
+                        onPart(index, got, False)
+                        with lock:
+                            done += len(chunk)
+                            progress(done, max(total, done))
+            onPart(index, got, True)
+
+        # A pack in parts gets several of them at a time
+        with ThreadPoolExecutor(PART_DOWNLOADS) as pool:
+            parts = [pool.submit(Download, i, f, p) for i, (f, p) in enumerate(zip(files, paths))]
+            for part in parts:
+                part.add_done_callback(lambda p: p.exception() and failed.set())
+        for part in parts:
+            part.result()
 
         if cancelled():
             return False
-        if onUnpack:
-            onUnpack()
+        onUnpack(0)
 
         gameDir = os.path.join(gamesDir, game)
         os.makedirs(gameDir, exist_ok=True)
@@ -269,20 +318,24 @@ def InstallPack(game, pack, files, progress, cancelled, onUnpack=None, gamesDir=
                     with open(path, "rb") as part:
                         shutil.copyfileobj(part, out)
             with py7zr.SevenZipFile(archive, "r") as zipFile:
-                zipFile.extractall(gameDir)
+                zipFile.extractall(
+                    gameDir, callback=_UnpackProgress(zipFile.archiveinfo().uncompressed, onUnpack)
+                )
         else:
             for path in paths:
                 shutil.move(path, os.path.join(gameDir, os.path.basename(path)))
 
+        onUnpack(1)
         progress(total, total)
         return True
     finally:
         shutil.rmtree(workDir, ignore_errors=True)
         # Gone once nothing else is downloading, so it's never taken for a game
-        try:
-            os.rmdir(os.path.dirname(workDir))
-        except OSError:
-            pass
+        with _downloadsLock:
+            try:
+                os.rmdir(os.path.dirname(workDir))
+            except OSError:
+                pass
 
 
 def RemovePack(game, pack, gamesDir=GAMES_DIR):

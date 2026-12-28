@@ -15,7 +15,7 @@ from qtpy.QtWidgets import *
 from .GameAssetManager import GameAssetManager
 from .Helpers.CharacterIconHelper import PlaceholderPixmap
 from .SettingsManager import SettingsManager
-from .Theme import ThemedIcon
+from .Theme import RoundPopup, Theme, ThemedIcon
 
 # The characters picked last, by game: {game codename: [en_name, ...]}
 RECENT_KEY = "character_picker.recent"
@@ -143,11 +143,9 @@ class _TileDelegate(QStyledItemDelegate):
         selected = bool(option.state & QStyle.StateFlag.State_Selected)
         hovered = bool(option.state & QStyle.StateFlag.State_MouseOver)
         if selected or hovered:
-            color = QColor(palette.color(QPalette.ColorRole.Highlight))
-            if not selected:
-                color.setAlpha(60)
+            # As the rows of the lists and menus
             painter.setPen(Qt.PenStyle.NoPen)
-            painter.setBrush(color)
+            painter.setBrush(Theme.Colors()["accentSoft" if selected else "raised"])
             painter.drawRoundedRect(QRectF(rect), 6, 6)
 
         iconSize = self.view.iconSize()
@@ -166,11 +164,7 @@ class _TileDelegate(QStyledItemDelegate):
         font = QFont(option.font)
         font.setPointSizeF(max(7.0, font.pointSizeF() - 1))
         painter.setFont(font)
-        painter.setPen(
-            palette.color(
-                QPalette.ColorRole.HighlightedText if selected else QPalette.ColorRole.Text
-            )
-        )
+        painter.setPen(palette.color(QPalette.ColorRole.Text))
         textRect = QRect(rect.left() + 3, iconRect.bottom() + 3, rect.width() - 6, 0)
         textRect.setBottom(rect.bottom() - 2)
         flags = Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop | Qt.TextFlag.TextWordWrap
@@ -288,7 +282,7 @@ class CharacterPickerPopup(QFrame):
     def __init__(self, characterCombo, skinCombo=None, variantCombo=None):
         super().__init__(characterCombo, Qt.WindowType.Popup)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
-        self.setFrameShape(QFrame.Shape.StyledPanel)
+        RoundPopup(self)
         self.characterCombo = characterCombo
         self.skinCombo = skinCombo
         self.variantCombo = variantCombo

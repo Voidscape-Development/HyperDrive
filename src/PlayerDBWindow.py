@@ -15,12 +15,33 @@ from .Helpers.DictHelper import deep_clone
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.PronounHelper import PronounHelper
 from .PlayerDB import PlayerDB
-from .PlayerMediaTabs import FlagsTab, PlayerMediaTab, SponsorLogosTab, TeamLogosTab
+from .PlayerMediaTabs import (
+    ASIDE_WIDTH,
+    FIELD_WIDTH,
+    FlagsTab,
+    PlayerMediaTab,
+    SponsorLogosTab,
+    TeamLogosTab,
+)
 from .SeedManager import SeedManager
-from .SocialsWidget import SetPlatformIcon, SocialsButton
-from .Theme import TextIcon, ThemedIcon
+from .Settings.Controls import (
+    Aside,
+    Description,
+    NavList,
+    SearchField,
+    SettingRow,
+    SettingsGroup,
+    SettingsPage,
+    Sidebar,
+)
+from .SettingsManager import SettingsManager
+from .SocialsWidget import SetPlatformIcon
+from .Theme import TextIcon, Theme, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
+SIDEBAR_WIDTH = 220
+# Whether the player form lists the other socials
+SOCIALS_SHOWN_KEY = "player_db.show_socials"
 
 
 def _FindComboIndex(combo: QComboBox, match):
@@ -45,20 +66,6 @@ def _SearchableCombo(model=None):
     if model is not None:
         combo.setModel(model)
     return combo
-
-
-class _FormScroll(QScrollArea):
-    """Scrolls only vertically, so it's never narrower than its form."""
-
-    def minimumSizeHint(self):
-        hint = super().minimumSizeHint()
-        if self.widget():
-            width = (
-                self.widget().minimumSizeHint().width()
-                + self.verticalScrollBar().sizeHint().width()
-            )
-            hint.setWidth(width + 2 * self.frameWidth())
-        return hint
 
 
 _gameModels = {}
@@ -111,6 +118,7 @@ class MainRow(QWidget):
         super().__init__(parent)
         self.setLayout(QHBoxLayout())
         self.layout().setContentsMargins(0, 0, 0, 0)
+        self.layout().setSpacing(6)
 
         manager = GameAssetManager.instance
         self.character = CharacterCombo()
@@ -181,23 +189,30 @@ class PlayersTab(QWidget):
         self.loadingForm = False
         self.needsRefresh = True
         self.mainRows = {}
+        # The form as it was loaded, to tell which fields changed
+        self.loaded = {}
+        # row -> the keys of the player it edits
+        self.rows = {}
 
-        layout = QHBoxLayout()
-        self.setLayout(layout)
-
-        splitter = QSplitter()
-        layout.addWidget(splitter)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
         # Player list
-        listWidget = QWidget()
-        listWidget.setLayout(QVBoxLayout())
-        listWidget.layout().setContentsMargins(0, 0, 0, 0)
-        splitter.addWidget(listWidget)
+        page = SettingsPage(
+            QApplication.translate("app", "Players"),
+            QApplication.translate(
+                "app", "Tags, names, socials and characters that fill in on the scoreboard."
+            ),
+        )
+        layout.addWidget(page, 1)
 
-        self.search = QLineEdit()
-        self.search.setPlaceholderText(QApplication.translate("app", "Search players..."))
-        self.search.setClearButtonEnabled(True)
-        listWidget.layout().addWidget(self.search)
+        self.search = SearchField(QApplication.translate("app", "Search players..."))
+        self.countLabel = Description("")
+        self.countLabel.setWordWrap(False)
+        filterRow = page.AddLayout(QHBoxLayout())
+        filterRow.addWidget(self.search, 1)
+        filterRow.addWidget(self.countLabel)
 
         self.model = QStandardItemModel()
         self.proxy = QSortFilterProxyModel()
@@ -221,21 +236,14 @@ class PlayersTab(QWidget):
         self.table.setItemDelegateForColumn(0, PlayerTagDelegate(self.table))
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.selectionModel().selectionChanged.connect(self.SelectionChanged)
-        listWidget.layout().addWidget(self.table)
-
-        bottom = QHBoxLayout()
-        listWidget.layout().addLayout(bottom)
-
-        self.countLabel = QLabel()
-        bottom.addWidget(self.countLabel)
-        bottom.addStretch()
+        page.AddWidget(self.table, 1)
 
         self.importBt = QPushButton(QApplication.translate("app", "Import JSON"))
         self.importBt.setToolTip(
             QApplication.translate("app", "Add the players of a local_players.json file")
         )
         self.importBt.clicked.connect(self.ImportJSON)
-        bottom.addWidget(self.importBt)
+        page.AddAction(self.importBt)
 
         self.exportBt = QPushButton(QApplication.translate("app", "Export JSON"))
         self.exportBt.setToolTip(
@@ -243,99 +251,121 @@ class PlayersTab(QWidget):
         )
         self.exportBt.setIcon(TextIcon("./assets/icons/export.svg"))
         self.exportBt.clicked.connect(self.ExportJSON)
-        bottom.addWidget(self.exportBt)
+        page.AddAction(self.exportBt)
 
         self.newBt = QPushButton(QApplication.translate("app", "New Player"))
         self.newBt.setIcon(TextIcon("./assets/icons/add_user.svg"))
         self.newBt.clicked.connect(self.NewPlayer)
-        bottom.addWidget(self.newBt)
-
-        self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
-        self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
-        self.deleteBt.clicked.connect(self.DeleteSelected)
-        bottom.addWidget(self.deleteBt)
+        page.AddAction(self.newBt, primary=True)
 
         # Player form
-        formScroll = _FormScroll()
-        formScroll.setWidgetResizable(True)
-        formScroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        splitter.addWidget(formScroll)
-
-        formWidget = QWidget()
-        formScroll.setWidget(formWidget)
-        formWidget.setLayout(QVBoxLayout())
+        aside, form, buttons = Aside(ASIDE_WIDTH)
+        layout.addWidget(aside)
 
         self.formTitle = QLabel()
         font = self.formTitle.font()
         font.setPointSize(font.pointSize() + 3)
         font.setBold(True)
         self.formTitle.setFont(font)
-        formWidget.layout().addWidget(self.formTitle)
+        form.addWidget(self.formTitle)
+        # What changed, or why it couldn't be saved
+        self.formStatus = QLabel()
+        self.formStatus.setWordWrap(True)
+        form.addWidget(self.formStatus)
 
-        form = QFormLayout()
-        formWidget.layout().addLayout(form)
+        def Field(group, title, control, *keys):
+            control.setFixedWidth(FIELD_WIDTH)
+            self.rows[group.AddRow(SettingRow(title, control, reset=False))] = keys
+            return control
 
-        self.prefix = QLineEdit()
-        form.addRow(QApplication.translate("app", "Sponsor"), self.prefix)
-        self.gamerTag = QLineEdit()
-        form.addRow(QApplication.translate("app", "Tag"), self.gamerTag)
-        self.realName = QLineEdit()
-        form.addRow(QApplication.translate("app", "Real Name"), self.realName)
-        self.pronoun = QLineEdit()
+        group = SettingsGroup()
+        form.addWidget(group)
+        self.prefix = Field(group, QApplication.translate("app", "Sponsor"), QLineEdit(), "prefix")
+        self.gamerTag = Field(group, QApplication.translate("app", "Tag"), QLineEdit(), "gamerTag")
+        self.realName = Field(
+            group, QApplication.translate("app", "Real Name"), QLineEdit(), "name"
+        )
+        self.pronoun = Field(
+            group, QApplication.translate("app", "Pronouns"), QLineEdit(), "pronoun"
+        )
         PronounHelper.SetupField(self.pronoun)
-        form.addRow(QApplication.translate("app", "Pronouns"), self.pronoun)
-        self.twitter = QLineEdit()
-        twitterLabel = QLabel(QApplication.translate("app", "Twitter"))
-        SetPlatformIcon(twitterLabel, "twitter")
-        form.addRow(twitterLabel, self.twitter)
-        self.socials = SocialsButton.Attach(self.twitter)
-
-        self.country = _SearchableCombo()
+        self.country = Field(
+            group, QApplication.translate("app", "Country"), _SearchableCombo(), "country_code"
+        )
         self.country.setIconSize(QSize(24, 16))
         self.country.currentIndexChanged.connect(self.LoadStates)
-        form.addRow(QApplication.translate("app", "Country"), self.country)
-
-        self.state = _SearchableCombo()
+        self.state = Field(
+            group, QApplication.translate("app", "State"), _SearchableCombo(), "state_code"
+        )
         self.state.setIconSize(QSize(24, 16))
-        form.addRow(QApplication.translate("app", "State"), self.state)
 
-        self.customText = QPlainTextEdit()
+        self.customText = Field(
+            group, QApplication.translate("app", "Custom Text"), QPlainTextEdit(), "custom_textbox"
+        )
         self.customText.setMaximumHeight(70)
-        form.addRow(QApplication.translate("app", "Custom Text"), self.customText)
+
+        # The socials, a row each, under a header that folds them away
+        self.socialsGroup = SettingsGroup()
+        form.addWidget(self.socialsGroup)
+        self.socialsToggle = QToolButton()
+        self.socialsToggle.setObjectName("sectionToggle")
+        self.socialsToggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+        self.socialsToggle.setCheckable(True)
+        bold = self.font()
+        bold.setBold(True)
+        self.socialsToggle.setFont(bold)
+        self.socialsToggle.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+        self.socialsGroup.layout.addWidget(self.socialsToggle)
+        self.socialEdits = {}
+        for platform in SocialsHelper.PLATFORM_KEYS:
+            name = SocialsHelper.Label(platform)
+            # Twitter is also a field of its own in the database
+            key = "twitter" if platform == "twitter" else "social." + platform
+            edit = self.socialEdits[platform] = Field(self.socialsGroup, name, QLineEdit(), key)
+            icon = QLabel()
+            if SetPlatformIcon(icon, platform):
+                # Centred on the name's letters, which sit below its line's middle
+                icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                icon.setContentsMargins(0, 2, 0, 0)
+                titleLine = edit.parentWidget().titleLine
+                titleLine.insertWidget(0, icon, 0, Qt.AlignmentFlag.AlignVCenter)
+                titleLine.setAlignment(edit.parentWidget().label, Qt.AlignmentFlag.AlignVCenter)
+        self.twitter = self.socialEdits["twitter"]
+        # The player's socials on platforms without a row, kept as they are
+        self.otherSocials = {}
+        self.socialsToggle.toggled.connect(self.ShowSocials)
+        self.socialsToggle.clicked.connect(lambda on: SettingsManager.Set(SOCIALS_SHOWN_KEY, on))
+        self.socialsToggle.setChecked(SettingsManager.Get(SOCIALS_SHOWN_KEY, True))
+        self.ShowSocials(self.socialsToggle.isChecked())
 
         # The characters of each installed game, built by LoadMains
         self.mainsWidget = QWidget()
-        formWidget.layout().addWidget(self.mainsWidget)
+        form.addWidget(self.mainsWidget)
+        form.addStretch()
 
-        formWidget.layout().addStretch()
-
-        self.errorLabel = QLabel()
-        self.errorLabel.setStyleSheet("color: #f44336")
-        self.errorLabel.setWordWrap(True)
-        formWidget.layout().addWidget(self.errorLabel)
-
-        buttons = QHBoxLayout()
-        formWidget.layout().addLayout(buttons)
+        self.deleteBt = QPushButton(QApplication.translate("app", "Delete"))
+        self.deleteBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
+        self.deleteBt.setEnabled(False)
+        self.deleteBt.clicked.connect(self.DeleteSelected)
+        buttons.addWidget(self.deleteBt)
+        buttons.addStretch()
         self.revertBt = QPushButton(QApplication.translate("app", "Revert"))
         self.revertBt.setIcon(TextIcon("./assets/icons/undo.svg"))
         self.revertBt.clicked.connect(self.Revert)
         buttons.addWidget(self.revertBt)
         self.saveBt = QPushButton(QApplication.translate("app", "Save"))
         self.saveBt.setIcon(TextIcon("./assets/icons/save.svg"))
+        self.saveBt.setObjectName("primaryButton")
         self.saveBt.setDefault(True)
         self.saveBt.clicked.connect(self.Save)
         buttons.addWidget(self.saveBt)
 
-        for edit in [self.prefix, self.gamerTag, self.realName, self.pronoun, self.twitter]:
+        edits = [self.prefix, self.gamerTag, self.realName, self.pronoun]
+        for edit in edits + list(self.socialEdits.values()):
             edit.textEdited.connect(lambda _: self.SetDirty())
         for combo in [self.country, self.state]:
             combo.currentIndexChanged.connect(lambda _: self.SetDirty())
         self.customText.textChanged.connect(self.SetDirty)
-        self.socials.changed.connect(self.SetDirty)
-
-        splitter.setStretchFactor(0, 1)
-        splitter.setStretchFactor(1, 1)
-        splitter.setSizes([560, 520])
 
         PlayerDB.signals.db_updated.connect(self.DBUpdated)
         GameAssetManager.instance.signals.onLoad.connect(self.GameChanged)
@@ -372,6 +402,7 @@ class PlayersTab(QWidget):
                 QApplication.translate("app", "Real Name"),
                 QApplication.translate("app", "Pronouns"),
                 QApplication.translate("app", "Country"),
+                QApplication.translate("app", "Characters"),
                 QApplication.translate("app", "Socials"),
             ]
         )
@@ -387,7 +418,6 @@ class PlayersTab(QWidget):
                 tag = dbItem.text()
 
                 tagItem = QStandardItem(tag)
-                tagItem.setIcon(dbItem.icon())
                 tagItem.setData(player, Qt.ItemDataRole.UserRole)
                 country = player.get("country_code") or ""
                 if player.get("state_code"):
@@ -402,6 +432,7 @@ class PlayersTab(QWidget):
                     QStandardItem(player.get("name") or ""),
                     QStandardItem(player.get("pronoun") or ""),
                     QStandardItem(country),
+                    QStandardItem(", ".join(MainsOf(player))),
                     socialsItem,
                 ]
                 for item in items:
@@ -410,6 +441,8 @@ class PlayersTab(QWidget):
 
         self.table.resizeColumnsToContents()
         self.table.setColumnWidth(0, max(160, min(self.table.columnWidth(0), 260)))
+        # The handles are in the form: here they're only searched
+        self.table.setColumnHidden(5, True)
         self.UpdateCount()
 
         if (
@@ -591,22 +624,24 @@ class PlayersTab(QWidget):
         ]
         for game in sorted(games, key=lambda g: (g != loaded, str(manager.games[g].get("name")))):
             self.mainRows[game] = []
-            header = QHBoxLayout()
-            label = QLabel(
+            group = SettingsGroup(
                 QApplication.translate("app", "Characters ({0})").format(
                     manager.games[game].get("name") or game
                 )
             )
-            font = label.font()
-            font.setBold(True)
-            label.setFont(font)
-            header.addWidget(label, 1)
             addBt = QPushButton(QApplication.translate("app", "Add Character"))
             addBt.setIcon(TextIcon("./assets/icons/add_user.svg"))
-            header.addWidget(addBt)
-            self.mainsWidget.layout().addLayout(header)
+            self.mainsWidget.layout().addWidget(group)
+            group.titleLabel.setWordWrap(True)
+            group.header.setStretch(0, 1)
+            box = QVBoxLayout()
+            box.setContentsMargins(12, 6, 12, 10)
+            box.setSpacing(10)
+            group.layout.addLayout(box)
             rows = QVBoxLayout()
-            self.mainsWidget.layout().addLayout(rows)
+            rows.setSpacing(6)
+            box.addLayout(rows)
+            box.addWidget(addBt, 0, Qt.AlignmentFlag.AlignLeft)
             addBt.clicked.connect(
                 lambda _=False, game=game, rows=rows: [self.AddMainRow(game, rows), self.SetDirty()]
             )
@@ -615,7 +650,7 @@ class PlayersTab(QWidget):
                     self.AddMainRow(game, rows, main)
         if not games:
             self.mainsWidget.layout().addWidget(
-                QLabel(
+                Description(
                     QApplication.translate("app", "Install a game to edit the player's characters")
                 )
             )
@@ -647,14 +682,17 @@ class PlayersTab(QWidget):
                 tag = None
                 player = {}
             self.editingTag = tag
-            self.errorLabel.setText("")
 
             self.prefix.setText(player.get("prefix") or "")
             self.gamerTag.setText(player.get("gamerTag") or "")
             self.realName.setText(player.get("name") or "")
             self.pronoun.setText(player.get("pronoun") or "")
-            self.twitter.setText(player.get("twitter") or "")
-            self.socials.SetOthers(SocialsHelper.Get(player))
+            socials = SocialsHelper.Get(player)
+            for platform, edit in self.socialEdits.items():
+                edit.setText(socials.get(platform, ""))
+            self.otherSocials = {
+                p: h for p, h in socials.items() if p not in SocialsHelper.PLATFORM_KEYS
+            }
             self.customText.setPlainText(
                 "\n".join((player.get("custom_textbox") or "").split("\\n"))
             )
@@ -680,6 +718,7 @@ class PlayersTab(QWidget):
         finally:
             self.loadingForm = False
             self.dirty = False
+            self.loaded = self.GetFormData()
             self.UpdateButtons()
 
     def GetFormData(self):
@@ -692,7 +731,12 @@ class PlayersTab(QWidget):
             "name": self.realName.text().strip(),
             "pronoun": self.pronoun.text().strip(),
             "twitter": self.twitter.text().strip(),
-            "socials": self.socials.Socials(),
+            "socials": SocialsHelper.Clean(
+                {
+                    **self.otherSocials,
+                    **{p: edit.text() for p, edit in self.socialEdits.items()},
+                }
+            ),
             "custom_textbox": "\\n".join(self.customText.toPlainText().splitlines()),
             "country_code": countryData.get("code") or "",
             "state_code": stateData.get("code") or "",
@@ -723,10 +767,43 @@ class PlayersTab(QWidget):
     def UpdateButtons(self):
         self.saveBt.setEnabled(self.dirty or self.editingTag is None)
         self.revertBt.setEnabled(self.dirty)
-        if self.editingTag is None:
-            self.formTitle.setText(QApplication.translate("app", "New Player"))
+        self.formTitle.setText(self.editingTag or QApplication.translate("app", "New Player"))
+        data, loaded = (
+            # A field for each social, as in the form (Twitter has its own)
+            {
+                **{k: v for k, v in d.items() if k != "socials"},
+                **{"social." + p: h for p, h in d.get("socials", {}).items() if p != "twitter"},
+            }
+            for d in (self.GetFormData() if self.dirty else self.loaded, self.loaded)
+        )
+        changed = {k for k in data.keys() | loaded.keys() if data.get(k) != loaded.get(k)}
+        filled = sum(bool(edit.text().strip()) for edit in self.socialEdits.values())
+        self.socialsToggle.setText(QApplication.translate("app", "Socials ({0})").format(filled))
+        for row, keys in self.rows.items():
+            row.SetChanged(not changed.isdisjoint(keys))
+        if len(changed) == 1:
+            self.ShowStatus(QApplication.translate("app", "1 field changed"), "accentText")
+        elif changed:
+            self.ShowStatus(
+                QApplication.translate("app", "{0} fields changed").format(len(changed)),
+                "accentText",
+            )
         else:
-            self.formTitle.setText(self.editingTag + (" *" if self.dirty else ""))
+            self.ShowStatus("", "muted")
+
+    def ShowSocials(self, shown):
+        self.socialsToggle.setArrowType(
+            Qt.ArrowType.DownArrow if shown else Qt.ArrowType.RightArrow
+        )
+        for line, row in self.socialsGroup.entries:
+            row.setVisible(shown)
+            if line:
+                line.setVisible(shown)
+
+    def ShowStatus(self, text, color):
+        self.formStatus.setText(text)
+        self.formStatus.setStyleSheet(f"color: {Theme.Colors()[color].name()}")
+        self.formStatus.setVisible(bool(text))
 
     def ConfirmDiscard(self):
         if not self.dirty:
@@ -745,16 +822,17 @@ class PlayersTab(QWidget):
     def Save(self):
         data = self.GetFormData()
         if not data["gamerTag"]:
-            self.errorLabel.setText(QApplication.translate("app", "The player needs a tag."))
+            self.ShowStatus(QApplication.translate("app", "The player needs a tag."), "danger")
             return
 
         oldTag = self.editingTag
         newTag = PlayerDB.UpdatePlayer(oldTag, data)
         if newTag is None:
-            self.errorLabel.setText(
+            self.ShowStatus(
                 QApplication.translate("app", "There is already a player called {0}.").format(
                     PlayerDB.GetTag(data)
-                )
+                ),
+                "danger",
             )
             return
 
@@ -770,13 +848,20 @@ class PlayersTab(QWidget):
             self.table.scrollTo(selected[0])
 
 
-class SeedsTab(QWidget):
+class SeedsTab(SettingsPage):
     COLUMN_PLAYER = 0
     COLUMN_IMPORTED = 1
     COLUMN_SEED = 2
 
     def __init__(self, parent=None):
-        super().__init__(parent)
+        super().__init__(
+            QApplication.translate("app", "Seeds"),
+            QApplication.translate(
+                "app",
+                "Seeds come with the entrants when an event is loaded. Seeds set here replace them on the scoreboards, and are kept until a different event is loaded. With no event loaded, players can be seeded by hand.",
+            ),
+            parent,
+        )
 
         self.needsRefresh = True
         self.refreshing = False
@@ -785,21 +870,20 @@ class SeedsTab(QWidget):
         self.refreshTimer.setInterval(0)
         self.refreshTimer.timeout.connect(self.RefreshList)
 
-        self.setLayout(QVBoxLayout())
-
-        info = QLabel(
-            QApplication.translate(
-                "app",
-                "Seeds come with the entrants when an event is loaded. Seeds set here replace them on the scoreboards, and are kept until a different event is loaded. With no event loaded, players can be seeded by hand.",
+        # Seed a player that may not be in the list yet
+        addBox = QWidget()
+        addRow = QHBoxLayout(addBox)
+        addRow.setContentsMargins(0, 0, 0, 0)
+        self.AddGroup().AddRow(
+            SettingRow(
+                QApplication.translate("app", "Seed a Player by Hand"),
+                addBox,
+                QApplication.translate("app", "Also someone who isn't in the list yet"),
+                reset=False,
             )
         )
-        info.setWordWrap(True)
-        self.layout().addWidget(info)
-
-        # Seed a player that may not be in the list yet
-        addRow = QHBoxLayout()
-        self.layout().addLayout(addRow)
         self.addTag = QLineEdit()
+        self.addTag.setMinimumWidth(FIELD_WIDTH)
         self.addTag.setPlaceholderText(QApplication.translate("app", "Player tag"))
         self.tagCompleter = QCompleter()
         self.tagCompleter.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
@@ -816,16 +900,16 @@ class SeedsTab(QWidget):
         self.addTag.returnPressed.connect(self.AddSeed)
         addRow.addWidget(self.addBt)
 
-        filterRow = QHBoxLayout()
-        self.layout().addLayout(filterRow)
-        self.search = QLineEdit()
-        self.search.setPlaceholderText(QApplication.translate("app", "Search players..."))
-        self.search.setClearButtonEnabled(True)
-        filterRow.addWidget(self.search)
+        filterRow = self.AddLayout(QHBoxLayout())
+        self.search = SearchField(QApplication.translate("app", "Search players..."))
+        filterRow.addWidget(self.search, 1)
         self.onlySeeded = QCheckBox(QApplication.translate("app", "Only Seeded Players"))
         self.onlySeeded.setChecked(True)
         self.onlySeeded.toggled.connect(lambda _: self.RefreshList())
         filterRow.addWidget(self.onlySeeded)
+        self.countLabel = Description("")
+        self.countLabel.setWordWrap(False)
+        filterRow.addWidget(self.countLabel)
 
         self.model = QStandardItemModel()
         self.model.itemChanged.connect(self.ItemChanged)
@@ -849,13 +933,7 @@ class SeedsTab(QWidget):
         )
         self.table.verticalHeader().setVisible(False)
         self.table.horizontalHeader().setStretchLastSection(True)
-        self.layout().addWidget(self.table)
-
-        bottom = QHBoxLayout()
-        self.layout().addLayout(bottom)
-        self.countLabel = QLabel()
-        bottom.addWidget(self.countLabel)
-        bottom.addStretch()
+        self.AddWidget(self.table, 1)
 
         self.resetBt = QPushButton(QApplication.translate("app", "Use Imported Seed"))
         self.resetBt.setIcon(TextIcon("./assets/icons/undo.svg"))
@@ -863,12 +941,12 @@ class SeedsTab(QWidget):
             QApplication.translate("app", "Drop the seeds set by hand for the selected players")
         )
         self.resetBt.clicked.connect(self.ResetSelected)
-        bottom.addWidget(self.resetBt)
+        self.AddAction(self.resetBt)
 
         self.clearBt = QPushButton(QApplication.translate("app", "Clear Seeds Set by Hand"))
         self.clearBt.setIcon(TextIcon("./assets/icons/cancel.svg"))
         self.clearBt.clicked.connect(self.ClearAll)
-        bottom.addWidget(self.clearBt)
+        self.AddAction(self.clearBt)
 
         PlayerDB.signals.db_updated.connect(self.Changed)
         SeedManager.signals.seed_changed.connect(lambda _: self.Changed())
@@ -937,6 +1015,7 @@ class SeedsTab(QWidget):
                     font = seedItem.font()
                     font.setBold(True)
                     seedItem.setFont(font)
+                    seedItem.setForeground(Theme.Colors()["accentText"])
                     seedItem.setToolTip(QApplication.translate("app", "Set by Hand"))
 
                 self.model.appendRow([playerItem, importedItem, seedItem])
@@ -1014,62 +1093,67 @@ class PlayerDBWindow(QDialog):
         PlayerDBWindow.instance = self
         self.setWindowTitle(QApplication.translate("app", "Player Database"))
         self.setWindowFlags(Qt.WindowType.Window)
-        self.resize(1100, 650)
+        self.resize(1280, 760)
 
-        self.setLayout(QVBoxLayout())
-        self.tabs = QTabWidget()
-        self.layout().addWidget(self.tabs)
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
+        sidebar, side = Sidebar(SIDEBAR_WIDTH)
+        layout.addWidget(sidebar)
+        self.nav = NavList()
+        side.addWidget(self.nav)
+        self.stack = QStackedWidget()
+        layout.addWidget(self.stack, 1)
+        # The pages' items in the sidebar, in order: see Open
+        self.pages = []
 
-        self.playersTab = PlayersTab()
-        self.tabs.addTab(
-            self.playersTab,
-            ThemedIcon("./assets/icons/people.svg"),
-            QApplication.translate("app", "Players"),
+        def Page(page, icon, title):
+            self.stack.addWidget(page)
+            self.pages.append(self.nav.AddItem(title, page, ThemedIcon(icon)))
+            return page
+
+        self.nav.AddHeading(QApplication.translate("app", "People"))
+        self.playersTab = Page(
+            PlayersTab(), "./assets/icons/people.svg", QApplication.translate("app", "Players")
         )
-
-        self.seedsTab = SeedsTab()
-        self.tabs.addTab(
-            self.seedsTab,
-            ThemedIcon("./assets/icons/list.svg"),
-            QApplication.translate("app", "Seeds"),
+        self.seedsTab = Page(
+            SeedsTab(), "./assets/icons/list.svg", QApplication.translate("app", "Seeds")
         )
-
-        self.mediaTab = PlayerMediaTab()
-        self.tabs.addTab(
-            self.mediaTab,
-            ThemedIcon("./assets/icons/person.svg"),
+        self.mediaTab = Page(
+            PlayerMediaTab(),
+            "./assets/icons/person.svg",
             QApplication.translate("app", "Player Media"),
         )
-
-        self.sponsorLogosTab = SponsorLogosTab()
-        self.tabs.addTab(
-            self.sponsorLogosTab,
-            ThemedIcon("./assets/icons/eye.svg"),
+        self.nav.AddHeading(QApplication.translate("app", "Images"))
+        self.sponsorLogosTab = Page(
+            SponsorLogosTab(),
+            "./assets/icons/eye.svg",
             QApplication.translate("app", "Sponsor Logos"),
         )
-
-        self.teamLogosTab = TeamLogosTab()
-        self.tabs.addTab(
-            self.teamLogosTab,
-            ThemedIcon("./assets/icons/people.svg"),
-            QApplication.translate("app", "Team Logos"),
+        self.teamLogosTab = Page(
+            TeamLogosTab(), "./assets/icons/people.svg", QApplication.translate("app", "Team Logos")
         )
-
-        self.tabs.addTab(
-            FlagsTab(),
-            ThemedIcon("./assets/icons/globe.svg"),
-            QApplication.translate("app", "Custom Flags"),
+        Page(FlagsTab(), "./assets/icons/flag.svg", QApplication.translate("app", "Custom Flags"))
+        self.nav.currentItemChanged.connect(
+            lambda item, _=None: (
+                item and self.stack.setCurrentWidget(item.data(Qt.ItemDataRole.UserRole))
+            )
         )
+        self.nav.setCurrentItem(self.pages[0])
+        # Only a page's main button stands out, and Enter in a field clicks none
+        for button in self.findChildren(QPushButton):
+            button.setAutoDefault(False)
 
-    def Open(self, tab=0):
-        self.tabs.setCurrentIndex(tab)
+    def Open(self, page=0):
+        """page: 0 the players, 1 the seeds, 2 the player media, then the images"""
+        self.nav.setCurrentItem(self.pages[page])
         self.show()
         self.raise_()
         self.activateWindow()
 
     def OpenMedia(self, team: str, name: str):
         """Opens the Player media tab on a person, e.g. from their Media button"""
-        self.Open(self.tabs.indexOf(self.mediaTab))
+        self.Open(2)
         self.mediaTab.SetPerson(team, name)
 
     def reject(self):

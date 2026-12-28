@@ -4,22 +4,27 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .GameAssetManager import GameAssetManager
+from .Settings.Controls import Description, NavList, SearchField, SettingsPage, Sidebar
 from .Theme import Blend, Theme
 from .TournamentDataProvider.TournamentEventLookup import (
     ERROR_NO_EVENTS,
     ERROR_NOT_FOUND,
     STATE_ACTIVE,
     STATE_COMPLETED,
+    STATE_UPCOMING,
     FetchTournamentEvents,
     IsSameEvent,
     TournamentLookupError,
 )
 from .Workers import Worker
 
-ICON_SIZE = 52
+SIDEBAR_WIDTH = 248
+# Of the game's logo behind an event, and how far it is from the card's right
+LOGO_OPACITY = 0.3
+LOGO_RIGHT = 110
 LOCATION_ICON_SIZE = 22
 DETAIL_ICON_SIZE = 14
-STRIPE_WIDTH = 4
+STATES = (STATE_ACTIVE, STATE_UPCOMING, STATE_COMPLETED)
 # Width of a selected event's border. The list draws it inside the item, so
 # the card gets that much less room than its size hint on each side
 SELECTED_BORDER = 2
@@ -93,22 +98,44 @@ def LocationBadge(kind, colors, size):
     painter.setPen(QPen(colors["border"], 1))
     painter.setBrush(colors["tile"])
     painter.drawEllipse(QRectF(0.5, 0.5, size - 1, size - 1))
-    inner = round(size * 0.7)
-    offset = (size - inner) / 2
-    painter.drawPixmap(
-        QRectF(offset, offset, inner, inner).toRect(), TintedIcon(path, glyph, inner)
-    )
+    # A whole number of pixels on each side, so the glyph is in the middle
+    offset = round(size * 0.15)
+    inner = size - 2 * offset
+    painter.drawPixmap(QRect(offset, offset, inner, inner), TintedIcon(path, glyph, inner))
     painter.end()
     return pixmap
 
 
 def StatusStyle(state):
-    # Label and color of each event state. Dark enough for white text.
+    # Label and dot color of each event state
     if state == STATE_ACTIVE:
-        return QApplication.translate("app", "In Progress"), QColor("#1e8449")
+        return QApplication.translate("app", "In Progress"), QColor("#4ade80")
     if state == STATE_COMPLETED:
-        return QApplication.translate("app", "Completed"), QColor("#6b7280")
-    return QApplication.translate("app", "Upcoming"), QColor("#2563eb")
+        return QApplication.translate("app", "Completed"), QColor("#9298ab")
+    return QApplication.translate("app", "Upcoming"), QColor("#60a5fa")
+
+
+def DotIcon(color):
+    pixmap = QPixmap(16, 16)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    painter.setPen(Qt.PenStyle.NoPen)
+    painter.setBrush(color)
+    painter.drawEllipse(4, 4, 8, 8)
+    painter.end()
+    icon = QIcon(pixmap)
+    # Headings are disabled items: keep their dot's color
+    icon.addPixmap(pixmap, QIcon.Mode.Disabled)
+    return icon
+
+
+def TileStyle(colors):
+    # The box a logo, or initials in its place, sits in
+    return (
+        f"background: {colors['tile'].name()}; border-radius: {Theme.Radius() + 2}px;"
+        f"color: {colors['muted'].name()}; font-weight: bold;"
+    )
 
 
 def Initials(name):
@@ -121,44 +148,18 @@ class EventCard(QWidget):
         super().__init__(parent)
         colors = ThemeColors()
         muted = colors["muted"]
-        statusText, self.statusColor = StatusStyle(event.get("state"))
 
         layout = QHBoxLayout(self)
-        # Room on the left for the status stripe
-        layout.setContentsMargins(STRIPE_WIDTH + 10, 8, 12, 8)
-        layout.setSpacing(12)
+        layout.setContentsMargins(14, 9, 12, 9)
+        layout.setSpacing(8)
 
-        # Game logo in a tile, or the game's initials when HyperDrive doesn't have it
-        tile = QLabel()
-        tile.setFixedSize(ICON_SIZE, ICON_SIZE)
-        tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        tile.setStyleSheet(
-            f"background: {colors['tile'].name()}; border-radius: {Theme.Radius() + 2}px;"
-            f"color: {muted.name()}; font-weight: bold;"
-        )
+        # The game's logo is painted behind the event, see paintEvent
         logoPath = GameLogoPath(provider, event.get("gameId"))
-        pixmap = QPixmap(logoPath) if logoPath else QPixmap()
-        if not pixmap.isNull():
-            tile.setPixmap(
-                pixmap.scaled(
-                    ICON_SIZE - 8,
-                    ICON_SIZE - 8,
-                    Qt.AspectRatioMode.KeepAspectRatio,
-                    Qt.TransformationMode.SmoothTransformation,
-                )
-            )
-        else:
-            tile.setText(Initials(event.get("game")))
-        tile.setToolTip(event.get("game", ""))
-        layout.addWidget(tile, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.logo = QPixmap(logoPath) if logoPath else QPixmap()
 
         column = QVBoxLayout()
         column.setSpacing(4)
         layout.addLayout(column, 1)
-
-        nameRow = QHBoxLayout()
-        nameRow.setSpacing(6)
-        column.addLayout(nameRow)
 
         name = QLabel(event.get("name", ""))
         name.setStyleSheet(f"color: {colors['text'].name()};")
@@ -166,19 +167,7 @@ class EventCard(QWidget):
         font.setBold(True)
         font.setPointSizeF(font.pointSizeF() * 1.15)
         name.setFont(font)
-        nameRow.addWidget(name, 1)
-
-        pill = QLabel(statusText.upper())
-        pillFont = pill.font()
-        pillFont.setBold(True)
-        pillFont.setPointSizeF(pillFont.pointSizeF() * 0.8)
-        pillFont.setLetterSpacing(QFont.SpacingType.PercentageSpacing, 108)
-        pill.setFont(pillFont)
-        pill.setStyleSheet(
-            f"background: {self.statusColor.name()}; color: white;"
-            "border-radius: 9px; padding: 2px 8px;"
-        )
-        nameRow.addWidget(pill)
+        column.addWidget(name)
 
         # Online/offline as icons, so it reads at a glance
         location = event.get("location")
@@ -187,7 +176,7 @@ class EventCard(QWidget):
             label = QLabel()
             label.setPixmap(LocationBadge(kind, colors, LOCATION_ICON_SIZE))
             label.setToolTip(tooltip)
-            nameRow.addWidget(label)
+            layout.addWidget(label)
 
         details = QHBoxLayout()
         details.setSpacing(4)
@@ -218,16 +207,26 @@ class EventCard(QWidget):
             )
         details.addStretch()
 
+        # Checked while the event is the selected one
+        self.radio = QRadioButton()
+        self.radio.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
+        self.radio.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        layout.addSpacing(4)
+        layout.addWidget(self.radio)
+
     def paintEvent(self, event):
-        # Status stripe down the card's left edge
+        # The game's logo, faded into the right half of the card
+        if self.logo.isNull():
+            return
         painter = QPainter(self)
-        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        painter.setPen(Qt.PenStyle.NoPen)
-        painter.setBrush(self.statusColor)
-        painter.drawRoundedRect(
-            QRectF(4, 8, STRIPE_WIDTH, self.height() - 16), STRIPE_WIDTH / 2, STRIPE_WIDTH / 2
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        painter.setOpacity(LOGO_OPACITY)
+        logo = self.logo.scaledToHeight(
+            self.height() - 8, Qt.TransformationMode.SmoothTransformation
         )
-        painter.end()
+        painter.drawPixmap(
+            self.width() - logo.width() - LOGO_RIGHT, (self.height() - logo.height()) // 2, logo
+        )
 
 
 class SelectEventWindow(QDialog):
@@ -242,45 +241,73 @@ class SelectEventWindow(QDialog):
         self.setWindowModality(Qt.WindowModal)
         self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
 
-        layout = QVBoxLayout()
-        self.setLayout(layout)
-
+        layout = QHBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
         colors = ThemeColors()
 
-        self.header = QLabel(QApplication.translate("app", "Loading events..."))
-        self.header.setWordWrap(True)
-        font = self.header.font()
+        # The tournament, and what narrows its events down
+        sidebar, side = Sidebar(SIDEBAR_WIDTH)
+        layout.addWidget(sidebar)
+        tournament = QHBoxLayout()
+        tournament.setSpacing(10)
+        side.addLayout(tournament)
+        self.tile = QLabel()
+        self.tile.setFixedSize(44, 44)
+        self.tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.tile.setStyleSheet(TileStyle(colors))
+        tournament.addWidget(self.tile, 0, Qt.AlignmentFlag.AlignTop)
+        names = QVBoxLayout()
+        names.setSpacing(3)
+        tournament.addLayout(names, 1)
+        self.name = QLabel()
+        self.name.setWordWrap(True)
+        font = self.name.font()
         font.setBold(True)
-        font.setPointSizeF(font.pointSizeF() * 1.4)
-        self.header.setFont(font)
-        layout.addWidget(self.header)
+        self.name.setFont(font)
+        names.addWidget(self.name)
+        self.detail = Description("")
+        names.addWidget(self.detail)
 
-        self.subheader = QLabel()
-        self.subheader.setStyleSheet(f"color: {colors['muted'].name()};")
-        self.subheader.hide()
-        layout.addWidget(self.subheader)
+        self.searchBar = SearchField(QApplication.translate("app", "Filter..."))
+        self.searchBar.textChanged.connect(self.FilterList)
+        side.addWidget(self.searchBar)
+        self.nav = NavList()
+        self.nav.currentItemChanged.connect(self.FilterList)
+        side.addWidget(self.nav, 1)
 
-        self.searchBar = QLineEdit()
-        self.searchBar.setPlaceholderText(QApplication.translate("app", "Filter..."))
-        self.searchBar.textEdited.connect(self.FilterList)
-        layout.addWidget(self.searchBar)
+        content = QVBoxLayout()
+        content.setSpacing(0)
+        layout.addLayout(content, 1)
+        page = SettingsPage(
+            QApplication.translate("app", "Select an Event"),
+            QApplication.translate("app", "Loading events..."),
+        )
+        content.addWidget(page, 1)
+        # What's loading, or why it didn't
+        self.header = page.description
 
         self.eventList = QListWidget()
         self.eventList.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.eventList.itemDoubleClicked.connect(lambda item: self.LoadSelectedEvent())
+        self.eventList.currentItemChanged.connect(self.EventSelected)
         self.eventList.installEventFilter(self)
-        # Each event is a rounded box on the window's background
-        self.eventList.setSpacing(4)
+        # Each event is a rounded box on the window's background, under its
+        # status
+        self.eventList.setSpacing(3)
         self.eventList.setFrameShape(QFrame.Shape.NoFrame)
         self.eventList.setVerticalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.eventList.setStyleSheet(f"""
-            QListWidget {{ background: {colors["window"].name()}; outline: none; }}
+            QListWidget {{ background: {colors["window"].name()}; border: none; outline: none; }}
             QListWidget::item {{
                 background: {colors["card"].name()};
                 border: 1px solid {colors["border"].name()};
                 border-radius: {Theme.Radius() + 4}px;
             }}
-            QListWidget::item:hover {{
+            QListWidget::item:disabled {{
+                background: transparent; border: none; color: {colors["text"].name()};
+            }}
+            QListWidget::item:hover:enabled {{
                 border: 1px solid {colors["hover"].name()};
             }}
             QListWidget::item:selected {{
@@ -288,18 +315,36 @@ class SelectEventWindow(QDialog):
                 border: {SELECTED_BORDER}px solid {colors["highlight"].name()};
             }}
         """)
-        layout.addWidget(self.eventList)
+        page.AddWidget(self.eventList, 1)
 
-        buttons = QDialogButtonBox(
-            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
-        )
-        self.okButton = buttons.button(QDialogButtonBox.StandardButton.Ok)
+        line = QFrame()
+        line.setObjectName("settingsSeparator")
+        line.setFixedHeight(1)
+        content.addWidget(line)
+        footer = QHBoxLayout()
+        footer.setContentsMargins(24, 10, 24, 12)
+        footer.setSpacing(8)
+        content.addLayout(footer)
+        selected = QVBoxLayout()
+        selected.setSpacing(2)
+        footer.addLayout(selected, 1)
+        self.selectedName = QLabel()
+        self.selectedName.setFont(font)
+        selected.addWidget(self.selectedName)
+        self.selectedNote = Description("")
+        selected.addWidget(self.selectedNote)
+        cancel = QPushButton(QApplication.translate("app", "Cancel"))
+        cancel.setAutoDefault(False)
+        cancel.clicked.connect(self.reject)
+        footer.addWidget(cancel)
+        self.okButton = QPushButton(QApplication.translate("app", "Load Event"))
+        self.okButton.setObjectName("primaryButton")
+        self.okButton.setDefault(True)
         self.okButton.setDisabled(True)
-        buttons.accepted.connect(self.LoadSelectedEvent)
-        buttons.rejected.connect(self.reject)
-        layout.addWidget(buttons)
+        self.okButton.clicked.connect(self.LoadSelectedEvent)
+        footer.addWidget(self.okButton)
 
-        self.resize(600, 500)
+        self.resize(980, 680)
 
     # =====================================================
     # EVENT LIST
@@ -317,43 +362,119 @@ class SelectEventWindow(QDialog):
 
     def SetEvents(self, result):
         self.provider = result.get("provider")
-        self.header.setText(result.get("tournamentName", ""))
-        self.subheader.setText(
-            QApplication.translate("app", "{0} events").format(len(result.get("events", [])))
+        events = result.get("events", [])
+        name = result.get("tournamentName", "")
+        self.name.setText(name)
+        self.tile.setText(Initials(name))
+        dates = sorted(
+            QDateTime.fromSecsSinceEpoch(int(e["startAt"])).date()
+            for e in events
+            if e.get("startAt")
         )
-        self.subheader.show()
-        self.eventList.clear()
-
-        for event in result.get("events", []):
-            card = EventCard(self.provider, event)
-            item = QListWidgetItem()
-            item.setData(Qt.ItemDataRole.UserRole, event)
-            # What the filter matches against
-            item.setData(
-                Qt.ItemDataRole.UserRole + 1,
-                f"{event.get('name', '')} {event.get('game', '')}".lower(),
+        detail = [
+            " - ".join(
+                QLocale().toString(d, QLocale.FormatType.ShortFormat)
+                for d in dict.fromkeys(dates[:1] + dates[-1:])
+            ),
+            QApplication.translate("app", "{0} events").format(len(events)),
+        ]
+        self.detail.setText("\n".join(d for d in detail if d))
+        self.header.setText(
+            QApplication.translate(
+                "app", "The event HyperDrive follows for its sets, entrants and bracket."
             )
-            # Room for the border, so the card's margins (and the logo) stay even
-            item.setSizeHint(card.sizeHint() + QSize(0, 2 * SELECTED_BORDER))
-            self.eventList.addItem(item)
-            self.eventList.setItemWidget(item, card)
+        )
 
-        if self.eventList.count() > 0:
-            selectedRow = next(
+        self.eventList.clear()
+        self.nav.blockSignals(True)
+        self.nav.clear()
+        self.nav.AddHeading(QApplication.translate("app", "Status"))
+        everything = self.nav.AddItem(
+            QApplication.translate("app", "All Events"),
+            icon=DotIcon(ThemeColors()["text"]),
+            count=len(events),
+        )
+        bold = self.font()
+        bold.setBold(True)
+        for state in (STATE_ACTIVE, STATE_UPCOMING, STATE_COMPLETED):
+            # Any other state counts as upcoming, as in StatusStyle
+            group = [
+                e
+                for e in events
+                if (e.get("state") if e.get("state") in STATES else STATE_UPCOMING) == state
+            ]
+            if not group:
+                continue
+            text, color = StatusStyle(state)
+            self.nav.AddItem(text, ("state", state), DotIcon(color), len(group))
+            heading = QListWidgetItem(DotIcon(color), text)
+            heading.setFlags(Qt.ItemFlag.NoItemFlags)
+            heading.setFont(bold)
+            self.eventList.addItem(heading)
+            for event in group:
+                event = {**event, "state": state}
+                card = EventCard(self.provider, event)
+                item = QListWidgetItem()
+                item.setData(Qt.ItemDataRole.UserRole, event)
+                # What the filter matches against
+                item.setData(
+                    Qt.ItemDataRole.UserRole + 1,
+                    f"{event.get('name', '')} {event.get('game', '')}".lower(),
+                )
+                # Room for the border, so the card's margins (and the logo) stay even
+                item.setSizeHint(card.sizeHint() + QSize(0, 2 * SELECTED_BORDER))
+                self.eventList.addItem(item)
+                self.eventList.setItemWidget(item, card)
+        games = [e.get("game") for e in events if e.get("game")]
+        if len(set(games)) > 1:
+            self.nav.AddHeading(QApplication.translate("app", "Game"))
+            for game in sorted(set(games), key=str.lower):
+                self.nav.AddItem(game, ("game", game), count=games.count(game))
+        self.nav.setCurrentItem(everything)
+        self.nav.blockSignals(False)
+
+        items = self.EventItems()
+        if items:
+            selected = next(
                 (
-                    i
-                    for i in range(self.eventList.count())
+                    item
+                    for item in items
                     if IsSameEvent(
-                        self.eventList.item(i).data(Qt.ItemDataRole.UserRole).get("url"),
-                        self.selectedEventUrl,
+                        item.data(Qt.ItemDataRole.UserRole).get("url"), self.selectedEventUrl
                     )
                 ),
-                0,
+                items[0],
             )
-            self.eventList.setCurrentRow(selectedRow)
-            self.eventList.scrollToItem(self.eventList.item(selectedRow))
-            self.okButton.setDisabled(False)
+            self.eventList.setCurrentItem(selected)
+            self.eventList.scrollToItem(selected)
         self.eventList.setFocus()
+
+    def EventItems(self):
+        """The events' items that aren't filtered out, without the headings"""
+        items = [self.eventList.item(i) for i in range(self.eventList.count())]
+        return [i for i in items if i.data(Qt.ItemDataRole.UserRole) and not i.isHidden()]
+
+    def EventSelected(self, current, _previous=None):
+        for i in range(self.eventList.count()):
+            item = self.eventList.item(i)
+            card = self.eventList.itemWidget(item)
+            if card is not None:
+                card.radio.setChecked(item is current)
+        event = current.data(Qt.ItemDataRole.UserRole) if current else None
+        self.okButton.setEnabled(bool(event))
+        self.selectedName.setText((event or {}).get("name", ""))
+        self.selectedNote.setText(
+            " · ".join(
+                [
+                    StatusStyle(event.get("state"))[0],
+                    QApplication.translate("app", "{0} entrants").format(
+                        event.get("numEntrants", 0)
+                    ),
+                ]
+            )
+            if event
+            else ""
+        )
 
     def ShowError(self, error):
         value = error[1]
@@ -367,28 +488,36 @@ class SelectEventWindow(QDialog):
         self.header.setText(message)
         logger.error(f"Could not load tournament events: {value}")
 
-    def FilterList(self, text):
-        text = text.lower()
+    def FilterList(self, *_):
+        text = self.searchBar.text().lower()
+        nav = self.nav.currentItem()
+        key = nav.data(Qt.ItemDataRole.UserRole) if nav else None
+        heading = None
         for i in range(self.eventList.count()):
             item = self.eventList.item(i)
-            item.setHidden(text not in item.data(Qt.ItemDataRole.UserRole + 1))
-        # Keep an event selected, so OK and Enter load what's on screen
-        current = self.eventList.currentItem()
-        if current is None or current.isHidden():
-            visible = [
-                self.eventList.item(i)
-                for i in range(self.eventList.count())
-                if not self.eventList.item(i).isHidden()
-            ]
-            if visible:
-                self.eventList.setCurrentItem(visible[0])
+            event = item.data(Qt.ItemDataRole.UserRole)
+            if event is None:
+                # A status shows once one of its events does
+                heading = item
+                item.setHidden(True)
+                continue
+            hidden = text not in item.data(Qt.ItemDataRole.UserRole + 1) or (
+                key is not None and event.get(key[0]) != key[1]
+            )
+            item.setHidden(hidden)
+            if not hidden:
+                heading.setHidden(False)
+        # Keep an event selected, so the button and Enter load what's on screen
+        visible = self.EventItems()
+        if self.eventList.currentItem() not in visible:
+            self.eventList.setCurrentItem(visible[0] if visible else None)
 
     # =====================================================
     # PICKING AN EVENT
     # =====================================================
     def LoadSelectedEvent(self):
         item = self.eventList.currentItem()
-        if item is None or item.isHidden():
+        if item not in self.EventItems():
             return
         event = item.data(Qt.ItemDataRole.UserRole)
         self.accept()
