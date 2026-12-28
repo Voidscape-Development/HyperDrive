@@ -29,6 +29,31 @@ def _Elided(label, text, width):
     return label.fontMetrics().elidedText(text, Qt.TextElideMode.ElideRight, width)
 
 
+class _ElidedLabel(QLabel):
+    """A one-line label up to maxWidth wide, that ends in "…" when it's
+    narrower than its text: a long text doesn't hold the bar wide."""
+
+    MIN_WIDTH = 80
+    maxWidth = 360
+    shrinks = True
+
+    def sizeHint(self):
+        size = super().sizeHint()
+        return QSize(min(size.width(), self.maxWidth), size.height())
+
+    def minimumSizeHint(self):
+        size = self.sizeHint()
+        return QSize(min(size.width(), self.MIN_WIDTH), size.height()) if self.shrinks else size
+
+    def Elided(self):
+        return _Elided(self, self.text(), self.width())
+
+    def paintEvent(self, event):
+        painter = QPainter(self)
+        painter.setPen(self.palette().color(QPalette.ColorRole.WindowText))
+        painter.drawText(self.rect(), int(self.alignment()), self.Elided())
+
+
 class _LayoutButton(QToolButton):
     """A tool button that lays out its own labels: its size comes from them."""
 
@@ -62,6 +87,8 @@ class ContextChip(_LayoutButton):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("contextChip")
+        # Narrower than its title when the bar runs out of room
+        self.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
         self.box.setContentsMargins(8, 4, 10, 4)
 
         self.iconLabel = self.AddLabel(QLabel())
@@ -76,7 +103,7 @@ class ContextChip(_LayoutButton):
         font.setPointSizeF(font.pointSizeF() * 0.85)
         self.captionLabel.setFont(font)
         text.addWidget(self.captionLabel)
-        self.titleLabel = QLabel()
+        self.titleLabel = _ElidedLabel()
         self.titleLabel.setObjectName("chipTitle")
         self.titleLabel.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         font = self.titleLabel.font()
@@ -89,7 +116,6 @@ class ContextChip(_LayoutButton):
         self.chevron.setObjectName("chipCaption")
 
         self.icon_ = QIcon()
-        self.title = ""
         self.compact = False
 
     def SetIcon(self, icon):
@@ -102,16 +128,15 @@ class ContextChip(_LayoutButton):
         self.captionLabel.setVisible(bool(caption) and not self.compact)
 
     def SetTitle(self, title):
-        self.title = title
-        width = self.TITLE_WIDTH_COMPACT if self.compact else self.TITLE_WIDTH
-        self.titleLabel.setText(_Elided(self.titleLabel, title, width))
-        self.setToolTip(title if self.titleLabel.text() != title else "")
+        self.titleLabel.setText(title)
         self.updateGeometry()
 
     def SetPrimary(self, primary):
         """A primary chip is a plain button: it has no menu."""
         self.setProperty("primary", primary)
         self.chevron.setVisible(not primary)
+        # What to do first stays whole
+        self.titleLabel.shrinks = not primary
         _Repolish(self)
         for label in (self.captionLabel, self.titleLabel, self.chevron):
             _Repolish(label)
@@ -119,7 +144,15 @@ class ContextChip(_LayoutButton):
     def SetCompact(self, compact):
         self.compact = compact
         self.SetCaption(self.captionLabel.text())
-        self.SetTitle(self.title)
+        self.titleLabel.maxWidth = self.TITLE_WIDTH_COMPACT if compact else self.TITLE_WIDTH
+        self.titleLabel.updateGeometry()
+
+    def event(self, event):
+        # The whole title, when it's cut short
+        if event.type() == QEvent.Type.ToolTip:
+            title = self.titleLabel.text()
+            self.setToolTip(title if self.titleLabel.Elided() != title else "")
+        return super().event(event)
 
     def changeEvent(self, event):
         # The icon is a pixmap: draw it again in the new theme's colors
