@@ -98,11 +98,10 @@ def LocationBadge(kind, colors, size):
     painter.setPen(QPen(colors["border"], 1))
     painter.setBrush(colors["tile"])
     painter.drawEllipse(QRectF(0.5, 0.5, size - 1, size - 1))
-    inner = round(size * 0.7)
-    offset = (size - inner) / 2
-    painter.drawPixmap(
-        QRectF(offset, offset, inner, inner).toRect(), TintedIcon(path, glyph, inner)
-    )
+    # A whole number of pixels on each side, so the glyph is in the middle
+    offset = round(size * 0.15)
+    inner = size - 2 * offset
+    painter.drawPixmap(QRect(offset, offset, inner, inner), TintedIcon(path, glyph, inner))
     painter.end()
     return pixmap
 

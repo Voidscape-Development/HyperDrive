@@ -298,11 +298,14 @@ class PlayersTab(QWidget):
 
         group = SettingsGroup()
         form.addWidget(group)
-        self.twitter = Field(
-            group, QApplication.translate("app", "Twitter"), QLineEdit(), "twitter", "socials"
-        )
+        # The field and the button for the other socials, together as wide
+        # as the other fields however many socials the button counts
+        twitterBox = QWidget()
+        QHBoxLayout(twitterBox).setContentsMargins(0, 0, 0, 0)
+        self.twitter = QLineEdit()
+        twitterBox.layout().addWidget(self.twitter)
+        Field(group, QApplication.translate("app", "Twitter"), twitterBox, "twitter", "socials")
         self.socials = SocialsButton.Attach(self.twitter)
-        self.twitter.setFixedWidth(FIELD_WIDTH - self.socials.sizeHint().width() - 4)
         self.customText = Field(
             group, QApplication.translate("app", "Custom Text"), QPlainTextEdit(), "custom_textbox"
         )
