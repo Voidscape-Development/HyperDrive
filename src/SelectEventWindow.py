@@ -19,7 +19,9 @@ from .TournamentDataProvider.TournamentEventLookup import (
 from .Workers import Worker
 
 SIDEBAR_WIDTH = 248
-ICON_SIZE = 44
+# Of the game's logo behind an event, and how far it is from the card's right
+LOGO_OPACITY = 0.3
+LOGO_RIGHT = 110
 LOCATION_ICON_SIZE = 22
 DETAIL_ICON_SIZE = 14
 STATES = (STATE_ACTIVE, STATE_UPCOMING, STATE_COMPLETED)
@@ -149,37 +151,16 @@ class EventCard(QWidget):
         muted = colors["muted"]
 
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(10, 7, 12, 7)
-        layout.setSpacing(12)
+        layout.setContentsMargins(14, 9, 12, 9)
+        layout.setSpacing(8)
 
-        # Game logo in a tile, or the game's initials when HyperDrive doesn't have it
-        tile = QLabel()
-        tile.setFixedSize(ICON_SIZE, ICON_SIZE)
-        tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        tile.setStyleSheet(TileStyle(colors))
+        # The game's logo is painted behind the event, see paintEvent
         logoPath = GameLogoPath(provider, event.get("gameId"))
-        pixmap = QPixmap(logoPath) if logoPath else QPixmap()
-        if not pixmap.isNull():
-            tile.setPixmap(
-                pixmap.scaled(
-                    ICON_SIZE - 8,
-                    ICON_SIZE - 8,
-                    Qt.AspectRatioMode.KeepAspectRatio,
-                    Qt.TransformationMode.SmoothTransformation,
-                )
-            )
-        else:
-            tile.setText(Initials(event.get("game")))
-        tile.setToolTip(event.get("game", ""))
-        layout.addWidget(tile, 0, Qt.AlignmentFlag.AlignVCenter)
+        self.logo = QPixmap(logoPath) if logoPath else QPixmap()
 
         column = QVBoxLayout()
         column.setSpacing(4)
         layout.addLayout(column, 1)
-
-        nameRow = QHBoxLayout()
-        nameRow.setSpacing(6)
-        column.addLayout(nameRow)
 
         name = QLabel(event.get("name", ""))
         name.setStyleSheet(f"color: {colors['text'].name()};")
@@ -187,7 +168,7 @@ class EventCard(QWidget):
         font.setBold(True)
         font.setPointSizeF(font.pointSizeF() * 1.15)
         name.setFont(font)
-        nameRow.addWidget(name, 1)
+        column.addWidget(name)
 
         # Online/offline as icons, so it reads at a glance
         location = event.get("location")
@@ -196,7 +177,7 @@ class EventCard(QWidget):
             label = QLabel()
             label.setPixmap(LocationBadge(kind, colors, LOCATION_ICON_SIZE))
             label.setToolTip(tooltip)
-            nameRow.addWidget(label)
+            layout.addWidget(label)
 
         details = QHBoxLayout()
         details.setSpacing(4)
@@ -231,7 +212,22 @@ class EventCard(QWidget):
         self.radio = QRadioButton()
         self.radio.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents)
         self.radio.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        layout.addSpacing(4)
         layout.addWidget(self.radio)
+
+    def paintEvent(self, event):
+        # The game's logo, faded into the right half of the card
+        if self.logo.isNull():
+            return
+        painter = QPainter(self)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        painter.setOpacity(LOGO_OPACITY)
+        logo = self.logo.scaledToHeight(
+            self.height() - 8, Qt.TransformationMode.SmoothTransformation
+        )
+        painter.drawPixmap(
+            self.width() - logo.width() - LOGO_RIGHT, (self.height() - logo.height()) // 2, logo
+        )
 
 
 class SelectEventWindow(QDialog):
@@ -377,7 +373,6 @@ class SelectEventWindow(QDialog):
             if e.get("startAt")
         )
         detail = [
-            QUrl(result.get("tournamentUrl") or "").host().removeprefix("www."),
             " - ".join(
                 QLocale().toString(d, QLocale.FormatType.ShortFormat)
                 for d in dict.fromkeys(dates[:1] + dates[-1:])

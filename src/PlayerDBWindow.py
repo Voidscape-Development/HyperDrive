@@ -115,6 +115,7 @@ class MainRow(QWidget):
         super().__init__(parent)
         self.setLayout(QHBoxLayout())
         self.layout().setContentsMargins(0, 0, 0, 0)
+        self.layout().setSpacing(6)
 
         manager = GameAssetManager.instance
         self.character = CharacterCombo()
@@ -390,6 +391,7 @@ class PlayersTab(QWidget):
                 tagItem.setIcon(dbItem.icon())
                 tagItem.setData(player, Qt.ItemDataRole.UserRole)
                 country = player.get("country_code") or ""
+                country = (CountryHelper.countries.get(country) or {}).get("display_name", country)
                 if player.get("state_code"):
                     country += " / " + str(player.get("state_code"))
                 socials = SocialsHelper.Get(player)
@@ -605,9 +607,11 @@ class PlayersTab(QWidget):
             group.titleLabel.setWordWrap(True)
             group.header.setStretch(0, 1)
             box = QVBoxLayout()
-            box.setContentsMargins(12, 4, 12, 8)
+            box.setContentsMargins(12, 6, 12, 10)
+            box.setSpacing(10)
             group.layout.addLayout(box)
             rows = QVBoxLayout()
+            rows.setSpacing(6)
             box.addLayout(rows)
             box.addWidget(addBt, 0, Qt.AlignmentFlag.AlignLeft)
             addBt.clicked.connect(
