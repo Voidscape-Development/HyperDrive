@@ -324,7 +324,12 @@ class PlayersTab(QWidget):
             edit = self.socialEdits[platform] = Field(self.socialsGroup, name, QLineEdit(), key)
             icon = QLabel()
             if SetPlatformIcon(icon, platform):
-                edit.parentWidget().titleLine.insertWidget(0, icon)
+                # Centred on the name's letters, which sit below its line's middle
+                icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
+                icon.setContentsMargins(0, 2, 0, 0)
+                titleLine = edit.parentWidget().titleLine
+                titleLine.insertWidget(0, icon, 0, Qt.AlignmentFlag.AlignVCenter)
+                titleLine.setAlignment(edit.parentWidget().label, Qt.AlignmentFlag.AlignVCenter)
         self.twitter = self.socialEdits["twitter"]
         # The player's socials on platforms without a row, kept as they are
         self.otherSocials = {}
