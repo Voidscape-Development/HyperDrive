@@ -36,7 +36,7 @@ from .SelectStationWindow import SelectStationWindow
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatsUtil import StatsUtil
-from .Theme import CountSpin, TextIcon, ThemedIcon
+from .Theme import COMBO_ARROW_WIDTH, CountSpin, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 from .TrackingBar import MODE_SET, MODE_STATION, MODE_STREAM, NextQueued, QueueOf, TrackingBar
 
@@ -481,6 +481,8 @@ class ScoreboardWidget(QWidget):
             )
             c.lineEdit().editingFinished.emit()
             c.lineEdit().setAlignment(Qt.AlignmentFlag.AlignCenter)
+            # In the middle of the box, not of what the arrow leaves of it
+            c.lineEdit().setTextMargins(COMBO_ARROW_WIDTH, 0, 0, 0)
 
         # Sets that were over, so that's only told once per set
         self.finishedSets = set()

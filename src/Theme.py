@@ -545,6 +545,8 @@ class ThemedIconEngine(QIconEngine):
         return pixmap
 
 
+# Of a combo box's arrow, at the right of its text
+COMBO_ARROW_WIDTH = 22
 # Around the rows of a suggestion list, as in a combo box's list
 SUGGESTIONS_PADDING = 4
 
@@ -1142,7 +1144,7 @@ class Theme:
         QAbstractSpinBox {{ padding-top: {spinTop}px; padding-bottom: {spinBottom}px; }}
         QComboBox {{ padding-bottom: {max(inputV - 1, 0)}px; }}
         QComboBox QLineEdit {{ border: none; padding: 0px; background: transparent; }}
-        QComboBox::drop-down {{ border: none; width: 22px; }}
+        QComboBox::drop-down {{ border: none; width: {COMBO_ARROW_WIDTH}px; }}
         QComboBox QAbstractItemView {{
             background: {c["surface"]}; color: {c["text"]};
             border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: {SUGGESTIONS_PADDING}px;
