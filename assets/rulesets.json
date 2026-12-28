@@ -410,7 +410,15 @@
     "expand": []
   },
   {
+    "id": 31,
+    "videogameId": 25,
+    "name": "Clash Royale",
+    "description": "Official Clash Ruleset",
+    "isDefault": null,
     "type": "deck",
+    "gameMode": 1,
+    "settings": null,
+    "eventSettings": null,
     "cardDupeLimit": 1,
     "deckLimit": 2,
     "cardLimit": 8,
@@ -421,18 +429,22 @@
     "decksPerClass": null,
     "requirePrimaryDeck": null,
     "deckExternalLinkRegex": null,
-    "id": 31,
-    "videogameId": 25,
-    "name": "Clash Royale",
-    "description": "Official Clash Ruleset",
-    "isDefault": null,
-    "gameMode": 1,
-    "settings": null,
-    "eventSettings": null,
     "expand": []
   },
   {
+    "id": 32,
+    "videogameId": 13,
+    "name": "Hearthstone",
+    "description": "Hearthstone Ruleset",
+    "isDefault": false,
     "type": "deck",
+    "gameMode": 1,
+    "settings": {
+      "deckRestrictions": {
+        "legendaryLimit": 1
+      }
+    },
+    "eventSettings": null,
     "cardDupeLimit": 2,
     "deckLimit": null,
     "cardLimit": 30,
@@ -443,18 +455,6 @@
     "decksPerClass": null,
     "requirePrimaryDeck": null,
     "deckExternalLinkRegex": null,
-    "id": 32,
-    "videogameId": 13,
-    "name": "Hearthstone",
-    "description": "Hearthstone Ruleset",
-    "isDefault": false,
-    "gameMode": 1,
-    "settings": {
-      "deckRestrictions": {
-        "legendaryLimit": 1
-      }
-    },
-    "eventSettings": null,
     "expand": []
   },
   {
@@ -511,22 +511,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": 2,
-    "deckLimit": null,
-    "cardLimit": 30,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 35,
     "videogameId": 13,
     "name": "Conquest",
     "description": "Ruleset for Hearthstone conquest game mode.",
     "isDefault": false,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "deckRestrictions": {
@@ -608,10 +598,6 @@
         }
       }
     },
-    "expand": []
-  },
-  {
-    "type": "deck",
     "cardDupeLimit": 2,
     "deckLimit": null,
     "cardLimit": 30,
@@ -622,11 +608,15 @@
     "decksPerClass": null,
     "requirePrimaryDeck": null,
     "deckExternalLinkRegex": null,
+    "expand": []
+  },
+  {
     "id": 36,
     "videogameId": 13,
     "name": "Last Hero Standing",
     "description": "Ruleset for Hearthstone last hero standing game mode.",
     "isDefault": false,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "deckRestrictions": {
@@ -708,6 +698,16 @@
         }
       }
     },
+    "cardDupeLimit": 2,
+    "deckLimit": null,
+    "cardLimit": 30,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -1292,22 +1292,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": null,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 64,
     "videogameId": 936,
     "name": "Duel Links",
     "description": "Ruleset for Duel Links",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": [],
     "eventSettings": {
@@ -1348,6 +1338,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": 1,
+    "cardLimit": null,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -1741,22 +1741,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": null,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 84,
     "videogameId": 3161,
     "name": "MTG Arena",
     "description": "Default ruleset for MTG Arena",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": [],
     "eventSettings": {
@@ -1797,25 +1787,25 @@
         }
       }
     },
-    "expand": []
-  },
-  {
-    "type": "deck",
     "cardDupeLimit": null,
-    "deckLimit": null,
-    "cardLimit": 30,
+    "deckLimit": 1,
+    "cardLimit": null,
     "maxOverlap": null,
     "minOverlapWithPrimary": null,
-    "allowCharacterDupes": true,
+    "allowCharacterDupes": false,
     "classSelectionCount": null,
     "decksPerClass": null,
     "requirePrimaryDeck": null,
     "deckExternalLinkRegex": null,
+    "expand": []
+  },
+  {
     "id": 85,
     "videogameId": 13,
     "name": "Custom",
     "description": null,
     "isDefault": false,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "deckRestrictions": {
@@ -1898,6 +1888,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": null,
+    "cardLimit": 30,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": true,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -2018,22 +2018,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": null,
-    "cardLimit": 30,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": 25,
-    "allowCharacterDupes": true,
-    "classSelectionCount": 1,
-    "decksPerClass": 3,
-    "requirePrimaryDeck": true,
-    "deckExternalLinkRegex": null,
     "id": 92,
     "videogameId": 13,
     "name": "Specialist",
     "description": "A single-class format, Specialist requires players to bring three decks of the same class. One deck is designated as primary, and the secondary and tertiary decks are then built around that, sharing at least 25 cards with the primary deck.",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "gameSetup": true,
@@ -2080,6 +2070,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": null,
+    "cardLimit": 30,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": 25,
+    "allowCharacterDupes": true,
+    "classSelectionCount": 1,
+    "decksPerClass": 3,
+    "requirePrimaryDeck": true,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -2531,22 +2531,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": 30,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 119,
     "videogameId": 33638,
     "name": "TEPPEN",
     "description": "TEPPEN Base Ruleset with Deck Support",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "gameSetup": true,
@@ -2593,6 +2583,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": 1,
+    "cardLimit": 30,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -2651,22 +2651,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": null,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 124,
     "videogameId": 342,
     "name": "Pokemon TCG Online",
     "description": "Pokemon TCG Online ruleset",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": [],
     "eventSettings": {
@@ -2708,6 +2698,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": 1,
+    "cardLimit": null,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -2786,22 +2786,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": null,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 127,
     "videogameId": 34062,
     "name": "Legends of Runeterra",
     "description": "Legends of Runeterra ruleset",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": [],
     "eventSettings": {
@@ -2843,6 +2833,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": 1,
+    "cardLimit": null,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -4498,22 +4498,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": null,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 186,
     "videogameId": 40908,
     "name": "Yu-Gi-Oh! Master Duel",
     "description": "Yu-Gi-Oh! Master Duel ruleset",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": [],
     "eventSettings": {
@@ -4555,6 +4545,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": 1,
+    "cardLimit": null,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": null,
     "expand": []
   },
   {
@@ -5018,22 +5018,12 @@
     "expand": []
   },
   {
-    "type": "deck",
-    "cardDupeLimit": null,
-    "deckLimit": 1,
-    "cardLimit": null,
-    "maxOverlap": null,
-    "minOverlapWithPrimary": null,
-    "allowCharacterDupes": false,
-    "classSelectionCount": null,
-    "decksPerClass": null,
-    "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": null,
     "id": 208,
     "videogameId": 80625,
     "name": "Pokémon Trading Card Game Pocket",
     "description": "Pokémon Trading Card Game Pocket ruleset",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "gameSetup": true
@@ -5077,10 +5067,6 @@
         }
       }
     },
-    "expand": []
-  },
-  {
-    "type": "deck",
     "cardDupeLimit": null,
     "deckLimit": 1,
     "cardLimit": null,
@@ -5091,11 +5077,15 @@
     "decksPerClass": null,
     "requirePrimaryDeck": null,
     "deckExternalLinkRegex": null,
+    "expand": []
+  },
+  {
     "id": 209,
     "videogameId": 103900,
     "name": "Battle Aces",
     "description": "Battle Aces ruleset",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "gameSetup": true
@@ -5139,12 +5129,8 @@
         }
       }
     },
-    "expand": []
-  },
-  {
-    "type": "deck",
     "cardDupeLimit": null,
-    "deckLimit": 2,
+    "deckLimit": 1,
     "cardLimit": null,
     "maxOverlap": null,
     "minOverlapWithPrimary": null,
@@ -5152,12 +5138,16 @@
     "classSelectionCount": null,
     "decksPerClass": null,
     "requirePrimaryDeck": null,
-    "deckExternalLinkRegex": "^https:\\/\\/shadowverse-wb\\.com\\/en\\/deck\\/detail\\/\\?hash=[^&]+$",
+    "deckExternalLinkRegex": null,
+    "expand": []
+  },
+  {
     "id": 210,
     "videogameId": 103453,
     "name": "Shadowverse: Worlds Beyond",
     "description": "Shadowverse: Worlds Beyond ruleset",
     "isDefault": true,
+    "type": "deck",
     "gameMode": 1,
     "settings": {
       "gameSetup": true
@@ -5197,6 +5187,16 @@
         }
       }
     },
+    "cardDupeLimit": null,
+    "deckLimit": 2,
+    "cardLimit": null,
+    "maxOverlap": null,
+    "minOverlapWithPrimary": null,
+    "allowCharacterDupes": false,
+    "classSelectionCount": null,
+    "decksPerClass": null,
+    "requirePrimaryDeck": null,
+    "deckExternalLinkRegex": "^https:\\/\\/shadowverse-wb\\.com\\/en\\/deck\\/detail\\/\\?hash=[^&]+$",
     "expand": []
   },
   {

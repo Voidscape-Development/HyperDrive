@@ -24,7 +24,7 @@ from .Helpers import QtHelper
 from .Helpers.DirHelper import ResolvePath
 from .Helpers.DynamicExport import DynamicExport
 from .Helpers.LocaleHelper import LocaleHelper
-from .Helpers.VersionHelper import PROJECT_URL, REPOSITORY, get_program_version, get_versions
+from .Helpers.VersionHelper import REPOSITORY, get_program_version, get_versions
 
 crashpath = Path("./logs/hyperdrive-crash.log").resolve()
 Path.mkdir(crashpath.parent, exist_ok=True)
@@ -757,6 +757,10 @@ class Window(QMainWindow):
         action = self.optionsBt.menu().addAction(QApplication.translate("app", "Seed Editor"))
         action.setIcon(ThemedIcon("assets/icons/list.svg"))
         action.triggered.connect(lambda: self.playerDBWindow.Open(1))
+        # The window's other pages
+        for page, item in list(enumerate(self.playerDBWindow.pages))[2:]:
+            action = self.optionsBt.menu().addAction(item.icon(), item.text())
+            action.triggered.connect(lambda _=False, page=page: self.playerDBWindow.Open(page))
 
         self.optionsBt.menu().addSeparator()
 
@@ -882,31 +886,6 @@ class Window(QMainWindow):
             )
             if SettingsManager.Get("fg_term_language") == code:
                 action.setChecked(True)
-
-        self.optionsBt.menu().addSeparator()
-
-        # Links opened in the web browser
-        help_messagebox = QMessageBox()
-        help_messagebox.setWindowTitle(QApplication.translate("app", "Warning"))
-        help_messagebox.setText(
-            QApplication.translate(
-                "app", "A new window has been opened in your default webbrowser."
-            )
-        )
-
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Report a Bug"))
-        issues_url = f"{PROJECT_URL}/issues"
-        action.triggered.connect(
-            lambda x=None: [QDesktopServices.openUrl(QUrl(issues_url)), help_messagebox.exec()]
-        )
-
-        action = self.optionsBt.menu().addAction(
-            QApplication.translate("app", "Contribute to the Asset Database")
-        )
-        asset_url = "https://github.com/joaorb64/StreamHelperAssets/"
-        action.triggered.connect(
-            lambda x=None: [QDesktopServices.openUrl(QUrl(asset_url)), help_messagebox.exec()]
-        )
 
         self.optionsBt.menu().addSeparator()
 

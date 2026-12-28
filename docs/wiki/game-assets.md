@@ -29,7 +29,7 @@ Without a connection, the window shows the packs you already have.
 
 Packs go in `user_data/games/<game>/`. The assets come from the community
 [StreamHelperAssets](https://github.com/joaorb64/StreamHelperAssets/) database: to add a
-game or fix a character, contribute there (☰ › **Contribute to the Asset Database**).
+game or fix a character, contribute there.
 
 ## Picking the game
 

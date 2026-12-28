@@ -66,5 +66,6 @@ Your version is in ☰ › [About](hyperdrive://open/about).
 HyperDrive writes logs to the `logs/` folder next to it: `hyperdrive.log`,
 `hyperdrive-error.log`, and `hyperdrive-crash.log` after a crash.
 
-To report a bug, use ☰ › **Report a Bug**, say what you did and what happened, and
+To report a bug, open an issue on
+[HyperDrive's issues page](https://github.com/Voidscape-Development/HyperDrive/issues), say what you did and what happened, and
 attach the logs. Remove anything private from them first.

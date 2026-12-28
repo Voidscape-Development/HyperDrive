@@ -53,11 +53,10 @@ from Start.GG or a request that failed. A new message replaces the one shown.
 | **Download Assets** | Character and stage icons for your games (see [Game assets](game-assets.md)) |
 | **Player Database** | Your saved players (see [Player database](player-database.md)) |
 | **Seed Editor** | Seeds set by hand (see [Player database](player-database.md#seeds)) |
+| **Player Media**, **Sponsor Logos**, **Team Logos**, **Custom Flags** | The Player Database window's other pages |
 | **Layout Themes** | Colors, fonts and options shared by the layouts (see [Layout themes](layout-themes.md)) |
 | **Program Language** | HyperDrive's language (needs a restart) |
 | **Game Asset Language** | The language of character and stage names |
 | **Tournament Term Language** | The language of round names such as *Winners Finals* |
-| **Report a Bug** | Opens HyperDrive's issues page |
-| **Contribute to the Asset Database** | Opens the asset database's page, for adding your game's icons |
 | **Settings** | See [Settings](settings.md) |
 | **About** | The version, and links to the source code, releases and issues |
