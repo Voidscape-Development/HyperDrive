@@ -38,6 +38,9 @@ Each player card has the sponsor, tag, real name, pronouns, location, socials, s
 characters. Type a tag and pick the player in the popup to fill in the rest from the
 tournament's entrants or your [Player database](player-database.md).
 
+The socials are a row of chips, one per account: click a chip to retype its handle (empty it,
+or use its **x**, to remove it), and **+** adds another platform.
+
 On each card:
 
 - **Save New Player** / **Update Player** saves the card to the player database.
