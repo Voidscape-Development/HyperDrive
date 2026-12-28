@@ -1405,9 +1405,9 @@ class AssetDownloaderWindow(QDialog):
                 line.setFixedHeight(1)
                 line.setStyleSheet(f"background: {self.colors['border'].name()};")
                 divider = QHBoxLayout()
-                divider.addStretch(15)
-                divider.addWidget(line, 170)
-                divider.addStretch(15)
+                divider.addStretch(1)
+                divider.addWidget(line, 18)
+                divider.addStretch(1)
                 layout.addLayout(divider)
             row = PackRow(self, game, pack)
             self.packRows[pack] = row
