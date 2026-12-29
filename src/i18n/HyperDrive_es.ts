@@ -5,7 +5,7 @@
     <name>About</name>
     <message>
         <location filename="../AboutWidget.py" line="12"/>
-        <location filename="../HyperDrive.py" line="899"/>
+        <location filename="../HyperDrive.py" line="900"/>
         <source>About</source>
         <translation>Acerca de</translation>
     </message>
@@ -440,7 +440,7 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../HyperDrive.py" line="894"/>
+        <location filename="../HyperDrive.py" line="895"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
     </message>
@@ -485,7 +485,7 @@
     <name>app</name>
     <message>
         <location filename="../PlayerListWidget.py" line="346"/>
-        <location filename="../HyperDrive.py" line="481"/>
+        <location filename="../HyperDrive.py" line="482"/>
         <source>Player List</source>
         <translation>Lista de Jugadores</translation>
     </message>
@@ -922,7 +922,7 @@
     <message>
         <location filename="../ScoreboardStageWidget.py" line="722"/>
         <location filename="../AssetDownloaderWindow.py" line="347"/>
-        <location filename="../HyperDrive.py" line="1500"/>
+        <location filename="../HyperDrive.py" line="1501"/>
         <source>Update</source>
         <translation>Actualizar</translation>
     </message>
@@ -937,19 +937,19 @@
     </message>
     <message>
         <location filename="../BracketWidget.py" line="200"/>
-        <location filename="../HyperDrive.py" line="417"/>
+        <location filename="../HyperDrive.py" line="418"/>
         <source>Bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../TournamentInfoWidget.py" line="183"/>
-        <location filename="../HyperDrive.py" line="423"/>
+        <location filename="../HyperDrive.py" line="424"/>
         <source>Tournament Info</source>
         <translation>Información del torneo</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="435"/>
-        <location filename="../HyperDrive.py" line="439"/>
+        <location filename="../HyperDrive.py" line="436"/>
+        <location filename="../HyperDrive.py" line="440"/>
         <source>Scoreboard Manager</source>
         <translation type="unfinished"></translation>
     </message>
@@ -960,13 +960,13 @@
         <location filename="../BracketFocusBar.py" line="232"/>
         <location filename="../StreamQueueWidget.py" line="180"/>
         <location filename="../StreamQueueWidget.py" line="456"/>
-        <location filename="../HyperDrive.py" line="1581"/>
+        <location filename="../HyperDrive.py" line="1582"/>
         <source>Scoreboard</source>
         <translation>Marcador</translation>
     </message>
     <message>
         <location filename="../CommentaryWidget.py" line="23"/>
-        <location filename="../HyperDrive.py" line="456"/>
+        <location filename="../HyperDrive.py" line="457"/>
         <source>Commentary</source>
         <translation>Comentario</translation>
     </message>
@@ -989,27 +989,27 @@
         <translation>Cargar torneo y sets de usuario de StartGG</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="611"/>
-        <location filename="../HyperDrive.py" line="619"/>
+        <location filename="../HyperDrive.py" line="612"/>
+        <location filename="../HyperDrive.py" line="620"/>
         <location filename="../TournamentDataProvider/StartGGDataProvider.py" line="41"/>
         <source>Pull Latest Completed Sets from StartGG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="741"/>
+        <location filename="../HyperDrive.py" line="742"/>
         <source>Always on Top</source>
         <translation>Siempre arriba</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="744"/>
-        <location filename="../HyperDrive.py" line="1529"/>
+        <location filename="../HyperDrive.py" line="745"/>
+        <location filename="../HyperDrive.py" line="1530"/>
         <source>Check for Updates</source>
         <translation>Buscar actualizaciones</translation>
     </message>
     <message>
         <location filename="../AssetDownloaderWindow.py" line="838"/>
-        <location filename="../HyperDrive.py" line="748"/>
-        <location filename="../HyperDrive.py" line="966"/>
+        <location filename="../HyperDrive.py" line="749"/>
+        <location filename="../HyperDrive.py" line="967"/>
         <source>Download Assets</source>
         <translation>Descargar archivos</translation>
     </message>
@@ -1022,12 +1022,12 @@
         <translation>Habilitar/Deshabilitar widgets</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="781"/>
+        <location filename="../HyperDrive.py" line="782"/>
         <source>Program Language</source>
         <translation>Idioma del programa</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="792"/>
+        <location filename="../HyperDrive.py" line="793"/>
         <source>System Language</source>
         <translation>Idioma del sistema</translation>
     </message>
@@ -1041,8 +1041,8 @@
         <translation>Exportar idioma</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="829"/>
-        <location filename="../HyperDrive.py" line="866"/>
+        <location filename="../HyperDrive.py" line="830"/>
+        <location filename="../HyperDrive.py" line="867"/>
         <source>Same as Program Language</source>
         <translation>Igual al idioma del programa</translation>
     </message>
@@ -1055,67 +1055,67 @@
         <translation>Idioma de nombre de fase modificado con éxito.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="817"/>
+        <location filename="../HyperDrive.py" line="818"/>
         <source>Game Asset Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="826"/>
+        <location filename="../HyperDrive.py" line="827"/>
         <source>Game Asset Language changed successfully.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="854"/>
+        <location filename="../HyperDrive.py" line="855"/>
         <source>Tournament Term Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="863"/>
+        <location filename="../HyperDrive.py" line="864"/>
         <source>Tournament term language changed successfully.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="735"/>
+        <location filename="../HyperDrive.py" line="736"/>
         <source>Guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="958"/>
+        <location filename="../HyperDrive.py" line="959"/>
         <source>Modded Content</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="953"/>
+        <location filename="../HyperDrive.py" line="954"/>
         <source>Reload Game Assets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="511"/>
+        <location filename="../HyperDrive.py" line="512"/>
         <source>Request failed ({0}): {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1426"/>
+        <location filename="../HyperDrive.py" line="1427"/>
         <source>Updates aren&apos;t available for HyperDrive yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1444"/>
+        <location filename="../HyperDrive.py" line="1445"/>
         <source>Failed to fetch version from github:</source>
         <translation>No se pudo obtener la versión de github:</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1471"/>
+        <location filename="../HyperDrive.py" line="1472"/>
         <source>Updater</source>
         <translation>Actualizador</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1478"/>
+        <location filename="../HyperDrive.py" line="1479"/>
         <source>New Version Available:</source>
         <translation>Nueva versión disponible:</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1488"/>
+        <location filename="../HyperDrive.py" line="1489"/>
         <source>Update to latest version?</source>
         <translation>¿Actualizar a la última versión?</translation>
     </message>
@@ -1124,7 +1124,7 @@
         <translation>NOTA: REALIZARÁ UNA COPIA DE SEGURIDAD DE /layout/ Y SOBRESCRIBIRÁ LOS DATOS EN TODOS LOS DEMÁS DIRECTORIOS</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1634"/>
+        <location filename="../HyperDrive.py" line="1635"/>
         <source>Change Tab Title</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1135,7 +1135,7 @@
         <location filename="../AssetDownloaderWindow.py" line="808"/>
         <location filename="../SelectEventWindow.py" line="414"/>
         <location filename="../TournamentDataManager.py" line="458"/>
-        <location filename="../HyperDrive.py" line="1502"/>
+        <location filename="../HyperDrive.py" line="1503"/>
         <location filename="../Helpers/DownloadHelper.py" line="217"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
@@ -1143,161 +1143,161 @@
     <message>
         <location filename="../SelectStationWindow.py" line="518"/>
         <location filename="../StreamQueueWidget.py" line="545"/>
-        <location filename="../HyperDrive.py" line="450"/>
+        <location filename="../HyperDrive.py" line="451"/>
         <source>Stream Queue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="539"/>
+        <location filename="../HyperDrive.py" line="540"/>
         <source>Repull Entrants</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="542"/>
+        <location filename="../HyperDrive.py" line="543"/>
         <source>Pull the event&apos;s entrants again, to get players who registered after it was loaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="552"/>
+        <location filename="../HyperDrive.py" line="553"/>
         <source>Load a different tournament...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="557"/>
+        <location filename="../HyperDrive.py" line="558"/>
         <source>Unload Tournament</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="565"/>
-        <location filename="../HyperDrive.py" line="1343"/>
-        <location filename="../HyperDrive.py" line="1352"/>
+        <location filename="../HyperDrive.py" line="566"/>
+        <location filename="../HyperDrive.py" line="1344"/>
+        <location filename="../HyperDrive.py" line="1353"/>
         <source>Events in This Tournament</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="586"/>
+        <location filename="../HyperDrive.py" line="587"/>
         <source>Completed Sets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="589"/>
+        <location filename="../HyperDrive.py" line="590"/>
         <source>The latest completed sets, for the completed_sets layouts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="598"/>
+        <location filename="../HyperDrive.py" line="599"/>
         <source>Auto Pull</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="602"/>
+        <location filename="../HyperDrive.py" line="603"/>
         <source>Pull the latest completed sets periodically. The interval can be changed in Settings &gt; General.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="683"/>
-        <location filename="../HyperDrive.py" line="1386"/>
+        <location filename="../HyperDrive.py" line="684"/>
+        <location filename="../HyperDrive.py" line="1387"/>
         <source>Workspace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="695"/>
-        <location filename="../HyperDrive.py" line="1395"/>
+        <location filename="../HyperDrive.py" line="696"/>
+        <location filename="../HyperDrive.py" line="1396"/>
         <source>Widgets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="726"/>
+        <location filename="../HyperDrive.py" line="727"/>
         <source>Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="754"/>
+        <location filename="../HyperDrive.py" line="755"/>
         <source>Players &amp;&amp; Media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="757"/>
+        <location filename="../HyperDrive.py" line="758"/>
         <source>Seed Editor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="946"/>
+        <location filename="../HyperDrive.py" line="947"/>
         <source>Game Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1221"/>
+        <location filename="../HyperDrive.py" line="1222"/>
         <source>Auto pull off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1223"/>
+        <location filename="../HyperDrive.py" line="1224"/>
         <source>Waiting for a tournament</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1346"/>
+        <location filename="../HyperDrive.py" line="1347"/>
         <source>Select event...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1573"/>
+        <location filename="../HyperDrive.py" line="1574"/>
         <source>Remove the Last Scoreboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1583"/>
+        <location filename="../HyperDrive.py" line="1584"/>
         <source>Add a scoreboard, for another stream or station</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1599"/>
+        <location filename="../HyperDrive.py" line="1600"/>
         <source>Double-click or right-click a tab to rename it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1624"/>
+        <location filename="../HyperDrive.py" line="1625"/>
         <source>Rename scoreboard...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1635"/>
+        <location filename="../HyperDrive.py" line="1636"/>
         <source>Name of Scoreboard {0}:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1637"/>
+        <location filename="../HyperDrive.py" line="1638"/>
         <source>Leave it empty for the default name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1219"/>
+        <location filename="../HyperDrive.py" line="1220"/>
         <source>Pulling...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1229"/>
+        <location filename="../HyperDrive.py" line="1230"/>
         <source>Next pull in {0}s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1267"/>
+        <location filename="../HyperDrive.py" line="1268"/>
         <source>Load Tournament</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1275"/>
+        <location filename="../HyperDrive.py" line="1276"/>
         <source>Loading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1399"/>
+        <location filename="../HyperDrive.py" line="1400"/>
         <source>{0} hidden</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1490"/>
+        <location filename="../HyperDrive.py" line="1491"/>
         <source>NOTE: This will open a new tab in your browser and close HyperDrive.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1315,8 +1315,8 @@
         <translation>Actualización completada</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1424"/>
-        <location filename="../HyperDrive.py" line="1516"/>
+        <location filename="../HyperDrive.py" line="1425"/>
+        <location filename="../HyperDrive.py" line="1517"/>
         <source>Info</source>
         <translation>Info</translation>
     </message>
@@ -1325,12 +1325,12 @@
         <translation>Actualizacion completa. El programa se cerrará ahora.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1518"/>
+        <location filename="../HyperDrive.py" line="1519"/>
         <source>You&apos;re already using the latest version</source>
         <translation>Ya estás usando la última versión</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1532"/>
+        <location filename="../HyperDrive.py" line="1533"/>
         <source>Update available!</source>
         <translation>¡Actualización disponible!</translation>
     </message>
@@ -1480,8 +1480,8 @@
         <location filename="../SelectEventWindow.py" line="192"/>
         <location filename="../SelectEventWindow.py" line="557"/>
         <location filename="../TournamentInfoWidget.py" line="936"/>
-        <location filename="../HyperDrive.py" line="1289"/>
-        <location filename="../HyperDrive.py" line="1362"/>
+        <location filename="../HyperDrive.py" line="1290"/>
+        <location filename="../HyperDrive.py" line="1363"/>
         <source>{0} entrants</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1493,7 +1493,7 @@
     </message>
     <message>
         <location filename="../SelectEventWindow.py" line="362"/>
-        <location filename="../HyperDrive.py" line="1340"/>
+        <location filename="../HyperDrive.py" line="1341"/>
         <source>Loading events...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1546,7 +1546,7 @@
         <translation>Nombre del juego</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="789"/>
+        <location filename="../HyperDrive.py" line="790"/>
         <source>Program language changed successfully.</source>
         <translation>El idioma del programa ha sido cambiado exitosamente</translation>
     </message>
@@ -2110,7 +2110,7 @@
     </message>
     <message>
         <location filename="../TeamBattleWidget.py" line="91"/>
-        <location filename="../HyperDrive.py" line="429"/>
+        <location filename="../HyperDrive.py" line="430"/>
         <source>Crew/Team Battle</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2590,7 +2590,7 @@
     </message>
     <message>
         <location filename="../PlayerDBWindow.py" line="1145"/>
-        <location filename="../HyperDrive.py" line="718"/>
+        <location filename="../HyperDrive.py" line="719"/>
         <source>Players &amp; Media</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2775,7 +2775,7 @@
     </message>
     <message>
         <location filename="../GamesPopup.py" line="386"/>
-        <location filename="../HyperDrive.py" line="444"/>
+        <location filename="../HyperDrive.py" line="445"/>
         <source>Stage</source>
         <translation></translation>
     </message>
@@ -2878,7 +2878,7 @@
     <message>
         <location filename="../HyperDrive.py" line="202"/>
         <location filename="../HyperDrive.py" line="240"/>
-        <location filename="../HyperDrive.py" line="1442"/>
+        <location filename="../HyperDrive.py" line="1443"/>
         <source>Warning</source>
         <translation>Aviso</translation>
     </message>
@@ -3657,7 +3657,7 @@
         <location filename="../GameAssetManager.py" line="506"/>
         <location filename="../GameAssetManager.py" line="1354"/>
         <location filename="../GameAssetManager.py" line="1377"/>
-        <location filename="../HyperDrive.py" line="1041"/>
+        <location filename="../HyperDrive.py" line="1042"/>
         <source>Invalid JSON file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5052,7 +5052,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../DisplayControls.py" line="314"/>
-        <location filename="../HyperDrive.py" line="463"/>
+        <location filename="../HyperDrive.py" line="464"/>
         <source>Display Controls</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5586,7 +5586,7 @@ Drop an image here.</source>
 <context>
     <name>layout_themes</name>
     <message>
-        <location filename="../HyperDrive.py" line="773"/>
+        <location filename="../HyperDrive.py" line="774"/>
         <source>Layout Themes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5598,27 +5598,27 @@ Drop an image here.</source>
 <context>
     <name>punctuation</name>
     <message>
-        <location filename="../HyperDrive.py" line="1387"/>
+        <location filename="../HyperDrive.py" line="1388"/>
         <source>:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1398"/>
+        <location filename="../HyperDrive.py" line="1399"/>
         <source>(</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1400"/>
+        <location filename="../HyperDrive.py" line="1401"/>
         <source>)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1531"/>
+        <location filename="../HyperDrive.py" line="1532"/>
         <source>[</source>
         <translation></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1533"/>
+        <location filename="../HyperDrive.py" line="1534"/>
         <source>]</source>
         <translation></translation>
     </message>
@@ -5692,192 +5692,192 @@ Drop an image here.</source>
 <context>
     <name>settings.appearance</name>
     <message>
-        <location filename="../Theme.py" line="244"/>
+        <location filename="../Theme.py" line="245"/>
         <source>Background</source>
         <translation type="unfinished">Fondo</translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="245"/>
+        <location filename="../Theme.py" line="246"/>
         <source>Panels and Inputs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="246"/>
+        <location filename="../Theme.py" line="247"/>
         <source>Buttons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="247"/>
+        <location filename="../Theme.py" line="248"/>
         <source>Borders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="248"/>
+        <location filename="../Theme.py" line="249"/>
         <source>Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="249"/>
+        <location filename="../Theme.py" line="250"/>
         <source>Secondary Text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="250"/>
+        <location filename="../Theme.py" line="251"/>
         <source>Accent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="256"/>
+        <location filename="../Theme.py" line="257"/>
         <source>Compact</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="257"/>
+        <location filename="../Theme.py" line="258"/>
         <source>Normal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="258"/>
+        <location filename="../Theme.py" line="259"/>
         <source>Comfortable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="332"/>
+        <location filename="../Theme.py" line="333"/>
         <source>Dark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="334"/>
+        <location filename="../Theme.py" line="335"/>
         <source>Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="345"/>
+        <location filename="../Theme.py" line="346"/>
         <source>Midnight</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="346"/>
+        <location filename="../Theme.py" line="347"/>
         <source>Graphite</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="347"/>
+        <location filename="../Theme.py" line="348"/>
         <source>OLED Black</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="348"/>
+        <location filename="../Theme.py" line="349"/>
         <source>Synthwave</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="349"/>
+        <location filename="../Theme.py" line="350"/>
         <source>Forest</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="350"/>
+        <location filename="../Theme.py" line="351"/>
         <source>Paper</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="351"/>
+        <location filename="../Theme.py" line="352"/>
         <source>Soft Blue</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="352"/>
+        <location filename="../Theme.py" line="353"/>
         <source>Crimson</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="353"/>
+        <location filename="../Theme.py" line="354"/>
         <source>Inferno</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="354"/>
+        <location filename="../Theme.py" line="355"/>
         <source>Espresso</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="355"/>
+        <location filename="../Theme.py" line="356"/>
         <source>Abyss</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="356"/>
+        <location filename="../Theme.py" line="357"/>
         <source>Glacier</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="357"/>
+        <location filename="../Theme.py" line="358"/>
         <source>Frost</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="358"/>
+        <location filename="../Theme.py" line="359"/>
         <source>Pitch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="359"/>
+        <location filename="../Theme.py" line="360"/>
         <source>Voltage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="360"/>
+        <location filename="../Theme.py" line="361"/>
         <source>Arcade</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="361"/>
+        <location filename="../Theme.py" line="362"/>
         <source>Blackout</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="362"/>
+        <location filename="../Theme.py" line="363"/>
         <source>Dusk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="363"/>
+        <location filename="../Theme.py" line="364"/>
         <source>Royal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="364"/>
+        <location filename="../Theme.py" line="365"/>
         <source>Sunset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="365"/>
+        <location filename="../Theme.py" line="366"/>
         <source>Rosé</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="366"/>
+        <location filename="../Theme.py" line="367"/>
         <source>Sakura</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="367"/>
+        <location filename="../Theme.py" line="368"/>
         <source>Sage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="368"/>
+        <location filename="../Theme.py" line="369"/>
         <source>High Contrast Dark</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="369"/>
+        <location filename="../Theme.py" line="370"/>
         <source>High Contrast Light</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Theme.py" line="895"/>
+        <location filename="../Theme.py" line="903"/>
         <source>Custom Theme</source>
         <translation type="unfinished"></translation>
     </message>
