@@ -752,6 +752,11 @@ class LayoutTheme(StateModel):
     )
     css: dict[str, str] | None = F("The values as CSS custom properties")
     stylesheet: str | None = F("The same as a `:root { ... }` stylesheet")
+    fonts: list[dict[str, Any]] | None = F(
+        'The `@font-face` rules of its fonts, as {"family", "weight", "style", and "src" (a '
+        'file, from HyperDrive\'s folder) or "local" (a system font\'s names), "variation" (a '
+        "variable font's weight)}. globals.js adds them"
+    )
 
 
 class Display(StateModel):

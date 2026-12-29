@@ -5,6 +5,7 @@ from qtpy.QtWidgets import *
 
 from ..ColorButton import ColorButton
 from ..FlowLayout import FlowLayout
+from ..FontPicker import FontButton
 from ..SettingsManager import SettingsManager
 from ..Theme import (
     COLOR_KEYS,
@@ -279,15 +280,11 @@ class AppearanceSettings(SettingsPage):
         )
         self.editor.AddRow(SettingRow(_tr("Spacing"), self.spacingSelect, reset=False))
 
-        self.fontSelect = QComboBox()
-        self.fontSelect.setMaxVisibleItems(20)
-        self.fontSelect.addItem(_tr("System Default"), "")
-        for family in QFontDatabase.families():
-            self.fontSelect.addItem(family, family)
-        self.fontSelect.currentIndexChanged.connect(
-            lambda i: self.Edit(
-                lambda theme: theme.__setitem__("font", self.fontSelect.currentData())
-            )
+        self.fontSelect = FontButton(
+            (_tr("System Default"), _tr("The font your system uses")), _tr("Application theme")
+        )
+        self.fontSelect.changed.connect(
+            lambda: self.Edit(lambda theme: theme.__setitem__("font", self.fontSelect.Value()))
         )
         self.editor.AddRow(SettingRow(_tr("Font"), self.fontSelect, reset=False))
 
@@ -388,12 +385,7 @@ class AppearanceSettings(SettingsPage):
             self.radiusSlider.setValue(self.editing["radius"])
             self.radiusLabel.setText(f"{self.editing['radius']} px")
             self.spacingSelect.setCurrentIndex(self.spacingSelect.findData(self.editing["spacing"]))
-            font = self.fontSelect.findData(self.editing["font"])
-            if font < 0:
-                # A font from a shared theme that isn't installed here
-                self.fontSelect.addItem(self.editing["font"], self.editing["font"])
-                font = self.fontSelect.count() - 1
-            self.fontSelect.setCurrentIndex(font)
+            self.fontSelect.SetValue(self.editing["font"])
         NoDefaultButtons(self)
         self.updating = False
 

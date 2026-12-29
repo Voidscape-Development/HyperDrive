@@ -434,12 +434,17 @@ The theme picked in Layout themes:
 | `values` | Every field, by section: `{general: {primary_color, ...}, chip: {...}, ...}` (see `LayoutThemeSchema()` in `src/LayoutOptions/LayoutThemes.py`) |
 | `css` | The values as CSS custom properties: `{"--general-primary-color": "#ffb800", ...}` |
 | `stylesheet` | The same as a `:root { ... }` stylesheet |
+| `fonts` | The `@font-face` rules of its fonts: `[{family, weight, style, src or local, variation}, ...]`, `src` a font file from HyperDrive's folder (`layout/fonts/...` or `user_data/fonts/...`) |
 
 Layouts don't need to read it: the runtime (`globals.js`) applies it before
 each `update()`:
 
 - Every `css` property is set on `:root`, along with `--font` when the theme
-  has a font.
+  has a font, and its `fonts` are loaded: the ones that come with HyperDrive or
+  were added to it work without being installed. With a style picked
+  (`general.font_family` is then `Family:600`, `Family:600i` or `Family:i`),
+  that weight is the font's normal one (400) and the others move as far, so
+  `font-weight: bold` is still bolder.
 - With "Use this theme's colors in layouts" (`general.apply_colors`) on, it
   also sets `main.css`'s own properties (`--text-color`, `--bg-color`,
   `--bg-fill` (the background, gradient included), `--border-radius`,

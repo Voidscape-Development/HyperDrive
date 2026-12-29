@@ -383,7 +383,8 @@ class Window(QMainWindow):
         with contextlib.suppress(FileNotFoundError):
             os.remove("./HyperDrive_old.exe")
 
-        self.font_small = QFont("./assets/font/RobotoCondensed.ttf", pointSize=8)
+        self.font_small = QFont()
+        self.font_small.setPointSize(8)
 
         self.threadpool = QThreadPool()
         self.saveMutex = QMutex()
@@ -1641,7 +1642,6 @@ class Window(QMainWindow):
             ScoreboardManager.instance.SetTabName(index + 1, name.strip())
 
     def OpenLayoutThemes(self):
-        # Built on first use: it lists every installed font
         if self.layoutThemes is None:
             self.layoutThemes = LayoutThemeWindow(self)
         self.layoutThemes.Refresh()

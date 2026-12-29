@@ -864,6 +864,8 @@ declare namespace HDState {
     css?: Record<string, string> | null;
     /** The same as a `:root { ... }` stylesheet */
     stylesheet?: string | null;
+    /** The `@font-face` rules of its fonts, as {"family", "weight", "style", and "src" (a file, from HyperDrive's folder) or "local" (a system font's names), "variation" (a variable font's weight)}. globals.js adds them */
+    fonts?: Record<string, any>[] | null;
     [key: string]: any;
   }
 

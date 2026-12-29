@@ -34,7 +34,11 @@ light), and **High Contrast Dark** and **High Contrast Light**, then your own th
 - **New from Current** makes your own theme from the one in use, with your own colors,
   corner roundness, spacing and font. **Base Color** works every color out from one you
   pick, for a dark theme or, with **Light Theme** checked, a light one; adjust any of them after. Right-click your theme's card to rename or delete it.
-  **Import…** and **Export…** share themes as files.
+  **Font** opens the font picker (see [Layout themes](layout-themes.md#fonts)): a font that
+  comes with HyperDrive, one you add from a file or one installed on this computer, at any of
+  its weights or in italic.
+  **Import…** and **Export…** share themes as files, with the font file you added if the
+  theme uses it.
 - **Team Colors for New Sets**: the scoreboard's starting team colors.
 
 ### [Web pages & PIN](hyperdrive://open/settings/web-pages)
