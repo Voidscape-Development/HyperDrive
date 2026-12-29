@@ -120,7 +120,9 @@ def BuildScoreboardPlayer(card):
     card.socialsRow = _Row("socialsLayout")
     grid.addLayout(card.socialsRow, 6, 2)
     grid.addLayout(_Location(card), 12, 2)
-    grid.addWidget(_Characters(card), 15, 0, 1, 4)
+    # Two empty columns after the fields, like the two before them: the
+    # fields are as far from both sides
+    grid.addWidget(_Characters(card), 15, 0, 1, 5)
     _Fields(card)
 
 
