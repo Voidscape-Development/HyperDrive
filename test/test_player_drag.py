@@ -32,11 +32,10 @@ class FakePlayer(QGroupBox):
         self.path = path
         self.idChanges = 0
         layout = QVBoxLayout(self)
-        header = QHBoxLayout()
-        header.setObjectName("titleContainer")
-        layout.addLayout(header)
+        self.titleRow = QHBoxLayout()
+        layout.addLayout(self.titleRow)
         self.label = QLabel()
-        header.addWidget(self.label)
+        self.titleRow.addWidget(self.label)
         self.SetName(name)
 
     def SetName(self, name):
@@ -98,7 +97,7 @@ def TestCanDropAndGrip():
     assert not board.CanDrop(stranger, team1[0])
     assert not board.CanDrop(None, team1[0])
     # The grip is first in the header
-    header = team1[0].findChild(QHBoxLayout, "titleContainer")
+    header = team1[0].titleRow
     assert header.itemAt(0).widget() is team1[0].dragGrip
     assert team1[0].acceptDrops()
     print("TestCanDropAndGrip: OK")

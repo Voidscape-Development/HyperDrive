@@ -2,7 +2,6 @@ import threading
 import traceback
 
 from loguru import logger
-from qtpy import uic
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -13,7 +12,6 @@ from .Helpers import SocialsHelper
 from .Helpers.BadWordFilter import BadWordFilter
 from .Helpers.CountryHelper import CountryHelper
 from .Helpers.CustomPlayerCompleter import CustomPlayerCompleter
-from .Helpers.DirHelper import ResolvePath
 from .Helpers.PronounHelper import PronounHelper
 from .PlayerDB import PlayerDB
 from .PlayerDrag import CharacterRow
@@ -22,6 +20,7 @@ from .SocialsWidget import SocialsChips
 from .StateManager import StateManager
 from .TeamBattleModeEnum import TeamBattleModeEnum
 from .Theme import SetLabelIcon, ThemedIcon
+from .WidgetLayouts import BuildTeamPlayer
 
 
 class TeamPlayerWidgetSignals(QObject):
@@ -55,19 +54,17 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.losers = False
 
-        uic.loadUi(ResolvePath("src/layout/TeamPlayer.ui"), self)
+        BuildTeamPlayer(self)
 
-        # The socials are chips in the place of the Twitter field, which stays as their hidden store
-        self.socialsChips = SocialsChips.Attach(self.findChild(QLineEdit, "twitter"))
-        self.findChild(QLabel, "twitterLabel").hide()
+        self.socialsChips = SocialsChips(self)
+        self.socialsRow.insertWidget(0, self.socialsChips)
         SetLabelIcon(
-            self.findChild(QLabel, "locationLabel"),
+            self.locationLabel,
             "assets/icons/location.svg",
             QApplication.translate("app", "Location"),
         )
         self.socialsChips.changed.connect(self.ExportSocials)
-
-        self.dynamicSpinner = self.findChild(QSpinBox, "dynamicSpinner")
+        self.fields["socials"] = self.socialsChips
 
         # custom_textbox_layout = QHBoxLayout()
         # self.custom_textbox = QPlainTextEdit()
@@ -84,8 +81,6 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         #             self.instanceSignals.dataChanged.emit()
         #         ])
 
-        self.character_container = self.findChild(QWidget, "characters")
-
         self.LoadCountries()
 
         CountryHelper.signals.countriesUpdated.connect(self.LoadCountries)
@@ -93,8 +88,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.character_elements = []
 
         # Clear and Move up/down
-        titleContainer = self.findChild(QHBoxLayout, "titleContainer")
-        titleContainer.setSpacing(4)
+        self.titleRow.setSpacing(4)
 
         # "On deck" or "Didn't play", when only some of the team's players play
         self.playStatusLabel = QLabel()
@@ -106,7 +100,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.playStatusLabel.setFont(font)
         self.playStatusLabel.setEnabled(False)
         self.playStatusLabel.hide()
-        titleContainer.insertWidget(0, self.playStatusLabel)
+        self.titleRow.insertWidget(0, self.playStatusLabel)
 
         self.clear_bt = QPushButton()
         self.clear_bt.setFixedSize(24, 24)
@@ -114,14 +108,14 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt.setIcon(ThemedIcon("assets/icons/eraser.svg"))
         self.clear_bt.setToolTip(QApplication.translate("app", "Clear"))
         self.clear_bt.clicked.connect(self.Clear)
-        titleContainer.addWidget(self.clear_bt)
+        self.titleRow.addWidget(self.clear_bt)
 
         self.SetIndex(index, teamNumber)
 
         self.lastExportedName = ""
 
-        self.findChild(QLineEdit, "name").editingFinished.connect(self.NameChanged)
-        self.findChild(QLineEdit, "team").editingFinished.connect(self.NameChanged)
+        self.nameEdit.editingFinished.connect(self.NameChanged)
+        self.teamEdit.editingFinished.connect(self.NameChanged)
 
         for c in self.findChildren(QLineEdit):
             c.editingFinished.connect(
@@ -142,14 +136,14 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             )
             c.currentIndexChanged.emit(0)
 
-        self.findChild(QCheckBox, "dead").toggled.connect(
+        self.deadCheck.toggled.connect(
             lambda state: [
                 self.ExportEliminatedStatus(),
                 self.instanceSignals.deathStatus_changed.emit(int(state)),
             ]
         )
 
-        self.findChild(QCheckBox, "activePlayer").toggled.connect(
+        self.activeCheck.toggled.connect(
             lambda state: [
                 self.ExportActiveStatus(),
                 self.instanceSignals.activeStatus_changed.emit(int(state)),
@@ -168,7 +162,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         GameAssetManager.instance.signals.onLoad.connect(self.ReloadCharacters)
 
-        self.pronoun_completer = PronounHelper.SetupField(self.findChild(QLineEdit, "pronoun"))
+        self.pronoun_completer = PronounHelper.SetupField(self.pronounEdit)
 
         self.ToggleSponsorDisplay()
         self.SetEliminatedStatus()
@@ -178,16 +172,14 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # =====================================================
     def SetupAutocomplete(self):
         if PlayerDB.model:
-            self.findChild(QLineEdit, "name").setCompleter(CustomPlayerCompleter(PlayerDB.model))
-            self.findChild(QLineEdit, "name").completer().activated[QModelIndex].connect(
+            self.nameEdit.setCompleter(CustomPlayerCompleter(PlayerDB.model))
+            self.nameEdit.completer().activated[QModelIndex].connect(
                 lambda x: self.SetData(x.data(Qt.ItemDataRole.UserRole)) if x is not None else None,
                 Qt.QueuedConnection,
             )
-            self.findChild(QLineEdit, "name").completer().setCaseSensitivity(
-                Qt.CaseSensitivity.CaseInsensitive
-            )
-            self.findChild(QLineEdit, "name").completer().setFilterMode(Qt.MatchFlag.MatchContains)
-            self.findChild(QLineEdit, "name").completer().setModel(PlayerDB.model)
+            self.nameEdit.completer().setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+            self.nameEdit.completer().setFilterMode(Qt.MatchFlag.MatchContains)
+            self.nameEdit.completer().setModel(PlayerDB.model)
 
     def LoadCountries(self):
         try:
@@ -196,7 +188,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             countryCompleter = QCompleter(CountryHelper.countryModel)
 
-            country: QComboBox = self.findChild(QComboBox, "country")
+            country: QComboBox = self.countryCombo
             country.setCompleter(countryCompleter)
             country.completer().setFilterMode(Qt.MatchFlag.MatchContains)
             country.completer().setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
@@ -210,7 +202,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             country.currentIndexChanged.connect(self.LoadStates)
 
-            state: QComboBox = self.findChild(QComboBox, "state")
+            state: QComboBox = self.stateCombo
             state.completer().setFilterMode(Qt.MatchFlag.MatchContains)
             state.completer().setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
             state.completer().setFilterMode(Qt.MatchFlag.MatchContains)
@@ -386,7 +378,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     # Changes based on battle mode
     def SetDynamicSpinnerLabelText(self, text: str):
-        self.findChild(QLabel, "dynamicLabel").setText(text)
+        self.stocksLabel.setText(text)
 
     def GetSpinnerValue(self):
         return self.dynamicSpinner.value()
@@ -396,7 +388,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             self.dynamicSpinner.setValue(self.defaultSpinnerValue)
         elif self.battleMode is TeamBattleModeEnum.FIRST_TO:
             self.dynamicSpinner.setValue(0)
-        self.findChild(QCheckBox, "dead").setChecked(False)
+        self.deadCheck.setChecked(False)
 
     def SpinnerHandling(self):
         value = self.dynamicSpinner
@@ -440,18 +432,18 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             value.setValue(value.value() - 1)
 
     def IsActive(self):
-        return self.findChild(QCheckBox, "activePlayer").isChecked()
+        return self.activeCheck.isChecked()
 
     def SetActiveStatus(self, status: bool):
-        self.findChild(QCheckBox, "activePlayer").setChecked(status)
+        self.activeCheck.setChecked(status)
         self.ExportActiveStatus()
         return
 
     def IsEliminated(self):
-        return self.findChild(QCheckBox, "dead").isChecked()
+        return self.deadCheck.isChecked()
 
     def SetEliminatedStatus(self, status: bool = False):
-        self.findChild(QCheckBox, "dead").setChecked(status)
+        self.deadCheck.setChecked(status)
         self.ExportEliminatedStatus()
         return
 
@@ -476,10 +468,10 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.playStatusLabel.setVisible(limited and status in texts)
 
     def ToggleSponsorDisplay(self):
-        if self.findChild(QLineEdit, "team").isHidden():
-            self.findChild(QLineEdit, "team").show()
+        if self.teamEdit.isHidden():
+            self.teamEdit.show()
         else:
-            self.findChild(QLineEdit, "team").hide()
+            self.teamEdit.hide()
 
     # =====================================================
     # PLAYER POSITION
@@ -499,49 +491,21 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             StateManager.BlockSaving()
             with self.dataLock:
                 with other.dataLock:
-                    tmpData = []
-
-                    # Save state
-                    for w in [self, other]:
-                        data = {}
-                        for widget in w.findChildren(QWidget):
-                            if type(widget) == QLineEdit:
-                                data[widget.objectName()] = widget.text()
-                            if isinstance(widget, QComboBox):
-                                data[widget.objectName()] = widget.currentIndex()
-                            if type(widget) == QPlainTextEdit:
-                                data[widget.objectName()] = widget.toPlainText()
-                            if type(widget) == QCheckBox:
-                                data[widget.objectName()] = widget.isChecked()
-                            if type(widget) == QSpinBox:
-                                data[widget.objectName()] = widget.value()
-                        data["online_avatar"] = StateManager.Get(f"{w.path}.online_avatar")
-                        data["id"] = StateManager.Get(f"{w.path}.id")
-                        data["city"] = StateManager.Get(f"{w.path}.city")
-                        data["_socials"] = w.socialsChips.Others()
-                        tmpData.append(data)
-
-                    # Load state
-                    for i, w in enumerate([other, self]):
-                        for objName in tmpData[i]:
-                            widget = w.findChild(QWidget, objName)
-                            if widget:
-                                if type(widget) == QLineEdit:
-                                    widget.setText(tmpData[i][objName])
-                                    widget.editingFinished.emit()
-                                if isinstance(widget, QComboBox):
-                                    widget.setCurrentIndex(tmpData[i][objName])
-                                if type(widget) == QPlainTextEdit:
-                                    widget.setPlainText(tmpData[i][objName])
-                                if type(widget) == QCheckBox:
-                                    widget.setChecked(tmpData[i][objName])
-                                if type(widget) == QSpinBox:
-                                    widget.setValue(tmpData[i][objName])
+                    saved = [
+                        (
+                            w.FieldValues(),
+                            StateManager.Get(f"{w.path}.online_avatar"),
+                            StateManager.Get(f"{w.path}.city"),
+                            w.socialsChips.Socials(),
+                        )
+                        for w in [self, other]
+                    ]
+                    for w, (values, avatar, city, socials) in zip([other, self], saved):
+                        w.SetFieldValues(values)
                         QCoreApplication.processEvents()
-                        w.ExportPlayerImages(tmpData[i]["online_avatar"])
-                        # w.ExportPlayerId(tmpData[i]["id"])
-                        StateManager.Set(f"{w.path}.city", tmpData[i]["city"])
-                        w.socialsChips.SetOthers(tmpData[i]["_socials"])
+                        w.ExportPlayerImages(avatar)
+                        StateManager.Set(f"{w.path}.city", city)
+                        w.socialsChips.SetSocials(socials)
                         w.ExportActiveStatus()
                         w.ExportEliminatedStatus()
         finally:
@@ -576,13 +540,13 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
                 if item is not None:
                     self.SetData(item, dontLoadFromDB=True, clear=False, no_mains=no_mains)
 
-            name = self.findChild(QWidget, "name")
+            name = self.nameEdit
             if data.get("gamerTag") and data.get("gamerTag") != name.text():
                 data["gamerTag"] = BadWordFilter.Censor(data["gamerTag"], data.get("country_code"))
                 name.setText(f"{data.get('gamerTag')}")
                 name.editingFinished.emit()
 
-            team = self.findChild(QWidget, "team")
+            team = self.teamEdit
             if data.get("prefix") and data.get("prefix") != team.text():
                 data["prefix"] = BadWordFilter.Censor(data["prefix"], data.get("country_code"))
                 team.setText(f"{data.get('prefix')}")
@@ -597,21 +561,14 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if data.get("city"):
                 self.ExportPlayerCity(data.get("city", ""))
 
-            twitter = self.findChild(QWidget, "twitter")
-            if data.get("twitter") and data.get("twitter") != twitter.text():
-                data["twitter"] = BadWordFilter.Censor(data["twitter"], data.get("country_code"))
-                twitter.setText(f"{data.get('twitter')}")
-                twitter.editingFinished.emit()
-
-            if data.get("socials"):
-                # Added to the ones loaded from the DB before, so accounts
-                # only typed in locally are kept
-                self.socialsChips.MergeOthers(
-                    {
-                        platform: BadWordFilter.Censor(handle, data.get("country_code"))
-                        for platform, handle in SocialsHelper.Clean(data.get("socials")).items()
-                    }
-                )
+            # Added to the ones loaded from the DB before, so accounts
+            # only typed in locally are kept
+            self.socialsChips.Merge(
+                {
+                    platform: BadWordFilter.Censor(handle, data.get("country_code"))
+                    for platform, handle in SocialsHelper.Get(data).items()
+                }
+            )
 
             # if data.get("custom_textbox") and data.get("custom_textbox") != self.custom_textbox.toPlainText():
             #     data["custom_textbox"] = BadWordFilter.Censor(
@@ -620,14 +577,14 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             #         f'{data.get("custom_textbox")}'.replace("\\n", "\n"))
             #     self.custom_textbox.textChanged.emit()
 
-            pronoun = self.findChild(QWidget, "pronoun")
+            pronoun = self.pronounEdit
             if data.get("pronoun") and data.get("pronoun") != pronoun.text():
                 data["pronoun"] = BadWordFilter.Censor(data["pronoun"], data.get("country_code"))
                 pronoun.setText(f"{data.get('pronoun')}")
                 pronoun.editingFinished.emit()
 
             if data.get("country_code"):
-                countryElement: QComboBox = self.findChild(QComboBox, "country")
+                countryElement: QComboBox = self.countryCombo
                 countryIndex = 0
                 for i in range(CountryHelper.countryModel.rowCount()):
                     item = CountryHelper.countryModel.item(i).data(Qt.ItemDataRole.UserRole)
@@ -639,8 +596,8 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
                     countryElement.setCurrentIndex(countryIndex)
 
             if data.get("state_code"):
-                countryElement: QComboBox = self.findChild(QComboBox, "country")
-                stateElement: QComboBox = self.findChild(QComboBox, "state")
+                countryElement: QComboBox = self.countryCombo
+                stateElement: QComboBox = self.stateCombo
                 stateIndex = 0
                 for i in range(stateElement.model().rowCount()):
                     item = stateElement.model().item(i).data(Qt.ItemDataRole.UserRole)
@@ -666,56 +623,27 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def DoClear(self, no_mains=False, keep_battle_values=False):
         with self.dataLock:
-            for c in self.findChildren(QLineEdit):
-                if c.objectName() != "" and c.objectName() != "qt_spinbox_lineedit":
-                    if c.text() != "":
-                        c.setText("")
-                        c.editingFinished.emit()
-
-            for c in self.findChildren(QSpinBox):
-                # Setting the stocks to 0 would eliminate the player: go back
-                # to the battle mode's starting value instead
-                if c is self.dynamicSpinner:
-                    if not keep_battle_values:
-                        self.ResetDynamicSpinner()
-                    continue
-                c.setValue(0)
-                c.lineEdit().editingFinished.emit()
-
-            for c in self.findChildren(QPlainTextEdit):
-                if c.toPlainText() != "":
-                    c.clear()
-                    c.textChanged.emit()
-
-            for c in self.findChildren(QComboBox):
-                if no_mains:
-                    for charelem in self.character_elements:
-                        for i in range(len(charelem)):
-                            if charelem[i] == c:
-                                break
-                        else:
-                            c.setCurrentIndex(0)
-                        continue  # only executed if the inner loop DID break
-                else:
-                    c.setCurrentIndex(0)
-
-            self.socialsChips.Clear()
+            # Setting the stocks to 0 would eliminate the player: go back to
+            # the battle mode's starting value instead
+            self.ClearFields(no_mains, keep=[self.dynamicSpinner])
+            if not keep_battle_values:
+                self.ResetDynamicSpinner()
 
     # =====================================================
     # EXPORT CALLS
     # =====================================================
     def ExportActiveStatus(self):
-        StateManager.Set(
-            f"{self.path}.active", self.findChild(QCheckBox, "activePlayer").isChecked()
-        )
+        StateManager.Set(f"{self.path}.active", self.activeCheck.isChecked())
         return
 
     def ExportEliminatedStatus(self):
-        StateManager.Set(f"{self.path}.dead", self.findChild(QCheckBox, "dead").isChecked())
+        StateManager.Set(f"{self.path}.dead", self.deadCheck.isChecked())
         return
 
     def ExportSocials(self):
-        StateManager.Set(f"{self.path}.socials", self.socialsChips.Socials())
+        socials = self.socialsChips.Socials()
+        StateManager.Set(f"{self.path}.twitter", socials.get("twitter", ""))
+        StateManager.Set(f"{self.path}.socials", socials)
 
     def CharactersChanged(self, includeMains=False):
         with self.dataLock:
@@ -763,8 +691,8 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def NameChanged(self):
         with self.dataLock:
-            team = self.findChild(QLineEdit, "team").text()
-            name = self.findChild(QLineEdit, "name").text()
+            team = self.teamEdit.text()
+            name = self.nameEdit.text()
             merged = team + " " + name
 
             if merged != self.lastExportedName:
@@ -776,8 +704,8 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def ExportMergedName(self):
         with self.dataLock:
-            team = self.findChild(QLineEdit, "team").text()
-            name = self.findChild(QLineEdit, "name").text()
+            team = self.teamEdit.text()
+            name = self.nameEdit.text()
             merged = ""
             nameOnlyMerged = ""
 

@@ -142,7 +142,8 @@ def IsSameEvent(url, otherUrl):
 def FetchTournamentEvents(parsed):
     """Lists the events of a tournament ParseTournamentInput found.
 
-    Returns {"provider", "tournamentName", "tournamentUrl", "events": [...]},
+    Returns {"provider", "tournamentName", "tournamentUrl", "logo" (its
+    icon's URL, or None), "events": [...]},
     each event being {"name", "url", "numEntrants", "game", "gameId",
     "startAt", "state", "location"}. Raises TournamentLookupError.
     """
@@ -242,5 +243,8 @@ def MapStartGGTournament(tournament):
         "provider": "startgg",
         "tournamentName": tournament.get("name", ""),
         "tournamentUrl": STARTGG_URL + (tournament.get("slug") or ""),
+        "logo": next(
+            (i["url"] for i in tournament.get("images") or [] if (i or {}).get("url")), None
+        ),
         "events": events,
     }

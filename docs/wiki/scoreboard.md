@@ -56,7 +56,7 @@ Above the teams:
 - **Characters per Player** (gamepad icon): how many characters each player can pick
   (e.g. 2 for a team game or a secondary).
 - **Players per Team** (people icon): 1 for singles, 2 for doubles, and so on.
-- The 👁 menu hides fields you don't use (real name, socials, seed, birthday, location,
+- The 👁 menu hides fields you don't use (real name, socials, seed, location,
   characters, pronouns, additional information), and **Compact Player Cards** shows only
   the tag, sponsor and characters. The defaults are in
   [Settings › Player cards](hyperdrive://open/settings/display-options).

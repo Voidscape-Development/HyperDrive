@@ -1,16 +1,31 @@
+from html import escape
+
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 
+def TagHtml(sponsor, tag):
+    """A sponsor and tag as rich text, the sponsor in the accent color like
+    PlayerTagDelegate draws it."""
+    if not sponsor:
+        return escape(tag)
+    color = QApplication.palette().color(QPalette.ColorRole.Link).name()
+    return f'<span style="color: {color}">{escape(sponsor)}</span> {escape(tag)}'
+
+
 class PlayerTagDelegate(QStyledItemDelegate):
     """A player's tag with its sponsor in bold, in the accent color. The
-    item's UserRole data is the player."""
+    item's data under role is the player (only its prefix is read)."""
+
+    def __init__(self, parent=None, role=Qt.ItemDataRole.UserRole):
+        super().__init__(parent)
+        self.role = role
 
     def paint(self, painter, option, index):
         option = QStyleOptionViewItem(option)
         self.initStyleOption(option, index)
-        player = index.data(Qt.ItemDataRole.UserRole)
+        player = index.data(self.role)
         sponsor = (player.get("prefix") or "") + " " if isinstance(player, dict) else " "
         if sponsor == " " or not option.text.startswith(sponsor):
             return super().paint(painter, option, index)

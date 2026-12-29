@@ -1,14 +1,12 @@
 import os
 
 from loguru import logger
-from qtpy import uic
 from qtpy.QtCore import *
 from qtpy.QtGui import QAction
 from qtpy.QtWidgets import *
 
 from .ColorButton import ColorButton
 from .ColorPicker import GameColorSwatchGroups, GameColorValues
-from .Helpers.DirHelper import ResolvePath
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.MediaHelper import MediaHelper
 from .Helpers.SponsorHelper import SponsorHelper
@@ -18,6 +16,7 @@ from .StateManager import StateManager
 from .TeamBattleModeEnum import TeamBattleModeEnum
 from .TeamPlayerWidget import TeamPlayerWidget
 from .Theme import IconLabel, ThemedIcon
+from .WidgetLayouts import BuildBattleTeam
 
 
 class TeamBattleSignals(QObject):
@@ -247,12 +246,10 @@ class TeamBattleWidget(QDockWidget):
         menu = QMenu()
         self.eyeBt.setMenu(menu)
 
-        menu.addSection(QApplication.translate("app", "Players"))
-
         self.elements = [
             [
                 QApplication.translate("app", "Socials"),
-                ["twitter", "twitterLabel", "socials"],
+                ["socials"],
                 "show_social",
             ],
             [
@@ -327,16 +324,12 @@ class TeamBattleWidget(QDockWidget):
         self.widgetArea.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
         scrollArea.setWidget(self.widgetArea)
 
-        self.team1column = uic.loadUi(ResolvePath("src/layout/BattleTeam.ui"))
+        self.team1column = BuildBattleTeam()
         self.team1column.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
-        self.team1column.findChild(QLineEdit, "teamName").editingFinished.connect(
-            lambda: self.TeamNameExport(1)
-        )
+        self.team1column.teamName.editingFinished.connect(lambda: self.TeamNameExport(1))
         DEFAULT_TEAM1_COLOR = SettingsManager.Get("general.team_1_default_color", "#fe3636")
         self.colorButton1 = ColorButton(color=DEFAULT_TEAM1_COLOR, ignore_same_color=False)
-        self.team1column.findChild(QHBoxLayout, "team_header").layout().insertWidget(
-            0, self.colorButton1
-        )
+        self.team1column.header.insertWidget(0, self.colorButton1)
         self.colorButton1.colorChanged.connect(
             lambda color: StateManager.Set(f"team_battle.team.{1}.color", color)
         )
@@ -345,21 +338,17 @@ class TeamBattleWidget(QDockWidget):
         self.colorButton1.swatchGroups = GameColorSwatchGroups
         self.colorButton1.swatchPicked.connect(lambda row: self.GameColorPicked(2, row))
         self.team1score = QSpinBox()
-        self.team1column.findChild(QHBoxLayout, "team_header").layout().addWidget(self.team1score)
+        self.team1column.header.addWidget(self.team1score)
         self.team1score.valueChanged.connect(self.Team1TotalScoreExport)
         self.team1score.valueChanged.emit(0)
         self.widgetArea.layout().addWidget(self.team1column)
 
-        self.team2column = uic.loadUi(ResolvePath("src/layout/BattleTeam.ui"))
+        self.team2column = BuildBattleTeam()
         self.team2column.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)
-        self.team2column.findChild(QLineEdit, "teamName").editingFinished.connect(
-            lambda: self.TeamNameExport(2)
-        )
+        self.team2column.teamName.editingFinished.connect(lambda: self.TeamNameExport(2))
         DEFAULT_TEAM2_COLOR = SettingsManager.Get("general.team_2_default_color", "#2e89ff")
         self.colorButton2 = ColorButton(color=DEFAULT_TEAM2_COLOR, ignore_same_color=False)
-        self.team2column.findChild(QHBoxLayout, "team_header").layout().insertWidget(
-            0, self.colorButton2
-        )
+        self.team2column.header.insertWidget(0, self.colorButton2)
         self.colorButton2.colorChanged.connect(
             lambda color: StateManager.Set(f"team_battle.team.{2}.color", color)
         )
@@ -368,7 +357,7 @@ class TeamBattleWidget(QDockWidget):
         self.colorButton2.swatchGroups = GameColorSwatchGroups
         self.colorButton2.swatchPicked.connect(lambda row: self.GameColorPicked(1, row))
         self.team2score = QSpinBox()
-        self.team2column.findChild(QHBoxLayout, "team_header").layout().addWidget(self.team2score)
+        self.team2column.header.addWidget(self.team2score)
         self.team2score.valueChanged.connect(self.Team2TotalScoreExport)
         self.team2score.valueChanged.emit(0)
         self.widgetArea.layout().addWidget(self.team2column)
@@ -376,25 +365,21 @@ class TeamBattleWidget(QDockWidget):
         self.widget.layout().addWidget(scrollArea, 1)
 
         for team in [1, 2]:
-            self.TeamColumn(team).findChild(QLineEdit, "teamShortName").editingFinished.connect(
+            self.TeamColumn(team).teamShortName.editingFinished.connect(
                 lambda team=team: self.TeamShortNameExport(team)
             )
 
         self.team1score.valueChanged.connect(self.Team1TotalScoreExport)
         self.team2score.valueChanged.connect(self.Team2TotalScoreExport)
 
-        self.team1column.findChild(QCheckBox, "separateSponsors").toggled.connect(
-            self.ToggleSponsorsForTeam1
-        )
-        self.team2column.findChild(QCheckBox, "separateSponsors").toggled.connect(
-            self.ToggleSponsorsForTeam2
-        )
+        self.team1column.separateSponsors.toggled.connect(self.ToggleSponsorsForTeam1)
+        self.team2column.separateSponsors.toggled.connect(self.ToggleSponsorsForTeam2)
 
         # Hook into Signals for Control
         self.signals.reset_all_stocks.connect(self.ResetAllStocks)
         self.signals.reset_everything.connect(self.ResetEverything)
         self.signals.dynamicSpinner_changed.connect(self.TotalScoreExport)
-        # A team logo was changed in the Player Database window
+        # A team logo was changed in the Players & Media window
         MediaHelper.signals.changed.connect(self.RefreshTeamLogos)
 
         self.signals.team1_next_active_player.connect(self.Team1NextUp)
@@ -535,10 +520,10 @@ class TeamBattleWidget(QDockWidget):
         )
         self.playerWidgets.append(p)
 
-        column.findChild(QScrollArea).widget().layout().addWidget(p)
+        column.players.addWidget(p)
         p.SetCharactersPerPlayer(self.characterNumber.value())
 
-        if column.findChild(QCheckBox, "separateSponsors").isChecked():
+        if column.separateSponsors.isChecked():
             p.ToggleSponsorDisplay()
 
         self.ApplyVisibility(p)
@@ -642,16 +627,12 @@ class TeamBattleWidget(QDockWidget):
             for element in self.elements:
                 visible = SettingsManager.Get(f"display_options.{element[2]}", True)
                 for el in element[1]:
-                    w = pw.findChild(QWidget, el)
-                    if w:
-                        w.setVisible(visible)
+                    pw.SetElementVisible(el, visible)
 
     def ToggleElements(self, action: QAction, elements):
         for pw in self.playerWidgets:
             for element in elements:
-                w = pw.findChild(QWidget, element)
-                if w:
-                    w.setVisible(action.isChecked())
+                pw.SetElementVisible(element, action.isChecked())
 
     # =====================================================
     # ACTIVE PLAYERS
@@ -939,13 +920,13 @@ class TeamBattleWidget(QDockWidget):
 
     def TeamNameExport(self, team: int):
         path = f"team_battle.team.{team}"
-        name = self.TeamColumn(team).findChild(QLineEdit, "teamName").text()
+        name = self.TeamColumn(team).teamName.text()
         StateManager.Set(path + ".sponsor", name)
         SponsorHelper.ExportValidSponsors(name, path)
         self.ExportTeamLogo(team, name)
 
     def TeamShortNameExport(self, team: int):
-        name = self.TeamColumn(team).findChild(QLineEdit, "teamShortName").text().strip()
+        name = self.TeamColumn(team).teamShortName.text().strip()
         StateManager.Set(f"team_battle.team.{team}.short_name", name)
 
     def ExportTeamLogo(self, team: int, name: str):
@@ -957,7 +938,7 @@ class TeamBattleWidget(QDockWidget):
 
     def RefreshTeamLogos(self):
         for team in [1, 2]:
-            self.ExportTeamLogo(team, self.TeamColumn(team).findChild(QLineEdit, "teamName").text())
+            self.ExportTeamLogo(team, self.TeamColumn(team).teamName.text())
 
     def PhaseExport(self):
         StateManager.Set("team_battle.phase", self.phaseCombo.currentText())

@@ -35,19 +35,16 @@ def SetPlatformIcon(label: QLabel, platform):
 
 class SocialsChips(QWidget):
     """A player's socials as a row of chips, one per account: click one to
-    retype its handle, + adds another platform. Twitter's handle stays in
-    twitterEdit, the hidden field the player widgets export; this keeps the
-    others.
+    retype its handle, + adds another platform.
 
-    changed is emitted when any of them, Twitter included, changes."""
+    changed is emitted when any of them changes."""
 
     changed = Signal()
 
-    def __init__(self, twitterEdit: QLineEdit, parent=None):
+    def __init__(self, parent=None):
         super().__init__(parent)
         self.setObjectName("socials")
-        self.twitterEdit = twitterEdit
-        self.others = {}
+        self.socials = {}
         # The platform whose handle is being typed, and its field
         self.editing = None
         self.editor = None
@@ -66,61 +63,27 @@ class SocialsChips(QWidget):
         self.addButton.setStyleSheet("QToolButton::menu-indicator { image: none; }")
         self.addButton.setMenu(QMenu(self.addButton))
         self.addButton.menu().aboutToShow.connect(self.FillMenu)
-
-        twitterEdit.hide()
-        twitterEdit.editingFinished.connect(self.Changed)
-        twitterEdit.textChanged.connect(lambda _: self.Rebuild())
         self.Rebuild()
-
-    @staticmethod
-    def Attach(twitterEdit: QLineEdit):
-        """Creates the chips in twitterEdit's place in its parent's layout."""
-        chips = SocialsChips(twitterEdit, twitterEdit.parentWidget())
-        layout = SocialsChips._FindLayout(twitterEdit.parentWidget().layout(), twitterEdit)
-        if layout is not None:
-            layout.replaceWidget(twitterEdit, chips)
-        return chips
-
-    @staticmethod
-    def _FindLayout(layout, widget):
-        """The layout, layout or one inside it, that holds widget."""
-        if layout is None:
-            return None
-        if layout.indexOf(widget) >= 0:
-            return layout
-        for i in range(layout.count()):
-            found = SocialsChips._FindLayout(layout.itemAt(i).layout(), widget)
-            if found is not None:
-                return found
-        return None
 
     # =====================================================
     # SOCIALS
     # =====================================================
     def Socials(self):
         """Every social, Twitter first."""
-        socials = {"twitter": self.twitterEdit.text()}
-        socials.update(self.others)
-        return SocialsHelper.Clean(socials)
+        return dict(self.socials)
 
-    def Others(self):
-        return dict(self.others)
-
-    def SetOthers(self, others):
-        """Replaces the socials other than Twitter."""
-        others = SocialsHelper.Clean(others)
-        others.pop("twitter", None)
-        if others != self.others:
-            self.others = others
+    def SetSocials(self, socials):
+        socials = SocialsHelper.Clean(socials)
+        if socials != self.socials:
+            self.socials = socials
             self.Changed()
 
-    def MergeOthers(self, socials):
-        """Adds socials' platforms other than Twitter, keeping the ones only
-        this player has."""
-        self.SetOthers(SocialsHelper.Merge(self.others, socials))
+    def Merge(self, socials):
+        """Adds socials' platforms, keeping the ones only this player has."""
+        self.SetSocials(SocialsHelper.Merge(self.socials, socials))
 
     def Clear(self):
-        self.SetOthers({})
+        self.SetSocials({})
 
     def Changed(self):
         self.Rebuild()
@@ -210,11 +173,5 @@ class SocialsChips(QWidget):
         if platform is None or platform != self.editing:
             return
         self.editing = None
-        if platform == "twitter":
-            if SocialsHelper.CleanHandle(handle) != self.twitterEdit.text():
-                self.twitterEdit.setText(SocialsHelper.CleanHandle(handle))
-            # Exports twitter, and Changed() through the connection above
-            self.twitterEdit.editingFinished.emit()
-        else:
-            self.others = SocialsHelper.Clean({**self.others, platform: handle})
-            self.Changed()
+        self.socials = SocialsHelper.Clean({**self.socials, platform: handle})
+        self.Changed()

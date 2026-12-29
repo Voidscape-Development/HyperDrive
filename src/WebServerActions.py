@@ -584,10 +584,9 @@ class WebServerActions(QObject):
 
     def _clear_score_field(self, scoreboard, name):
         # ChangeSetData ignores empty phase/match names, so clear them here
-        field = self._get_scoreboard(scoreboard).scoreColumn.findChild(QComboBox, name)
-        if field is not None:
-            field.setCurrentText("")
-            field.lineEdit().editingFinished.emit()
+        field = getattr(self._get_scoreboard(scoreboard).scoreColumn, name)
+        field.setCurrentText("")
+        field.lineEdit().editingFinished.emit()
 
     def _resolve_character_name(self, name: str) -> str:
         """Resolve a character identifier to its en_name.
@@ -807,7 +806,7 @@ class WebServerActions(QObject):
 
     def reset_match(self, scoreboard):
         self._get_scoreboard(scoreboard).ClearScore()
-        self._get_scoreboard(scoreboard).scoreColumn.findChild(QSpinBox, "best_of").setValue(0)
+        self._get_scoreboard(scoreboard).scoreColumn.best_of.setValue(0)
         return "OK"
 
     def reset_players(self, scoreboard):
@@ -816,7 +815,7 @@ class WebServerActions(QObject):
 
     def clear_all(self, scoreboard):
         self._get_scoreboard(scoreboard).ClearScore()
-        self._get_scoreboard(scoreboard).scoreColumn.findChild(QSpinBox, "best_of").setValue(0)
+        self._get_scoreboard(scoreboard).scoreColumn.best_of.setValue(0)
         self._get_scoreboard(scoreboard).playerNumber.setValue(1)
         self._get_scoreboard(scoreboard).charNumber.setValue(1)
         self._get_scoreboard(scoreboard).CommandClearAll()

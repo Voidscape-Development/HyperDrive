@@ -108,7 +108,6 @@ declare namespace HDState {
     state?: Region | null;
     city?: string | null;
     seed?: number | null;
-    birthday?: boolean | null;
     /** The player's ids at the tournament provider, for stats lookups */
     id?: any;
     /** Characters picked, by number */

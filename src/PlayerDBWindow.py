@@ -5,12 +5,12 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
-from .CharacterPicker import CharacterCombo, MainsOf, SkinCombo
+from .CharacterPicker import CharacterCombo, DisplayName, MainsOf, SkinCombo, _IconCache
 from .GameAssetManager import GameAssetManager, LocaleKeys, Localized
 from .Helpers import SocialsHelper
 from .Helpers.CharacterIconHelper import PlaceholderPixmap
 from .Helpers.CountryHelper import CountryHelper
-from .Helpers.CustomPlayerCompleter import PlayerTagDelegate
+from .Helpers.CustomPlayerCompleter import PlayerTagDelegate, TagHtml
 from .Helpers.DictHelper import deep_clone
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.PronounHelper import PronounHelper
@@ -39,6 +39,8 @@ from .SocialsWidget import SetPlatformIcon
 from .Theme import TextIcon, Theme, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
+# A player's mains (en_names) in the Players list, and the player in the Seeds list
+MainsRole = PlayerRole = Qt.ItemDataRole.UserRole + 2
 SIDEBAR_WIDTH = 220
 # Whether the player form lists the other socials
 SOCIALS_SHOWN_KEY = "player_db.show_socials"
@@ -107,6 +109,35 @@ def _GameModels(game):
     return _gameModels[game]
 
 
+class MainsDelegate(QStyledItemDelegate):
+    """A player's mains as their characters' icons. Their names stay the
+    item's text, for searching and sorting, and are shown when an icon isn't
+    loaded."""
+
+    def Icons(self, index):
+        icons = [_IconCache.Get(name, None) for name in index.data(MainsRole) or []]
+        return icons if all(icons) else []
+
+    def sizeHint(self, option, index):
+        count, size = len(self.Icons(index)), option.decorationSize.width()
+        return QSize(count * (size + 2) + 8, size) if count else super().sizeHint(option, index)
+
+    def paint(self, painter, option, index):
+        icons = self.Icons(index)
+        if not icons:
+            return super().paint(painter, option, index)
+        option = QStyleOptionViewItem(option)
+        self.initStyleOption(option, index)
+        option.text = ""
+        style = option.widget.style() if option.widget else QApplication.style()
+        style.drawControl(QStyle.ControlElement.CE_ItemViewItem, option, painter, option.widget)
+        size = option.decorationSize.width()
+        rect = QRect(option.rect.left() + 4, option.rect.center().y() - size // 2, size, size)
+        for icon in icons:
+            icon.paint(painter, rect)
+            rect.translate(size + 2, 0)
+
+
 class MainRow(QWidget):
     """One of a player's mains: character, skin, and the variant is kept as
     is. Both dropdowns open the character grid."""
@@ -142,7 +173,9 @@ class MainRow(QWidget):
         removeBt = QPushButton()
         removeBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
         removeBt.setToolTip(QApplication.translate("app", "Remove Character"))
-        removeBt.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+        # As tall as the dropdowns, and narrow: the skin's gets the room
+        removeBt.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        removeBt.setFixedWidth(26)
         removeBt.clicked.connect(lambda: self.removed.emit(self))
         self.layout().addWidget(removeBt)
 
@@ -234,6 +267,8 @@ class PlayersTab(QWidget):
         self.table.setIconSize(QSize(24, 24))
         self.table.setWordWrap(False)
         self.table.setItemDelegateForColumn(0, PlayerTagDelegate(self.table))
+        self.table.setItemDelegateForColumn(4, MainsDelegate(self.table))
+        self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.selectionModel().selectionChanged.connect(self.SelectionChanged)
         page.AddWidget(self.table, 1)
@@ -267,6 +302,7 @@ class PlayersTab(QWidget):
         font.setPointSize(font.pointSize() + 3)
         font.setBold(True)
         self.formTitle.setFont(font)
+        self.formTitle.setTextFormat(Qt.TextFormat.RichText)
         form.addWidget(self.formTitle)
         # What changed, or why it couldn't be saved
         self.formStatus = QLabel()
@@ -427,12 +463,16 @@ class PlayersTab(QWidget):
                 socialsItem.setToolTip(
                     "\n".join(f"{SocialsHelper.Label(p)}: {h}" for p, h in socials.items())
                 )
+                mains = MainsOf(player)
+                mainsItem = QStandardItem(", ".join(map(DisplayName, mains)))
+                mainsItem.setData(mains, MainsRole)
+                mainsItem.setToolTip(mainsItem.text())
                 items = [
                     tagItem,
                     QStandardItem(player.get("name") or ""),
                     QStandardItem(player.get("pronoun") or ""),
                     QStandardItem(country),
-                    QStandardItem(", ".join(MainsOf(player))),
+                    mainsItem,
                     socialsItem,
                 ]
                 for item in items:
@@ -441,7 +481,8 @@ class PlayersTab(QWidget):
 
         self.table.resizeColumnsToContents()
         self.table.setColumnWidth(0, max(160, min(self.table.columnWidth(0), 260)))
-        # The handles are in the form: here they're only searched
+        # The pronouns and handles are in the form: here they're only searched
+        self.table.setColumnHidden(2, True)
         self.table.setColumnHidden(5, True)
         self.UpdateCount()
 
@@ -767,7 +808,12 @@ class PlayersTab(QWidget):
     def UpdateButtons(self):
         self.saveBt.setEnabled(self.dirty or self.editingTag is None)
         self.revertBt.setEnabled(self.dirty)
-        self.formTitle.setText(self.editingTag or QApplication.translate("app", "New Player"))
+        player = PlayerDB.database.get(self.editingTag) or {}
+        self.formTitle.setText(
+            TagHtml(player.get("prefix"), player.get("gamerTag") or self.editingTag)
+            if self.editingTag
+            else QApplication.translate("app", "New Player")
+        )
         data, loaded = (
             # A field for each social, as in the form (Twitter has its own)
             {
@@ -932,6 +978,10 @@ class SeedsTab(SettingsPage):
             | QAbstractItemView.EditTrigger.AnyKeyPressed
         )
         self.table.verticalHeader().setVisible(False)
+        self.table.setItemDelegateForColumn(
+            self.COLUMN_PLAYER, PlayerTagDelegate(self.table, PlayerRole)
+        )
+        self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.AddWidget(self.table, 1)
 
@@ -996,6 +1046,7 @@ class SeedsTab(SettingsPage):
                 playerItem = QStandardItem(tag)
                 playerItem.setEditable(False)
                 playerItem.setData(tag.lower(), Qt.ItemDataRole.UserRole)
+                playerItem.setData(PlayerDB.database.get(tag), PlayerRole)
                 if tag not in known:
                     playerItem.setToolTip(
                         QApplication.translate("app", "Not in the Player Database")
@@ -1091,7 +1142,7 @@ class PlayerDBWindow(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         PlayerDBWindow.instance = self
-        self.setWindowTitle(QApplication.translate("app", "Player Database"))
+        self.setWindowTitle(QApplication.translate("app", "Players & Media"))
         self.setWindowFlags(Qt.WindowType.Window)
         self.resize(1280, 760)
 
@@ -1165,4 +1216,7 @@ class PlayerDBWindow(QDialog):
             event.ignore()
             return
         self.playersTab.Revert()
-        super().closeEvent(event)
+        # Opened again, the media start from the first person
+        self.mediaTab.SetPerson("", "")
+        # Not QDialog's closeEvent: it calls reject(), which is closing already, and stays open
+        event.accept()

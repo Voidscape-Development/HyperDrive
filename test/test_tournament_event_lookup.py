@@ -152,6 +152,7 @@ def TestMapStartGG():
         {
             "name": "Genesis X2",
             "slug": "tournament/genesis-x2",
+            "images": [{"url": None}, {"url": "https://images.start.gg/logo.png"}],
             "events": [
                 {
                     "name": "Melee Singles",
@@ -179,6 +180,8 @@ def TestMapStartGG():
     )
     assert result["provider"] == "startgg"
     assert result["tournamentUrl"] == "https://www.start.gg/tournament/genesis-x2"
+    assert result["logo"] == "https://images.start.gg/logo.png"
+    assert MapStartGGTournament({"name": "No icon"})["logo"] is None
     melee, side = result["events"]
     assert melee == {
         "name": "Melee Singles",

@@ -2,7 +2,6 @@ import threading
 import traceback
 
 from loguru import logger
-from qtpy import uic
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -13,7 +12,6 @@ from .Helpers import SocialsHelper
 from .Helpers.BadWordFilter import BadWordFilter
 from .Helpers.CountryHelper import CountryHelper
 from .Helpers.CustomPlayerCompleter import CustomPlayerCompleter
-from .Helpers.DirHelper import ResolvePath
 from .Helpers.PronounHelper import PronounHelper
 from .Helpers.QtHelper import OnFirstFocus
 from .PlayerDB import PlayerDB
@@ -25,6 +23,7 @@ from .SocialsWidget import SocialsChips
 from .StateManager import StateManager
 from .Theme import SetLabelIcon, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
+from .WidgetLayouts import BuildScoreboardPlayer
 
 
 class ScoreboardPlayerWidgetSignals(QObject):
@@ -44,7 +43,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         "real_name",
         "pronoun",
         "socials",
-        "birthday",
         "locationLabel",
         "country",
         "state",
@@ -71,18 +69,17 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.losers = False
 
-        uic.loadUi(ResolvePath("src/layout/ScoreboardPlayer.ui"), self)
+        BuildScoreboardPlayer(self)
 
-        # The socials are chips in the place of the Twitter field, which stays as their hidden store
-        self.socialsChips = SocialsChips.Attach(self.findChild(QLineEdit, "twitter"))
-        self.findChild(QLabel, "twitterLabel").hide()
+        self.socialsChips = SocialsChips(self)
+        self.socialsRow.insertWidget(0, self.socialsChips)
         SetLabelIcon(
-            self.findChild(QLabel, "seedLabel"),
+            self.seedLabel,
             "assets/icons/seed_leaf.svg",
             QApplication.translate("app", "Seed"),
         )
         SetLabelIcon(
-            self.findChild(QLabel, "locationLabel"),
+            self.locationLabel,
             "assets/icons/location.svg",
             QApplication.translate("app", "Location"),
         )
@@ -93,6 +90,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         custom_textbox_layout.addWidget(self.custom_textbox)
         self.layout().addLayout(custom_textbox_layout, 98, 2, 1, 1)
         self.custom_textbox.setObjectName("custom_textbox")
+        self.fields |= {"socials": self.socialsChips, "custom_textbox": self.custom_textbox}
         self.custom_textbox.setMaximumHeight(100)
         self.custom_textbox.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         self.custom_textbox.setPlaceholderText(
@@ -104,8 +102,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
                 self.instanceSignals.dataChanged.emit(),
             ]
         )
-
-        self.character_container = self.findChild(QWidget, "characters")
 
         self.LoadCountries()
 
@@ -123,8 +119,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.save_bt.setIcon(TextIcon("assets/icons/save.svg"))
         bottom_buttons_layout.addWidget(self.save_bt)
         self.save_bt.clicked.connect(self.SavePlayerToDB)
-        self.findChild(QLineEdit, "name").editingFinished.connect(self.ManageSavePlayerToDBText)
-        self.findChild(QLineEdit, "team").editingFinished.connect(self.ManageSavePlayerToDBText)
+        self.nameEdit.editingFinished.connect(self.ManageSavePlayerToDBText)
+        self.teamEdit.editingFinished.connect(self.ManageSavePlayerToDBText)
         self.save_bt.setMinimumWidth(1)
 
         self.media_bt = QPushButton(QApplication.translate("app", "Media..."))
@@ -145,8 +141,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.clear_bt.clicked.connect(self.Clear)
         self.clear_bt.setMinimumWidth(1)
 
-        titleContainer = self.findChild(QHBoxLayout, "titleContainer")
-        titleContainer.setSpacing(4)
+        self.titleRow.setSpacing(4)
 
         # Shows or folds away the fields after the tag and characters
         self.hiddenElements = set()
@@ -157,15 +152,15 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         self.detailsButton.setAutoRaise(True)
         self.detailsButton.setFixedSize(24, 24)
         self.detailsButton.clicked.connect(lambda: self.SetDetailsShown(not self.detailsShown))
-        titleContainer.insertWidget(0, self.detailsButton)
+        self.titleRow.insertWidget(0, self.detailsButton)
         self.UpdateDetailsButton()
 
         self.SetIndex(index, teamNumber)
 
         self.lastExportedName = ""
 
-        self.findChild(QLineEdit, "name").editingFinished.connect(self.NameChanged)
-        self.findChild(QLineEdit, "team").editingFinished.connect(self.NameChanged)
+        self.nameEdit.editingFinished.connect(self.NameChanged)
+        self.teamEdit.editingFinished.connect(self.NameChanged)
 
         for c in self.findChildren(QLineEdit):
             c.editingFinished.connect(
@@ -180,7 +175,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.ExportSocials()
 
-        seed = self.findChild(QSpinBox, "seed")
+        seed = self.seedSpin
         seed.valueChanged.connect(lambda value: StateManager.Set(f"{self.path}.seed", value))
         seed.valueChanged.connect(lambda value: self.instanceSignals.player_seed_changed.emit())
 
@@ -188,11 +183,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         seed.valueChanged.emit(seed.value())
 
         SeedManager.signals.seed_changed.connect(self.SeedOverrideChanged)
-
-        self.findChild(QCheckBox, "birthday").toggled.connect(
-            lambda state, element=c: [StateManager.Set(f"{self.path}.birthday", state)]
-        )
-        self.findChild(QCheckBox, "birthday").toggled.emit(False)
 
         for c in self.findChildren(QComboBox):
             c.currentIndexChanged.connect(
@@ -207,7 +197,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         GameAssetManager.instance.signals.onLoad.connect(self.ReloadCharacters)
 
-        self.pronoun_completer = PronounHelper.SetupField(self.findChild(QLineEdit, "pronoun"))
+        self.pronoun_completer = PronounHelper.SetupField(self.pronounEdit)
 
     def deleteLater(self):
         self._deleted = True
@@ -218,16 +208,14 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # =====================================================
     def SetupAutocomplete(self):
         if PlayerDB.model:
-            self.findChild(QLineEdit, "name").setCompleter(CustomPlayerCompleter(PlayerDB.model))
-            self.findChild(QLineEdit, "name").completer().activated[QModelIndex].connect(
+            self.nameEdit.setCompleter(CustomPlayerCompleter(PlayerDB.model))
+            self.nameEdit.completer().activated[QModelIndex].connect(
                 lambda x: self.SetData(x.data(Qt.ItemDataRole.UserRole)) if x is not None else None,
                 Qt.QueuedConnection,
             )
-            self.findChild(QLineEdit, "name").completer().setCaseSensitivity(
-                Qt.CaseSensitivity.CaseInsensitive
-            )
-            self.findChild(QLineEdit, "name").completer().setFilterMode(Qt.MatchFlag.MatchContains)
-            self.findChild(QLineEdit, "name").completer().setModel(PlayerDB.model)
+            self.nameEdit.completer().setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
+            self.nameEdit.completer().setFilterMode(Qt.MatchFlag.MatchContains)
+            self.nameEdit.completer().setModel(PlayerDB.model)
 
             self.ManageSavePlayerToDBText()
 
@@ -238,7 +226,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             countryCompleter = QCompleter(CountryHelper.countryModel)
 
-            country: QComboBox = self.findChild(QComboBox, "country")
+            country: QComboBox = self.countryCombo
             country.setCompleter(countryCompleter)
             country.completer().setFilterMode(Qt.MatchFlag.MatchContains)
             country.completer().setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
@@ -250,7 +238,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             country.currentIndexChanged.connect(self.LoadStates)
 
-            state: QComboBox = self.findChild(QComboBox, "state")
+            state: QComboBox = self.stateCombo
             state.completer().setFilterMode(Qt.MatchFlag.MatchContains)
             state.completer().setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
             state.completer().setFilterMode(Qt.MatchFlag.MatchContains)
@@ -378,7 +366,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # DISPLAY
     # =====================================================
     def SetElementVisible(self, name, visible):
-        """Shows or hides one of the fields from the display options"""
         self.displayElements.add(name)
         if visible:
             self.hiddenElements.discard(name)
@@ -408,7 +395,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     def UpdateVisibility(self):
         names = self.displayElements | set(ScoreboardPlayerWidget.DETAIL_ELEMENTS)
         for name in names:
-            widget = self.findChild(QWidget, name)
+            widget = self.fields.get(name)
             if widget is None:
                 continue
             folded = not self.detailsShown and name in ScoreboardPlayerWidget.DETAIL_ELEMENTS
@@ -422,8 +409,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         if PlayerDBWindow.instance is not None:
             PlayerDBWindow.instance.OpenMedia(
-                self.findChild(QLineEdit, "team").text().strip(),
-                self.findChild(QLineEdit, "name").text().strip(),
+                self.teamEdit.text().strip(),
+                self.nameEdit.text().strip(),
             )
 
     # =====================================================
@@ -431,7 +418,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # =====================================================
     def SetIndex(self, index: int, team: int):
         # Neither players nor commentators show a title
-        self.findChild(QWidget, "title").setVisible(False)
+        self.titleLabel.setVisible(False)
         self.index = index
         self.teamNumber = team
 
@@ -452,63 +439,29 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             other._swapping = True
             with self.dataLock:
                 with other.dataLock:
-                    tmpData = []
-
-                    # Save state
-                    for w in [self, other]:
-                        data = {}
-                        for widget in w.findChildren(QWidget):
-                            # Unnamed widgets (e.g. the line edits inside
-                            # editable combo boxes) can't be found again by
-                            # name, and loading them would hit another widget
-                            if not widget.objectName():
-                                continue
-                            if type(widget) == QLineEdit:
-                                data[widget.objectName()] = widget.text()
-                            if isinstance(widget, QComboBox):
-                                data[widget.objectName()] = widget.currentIndex()
-                            if type(widget) == QPlainTextEdit:
-                                data[widget.objectName()] = widget.toPlainText()
-                            if type(widget) == QCheckBox:
-                                data[widget.objectName()] = widget.isChecked()
-                        data["online_avatar"] = StateManager.Get(f"{w.path}.online_avatar")
-                        data["id"] = StateManager.Get(f"{w.path}.id")
-                        data["seed"] = StateManager.Get(f"{w.path}.seed")
-                        data["wins"] = StateManager.Get(f"{w.path}.wins")
-                        data["losses"] = StateManager.Get(f"{w.path}.losses")
-                        data["winPercentage"] = StateManager.Get(f"{w.path}.winPercentage")
-                        data["city"] = StateManager.Get(f"{w.path}.city")
-                        data["_socials"] = w.socialsChips.Others()
-                        tmpData.append(data)
-
-                    # Load state
-                    for i, w in enumerate([other, self]):
-                        lineEdits = []
-                        for objName in tmpData[i]:
-                            widget = w.findChild(QWidget, objName)
-                            if widget:
-                                if type(widget) == QLineEdit:
-                                    widget.setText(tmpData[i][objName])
-                                    lineEdits.append(widget)
-                                if isinstance(widget, QComboBox):
-                                    widget.setCurrentIndex(tmpData[i][objName])
-                                if type(widget) == QPlainTextEdit:
-                                    widget.setPlainText(tmpData[i][objName])
-                                if type(widget) == QCheckBox:
-                                    widget.setChecked(tmpData[i][objName])
-                        # Only once every field is set, so the name/team
-                        # handlers run on the final name instead of a mix of
-                        # both players' (each run exports images, sponsors...)
-                        for widget in lineEdits:
-                            widget.editingFinished.emit()
-                        w.ExportPlayerId(tmpData[i]["id"])
-                        StateManager.Set(f"{w.path}.online_avatar", tmpData[i]["online_avatar"])
-                        StateManager.Set(f"{w.path}.seed", tmpData[i]["seed"])
-                        StateManager.Set(f"{w.path}.wins", tmpData[i]["wins"])
-                        StateManager.Set(f"{w.path}.losses", tmpData[i]["losses"])
-                        StateManager.Set(f"{w.path}.winPercentage", tmpData[i]["winPercentage"])
-                        StateManager.Set(f"{w.path}.city", tmpData[i]["city"])
-                        w.socialsChips.SetOthers(tmpData[i]["_socials"])
+                    keys = [
+                        "online_avatar",
+                        "id",
+                        "seed",
+                        "wins",
+                        "losses",
+                        "winPercentage",
+                        "city",
+                    ]
+                    saved = [
+                        (
+                            w.FieldValues(),
+                            {key: StateManager.Get(f"{w.path}.{key}") for key in keys},
+                            w.socialsChips.Socials(),
+                        )
+                        for w in [self, other]
+                    ]
+                    for w, (values, state, socials) in zip([other, self], saved):
+                        w.SetFieldValues(values)
+                        w.ExportPlayerId(state.pop("id"))
+                        for key, value in state.items():
+                            StateManager.Set(f"{w.path}.{key}", value)
+                        w.socialsChips.SetSocials(socials)
         finally:
             self._swapping = False
             other._swapping = False
@@ -561,19 +514,19 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if TournamentDataManager.instance:
                 data = TournamentDataManager.instance.EnrichPlayer(data, blocking=enrichBlocking)
 
-            name = self.findChild(QWidget, "name")
+            name = self.nameEdit
             if data.get("gamerTag") and data.get("gamerTag") != name.text():
                 data["gamerTag"] = BadWordFilter.Censor(data["gamerTag"], data.get("country_code"))
                 name.setText(f"{data.get('gamerTag')}")
                 name.editingFinished.emit()
 
-            team = self.findChild(QWidget, "team")
+            team = self.teamEdit
             if data.get("prefix") and data.get("prefix") != team.text():
                 data["prefix"] = BadWordFilter.Censor(data["prefix"], data.get("country_code"))
                 team.setText(f"{data.get('prefix')}")
                 team.editingFinished.emit()
 
-            real_name = self.findChild(QWidget, "real_name")
+            real_name = self.realNameEdit
             if data.get("name") and data.get("name") != real_name.text():
                 data["name"] = BadWordFilter.Censor(data["name"], data.get("country_code"))
                 real_name.setText(f"{data.get('name')}")
@@ -588,21 +541,14 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if data.get("city"):
                 self.ExportPlayerCity(data.get("city"))
 
-            twitter = self.findChild(QWidget, "twitter")
-            if data.get("twitter") and data.get("twitter") != twitter.text():
-                data["twitter"] = BadWordFilter.Censor(data["twitter"], data.get("country_code"))
-                twitter.setText(f"{data.get('twitter')}")
-                twitter.editingFinished.emit()
-
-            if data.get("socials"):
-                # Added to the ones loaded from the DB before, so accounts
-                # only typed in locally are kept
-                self.socialsChips.MergeOthers(
-                    {
-                        platform: BadWordFilter.Censor(handle, data.get("country_code"))
-                        for platform, handle in SocialsHelper.Clean(data.get("socials")).items()
-                    }
-                )
+            # Added to the ones loaded from the DB before, so accounts
+            # only typed in locally are kept
+            self.socialsChips.Merge(
+                {
+                    platform: BadWordFilter.Censor(handle, data.get("country_code"))
+                    for platform, handle in SocialsHelper.Get(data).items()
+                }
+            )
 
             if (
                 data.get("custom_textbox")
@@ -616,14 +562,14 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
                 )
                 self.custom_textbox.textChanged.emit()
 
-            pronoun = self.findChild(QWidget, "pronoun")
+            pronoun = self.pronounEdit
             if data.get("pronoun") and data.get("pronoun") != pronoun.text():
                 data["pronoun"] = BadWordFilter.Censor(data["pronoun"], data.get("country_code"))
                 pronoun.setText(f"{data.get('pronoun')}")
                 pronoun.editingFinished.emit()
 
             if data.get("country_code"):
-                countryElement: QComboBox = self.findChild(QComboBox, "country")
+                countryElement: QComboBox = self.countryCombo
                 countryIndex = 0
                 for i in range(CountryHelper.countryModel.rowCount()):
                     item = CountryHelper.countryModel.item(i).data(Qt.ItemDataRole.UserRole)
@@ -635,8 +581,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
                     countryElement.setCurrentIndex(countryIndex)
 
             if data.get("state_code"):
-                countryElement: QComboBox = self.findChild(QComboBox, "country")
-                stateElement: QComboBox = self.findChild(QComboBox, "state")
+                countryElement: QComboBox = self.countryCombo
+                stateElement: QComboBox = self.stateCombo
                 stateIndex = 0
                 for i in range(stateElement.model().rowCount()):
                     item = stateElement.model().item(i).data(Qt.ItemDataRole.UserRole)
@@ -653,9 +599,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if data.get("seed") is not None:
                 if data.get("seed") > 0:
                     StateManager.Set(f"{self.path}.seed", data.get("seed"))
-                    self.findChild(QSpinBox, "seed").setValue(int(data.get("seed")))
+                    self.seedSpin.setValue(int(data.get("seed")))
                 else:
-                    self.findChild(QSpinBox, "seed").setValue(0)
+                    self.seedSpin.setValue(0)
             if data.get("wins") is not None:
                 StateManager.Set(f"{self.path}.wins", data.get("wins"))
             if data.get("losses") is not None:
@@ -669,7 +615,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if data.get("gamerTag"):
                 override = SeedManager.GetOverride(self.GetCurrentPlayerTag())
                 if override is not None:
-                    self.findChild(QSpinBox, "seed").setValue(override)
+                    self.seedSpin.setValue(override)
         finally:
             StateManager.ReleaseSaving()
             self.dataLock.release()
@@ -688,7 +634,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         if seed is None and not tag:
             # Clearing every seed shouldn't wipe a seed that came with the set
             return
-        self.findChild(QSpinBox, "seed").setValue(seed or 0)
+        self.seedSpin.setValue(seed or 0)
 
     def Clear(self, no_mains=False):
         with StateManager.SaveBlock():
@@ -696,34 +642,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def DoClear(self, no_mains=False):
         with self.dataLock:
-            for c in self.findChildren(QLineEdit):
-                if c.objectName() != "" and c.objectName() != "qt_spinbox_lineedit":
-                    if c.text() != "":
-                        c.setText("")
-                        c.editingFinished.emit()
-
-            for c in self.findChildren(QSpinBox):
-                c.setValue(0)
-                c.lineEdit().editingFinished.emit()
-
-            for c in self.findChildren(QPlainTextEdit):
-                if c.toPlainText() != "":
-                    c.clear()
-                    c.textChanged.emit()
-
-            for c in self.findChildren(QComboBox):
-                if no_mains:
-                    for charelem in self.character_elements:
-                        for i in range(len(charelem)):
-                            if charelem[i] == c:
-                                break
-                        else:
-                            c.setCurrentIndex(0)
-                        continue  # only executed if the inner loop DID break
-                else:
-                    c.setCurrentIndex(0)
-
-            self.socialsChips.Clear()
+            self.ClearFields(no_mains)
 
         StateManager.Unset(f"{self.path}.online_avatar")
         StateManager.Unset(f"{self.path}.wins")
@@ -737,12 +656,12 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         tag = self.GetCurrentPlayerTag()
 
         playerData = {
-            "prefix": self.findChild(QWidget, "team").text(),
-            "gamerTag": self.findChild(QWidget, "name").text(),
-            "name": self.findChild(QWidget, "real_name").text(),
-            "twitter": self.findChild(QWidget, "twitter").text(),
+            "prefix": self.teamEdit.text(),
+            "gamerTag": self.nameEdit.text(),
+            "name": self.realNameEdit.text(),
+            "twitter": self.socialsChips.Socials().get("twitter", ""),
             "socials": self.socialsChips.Socials(),
-            "pronoun": self.findChild(QWidget, "pronoun").text(),
+            "pronoun": self.pronounEdit.text(),
             "custom_textbox": "\\n".join(self.custom_textbox.toPlainText().splitlines()),
         }
 
@@ -772,16 +691,14 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
             playerData["mains"] = {GameAssetManager.instance.selectedGame.get("codename"): mains}
 
-        if self.findChild(QComboBox, "country").currentData(Qt.ItemDataRole.UserRole):
-            playerData["country_code"] = (
-                self.findChild(QComboBox, "country")
-                .currentData(Qt.ItemDataRole.UserRole)
-                .get("code")
-            )
+        if self.countryCombo.currentData(Qt.ItemDataRole.UserRole):
+            playerData["country_code"] = self.countryCombo.currentData(
+                Qt.ItemDataRole.UserRole
+            ).get("code")
 
-        if self.findChild(QComboBox, "state").currentData(Qt.ItemDataRole.UserRole):
-            playerData["state_code"] = (
-                self.findChild(QComboBox, "state").currentData(Qt.ItemDataRole.UserRole).get("code")
+        if self.stateCombo.currentData(Qt.ItemDataRole.UserRole):
+            playerData["state_code"] = self.stateCombo.currentData(Qt.ItemDataRole.UserRole).get(
+                "code"
             )
 
         PlayerDB.AddPlayers([playerData], overwrite=True)
@@ -802,7 +719,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # EXPORT CALLS
     # =====================================================
     def ExportSocials(self):
-        StateManager.Set(f"{self.path}.socials", self.socialsChips.Socials())
+        socials = self.socialsChips.Socials()
+        StateManager.Set(f"{self.path}.twitter", socials.get("twitter", ""))
+        StateManager.Set(f"{self.path}.socials", socials)
         self.instanceSignals.dataChanged.emit()
 
     def ComboBoxIndexChanged(self, element: QComboBox):
@@ -858,8 +777,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def NameChanged(self):
         with self.dataLock:
-            team = self.findChild(QLineEdit, "team").text()
-            name = self.findChild(QLineEdit, "name").text()
+            team = self.teamEdit.text()
+            name = self.nameEdit.text()
             merged = team + " " + name
 
             if merged != self.lastExportedName:
@@ -871,8 +790,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def ExportMergedName(self):
         with self.dataLock:
-            team = self.findChild(QLineEdit, "team").text()
-            name = self.findChild(QLineEdit, "name").text()
+            team = self.teamEdit.text()
+            name = self.nameEdit.text()
             merged = ""
             nameOnlyMerged = ""
 

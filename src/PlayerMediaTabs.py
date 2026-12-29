@@ -1,4 +1,4 @@
-"""The Player Database window's tabs for the files of players, sponsors and
+"""The Players & Media window's tabs for the files of players, sponsors and
 teams in user_data: avatars, custom data, sponsor logos and team logos."""
 
 import os
@@ -11,6 +11,7 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .Helpers.CountryHelper import CountryHelper
+from .Helpers.CustomPlayerCompleter import PlayerTagDelegate, TagHtml
 from .Helpers.DynamicExport import DynamicExport
 from .Helpers.MediaHelper import (
     AVATAR_DIR,
@@ -25,7 +26,6 @@ from .Settings.Controls import (
     Aside,
     Description,
     SearchField,
-    SettingRow,
     SettingsGroup,
     SettingsPage,
 )
@@ -33,6 +33,8 @@ from .Theme import TextIcon
 
 PersonRole = Qt.ItemDataRole.UserRole + 1
 PathRole = Qt.ItemDataRole.UserRole + 2
+# {"prefix": sponsor} of a person in the list, for PlayerTagDelegate
+SponsorRole = Qt.ItemDataRole.UserRole + 3
 # Of the pane about the selected player, and of the fields in it
 ASIDE_WIDTH = 400
 FIELD_WIDTH = 210
@@ -122,6 +124,10 @@ class ImagePreview(QLabel):
         )
 
 
+def PersonKey(person):
+    return tuple(part.strip().upper() for part in person)
+
+
 class PlayerMediaTab(QWidget):
     """A person's avatar, custom data and sponsor logos, by sponsor and tag.
     Works for anyone, saved in the player database or not."""
@@ -144,8 +150,8 @@ class PlayerMediaTab(QWidget):
             QApplication.translate("app", "Player Media"),
             QApplication.translate(
                 "app",
-                "Players in the database and anyone with files. Type a sponsor and tag on the "
-                "right for someone else.",
+                "Players in the database and anyone with files. A player's Media button "
+                "opens theirs here.",
             ),
         )
         layout.addWidget(page, 1)
@@ -168,6 +174,7 @@ class PlayerMediaTab(QWidget):
         self.list.setModel(self.proxy)
         self.list.setIconSize(QSize(24, 24))
         self.list.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.list.setItemDelegate(PlayerTagDelegate(self.list, SponsorRole))
         self.list.selectionModel().currentChanged.connect(self.PersonSelected)
         page.AddWidget(self.list, 1)
 
@@ -185,24 +192,15 @@ class PlayerMediaTab(QWidget):
             right.addWidget(group)
             return box
 
-        group = SettingsGroup()
-        right.addWidget(group)
-        self.sponsor = QLineEdit()
-        group.AddRow(
-            SettingRow(QApplication.translate("app", "Sponsor"), self.sponsor, reset=False)
-        )
-        self.tag = QLineEdit()
-        group.AddRow(SettingRow(QApplication.translate("app", "Tag"), self.tag, reset=False))
-        for field in [self.sponsor, self.tag]:
-            field.setFixedWidth(FIELD_WIDTH)
-
-        # Reloads once typing stops
-        self.reloadTimer = QTimer(self)
-        self.reloadTimer.setSingleShot(True)
-        self.reloadTimer.setInterval(300)
-        self.reloadTimer.timeout.connect(self.LoadPerson)
-        self.sponsor.textEdited.connect(lambda _: self.reloadTimer.start())
-        self.tag.textEdited.connect(lambda _: self.reloadTimer.start())
+        # (sponsor, tag) of the person shown
+        self.person = ("", "")
+        self.title = QLabel()
+        font = self.title.font()
+        font.setPointSize(font.pointSize() + 3)
+        font.setBold(True)
+        self.title.setFont(font)
+        self.title.setTextFormat(Qt.TextFormat.RichText)
+        right.addWidget(self.title)
 
         # Avatar
         avatarBox = QHBoxLayout()
@@ -373,6 +371,7 @@ class PlayerMediaTab(QWidget):
                 continue
             item = QStandardItem(f"{team} {name}" if team else name)
             item.setData((team, name), PersonRole)
+            item.setData({"prefix": team}, SponsorRole)
             if hasAvatar:
                 item.setIcon(QIcon(avatar))
             notes = []
@@ -383,10 +382,23 @@ class PlayerMediaTab(QWidget):
             item.setToolTip("\n".join(notes))
             self.model.appendRow(item)
         self.proxy.sort(0)
+        self.SelectPerson()
+
+    def SelectPerson(self):
+        """Selects the person shown in the list, or shows the first one
+        when there's nobody yet."""
+        person = PersonKey(self.Person())
+        for row in range(self.proxy.rowCount()):
+            index = self.proxy.index(row, 0)
+            if not person[1] or PersonKey(index.data(PersonRole)) == person:
+                self.list.setCurrentIndex(index)
+                return self.list.scrollTo(index)
+        self.list.clearSelection()
 
     def PersonSelected(self, current, _previous=None):
         person = current.data(PersonRole) if current.isValid() else None
-        if person is None:
+        # The same person is the list being filled again
+        if person is None or PersonKey(person) == PersonKey(self.Person()):
             return
         self.SetPerson(*person)
 
@@ -394,24 +406,26 @@ class PlayerMediaTab(QWidget):
         """Shows the media of this person, e.g. from a player's Media button"""
         if not self.ConfirmDiscard():
             return
-        self.sponsor.setText(team or "")
-        self.tag.setText(name or "")
+        self.person = ((team or "").strip(), (name or "").strip())
         self.LoadPerson()
+        if name:
+            self.SelectPerson()
 
     def Person(self) -> tuple[str, str]:
-        return self.sponsor.text().strip(), self.tag.text().strip()
+        return self.person
 
     def LoadPerson(self):
         if not self.ConfirmDiscard():
             return
         team, name = self.Person()
         hasName = bool(name)
+        self.title.setText(TagHtml(team, name))
 
         # Avatar
         avatar = MediaHelper.FindAvatar(team, name) if hasName else None
         self.avatarPreview.SetImage(avatar)
         if not hasName:
-            avatarText = QApplication.translate("app", "Type a tag, or pick someone on the left.")
+            avatarText = QApplication.translate("app", "Pick someone on the left.")
         elif avatar:
             avatarText = QApplication.translate("app", "From {0}").format(
                 os.path.relpath(avatar, "./user_data")

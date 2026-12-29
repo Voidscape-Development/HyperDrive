@@ -135,7 +135,6 @@ class Player(StateModel):
     state: Region | None = F("`{}` when not set")
     city: str | None = None
     seed: int | None = None
-    birthday: bool | None = None
     id: Any | None = F("The player's ids at the tournament provider, for stats lookups")
     character: dict[str, Character] | None = F("Characters picked, by number")
     mains: dict[str, Character] | None = F("Mains from the player database, by number")

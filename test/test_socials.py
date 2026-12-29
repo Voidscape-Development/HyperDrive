@@ -20,7 +20,7 @@ for name, path in [
     sys.modules[name] = package
 
 from qtpy.QtCore import QObject, Signal
-from qtpy.QtWidgets import QApplication, QGridLayout, QLineEdit, QWidget
+from qtpy.QtWidgets import QApplication, QWidget
 
 from src.Helpers.QtHelper import init_gui_executor
 
@@ -189,16 +189,9 @@ def TestSaveAndMerge():
 
 
 def TestChips():
-    # In a grid, like the player widgets' .ui
     parent = QWidget()
-    grid = QGridLayout(parent)
-    twitter = QLineEdit()
-    twitter.setObjectName("twitter")
-    grid.addWidget(twitter, 3, 1)
-    chips = SocialsChips.Attach(twitter)
+    chips = SocialsChips(parent)
     assert parent.findChild(QWidget, "socials") is chips
-    # The chips took the field's place; the field stays, hidden, as Twitter's store
-    assert grid.itemAtPosition(3, 1).widget() is chips and twitter.isHidden()
 
     def Texts():
         # Without its icon (there are none in this folder) a chip names its platform
@@ -207,12 +200,11 @@ def TestChips():
 
     changes = []
     chips.changed.connect(lambda: changes.append(chips.Socials()))
-    twitter.setText("beast")
-    twitter.editingFinished.emit()
+    chips.SetSocials({"twitter": "beast"})
     assert changes[-1] == {"twitter": "beast"}
 
-    chips.MergeOthers({"twitter": "ignored", "twitch": "beasttv"})
-    chips.MergeOthers({"youtube": "yt"})
+    chips.Merge({"twitter": "", "twitch": "beasttv"})
+    chips.Merge({"youtube": "yt"})
     assert chips.Socials() == {"twitter": "beast", "twitch": "beasttv", "youtube": "yt"}
     assert Texts() == ["beast", "beasttv", "yt", "+"]
 
@@ -221,22 +213,19 @@ def TestChips():
     assert chips.editor.text() == "beasttv" and Texts()[1] == "beasttv"
     chips.editor.setText("newtv")
     chips.editor.editingFinished.emit()
-    assert chips.editor is None and chips.Others() == {"twitch": "newtv", "youtube": "yt"}
+    assert chips.editor is None and chips.Socials()["twitch"] == "newtv"
     assert changes[-1]["twitch"] == "newtv"
 
-    # Twitter's chip writes the field the widgets export
-    finished = []
-    twitter.editingFinished.connect(lambda: finished.append(twitter.text()))
     chips.Edit("twitter")
     chips.editor.setText("beast2")
     chips.Commit()
-    assert twitter.text() == "beast2" and finished == ["beast2"]
+    assert changes[-1]["twitter"] == "beast2"
 
     # Adding a platform, then another without finishing the first
     chips.Edit("kick")
     chips.editor.setText("kicker")
     chips.Edit("steam")
-    assert chips.Others()["kick"] == "kicker" and chips.editing == "steam"
+    assert chips.Socials()["kick"] == "kicker" and chips.editing == "steam"
     # Left empty, it isn't added; emptied, one is removed
     chips.Commit()
     assert "steam" not in chips.Socials()
@@ -245,9 +234,9 @@ def TestChips():
     assert "youtube" not in chips.Socials()
 
     chips.Clear()
-    assert chips.Socials() == {"twitter": "beast2"} and Texts() == ["beast2", "+"]
+    assert chips.Socials() == {} and Texts() == ["+"]
     chips.FillMenu()
-    assert len(chips.addButton.menu().actions()) == len(SocialsHelper.PLATFORM_KEYS) - 1
+    assert len(chips.addButton.menu().actions()) == len(SocialsHelper.PLATFORM_KEYS)
     print("TestChips: OK")
 
 

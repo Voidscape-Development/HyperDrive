@@ -1101,6 +1101,9 @@ class Theme:
         theme = theme or Theme.Current()
         r = theme["radius"]
         pad = {k: f"{v}px {h}px" for k, (v, h) in _SPACING[theme["spacing"]].items()}
+        # A menu's text starts after its check marks' column: with half the
+        # padding before it, it's as far from the left edge as from the right
+        menuLeft = _SPACING[theme["spacing"]]["menu"][1] // 2
         buttonV = _SPACING[theme["spacing"]]["button"][0]
         # A family name can't hold a quote, but don't let one break the sheet
         # Digits in the middle of a spin box, whatever the font: see CapDrop
@@ -1120,6 +1123,7 @@ class Theme:
             "check": ThemeIcon("check", c["onAccent"]),
             "dot": ThemeIcon("dot", c["onAccent"]),
             "checkDisabled": ThemeIcon("check", c["disabled"]),
+            "menuCheck": ThemeIcon("check", c["text"]),
             "dotDisabled": ThemeIcon("dot", c["disabled"]),
             "close": ThemeIcon("close", c["muted"]),
             "closeHover": ThemeIcon("close", c["text"]),
@@ -1299,11 +1303,20 @@ class Theme:
             background: {c["surface"]}; color: {c["text"]};
             border: 1px solid {c["border"]}; border-radius: {r + 2}px; padding: 4px;
         }}
-        QMenu::item {{ padding: {pad["menu"]}; border-radius: {max(r - 2, 0)}px; }}
+        QMenu::item {{
+            padding: {pad["menu"]}; padding-left: {menuLeft}px; border-radius: {max(r - 2, 0)}px;
+        }}
+        /* Placed and drawn here, so a check mark is at the left on every system */
+        QMenu::indicator {{
+            subcontrol-origin: padding; subcontrol-position: left center;
+            width: 14px; height: 14px; left: 8px;
+        }}
+        QMenu::indicator:checked {{ image: url({icons["menuCheck"]}); }}
+        QMenu::indicator:checked:disabled {{ image: url({icons["checkDisabled"]}); }}
         QMenu::item:selected {{ background: {c["accentSoft"]}; }}
         QMenu::item:disabled {{ color: {c["disabled"]}; }}
         QMenu::separator {{ height: 1px; background: {c["border"]}; margin: 4px 8px; }}
-        QMenu::icon {{ padding-left: 6px; }}
+        QMenu::icon {{ padding-left: 10px; }}
         QMenuBar {{ background: {c["window"]}; }}
         QMenuBar::item:selected {{ background: {c["raised"]}; border-radius: {max(r - 2, 0)}px; }}
 

@@ -51,7 +51,7 @@ stage strike page, and using your local player database for player info.
 
 ### [Player cards](hyperdrive://open/settings/display-options)
 
-Which fields new player cards show (real name, socials, seed, birthday, location,
+Which fields new player cards show (real name, socials, seed, location,
 characters, pronouns, additional information), and compact cards for players and
 commentators.
 

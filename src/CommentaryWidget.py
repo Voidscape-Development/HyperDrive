@@ -66,22 +66,28 @@ class CommentaryWidget(QDockWidget):
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
         self.eyeBt.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
-        col.layout().addWidget(self.eyeBt, Qt.AlignmentFlag.AlignRight)
         self.eyeBt.setPopupMode(QToolButton.InstantPopup)
         menu = QMenu()
         self.eyeBt.setMenu(menu)
 
+        # Commentator cards with only the tag, sponsor and characters; each
+        # card can still show its other fields
+        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
+        self.compactAction.setCheckable(True)
+        self.compactAction.setChecked(
+            SettingsManager.Get("display_options.compact_commentators", False)
+        )
+        self.compactAction.toggled.connect(self.SetCompactPlayers)
         menu.addSection("Players")
 
         self.elements = [
             [QApplication.translate("app", "Real Name"), ["real_name"], "show_name"],
             [
                 QApplication.translate("app", "Socials"),
-                ["twitter", "twitterLabel", "socials"],
+                ["socials"],
                 "show_social",
             ],
             [QApplication.translate("app", "Seed"), ["seed", "seedLabel"], "show_seed"],
-            [QApplication.translate("app", "Birthday"), ["birthday"], "show_birthday"],
             [
                 QApplication.translate("app", "Location"),
                 ["locationLabel", "state", "country"],
@@ -105,18 +111,8 @@ class CommentaryWidget(QDockWidget):
                 )
             )
 
-        # Commentator cards with only the tag, sponsor and characters; each
-        # card can still show its other fields
-        menu.addSeparator()
-        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
-        self.compactAction.setCheckable(True)
-        self.compactAction.setChecked(
-            SettingsManager.Get("display_options.compact_commentators", False)
-        )
-        self.compactAction.toggled.connect(self.SetCompactPlayers)
-
-        row.layout().addStretch()
         row.layout().addWidget(self.eyeBt)
+        row.layout().addStretch()
         col.layout().addWidget(row)
 
         dashboardUrl = (
@@ -124,15 +120,19 @@ class CommentaryWidget(QDockWidget):
             "/commentary-dashboard"
         )
         dashboardLabel = QLabel(
+            QApplication.translate("app", "Dashboard: {0}").format(
+                f"<a href='{dashboardUrl}'>{dashboardUrl}</a>"
+            )
+        )
+        dashboardLabel.setToolTip(
             QApplication.translate(
                 "app",
-                "Open {0} in a browser for the commentary dashboard: the players' info and "
-                "stats, and what's up next.",
-            ).format(f"<a href='{dashboardUrl}'>{dashboardUrl}</a>")
+                "The commentary dashboard, in a browser: the players' info and stats, and "
+                "what's up next.",
+            )
         )
-        dashboardLabel.setWordWrap(True)
         dashboardLabel.setOpenExternalLinks(True)
-        col.layout().addWidget(dashboardLabel)
+        row.layout().addWidget(dashboardLabel)
 
         scrollArea = QScrollArea()
         scrollArea.setFrameShadow(QFrame.Shadow.Plain)
@@ -160,7 +160,8 @@ class CommentaryWidget(QDockWidget):
 
         GameAssetManager.instance.signals.onLoad.connect(self.SetDefaultsFromAssets)
 
-        for x, element in enumerate(self.elements, start=1):
+        # After Compact Player Cards and the Players heading
+        for x, element in enumerate(self.elements, start=2):
             action: QAction = self.eyeBt.menu().actions()[x]
             self.ToggleElements(action, element[1])
 

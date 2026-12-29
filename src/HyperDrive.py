@@ -715,7 +715,7 @@ class Window(QMainWindow):
         self.playerDBBt = self.commandBar.AddWidget(
             BarButton(
                 ThemedIcon("assets/icons/db.svg"),
-                QApplication.translate("app", "Player Database"),
+                QApplication.translate("app", "Players & Media"),
             )
         )
         self.playerDBBt.clicked.connect(lambda: self.playerDBWindow.Open(0))
@@ -751,7 +751,7 @@ class Window(QMainWindow):
         self.downloadAssetsAction = action
 
         self.playerDBWindow = PlayerDBWindow(self)
-        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Player Database"))
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Players && Media"))
         action.setIcon(ThemedIcon("assets/icons/db.svg"))
         action.triggered.connect(lambda: self.playerDBWindow.Open(0))
         action = self.optionsBt.menu().addAction(QApplication.translate("app", "Seed Editor"))

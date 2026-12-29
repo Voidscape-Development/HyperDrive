@@ -14,11 +14,10 @@ def PlayerDisplayElements():
         [QApplication.translate("app", "Real Name"), ["real_name"], "show_name"],
         [
             QApplication.translate("app", "Socials"),
-            ["twitter", "twitterLabel", "socials"],
+            ["socials"],
             "show_social",
         ],
         [QApplication.translate("app", "Seed"), ["seed", "seedLabel"], "show_seed"],
-        [QApplication.translate("app", "Birthday"), ["birthday"], "show_birthday"],
         [
             QApplication.translate("app", "Location"),
             ["locationLabel", "state", "country"],
@@ -39,12 +38,7 @@ def ApplyHiddenElements(playerWidget, hidden):
     object names to hide, everything else from the list is shown."""
     for element in PlayerDisplayElements():
         for name in element[1]:
-            if hasattr(playerWidget, "SetElementVisible"):
-                playerWidget.SetElementVisible(name, name not in hidden)
-                continue
-            widget = playerWidget.findChild(QWidget, name)
-            if widget is not None:
-                widget.setVisible(name not in hidden)
+            playerWidget.SetElementVisible(name, name not in hidden)
 
 
 class DisplayOptionsButton(QToolButton):
@@ -68,7 +62,6 @@ class DisplayOptionsButton(QToolButton):
         menu = QMenu(self)
         self.setMenu(menu)
 
-        menu.addSection(QApplication.translate("app", "Players"))
         self.actions_ = []
         for element in self.elements:
             action: QAction = menu.addAction(element[0])

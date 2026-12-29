@@ -459,7 +459,6 @@ class SettingsWindow(QDialog):
             ("show_name", _tr("settings.show_name", "Real Name")),
             ("show_social", _tr("settings.show_social", "Social Media")),
             ("show_seed", _tr("settings.show_seed", "Seed")),
-            ("show_birthday", _tr("settings.show_birthday", "Birthday")),
             ("show_location", _tr("settings.show_location", "Location")),
             ("show_characters", _tr("settings.show_characters", "Characters")),
             ("show_pronouns", _tr("settings.show_pronouns", "Pronouns")),

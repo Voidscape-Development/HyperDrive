@@ -4,6 +4,9 @@ query TournamentEventsQuery($slug: String!) {
 		name
 		slug
 		shortSlug
+		images(type: "profile") {
+			url
+		}
 		events {
 			id
 			name

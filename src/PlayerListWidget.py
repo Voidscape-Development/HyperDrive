@@ -108,8 +108,7 @@ class PlayerListPage(QWidget):
         # The list's own options, above the player fields in the eye's menu
         menu = self.displayOptions.menu()
         menu.setToolTipsVisible(True)
-        first = menu.actions()[0]
-        menu.insertSection(first, QApplication.translate("app", "Player List"))
+        first = menu.insertSection(menu.actions()[0], QApplication.translate("app", "Players"))
 
         def Option(label, checked, changed, tooltip=""):
             action = QAction(label, menu)
@@ -364,8 +363,14 @@ class PlayerListWidget(QDockWidget):
 
         self.page = PlayerListPage()
         self.tabs.addTab(self.page, QApplication.translate("app", "Main"))
-        for side in (QTabBar.ButtonPosition.LeftSide, QTabBar.ButtonPosition.RightSide):
-            self.tabs.tabBar().setTabButton(0, side, None)
+        # No close button, but its height: the bar is as tall with or without added lists
+        bar = self.tabs.tabBar()
+        spacer = QWidget()
+        spacer.setFixedSize(
+            0, bar.style().pixelMetric(QStyle.PixelMetric.PM_TabCloseIndicatorHeight, None, bar)
+        )
+        bar.setTabButton(0, QTabBar.ButtonPosition.LeftSide, None)
+        bar.setTabButton(0, QTabBar.ButtonPosition.RightSide, spacer)
         for id, name in self.Lists().items():
             self.AddPage(id, name)
 

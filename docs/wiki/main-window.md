@@ -13,7 +13,7 @@ The bar shows what's loaded and holds what applies to every widget.
 | **Completed Sets** | Whether the sets that just finished are being pulled, for the `completed_sets` layouts, and when the next pull is. Click it for **Auto Pull** and to pull now; ⟳ also pulls now |
 | Workspace (layers icon) | Saves the way the widgets are arranged under a name, and switches between saved arrangements. **Reset to Default Arrangement** puts every widget back |
 | Widgets (grid icon) | Shows or hides each widget. The number next to it is how many are hidden |
-| Player database (cylinder icon) | Your saved players (see [Player database](player-database.md)) |
+| Players & Media (cylinder icon) | Your saved players (see [Player database](player-database.md)) |
 | ☰ | The menu (see below) |
 
 When the window is narrow, the bar drops some labels to stay on one row. Their tooltips
@@ -51,9 +51,9 @@ from Start.GG or a request that failed. A new message replaces the one shown.
 | **Always on Top** | Keeps HyperDrive above other windows |
 | **Check for Updates** | Says updates aren't available yet: see [Troubleshooting](troubleshooting.md#updating-hyperdrive) to update |
 | **Download Assets** | Character and stage icons for your games (see [Game assets](game-assets.md)) |
-| **Player Database** | Your saved players (see [Player database](player-database.md)) |
+| **Players & Media** | Your saved players (see [Player database](player-database.md)) |
 | **Seed Editor** | Seeds set by hand (see [Player database](player-database.md#seeds)) |
-| **Player Media**, **Sponsor Logos**, **Team Logos**, **Custom Flags** | The Player Database window's other pages |
+| **Player Media**, **Sponsor Logos**, **Team Logos**, **Custom Flags** | The Players & Media window's other pages |
 | **Layout Themes** | Colors, fonts and options shared by the layouts (see [Layout themes](layout-themes.md)) |
 | **Program Language** | HyperDrive's language (needs a restart) |
 | **Game Asset Language** | The language of character and stage names |
