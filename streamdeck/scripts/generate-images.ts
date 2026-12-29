@@ -1,10 +1,11 @@
 /**
- * Writes the plugin's images: the action list icons, the keys' images until
- * the plugin draws them, and the category icon. Run with `npm run images`
+ * Writes the plugin's images: the action list icons, and the keys' images
+ * until the plugin draws them. Run with `npm run images`
  * after changing an icon (Node.js 22.18 or newer, which runs TypeScript).
  *
- * The marketplace icon (imgs/plugin/marketplace*.png) is HyperDrive's logo,
- * assets/icons/icon.svg, at 144 and 288 pixels.
+ * The images in imgs/plugin/ aren't written here: the category icon
+ * (category.svg) and the marketplace icon (marketplace*.png) are HyperDrive's
+ * logo, assets/icons/icon.svg, the latter at 144 and 288 pixels.
  */
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -36,25 +37,20 @@ const actions: Record<string, { icon: IconName; key: Look }> = {
 	"battle-reset": { icon: "reset", key: { icon: "reset", top: "Hold to reset", bottom: "Reset stocks" } },
 	"stage-strike": { icon: "scissors", key: { icon: "undo", bottom: "Undo" } },
 	stage: { icon: "stage", key: { icon: "stage", bottom: "Stage" } },
+	"set-info": { icon: "trophy", key: { icon: "trophy", main: "3", bottom: "Best of" } },
+	refresh: { icon: "refresh", key: { icon: "refresh", top: "Refresh", bottom: "Bracket" } },
+	"load-player": { icon: "user", key: { icon: "user", top: "Team 1 · Player 1", bottom: "Type a tag" } },
+	game: { icon: "gamepad", key: { icon: "gamepad", top: "Game", bottom: "Pick a game" } },
+	tournament: { icon: "trophy", key: { icon: "trophy", top: "Tournament", bottom: "Load event" } },
 	"bracket-focus": { icon: "bracket", key: { icon: "expand", top: "Bracket", bottom: "Whole bracket" } },
 };
 
 mkdirSync(path.join(root, "actions"), { recursive: true });
 mkdirSync(path.join(root, "keys"), { recursive: true });
-mkdirSync(path.join(root, "plugin"), { recursive: true });
 
 for (const [name, { icon, key }] of Object.entries(actions)) {
 	writeFileSync(path.join(root, "actions", `${name}.svg`), listIcon(icon));
 	writeFileSync(path.join(root, "keys", `${name}.svg`), renderKey(key) + "\n");
 }
-
-// The category icon: HyperDrive's ring with warp lines, in white
-writeFileSync(
-	path.join(root, "plugin", "category.svg"),
-	`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#ffffff" stroke-linecap="round">` +
-		`<circle cx="14" cy="14" r="11" stroke-width="2"/>` +
-		`<path d="M10 9v10M18 9v10M10 14h8" stroke-width="2.4"/>` +
-		`<path d="M2 21h5M21 7h5" stroke-width="1.6" opacity="0.7"/></svg>\n`,
-);
 
 console.log(`Images written to ${root}`);

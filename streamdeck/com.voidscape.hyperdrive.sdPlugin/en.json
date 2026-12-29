@@ -44,7 +44,7 @@
 	},
 	"com.voidscape.hyperdrive.stage-strike": {
 		"Name": "Stage Strike",
-		"Tooltip": "Undo, redo or restart the stage strike, or report the rock-paper-scissors or game winner."
+		"Tooltip": "Undo, redo or restart the stage strike, report the rock-paper-scissors or game winner, or turn a gentleman's pick on or off."
 	},
 	"com.voidscape.hyperdrive.stage": {
 		"Name": "Stage",
@@ -53,6 +53,26 @@
 	"com.voidscape.hyperdrive.bracket-focus": {
 		"Name": "Bracket Focus",
 		"Tooltip": "What the bracket focus layout shows: the whole bracket, a round, the winners or losers side, the set on a scoreboard, a tour, a player's run, or which phase a channel shows."
+	},
+	"com.voidscape.hyperdrive.set-info": {
+		"Name": "Set Info",
+		"Tooltip": "Sets the set's best of or its phase and match (lit while it's the set's), or puts a team on the losers side."
+	},
+	"com.voidscape.hyperdrive.refresh": {
+		"Name": "Refresh",
+		"Tooltip": "Gets the bracket, its sets' results, the stream queue or a scoreboard's player stats again."
+	},
+	"com.voidscape.hyperdrive.load-player": {
+		"Name": "Load Player",
+		"Tooltip": "Loads a player of the player database, by tag, as a scoreboard's player or a commentator."
+	},
+	"com.voidscape.hyperdrive.game": {
+		"Name": "Game",
+		"Tooltip": "Switches the game. Lit while it's the game picked."
+	},
+	"com.voidscape.hyperdrive.tournament": {
+		"Name": "Load Tournament",
+		"Tooltip": "Loads an event, by its URL."
 	},
 	"Localization": {
 		"team": "Team {team}",
@@ -124,6 +144,20 @@
 		"pickPhase": "Pick a phase",
 		"phasesLocal": "Built in HyperDrive",
 		"phasesStartgg": "start.gg",
+		"bestOfLabel": "Best of",
+		"noBestOf": "No best of",
+		"refresh": "Refresh",
+		"bracketSets": "Bracket sets",
+		"streamQueue": "Stream queue",
+		"playerStats": "Player stats",
+		"commentator": "Commentator {commentator}",
+		"pickTag": "Type a tag",
+		"game": "Game",
+		"pickGame": "Pick a game",
+		"tournament": "Tournament",
+		"loadEvent": "Load event",
+		"pickEvent": "Type an event's URL",
+		"gentlemans": "Gentleman's",
 		"status": {
 			"connected": "Connected to {url}",
 			"connecting": "Connecting to {url}…",

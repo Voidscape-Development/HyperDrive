@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Load player</title>
+		<script src="sdpi-components.js"></script>
+		<script src="locales.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="__MSG_loadAs__">
+			<sdpi-select setting="who" default="player">
+				<option value="player">__MSG_scoreboardPlayer__</option>
+				<option value="commentator">__MSG_commentator__</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="__MSG_scoreboard__" data-when="who=player" data-default="player">
+			<sdpi-select setting="scoreboard" datasource="scoreboards" hot-reload default="1"></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="__MSG_team__" data-when="who=player" data-default="player">
+			<sdpi-radio setting="team" default="1">
+				<option value="1">__MSG_team1__</option>
+				<option value="2">__MSG_team2__</option>
+			</sdpi-radio>
+		</sdpi-item>
+		<sdpi-item label="__MSG_number__">
+			<sdpi-textfield setting="player" placeholder="1" pattern="[0-9]*"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="__MSG_tag__">
+			<sdpi-textfield setting="tag"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item>
+			<sdpi-checkbox setting="noMains" label="__MSG_noMains__"></sdpi-checkbox>
+		</sdpi-item>
+		<p class="hd-hint" data-msg="tagHint"></p>
+	</body>
+</html>

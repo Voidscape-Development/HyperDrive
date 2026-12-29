@@ -4,6 +4,7 @@ import { redrawAll, sendStatus } from "./actions/base.ts";
 import { BracketFocusAction, StageStrikeAction } from "./actions/bracket.ts";
 import { DisplayAction } from "./actions/display.ts";
 import { LayoutThemeAction } from "./actions/layout-theme.ts";
+import { GameAction, LoadPlayerAction, RefreshAction, SetInfoAction, TournamentAction } from "./actions/event.ts";
 import { LoadSetAction, ResetAction, ScoreAction, StageAction, SwapTeamsAction, TeamColorAction } from "./actions/scoreboard.ts";
 import { BattlePlayerAction, BattleResetAction, BattleScoreAction } from "./actions/team-battle.ts";
 import { parseAddress } from "./hyperdrive/connection.ts";
@@ -25,6 +26,11 @@ for (const action of [
 	new StageStrikeAction(),
 	new StageAction(),
 	new BracketFocusAction(),
+	new SetInfoAction(),
+	new RefreshAction(),
+	new LoadPlayerAction(),
+	new GameAction(),
+	new TournamentAction(),
 ]) {
 	streamDeck.actions.registerAction(action);
 }

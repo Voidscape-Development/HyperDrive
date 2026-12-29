@@ -135,9 +135,14 @@ action HyperDrive refuses (e.g. nothing to undo).
 | Team Battle Score | Add or Remove type: a team scores (Stock Pool: the other team loses a stock), or undoes a point. Shows the active player | Turn: score or undo. Push or touch: next player |
 | Team Battle Player | Makes the next player, or a given one, active | |
 | Team Battle Reset | Every player's stocks, or the whole battle. Held | |
-| Stage Strike | Undo, redo, restart (held), or the winner of rock-paper-scissors or of the game | |
+| Stage Strike | Undo, redo, restart (held), the winner of rock-paper-scissors or of the game, or a gentleman's pick on/off (lit while on) | |
 | Stage | Sets the stage of the game being played, for the game log and the set's report. Shows the stage's picture, lit while it's the game's stage | |
 | Bracket Focus | The whole bracket, next/previous round, the set on a scoreboard, a tour, a player's run, or which phase a focus channel shows | Turn: next/previous round. Push: follow the scoreboard's set. Touch: whole bracket |
+| Set Info | Sets the best of or the phase and match (lit while it's the set's), or puts a team on the losers side (pressed again, it's off it) | Turn: change the best of. Push or touch: clear it |
+| Refresh | Gets the bracket, its sets' results, the stream queue or a scoreboard's player stats again | |
+| Load Player | Loads a player of the player database, by tag, as a scoreboard's player or a commentator | |
+| Game | Switches the game, lit while it's the game picked | |
+| Load Tournament | Loads an event, by its URL | |
 
 The actions with scoreboards have a scoreboard setting, so one profile can run several
 streams. The plugin's code is in [`streamdeck/`](streamdeck).

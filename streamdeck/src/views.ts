@@ -7,7 +7,7 @@ import type { IconName } from "./render/icons.ts";
 import type { Look, StripLook } from "./render/key.ts";
 import * as hd from "./hyperdrive/state.ts";
 import type { State } from "./hyperdrive/state.ts";
-import type { FocusMode, ResetKind, StrikeCommand } from "./hyperdrive/commands.ts";
+import type { FocusMode, RefreshTarget, ResetKind, StrikeCommand } from "./hyperdrive/commands.ts";
 
 /** Translates a key of en.json's Localization, with {name} placeholders. */
 export type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -22,6 +22,13 @@ export type ResetSettings = { scoreboard?: string; kind?: ResetKind; requireHold
 export type TeamColorSettings = { scoreboard?: string; team?: string; color?: string };
 export type StageSettings = { scoreboard?: string; stage?: string };
 export type LoadSetSettings = { scoreboard?: string; source?: "queue" | "stream" | "selector" };
+/** kind "phase": the phase and/or the match typed */
+export type SetInfoSettings = { scoreboard?: string; kind?: "bestOf" | "losers" | "phase"; bestOf?: string; team?: string; phase?: string; match?: string };
+export type RefreshSettings = { scoreboard?: string; target?: RefreshTarget };
+/** player: the player's number in the team, or the commentator's */
+export type LoadPlayerSettings = { scoreboard?: string; who?: "player" | "commentator"; team?: string; player?: string; tag?: string; noMains?: boolean };
+export type GameSettings = { game?: string; mods?: boolean };
+export type TournamentSettings = { url?: string };
 export type DisplaySettings = { target?: string; action?: "toggle" | "show" | "hide" };
 /** theme: a theme's id, or "next" / "previous" */
 export type LayoutThemeSettings = { theme?: string };
@@ -139,6 +146,66 @@ export function stageKey(t: Translate, s: StageSettings, state: State, image?: s
 		bottom: stage?.name ?? (s.stage ? t("noStage") : t("pickStage")),
 		state: stage && hd.currentStage(state, sb) === stage.codename ? "on" : undefined,
 	};
+}
+
+export function setInfoKey(t: Translate, s: SetInfoSettings, state: State): Look {
+	const sb = num(s.scoreboard, 1);
+	const where = sb > 1 ? t("scoreboardShort", { scoreboard: sb }) : "";
+	if (s.kind === "losers") {
+		const team = teamOf(s.team);
+		const info = hd.scoreboardTeam(state, sb, team);
+		return { color: info?.color, icon: "down", top: teamLabel(t, info?.name, team), bottom: t("losers"), state: info?.losers ? "on" : undefined };
+	}
+	if (s.kind === "phase") {
+		const now = hd.setNames(state, sb);
+		const on = !!(s.phase || s.match) && (!s.phase || s.phase === now.phase) && (!s.match || s.match === now.match);
+		return { icon: "tag", top: s.phase || where, main: s.match, bottom: s.phase || s.match ? "" : t("pickPhase"), state: on ? "on" : undefined };
+	}
+	const bestOf = num(s.bestOf, 3);
+	return { icon: "trophy", top: where, main: String(bestOf), bottom: t("bestOfLabel"), state: hd.bestOf(state, sb) === bestOf ? "on" : undefined };
+}
+
+export function setInfoStrip(t: Translate, s: SetInfoSettings, state: State): StripLook {
+	const sb = num(s.scoreboard, 1);
+	const bestOf = hd.bestOf(state, sb);
+	const { phase, match } = hd.setNames(state, sb);
+	return { icon: "trophy", top: t("scoreboard", { scoreboard: sb }), main: bestOf ? t("bestOf", { bestOf }) : t("noBestOf"), bottom: [phase, match].filter(Boolean).join(" · ") };
+}
+
+const REFRESH: Record<RefreshTarget, string> = { bracket: "bracket", "bracket-sets": "bracketSets", queue: "streamQueue", stats: "playerStats" };
+
+export function refreshKey(t: Translate, s: RefreshSettings): Look {
+	const target = s.target && s.target in REFRESH ? s.target : "bracket";
+	const sb = num(s.scoreboard, 1);
+	return { icon: "refresh", top: target === "stats" && sb > 1 ? t("scoreboardShort", { scoreboard: sb }) : t("refresh"), bottom: t(REFRESH[target]) };
+}
+
+export function loadPlayerKey(t: Translate, s: LoadPlayerSettings, state: State): Look {
+	const number = num(s.player, 1);
+	if (s.who === "commentator") {
+		return { icon: "user", top: t("commentator", { commentator: number }), main: s.tag, bottom: s.tag ? "" : t("pickTag") };
+	}
+	const team = teamOf(s.team);
+	const info = hd.scoreboardTeam(state, num(s.scoreboard, 1), team);
+	return { color: info?.color, icon: "user", top: `${t("team", { team })} · ${t("player", { player: number })}`, main: s.tag, bottom: s.tag ? "" : t("pickTag") };
+}
+
+/** name: the game's, once the action got it */
+export function gameKey(t: Translate, s: GameSettings, state: State, name?: string): Look {
+	const current = hd.get<string>(state, "game.codename");
+	return {
+		icon: "gamepad",
+		top: t("game"),
+		main: s.game ? name || s.game : undefined,
+		bottom: s.game ? "" : t("pickGame"),
+		state: s.game && current === s.game ? "on" : undefined,
+	};
+}
+
+export function tournamentKey(t: Translate, s: TournamentSettings): Look {
+	// start.gg/tournament/<tournament>/event/<event>
+	const [, tournament, event] = /tournament\/([^/?#]+)(?:\/event\/([^/?#]+))?/.exec(s.url ?? "") ?? [];
+	return { icon: "trophy", top: tournament ?? t("tournament"), main: event, bottom: s.url ? t("loadEvent") : t("pickEvent") };
 }
 
 // ---------------------------------------------------------------------------
@@ -334,6 +401,7 @@ const STRIKE: Record<StrikeCommand, { icon: IconName; label: string }> = {
 	reset: { icon: "reset", label: "resetStrike" },
 	rps: { icon: "scissors", label: "rpsWinner" },
 	win: { icon: "trophy", label: "wonGame" },
+	gentlemans: { icon: "users", label: "gentlemans" },
 };
 
 export function strikeKey(t: Translate, s: StrikeSettings, state: State): Look {
@@ -345,7 +413,8 @@ export function strikeKey(t: Translate, s: StrikeSettings, state: State): Look {
 		const info = hd.scoreboardTeam(state, sb, team);
 		return { color: info?.color, icon, top: teamLabel(t, info?.name, team), bottom: t(label) };
 	}
-	return { icon, top: t("scoreboardShort", { scoreboard: sb }), bottom: t(label) };
+	const on = command === "gentlemans" && hd.gentlemans(state, sb);
+	return { icon, top: t("scoreboardShort", { scoreboard: sb }), bottom: t(label), state: on ? "on" : undefined };
 }
 
 // ---------------------------------------------------------------------------

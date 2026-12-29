@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Set info</title>
+		<script src="sdpi-components.js"></script>
+		<script src="locales.js"></script>
+		<script src="common.js"></script>
+	</head>
+	<body>
+		<sdpi-item label="__MSG_scoreboard__">
+			<sdpi-select setting="scoreboard" datasource="scoreboards" hot-reload default="1"></sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="__MSG_set__">
+			<sdpi-select setting="kind" default="bestOf">
+				<option value="bestOf">__MSG_setBestOf__</option>
+				<option value="phase">__MSG_setPhase__</option>
+				<option value="losers">__MSG_setLosers__</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="__MSG_bestOf__" data-when="kind=bestOf" data-default="bestOf">
+			<sdpi-select setting="bestOf" default="3">
+				<option value="1">1</option>
+				<option value="3">3</option>
+				<option value="5">5</option>
+				<option value="7">7</option>
+				<option value="9">9</option>
+			</sdpi-select>
+		</sdpi-item>
+		<sdpi-item label="__MSG_team__" data-when="kind=losers" data-default="bestOf">
+			<sdpi-radio setting="team" default="1">
+				<option value="1">__MSG_team1__</option>
+				<option value="2">__MSG_team2__</option>
+			</sdpi-radio>
+		</sdpi-item>
+		<sdpi-item label="__MSG_phase__" data-when="kind=phase" data-default="bestOf">
+			<sdpi-textfield setting="phase" placeholder="Top 8"></sdpi-textfield>
+		</sdpi-item>
+		<sdpi-item label="__MSG_match__" data-when="kind=phase" data-default="bestOf">
+			<sdpi-textfield setting="match" placeholder="Winners Final"></sdpi-textfield>
+		</sdpi-item>
+		<p class="hd-hint" data-msg="phaseHint" data-when="kind=phase" data-default="bestOf"></p>
+		<p class="hd-hint" data-msg="dialSetInfo"></p>
+	</body>
+</html>
