@@ -723,6 +723,17 @@ def SetLabelIcon(label, path, name, size=LABEL_ICON_SIZE):
     label.setAccessibleName(name)
 
 
+def LevelButton(button):
+    """Makes an icon's tool button a square as tall as the buttons with
+    text. Qt makes one a few pixels taller, with a side that's odd: its
+    icon can't be in the middle of it. Without the arrow of a button with a
+    menu, which would be drawn over the icon's corner."""
+    side = QPushButton("X").sizeHint().height()
+    button.setFixedSize(side, side)
+    button.setStyleSheet("QToolButton::menu-indicator { image: none; }")
+    return button
+
+
 def IconLabel(icon, name):
     """A label showing an icon from assets/icons, with name as its tooltip."""
     label = QLabel(name)

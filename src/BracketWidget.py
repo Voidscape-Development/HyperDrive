@@ -39,7 +39,7 @@ from .Scheduler import (
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatusBar import ShowStatus
-from .Theme import CountSpin, PartStyle, RoundPopup, TextIcon, Theme, ThemedIcon
+from .Theme import CountSpin, LevelButton, PartStyle, RoundPopup, TextIcon, Theme, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 
 SAVE_PATH = "./user_data/bracket_tournament.json"
@@ -261,8 +261,8 @@ class BracketWidget(QDockWidget):
             lambda index: self.focusBar.RenameChannel() if index >= 0 else None
         )
         tabsRow.addWidget(self.channelTabs)
-        btAddChannel = QToolButton()
-        btAddChannel.setText("+")
+        btAddChannel = LevelButton(QToolButton())
+        btAddChannel.setIcon(ThemedIcon("./assets/icons/plus.svg"))
         btAddChannel.setToolTip(
             QApplication.translate(
                 "app",
@@ -271,11 +271,10 @@ class BracketWidget(QDockWidget):
         )
         btAddChannel.clicked.connect(lambda: self.focusBar.AddChannel())
         tabsRow.addWidget(btAddChannel)
-        self.btChannelList = QToolButton()
+        self.btChannelList = LevelButton(QToolButton())
         self.btChannelList.setIcon(ThemedIcon("./assets/icons/chevron_down.svg"))
         self.btChannelList.setToolTip(QApplication.translate("app", "All Channels"))
         self.btChannelList.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
-        self.btChannelList.setStyleSheet("QToolButton::menu-indicator { image: none; }")
         self.channelMenu = QMenu(self)
         self.channelMenu.aboutToShow.connect(self.BuildChannelMenu)
         self.btChannelList.setMenu(self.channelMenu)

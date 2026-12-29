@@ -34,7 +34,7 @@ from .SelectStationWindow import SelectStationWindow
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .StatsUtil import StatsUtil
-from .Theme import COMBO_ARROW_WIDTH, CountSpin, TextIcon, ThemedIcon
+from .Theme import COMBO_ARROW_WIDTH, CountSpin, LevelButton, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 from .TrackingBar import MODE_SET, MODE_STATION, MODE_STREAM, NextQueued, QueueOf, TrackingBar
 from .WidgetLayouts import BuildScoreboardScore, BuildScoreboardTeam
@@ -220,7 +220,7 @@ class ScoreboardWidget(QWidget):
 
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
-        self.eyeBt.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
+        LevelButton(self.eyeBt)
         col.layout().addWidget(self.eyeBt, Qt.AlignmentFlag.AlignRight)
         self.eyeBt.setPopupMode(QToolButton.InstantPopup)
         menu = QMenu()

@@ -18,7 +18,7 @@ from .AssetDownloader import (
 from .GameAssetManager import GameAssetManager
 from .Helpers import AssetCatalog
 from .Helpers.AssetCatalog import BASE_FILES, STATE_INSTALLED, STATE_NEW, STATE_UPDATE
-from .Theme import TextIcon, Theme, ThemedIcon
+from .Theme import LevelButton, TextIcon, Theme, ThemedIcon
 
 LOGO_WIDTH = 64
 LOGO_HEIGHT = 36
@@ -157,14 +157,6 @@ def Button(text=""):
     default, and only the download button should."""
     button = QPushButton(text)
     button.setAutoDefault(False)
-    return button
-
-
-def SquareButton():
-    """An icon's button, as tall as the buttons with text next to it."""
-    button = QToolButton()
-    side = Button("X").sizeHint().height()
-    button.setFixedSize(side, side)
     return button
 
 
@@ -517,7 +509,7 @@ class DownloadRow(QWidget):
         slotLayout.setContentsMargins(0, 0, 0, 0)
         layout.addWidget(slot)
 
-        self.cancelButton = SquareButton()
+        self.cancelButton = LevelButton(QToolButton())
         self.cancelButton.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         self.cancelButton.setAccessibleName(
             QApplication.translate("app", "Cancel {0}").format(job.packName)
@@ -675,7 +667,7 @@ class DownloadsPanel(QFrame):
         self.cancelAllButton = Button(QApplication.translate("app", "Cancel All"))
         self.cancelAllButton.clicked.connect(downloader.CancelAll)
         header.addWidget(self.cancelAllButton)
-        self.collapseButton = SquareButton()
+        self.collapseButton = LevelButton(QToolButton())
         self.collapseButton.setCheckable(True)
         self.collapseButton.setAccessibleName(
             QApplication.translate("app", "Show or Hide the Downloads")
