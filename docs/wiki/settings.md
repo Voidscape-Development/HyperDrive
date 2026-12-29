@@ -23,8 +23,11 @@ HyperDrive restarts: a banner offers to restart it for you.
 
 HyperDrive's own look. Pick a theme from the cards: **Dark**, **Light**, **Follow System**,
 then the ready-made themes, **Midnight**, **Graphite** and **OLED Black** (dark),
-**Synthwave** and **Forest** (colorful dark), **Paper** and **Soft Blue** (light), and **High
-Contrast Dark** and **High Contrast Light**, then your own themes.
+**Synthwave** and **Forest** (colorful dark), **Paper** and **Soft Blue** (light), the looks
+shared with the [layout themes](layout-themes.md) of the same names (**Crimson**, **Inferno**,
+**Espresso**, **Abyss**, **Glacier**, **Frost**, **Pitch**, **Voltage**, **Arcade**,
+**Blackout**, **Dusk**, **Royal** and **Sunset**, dark; **Rosé**, **Sakura** and **Sage**,
+light), and **High Contrast Dark** and **High Contrast Light**, then your own themes.
 
 - **Accent Color** (Dark, Light and Follow system): pick one of the swatches or any color.
 - **Interface Size** (on restart).

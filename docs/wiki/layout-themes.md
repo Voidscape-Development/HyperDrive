@@ -26,6 +26,26 @@ shared look to get started quickly:
 | Clean Minimal | Slate and soft indigo, rounded corners, text as typed, calmer animations |
 | Classic Broadcast | Navy and gold, a TV sports look in Roboto Condensed and UPPERCASE |
 | Daytime | Light backgrounds with dark text and blue highlights, rounded corners |
+| Crimson | Dark warm red, Saira Condensed and UPPERCASE |
+| Inferno | Charcoal with orange and amber, square corners, UPPERCASE, quick animations |
+| Espresso | Warm brown and caramel in Roboto Condensed and UPPERCASE |
+| Abyss | Deep sea teal with an orange second team, rounded corners |
+| Glacier | Deep blue with icy cyan, rounded corners, calmer animations |
+| Frost | Muted arctic blue-grey, flat colors, calmer animations |
+| Pitch | Turf green with lime and yellow in Roboto Condensed and UPPERCASE |
+| Voltage | Near-black with electric lime, square corners, UPPERCASE, quick animations |
+| Arcade | Phosphor green and amber on black, square corners, UPPERCASE, quick animations |
+| Blackout | Black and white with one red, square corners, UPPERCASE, no gradients |
+| Dusk | Charcoal with soft violet and pink, rounded corners, calmer animations |
+| Royal | Deep purple and gold, UPPERCASE |
+| Sunset | Magenta fading to plum with coral and gold, very rounded corners |
+| Rosé | Light blush pink with raspberry, in Roboto |
+| Sakura | Light pink with raspberry and violet, rounded corners |
+| Sage | Light green-grey with deep green and amber, rounded corners |
+
+Those sixteen have an application theme of the same name in
+[Settings › Appearance](hyperdrive://open/settings/appearance), so HyperDrive's window can
+match the layouts.
 
 They only change colors, fonts, corners and animations, never what the layouts show
 (avatars, seeds, pronouns, flags...), so switching between them never hides anything.
