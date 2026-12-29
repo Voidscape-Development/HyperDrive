@@ -9,6 +9,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
+from .Helpers.CustomPlayerCompleter import TagHtml
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .Theme import Blend, Theme, ThemedIcon
@@ -563,6 +564,7 @@ class SetDetails(QFrame):
             names.setSpacing(0)
             name = QLabel()
             name.setFont(ScaledFont(self.font(), 1.15, bold=True))
+            name.setTextFormat(Qt.TextFormat.RichText)
             name.setWordWrap(True)
             names.addWidget(name)
             members = QLabel()
@@ -662,7 +664,11 @@ class SetDetails(QFrame):
         members = TeamMembers(s)
         for i, side in enumerate(self.sides):
             side["seed"].setText(SeedText(s.get(f"p{i + 1}_seed")))
-            side["name"].setText(s.get(f"p{i + 1}_name") or QApplication.translate("app", "TBD"))
+            # A player's sponsor in the accent color, like the other windows show it
+            name = s.get(f"p{i + 1}_name") or QApplication.translate("app", "TBD")
+            tag = name if members[i] else ShortName(s, i) or name
+            sponsor = name[: -len(tag)].rstrip(" |") if name.endswith(tag) else ""
+            side["name"].setText(TagHtml(sponsor, tag if sponsor else name))
             side["members"].setText(members[i])
             side["members"].setVisible(bool(members[i]))
             side["score"].setText(str(scores[i]) if showScore else "")
