@@ -2,7 +2,6 @@ import threading
 import traceback
 
 from loguru import logger
-from qtpy import uic
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -13,9 +12,9 @@ from .Helpers import SocialsHelper
 from .Helpers.BadWordFilter import BadWordFilter
 from .Helpers.CountryHelper import CountryHelper
 from .Helpers.CustomPlayerCompleter import CustomPlayerCompleter
-from .Helpers.DirHelper import ResolvePath
 from .Helpers.PronounHelper import PronounHelper
 from .Helpers.QtHelper import OnFirstFocus
+from .PlayerCardLayout import BuildScoreboardPlayer
 from .PlayerDB import PlayerDB
 from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
@@ -70,7 +69,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         self.losers = False
 
-        uic.loadUi(ResolvePath("src/layout/ScoreboardPlayer.ui"), self)
+        BuildScoreboardPlayer(self)
 
         self.socialsChips = SocialsChips(self)
         self.findChild(QHBoxLayout, "socialsLayout").insertWidget(0, self.socialsChips)
