@@ -146,9 +146,7 @@ class PlayerDragBoard(QObject):
     def Register(self, player):
         """Adds the grip to the player's header and takes drops on it."""
         grip = _Grip(player, self)
-        header = player.titleRow
-        if header is not None:
-            header.insertWidget(0, grip)
+        player.titleRow.insertWidget(0, grip)
         player.dragGrip = grip
         player.dropTarget = _DropTarget(player, self)
         return grip
