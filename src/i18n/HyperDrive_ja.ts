@@ -4074,7 +4074,7 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../SocialsWidget.py" line="142"/>
+        <location filename="../SocialsWidget.py" line="144"/>
         <location filename="../PlayerMediaTabs.py" line="226"/>
         <location filename="../BracketWidget.py" line="639"/>
         <location filename="../StreamQueueWidget.py" line="242"/>
