@@ -1239,7 +1239,7 @@ class PlayerDBWindow(QDialog):
             event.ignore()
             return
         self.playersTab.Revert()
-        # Opened again, the media start from the first person
+        # Opened again, the media start with nobody picked
         self.mediaTab.SetPerson("", "")
         # Not QDialog's closeEvent: it calls reject(), which is closing already, and stays open
         event.accept()

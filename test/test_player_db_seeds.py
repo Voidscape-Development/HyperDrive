@@ -1,5 +1,5 @@
 # Checks editing the player database (renames, duplicate tags, deletes) and
-# the seeds set by hand in SeedManager.
+# the seeds set by hand in SeedManager, and the Player Media list.
 # Run from the repository root: python test/test_player_db_seeds.py
 import os
 import sys
@@ -241,12 +241,48 @@ def TestSeeds():
     assert SeedManager.overrides == {} and SeedManager.GetSeed("Alice") == 7
 
 
+def TestMediaList():
+    """The Player Media list picks nobody by itself, and is filled again
+    where it was instead of jumping to the person shown."""
+    # Its imports read the repository's assets
+    os.chdir(repoDir)
+    from src.PlayerMediaTabs import PlayerMediaTab
+
+    os.chdir(workDir)
+
+    PlayerDB.database = {f"P{i:03}": {"gamerTag": f"P{i:03}"} for i in range(200)}
+    tab = PlayerMediaTab()
+    tab.resize(900, 500)
+    tab.show()
+    app.processEvents()
+    bar = tab.list.verticalScrollBar()
+    assert tab.Person() == ("", "") and not tab.list.currentIndex().isValid()
+
+    # A player's Media button shows them
+    tab.SetPerson("", "P150")
+    app.processEvents()
+    assert tab.list.currentIndex().data() == "P150" and bar.value() > 0
+
+    # Coming back to the page keeps them picked, and the list where it was left
+    bar.setValue(0)
+    tab.hide()
+    tab.show()
+    app.processEvents()
+    assert tab.list.currentIndex().data() == "P150" and bar.value() == 0
+    assert tab.Person() == ("", "P150")
+    bar.setValue(bar.maximum() // 2)
+    tab.RefreshList()
+    assert bar.value() == bar.maximum() // 2
+    tab.close()
+
+
 if __name__ == "__main__":
     try:
         TestMigrateFromJSON()
         TestReloadAfterExternalEdit()
         TestUpdatePlayer()
         TestSeeds()
+        TestMediaList()
     finally:
         os.chdir(repoDir)
     print("OK")
