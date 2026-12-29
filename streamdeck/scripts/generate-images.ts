@@ -36,6 +36,11 @@ const actions: Record<string, { icon: IconName; key: Look }> = {
 	"battle-reset": { icon: "reset", key: { icon: "reset", top: "Hold to reset", bottom: "Reset stocks" } },
 	"stage-strike": { icon: "scissors", key: { icon: "undo", bottom: "Undo" } },
 	stage: { icon: "stage", key: { icon: "stage", bottom: "Stage" } },
+	"set-info": { icon: "trophy", key: { icon: "trophy", main: "3", bottom: "Best of" } },
+	refresh: { icon: "refresh", key: { icon: "refresh", top: "Refresh", bottom: "Bracket" } },
+	"load-player": { icon: "user", key: { icon: "user", top: "Team 1 · Player 1", bottom: "Type a tag" } },
+	game: { icon: "gamepad", key: { icon: "gamepad", top: "Game", bottom: "Pick a game" } },
+	tournament: { icon: "trophy", key: { icon: "trophy", top: "Tournament", bottom: "Load event" } },
 	"bracket-focus": { icon: "bracket", key: { icon: "expand", top: "Bracket", bottom: "Whole bracket" } },
 };
 

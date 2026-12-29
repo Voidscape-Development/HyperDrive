@@ -5,7 +5,11 @@
 
 import type { DisplayTarget } from "./state.ts";
 
-export type Request = { path: string; method?: "GET" | "POST"; body?: unknown };
+/** timeout: for links that answer once HyperDrive is done, in ms */
+export type Request = { path: string; method?: "GET" | "POST"; body?: unknown; timeout?: number };
+
+/** For links that wait for start.gg, or for a game to load */
+const SLOW = 130_000;
 
 const enc = encodeURIComponent;
 
@@ -32,7 +36,42 @@ export const scoreboard = {
 	loadNextQueued: (sb: number): Request => ({ path: `/stream-queue/load-next?scoreboard=${sb}` }),
 	/** Opens the set selection window in HyperDrive */
 	openSetSelector: (sb: number): Request => ({ path: `/scoreboard${sb}-open-set` }),
+	/** The set's best of, phase or match, or whether a team is on the losers side */
+	setInfo: (sb: number, info: Record<string, string | number | boolean>): Request => ({
+		path: `/scoreboard${sb}-set?${Object.entries(info).map(([k, v]) => `${k}=${enc(v)}`).join("&")}`,
+	}),
+	/** A player of the player database, by tag. player: from 1 */
+	loadPlayer: (sb: number, team: number, player: number, tag: string, noMains = false): Request => ({
+		path: `/scoreboard${sb}-load-player-from-tag-${team}-${player}?tag=${enc(tag)}${noMains ? "&no-mains" : ""}`,
+	}),
 };
+
+/** commentator: from 1 */
+export const loadCommentator = (commentator: number, tag: string, noMains = false): Request => ({
+	path: `/load-commentator-from-tag-${commentator}?tag=${enc(tag)}${noMains ? "&no-mains" : ""}`,
+});
+
+export type RefreshTarget = "bracket" | "bracket-sets" | "queue" | "stats";
+
+/** Gets the bracket, its sets' results, the stream queue or a scoreboard's player stats again */
+export const refresh = (target: RefreshTarget, sb: number): Request => ({
+	path: { bracket: "/update-bracket", "bracket-sets": "/update-bracket-sets", queue: "/stream-queue/refresh", stats: `/scoreboard${sb}-stats-refresh` }[target],
+	timeout: SLOW,
+});
+
+/** Answers once the game's assets are loaded */
+export const setGame = (codename: string, mods: boolean): Request => ({
+	path: "/update-game",
+	method: "POST",
+	body: { codename, mods_active: mods },
+	timeout: SLOW,
+});
+
+/** The games HyperDrive has: {codename: {name}} */
+export const games: Request = { path: "/games" };
+
+/** An event's URL */
+export const setTournament = (url: string): Request => ({ path: `/set-tournament?url=${enc(url)}` });
 
 /** A layout theme by its id or name, or "next" / "previous" */
 export const layoutTheme = (theme: string): Request => ({ path: `/layout-theme/${enc(theme)}` });
@@ -56,12 +95,15 @@ export const teamBattle = {
 	reset: (): Request => ({ path: "/team-battle-reset" }),
 };
 
-export type StrikeCommand = "undo" | "redo" | "reset" | "rps" | "win";
+export type StrikeCommand = "undo" | "redo" | "reset" | "rps" | "win" | "gentlemans";
 
 export const stageStrike = {
-	/** team: the winner, for "rps" and "win" */
-	run: (sb: number, command: StrikeCommand, team?: number): Request => {
+	/** team: the winner, for "rps" and "win". gentlemans: turned on or off */
+	run: (sb: number, command: StrikeCommand, team?: number, gentlemans?: boolean): Request => {
 		const body: Record<string, unknown> = { scoreboardNumber: sb };
+		if (command === "gentlemans") {
+			body.value = gentlemans;
+		}
 		if (command === "rps" || command === "win") {
 			// The stage strike's players are 0 (left) and 1 (right)
 			body.winner = (team ?? 1) - 1;
@@ -72,6 +114,7 @@ export const stageStrike = {
 			reset: "/stage_strike_reset",
 			rps: "/stage_strike_rps_win",
 			win: "/stage_strike_match_win",
+			gentlemans: "/stage_strike_set_gentlemans",
 		}[command];
 		return { path, method: "POST", body };
 	},

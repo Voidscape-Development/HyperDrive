@@ -86,7 +86,7 @@ export abstract class HyperDriveAction<T extends JsonObject> extends SingletonAc
 
 	/** Runs a HyperDrive command; an alert on the key or dial if it fails. */
 	protected async run(action: KeyAction<T> | DialAction<T>, request: Request, showOk = false): Promise<boolean> {
-		const result = await hyperdrive.command(request.path, { method: request.method, body: request.body });
+		const result = await hyperdrive.command(request.path, request);
 		if (!result.ok) {
 			streamDeck.logger.warn(`${request.path} failed: ${result.status} ${result.body.slice(0, 200)}`);
 			await action.showAlert();

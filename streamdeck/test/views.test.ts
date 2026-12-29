@@ -150,7 +150,43 @@ describe("views", () => {
 		expect(views.focusKey(t, { mode: "projected" }, { bracket: { focus: { main: { mode: "all" } } } })).toMatchObject({ state: undefined });
 	});
 
+	it("lights the set's best of, phase and losers side", () => {
+		const set = { score: { "1": { best_of: 5, phase: "Top 8", match: "Winners Final", team: { "2": { losers: true } } } } };
+		expect(views.setInfoKey(t, { bestOf: "5" }, set)).toMatchObject({ main: "5", bottom: "Best of", state: "on" });
+		expect(views.setInfoKey(t, {}, set)).toMatchObject({ main: "3", state: undefined });
+		expect(views.setInfoKey(t, { kind: "losers", team: "2" }, set)).toMatchObject({ top: "Team 2", bottom: "Losers", state: "on" });
+		expect(views.setInfoKey(t, { kind: "losers" }, set).state).toBeUndefined();
+		expect(views.setInfoKey(t, { kind: "phase", phase: "Top 8", match: "Winners Final" }, set)).toMatchObject({ top: "Top 8", main: "Winners Final", state: "on" });
+		// An empty one isn't set, so it isn't compared
+		expect(views.setInfoKey(t, { kind: "phase", match: "Winners Final" }, set).state).toBe("on");
+		expect(views.setInfoKey(t, { kind: "phase", phase: "Pools" }, set).state).toBeUndefined();
+		expect(views.setInfoKey(t, { kind: "phase" }, set)).toMatchObject({ bottom: "Pick a phase", state: undefined });
+		expect(views.setInfoStrip(t, {}, set)).toMatchObject({ top: "Scoreboard 1", main: "Best of 5", bottom: "Top 8 · Winners Final" });
+		expect(views.setInfoStrip(t, {}, {}).main).toBe("No best of");
+	});
+
+	it("shows what the event keys load", () => {
+		expect(views.refreshKey(t, { target: "stats", scoreboard: "2" })).toMatchObject({ top: "SB2", bottom: "Player stats" });
+		expect(views.loadPlayerKey(t, { team: "2", player: "2", tag: "Bob" }, state)).toMatchObject({ color: "#2e89ff", top: "Team 2 · Player 2", main: "Bob" });
+		expect(views.loadPlayerKey(t, { who: "commentator" }, state)).toMatchObject({ top: "Commentator 1", bottom: "Type a tag" });
+		expect(views.gameKey(t, { game: "ssbu" }, { game: { codename: "ssbu" } }, "Smash Ultimate")).toMatchObject({ main: "Smash Ultimate", state: "on" });
+		expect(views.gameKey(t, { game: "sf6" }, { game: { codename: "ssbu" } })).toMatchObject({ main: "sf6", state: undefined });
+		expect(views.gameKey(t, {}, state).bottom).toBe("Pick a game");
+		expect(views.tournamentKey(t, { url: "https://www.start.gg/tournament/big-house/event/ultimate-singles/overview" })).toMatchObject({
+			top: "big-house",
+			main: "ultimate-singles",
+			bottom: "Load event",
+		});
+		expect(views.tournamentKey(t, {})).toMatchObject({ top: "Tournament", bottom: "Type an event's URL" });
+	});
+
+	it("lights a gentleman's pick", () => {
+		expect(views.strikeKey(t, { command: "gentlemans" }, { score: { "1": { stage_strike: { gentlemans: true } } } })).toMatchObject({ bottom: "Gentleman's", state: "on" });
+		expect(views.strikeKey(t, { command: "gentlemans" }, state).state).toBeUndefined();
+	});
+
 	it("has every translation it uses", () => {
+		for (const target of ["bracket", "bracket-sets", "queue", "stats"] as const) views.refreshKey(t, { target });
 		const all: views.Translate = (key, values) => t(key, values);
 		for (const kind of ["scores", "match", "players", "all"] as const) views.resetKey(all, { kind });
 		for (const command of ["undo", "redo", "reset", "rps", "win"] as const) views.strikeKey(all, { command }, state);

@@ -34,6 +34,8 @@ export const ICONS = {
 	follow: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
 	stocks: "M12 21s-8-5-8-11a5 5 0 0 1 8-3 5 5 0 0 1 8 3c0 6-8 11-8 11z",
 	stage: "M3 15h18l-3 5H6zM4 10h5M15 10h5M9 5h6",
+	refresh: "M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4",
+	gamepad: "M6 8h12a4 4 0 0 1 0 8H6a4 4 0 0 1 0-8zM8 10.5v3M6.5 12h3M15 12h.01M17.5 12h.01",
 	offline: "M2 2l20 20M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-9.6 4.8M12 17v5",
 } as const;
 

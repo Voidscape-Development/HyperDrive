@@ -1,7 +1,7 @@
 import { action, type DialAction, type KeyAction } from "@elgato/streamdeck";
 
 import { bracketFocus, stageStrike } from "../hyperdrive/commands.ts";
-import { bracketChannels, type State } from "../hyperdrive/state.ts";
+import { bracketChannels, gentlemans, type State } from "../hyperdrive/state.ts";
 import type { Look, StripLook } from "../render/key.ts";
 import {
 	focusKey,
@@ -16,7 +16,7 @@ import {
 import { hyperdrive, t } from "../plugin-context.ts";
 import { HyperDriveAction, type Item } from "./base.ts";
 
-/** Stage strike: undo, redo, reset, or a team won rock-paper-scissors or a game. */
+/** Stage strike: undo, redo, reset, a team won rock-paper-scissors or a game, or a gentleman's pick on/off. */
 @action({ UUID: "com.voidscape.hyperdrive.stage-strike" })
 export class StageStrikeAction extends HyperDriveAction<StrikeSettings> {
 	protected key(s: StrikeSettings, state: State, t: Translate): Look {
@@ -35,7 +35,10 @@ export class StageStrikeAction extends HyperDriveAction<StrikeSettings> {
 			return;
 		}
 		const command = s.command ?? "undo";
-		await this.run(key, stageStrike.run(num(s.scoreboard, 1), command, teamOf(s.team)), command !== "rps" && command !== "win");
+		const sb = num(s.scoreboard, 1);
+		// A gentleman's pick is turned off when it's on
+		const request = stageStrike.run(sb, command, teamOf(s.team), !gentlemans(hyperdrive.state, sb));
+		await this.run(key, request, command !== "rps" && command !== "win" && command !== "gentlemans");
 	}
 }
 

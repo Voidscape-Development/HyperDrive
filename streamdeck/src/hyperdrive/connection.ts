@@ -140,9 +140,9 @@ export class HyperDriveConnection extends EventEmitter<Events> {
 	 * Calls one of the web server's links, e.g. "/scoreboard1-team1-scoreup".
 	 * Never throws: an unreachable HyperDrive is status 0.
 	 */
-	async command(path: string, init: { method?: "GET" | "POST"; body?: unknown } = {}): Promise<CommandResult> {
+	async command(path: string, init: { method?: "GET" | "POST"; body?: unknown; timeout?: number } = {}): Promise<CommandResult> {
 		const controller = new AbortController();
-		const timer = setTimeout(() => controller.abort(), this.#timeoutMs);
+		const timer = setTimeout(() => controller.abort(), init.timeout ?? this.#timeoutMs);
 		try {
 			const response = await fetch(this.url + path, {
 				method: init.method ?? (init.body === undefined ? "GET" : "POST"),
@@ -152,7 +152,7 @@ export class HyperDriveConnection extends EventEmitter<Events> {
 			});
 			const body = await response.text();
 			// Some actions answer 200 with an error message
-			const ok = response.ok && !/^\s*ERROR\b/i.test(body);
+			const ok = response.ok && !/^\s*(ERROR\b|NO_|Could not)/i.test(body);
 			return { ok, status: response.status, body };
 		} catch (e) {
 			return { ok: false, status: 0, body: e instanceof Error ? e.message : String(e) };

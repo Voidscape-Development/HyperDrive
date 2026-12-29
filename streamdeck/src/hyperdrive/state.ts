@@ -85,6 +85,17 @@ export function bestOf(state: State, scoreboard: number): number {
 	return Number(get(state, `score.${scoreboard}.best_of`)) || 0;
 }
 
+/** The set's phase and match (round) names. */
+export function setNames(state: State, scoreboard: number): { phase: string; match: string } {
+	const data = get<State>(state, `score.${scoreboard}`);
+	return { phase: String(data?.phase ?? ""), match: String(data?.match ?? "") };
+}
+
+/** Whether the game being struck is a gentleman's pick. */
+export function gentlemans(state: State, scoreboard: number): boolean {
+	return get(state, `score.${scoreboard}.stage_strike.gentlemans`) === true;
+}
+
 /** The set a stream's queue loads next into the scoreboard, as "A vs B". */
 export function nextQueuedSet(state: State, scoreboard: number): string | undefined {
 	const streams = get<State[]>(state, "stream_queue.streams");
