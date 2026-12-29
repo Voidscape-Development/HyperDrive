@@ -11,7 +11,7 @@ from .PlayerDrag import PlayerDragBoard
 from .ScoreboardPlayerWidget import ScoreboardPlayerWidget
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import CountSpin, ThemedIcon
+from .Theme import CountSpin, LevelButton, ThemedIcon
 
 
 class CommentaryWidget(QDockWidget):
@@ -65,7 +65,7 @@ class CommentaryWidget(QDockWidget):
 
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
-        self.eyeBt.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
+        LevelButton(self.eyeBt)
         self.eyeBt.setPopupMode(QToolButton.InstantPopup)
         menu = QMenu()
         self.eyeBt.setMenu(menu)

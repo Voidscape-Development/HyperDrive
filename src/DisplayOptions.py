@@ -3,7 +3,7 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .SettingsManager import SettingsManager
-from .Theme import ThemedIcon
+from .Theme import LevelButton, ThemedIcon
 
 
 def PlayerDisplayElements():
@@ -57,7 +57,7 @@ class DisplayOptionsButton(QToolButton):
 
         self.setIcon(ThemedIcon("assets/icons/eye.svg"))
         self.setToolTip(QApplication.translate("app", "Display Options"))
-        self.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
+        LevelButton(self)
         self.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu = QMenu(self)
         self.setMenu(menu)

@@ -362,7 +362,12 @@ class PlayerMediaTab(QWidget):
             if DynamicExport.FolderKey(stem) not in known:
                 Add("", stem)
 
+        # Filled again where it was, not jumped back to the person shown
+        scroll = self.list.verticalScrollBar().value()
+        # Emptying it row by row moves the selection down to the last person
+        self.list.selectionModel().blockSignals(True)
         self.model.clear()
+        self.list.selectionModel().blockSignals(False)
         for team, name, inDB in people.values():
             avatar = MediaHelper.FindAvatar(team, name)
             hasAvatar = avatar is not None
@@ -382,17 +387,20 @@ class PlayerMediaTab(QWidget):
             item.setToolTip("\n".join(notes))
             self.model.appendRow(item)
         self.proxy.sort(0)
-        self.SelectPerson()
+        self.SelectPerson(scroll=False)
+        self.list.doItemsLayout()
+        self.list.verticalScrollBar().setValue(scroll)
 
-    def SelectPerson(self):
-        """Selects the person shown in the list, or shows the first one
-        when there's nobody yet."""
+    def SelectPerson(self, scroll=True):
+        """Selects the person shown in the list, if there's one."""
         person = PersonKey(self.Person())
         for row in range(self.proxy.rowCount()):
             index = self.proxy.index(row, 0)
-            if not person[1] or PersonKey(index.data(PersonRole)) == person:
+            if PersonKey(index.data(PersonRole)) == person:
                 self.list.setCurrentIndex(index)
-                return self.list.scrollTo(index)
+                if scroll:
+                    self.list.scrollTo(index)
+                return
         self.list.clearSelection()
 
     def PersonSelected(self, current, _previous=None):

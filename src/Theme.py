@@ -695,15 +695,16 @@ class _LabelIconRefresher(QObject):
     """Draws a label's icon again when the theme changes: a pixmap, unlike
     an icon on a button, keeps the colors it was drawn with."""
 
-    def __init__(self, label, icon):
+    def __init__(self, label, icon, size):
         super().__init__(label)
         self.label = label
         self.icon = icon
+        self.size = size
         self.Draw()
         label.installEventFilter(self)
 
     def Draw(self):
-        self.label.setPixmap(self.icon.pixmap(LABEL_ICON_SIZE, LABEL_ICON_SIZE))
+        self.label.setPixmap(self.icon.pixmap(self.size, self.size))
 
     def eventFilter(self, obj, event):
         if event.type() in (QEvent.Type.PaletteChange, QEvent.Type.StyleChange):
@@ -711,15 +712,34 @@ class _LabelIconRefresher(QObject):
         return False
 
 
-def SetLabelIcon(label, path, name):
+def SetLabelIcon(label, path, name, size=LABEL_ICON_SIZE):
     """Shows the icon at path (from assets/icons) in label instead of its
     text, in the theme's colors, with name as its tooltip."""
-    _LabelIconRefresher(label, ThemedIcon(path))
+    _LabelIconRefresher(label, ThemedIcon(path), size)
     # As wide as the icon, not as the text it replaces
     label.setMinimumWidth(0)
-    label.setFixedWidth(LABEL_ICON_SIZE + 4)
+    label.setFixedWidth(size + 4)
     label.setToolTip(name)
     label.setAccessibleName(name)
+
+
+def LevelButton(button):
+    """Makes an icon's tool button a square as tall as the buttons with
+    text. Qt makes one a few pixels taller, with a side that's odd: its
+    icon can't be in the middle of it. Without the arrow of a button with a
+    menu, which would be drawn over the icon's corner."""
+    side = QPushButton("X").sizeHint().height()
+    button.setFixedSize(side, side)
+    button.setStyleSheet("QToolButton::menu-indicator { image: none; }")
+    return button
+
+
+def LevelLabel(label):
+    """Lifts a label's text to the middle of its line, level with the icons
+    of the buttons next to it: some fonts draw their capitals lower (see
+    CapDrop)."""
+    label.setContentsMargins(0, 0, 0, 2 * Theme.CapDrop())
+    return label
 
 
 def IconLabel(icon, name):

@@ -36,7 +36,7 @@ from .Settings.Controls import (
 )
 from .SettingsManager import SettingsManager
 from .SocialsWidget import SetPlatformIcon
-from .Theme import TextIcon, Theme, ThemedIcon
+from .Theme import LABEL_ICON_SIZE, TextIcon, Theme, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
 # A player's mains (en_names) in the Players list, and the player in the Seeds list
@@ -359,13 +359,14 @@ class PlayersTab(QWidget):
             key = "twitter" if platform == "twitter" else "social." + platform
             edit = self.socialEdits[platform] = Field(self.socialsGroup, name, QLineEdit(), key)
             icon = QLabel()
-            if SetPlatformIcon(icon, platform):
-                # Centred on the name's letters, which sit below its line's middle
+            row = edit.parentWidget()
+            # As odd or even as the name is tall: both are centred on the row's
+            # middle, like the field, instead of half a pixel off it
+            size = LABEL_ICON_SIZE + (row.label.sizeHint().height() - LABEL_ICON_SIZE) % 2
+            if SetPlatformIcon(icon, platform, size):
                 icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                icon.setContentsMargins(0, 2, 0, 0)
-                titleLine = edit.parentWidget().titleLine
-                titleLine.insertWidget(0, icon, 0, Qt.AlignmentFlag.AlignVCenter)
-                titleLine.setAlignment(edit.parentWidget().label, Qt.AlignmentFlag.AlignVCenter)
+                row.titleLine.insertWidget(0, icon, 0, Qt.AlignmentFlag.AlignVCenter)
+                row.titleLine.setAlignment(row.label, Qt.AlignmentFlag.AlignVCenter)
         self.twitter = self.socialEdits["twitter"]
         # The player's socials on platforms without a row, kept as they are
         self.otherSocials = {}
@@ -838,9 +839,10 @@ class PlayersTab(QWidget):
             self.ShowStatus("", "muted")
 
     def ShowSocials(self, shown):
-        self.socialsToggle.setArrowType(
-            Qt.ArrowType.DownArrow if shown else Qt.ArrowType.RightArrow
-        )
+        # The app's own chevron, level with the header's capitals: Qt's arrow
+        # is at the middle of the line whatever the font
+        chevron = "chevron_down" if shown else "chevron_right"
+        self.socialsToggle.setIcon(TextIcon(f"./assets/icons/{chevron}.svg"))
         for line, row in self.socialsGroup.entries:
             row.setVisible(shown)
             if line:
@@ -895,6 +897,9 @@ class PlayersTab(QWidget):
 
 
 class SeedsTab(SettingsPage):
+    # Of the list, and of each of its seed columns
+    TABLE_WIDTH = 620
+    SEED_COLUMN_WIDTH = 140
     COLUMN_PLAYER = 0
     COLUMN_IMPORTED = 1
     COLUMN_SEED = 2
@@ -916,26 +921,49 @@ class SeedsTab(SettingsPage):
         self.refreshTimer.setInterval(0)
         self.refreshTimer.timeout.connect(self.RefreshList)
 
+        # The list with its filters on the left: three short columns, not
+        # across the whole window. Seeding by hand on the right
+        columns = self.AddLayout(QHBoxLayout(), 1)
+        columns.setSpacing(16)
+        listBox = QWidget()
+        listBox.setMaximumWidth(self.TABLE_WIDTH)
+        left = QVBoxLayout(listBox)
+        left.setContentsMargins(0, 0, 0, 0)
+        left.setSpacing(12)
+        columns.addWidget(listBox, 1)
+        right = QVBoxLayout()
+        right.setSpacing(12)
+        columns.addLayout(right, 1)
+
+        filterRow = QHBoxLayout()
+        left.addLayout(filterRow)
+        self.search = SearchField(QApplication.translate("app", "Search players..."))
+        filterRow.addWidget(self.search, 1)
+        self.onlySeeded = QCheckBox(QApplication.translate("app", "Only Seeded Players"))
+        self.onlySeeded.setChecked(True)
+        self.onlySeeded.toggled.connect(lambda _: self.RefreshList())
+        filterRow.addWidget(self.onlySeeded)
+
         # Seed a player that may not be in the list yet
-        addBox = QWidget()
-        addRow = QHBoxLayout(addBox)
-        addRow.setContentsMargins(0, 0, 0, 0)
-        self.AddGroup().AddRow(
-            SettingRow(
-                QApplication.translate("app", "Seed a Player by Hand"),
-                addBox,
-                QApplication.translate("app", "Also someone who isn't in the list yet"),
-                reset=False,
-            )
+        group = SettingsGroup(QApplication.translate("app", "Seed a Player by Hand"))
+        group.setMaximumWidth(self.TABLE_WIDTH)
+        right.addWidget(group)
+        addBox = QVBoxLayout()
+        addBox.setContentsMargins(12, 6, 12, 10)
+        addBox.setSpacing(8)
+        group.layout.addLayout(addBox)
+        addBox.addWidget(
+            Description(QApplication.translate("app", "Also someone who isn't in the list yet"))
         )
         self.addTag = QLineEdit()
-        self.addTag.setMinimumWidth(FIELD_WIDTH)
         self.addTag.setPlaceholderText(QApplication.translate("app", "Player tag"))
         self.tagCompleter = QCompleter()
         self.tagCompleter.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.tagCompleter.setFilterMode(Qt.MatchFlag.MatchContains)
         self.addTag.setCompleter(self.tagCompleter)
-        addRow.addWidget(self.addTag, 3)
+        addBox.addWidget(self.addTag)
+        addRow = QHBoxLayout()
+        addBox.addLayout(addRow)
         self.addSeed = QSpinBox()
         self.addSeed.setRange(1, 100000)
         self.addSeed.setPrefix(QApplication.translate("app", "Seed") + " ")
@@ -945,17 +973,9 @@ class SeedsTab(SettingsPage):
         self.addBt.clicked.connect(self.AddSeed)
         self.addTag.returnPressed.connect(self.AddSeed)
         addRow.addWidget(self.addBt)
-
-        filterRow = self.AddLayout(QHBoxLayout())
-        self.search = SearchField(QApplication.translate("app", "Search players..."))
-        filterRow.addWidget(self.search, 1)
-        self.onlySeeded = QCheckBox(QApplication.translate("app", "Only Seeded Players"))
-        self.onlySeeded.setChecked(True)
-        self.onlySeeded.toggled.connect(lambda _: self.RefreshList())
-        filterRow.addWidget(self.onlySeeded)
         self.countLabel = Description("")
-        self.countLabel.setWordWrap(False)
-        filterRow.addWidget(self.countLabel)
+        right.addWidget(self.countLabel)
+        right.addStretch()
 
         self.model = QStandardItemModel()
         self.model.itemChanged.connect(self.ItemChanged)
@@ -982,8 +1002,7 @@ class SeedsTab(SettingsPage):
             self.COLUMN_PLAYER, PlayerTagDelegate(self.table, PlayerRole)
         )
         self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
-        self.table.horizontalHeader().setStretchLastSection(True)
-        self.AddWidget(self.table, 1)
+        left.addWidget(self.table, 1)
 
         self.resetBt = QPushButton(QApplication.translate("app", "Use Imported Seed"))
         self.resetBt.setIcon(TextIcon("./assets/icons/undo.svg"))
@@ -1055,9 +1074,11 @@ class SeedsTab(SettingsPage):
 
                 importedItem = QStandardItem(str(imported) if imported else "")
                 importedItem.setEditable(False)
+                importedItem.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 importedItem.setData(imported or 10**9, Qt.ItemDataRole.UserRole)
 
                 seedItem = QStandardItem()
+                seedItem.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 seedItem.setData(seed or 0, Qt.ItemDataRole.EditRole)
                 # Unseeded players sort last
                 seedItem.setData(seed or 10**9, Qt.ItemDataRole.UserRole)
@@ -1071,8 +1092,12 @@ class SeedsTab(SettingsPage):
 
                 self.model.appendRow([playerItem, importedItem, seedItem])
 
-            self.table.resizeColumnsToContents()
-            self.table.setColumnWidth(0, max(200, min(self.table.columnWidth(0), 320)))
+            # The player takes the room the seeds leave
+            header = self.table.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
+            header.setSectionResizeMode(self.COLUMN_PLAYER, QHeaderView.ResizeMode.Stretch)
+            for column in (self.COLUMN_IMPORTED, self.COLUMN_SEED):
+                self.table.setColumnWidth(column, self.SEED_COLUMN_WIDTH)
             self.table.verticalScrollBar().setValue(scroll)
 
             self.countLabel.setText(
@@ -1216,7 +1241,7 @@ class PlayerDBWindow(QDialog):
             event.ignore()
             return
         self.playersTab.Revert()
-        # Opened again, the media start from the first person
+        # Opened again, the media start with nobody picked
         self.mediaTab.SetPerson("", "")
         # Not QDialog's closeEvent: it calls reject(), which is closing already, and stays open
         event.accept()

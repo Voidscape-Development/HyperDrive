@@ -22,6 +22,7 @@ query EventMatchListQuery($eventSlug: String!, $page: Int = 1, $filters: SetFilt
 				slots {
 					entrant {
 						name
+						initialSeedNum
 						participants {
 							player {
 								gamerTag

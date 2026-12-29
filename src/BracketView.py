@@ -445,6 +445,13 @@ class BracketView(QGraphicsView):
             # Only emitted for the user's scrolling, not the view's own
             bar.actionTriggered.connect(self.StopAutoFit)
 
+    def changeEvent(self, event):
+        # The theme changed: the background, lines and headers keep the colors they were made with
+        if event.type() == QEvent.Type.PaletteChange:
+            self.setBackgroundBrush(QApplication.palette().color(QPalette.ColorRole.Window))
+            self.Rebuild()
+        super().changeEvent(event)
+
     # =====================================================
     # PLAYERS
     # =====================================================

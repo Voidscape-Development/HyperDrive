@@ -27,7 +27,7 @@ sys.modules["src.Helpers"] = helpers
 sys.modules["src.Helpers.LocaleHelper"] = localeHelper
 
 from qtpy.QtCore import QPoint, QPointF, Qt
-from qtpy.QtGui import QWheelEvent
+from qtpy.QtGui import QColor, QPalette, QWheelEvent
 from qtpy.QtWidgets import QApplication, QGraphicsSimpleTextItem, QTabWidget, QWidget
 
 app = QApplication.instance() or QApplication(sys.argv)
@@ -137,6 +137,18 @@ def TestProgressions():
     # Without progressions out, nothing goes on
     view.SetBracket(GenerateBracket(TYPE_DOUBLE_ELIMINATION, list(range(1, 9))))
     assert Labels(view) == [] and view.bracket.ProgressionMatches() == []
+
+
+def TestFollowsTheme():
+    """The background and the round names take the new theme's colors."""
+    tabs, view = HiddenView()
+    palette = QApplication.palette()
+    palette.setColor(QPalette.ColorRole.Window, QColor("#123456"))
+    palette.setColor(QPalette.ColorRole.Text, QColor("#abcdef"))
+    QApplication.setPalette(palette)
+    Settle()
+    assert view.backgroundBrush().color().name() == "#123456"
+    assert next(iter(view.headerItems.values())).brush().color().name() == "#abcdef"
 
 
 if __name__ == "__main__":

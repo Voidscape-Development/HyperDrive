@@ -8376,6 +8376,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 2",
+      "seed": 1,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8390,6 +8391,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8402,9 +8404,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 2 | Player 2",
-   "p1_seed": null,
+   "p1_seed": 1,
    "p2_name": "Team 1 | Player 1",
-   "p2_seed": null,
+   "p2_seed": 3,
    "round": 6,
    "round_name": "Grand Final",
    "state": 3,
@@ -8432,6 +8434,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8446,6 +8449,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 2",
+      "seed": 1,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8458,9 +8462,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 1 | Player 1",
-   "p1_seed": null,
+   "p1_seed": 3,
    "p2_name": "Team 2 | Player 2",
-   "p2_seed": null,
+   "p2_seed": 1,
    "round": 6,
    "round_name": "Grand Final Reset",
    "state": 3,
@@ -8488,6 +8492,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 2",
+      "seed": 1,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8502,6 +8507,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 6,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8514,9 +8520,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 2 | Player 2",
-   "p1_seed": null,
+   "p1_seed": 1,
    "p2_name": "Team 3 | Player 3",
-   "p2_seed": null,
+   "p2_seed": 6,
    "round": 5,
    "round_name": "Winners Final",
    "state": 3,
@@ -8544,6 +8550,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 6,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8558,6 +8565,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8570,9 +8578,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 3 | Player 3",
-   "p1_seed": null,
+   "p1_seed": 6,
    "p2_name": "Team 1 | Player 1",
-   "p2_seed": null,
+   "p2_seed": 3,
    "round": -10,
    "round_name": "Losers Final",
    "state": 3,
@@ -8600,6 +8608,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 4",
+      "seed": 5,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8614,6 +8623,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8626,9 +8636,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 4 | Player 4",
-   "p1_seed": null,
+   "p1_seed": 5,
    "p2_name": "Team 1 | Player 1",
-   "p2_seed": null,
+   "p2_seed": 3,
    "round": -9,
    "round_name": "Losers Semi-Final",
    "state": 3,
@@ -8656,6 +8666,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 2",
+      "seed": 1,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8670,6 +8681,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 4,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8682,9 +8694,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 2 | Player 2",
-   "p1_seed": null,
+   "p1_seed": 1,
    "p2_name": "Player 5",
-   "p2_seed": null,
+   "p2_seed": 4,
    "round": 4,
    "round_name": "Winners Semi-Final",
    "state": 3,
@@ -8712,6 +8724,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 5",
+      "seed": 7,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8726,6 +8739,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 6,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8738,9 +8752,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 5 | Player 6",
-   "p1_seed": null,
+   "p1_seed": 7,
    "p2_name": "Team 3 | Player 3",
-   "p2_seed": null,
+   "p2_seed": 6,
    "round": 4,
    "round_name": "Winners Semi-Final",
    "state": 3,
@@ -8768,6 +8782,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 5",
+      "seed": 7,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8782,6 +8797,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 4",
+      "seed": 5,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8794,9 +8810,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 5 | Player 6",
-   "p1_seed": null,
+   "p1_seed": 7,
    "p2_name": "Team 4 | Player 4",
-   "p2_seed": null,
+   "p2_seed": 5,
    "round": -8,
    "round_name": "Losers Quarter-Final",
    "state": 3,
@@ -8824,6 +8840,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 4,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8838,6 +8855,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8850,9 +8868,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 5",
-   "p1_seed": null,
+   "p1_seed": 4,
    "p2_name": "Team 1 | Player 1",
-   "p2_seed": null,
+   "p2_seed": 3,
    "round": -8,
    "round_name": "Losers Quarter-Final",
    "state": 3,
@@ -8880,6 +8898,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 4",
+      "seed": 5,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8894,6 +8913,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 8,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8906,9 +8926,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 4 | Player 4",
-   "p1_seed": null,
+   "p1_seed": 5,
    "p2_name": "Player 7",
-   "p2_seed": null,
+   "p2_seed": 8,
    "round": -7,
    "round_name": "Losers Round 5",
    "state": 3,
@@ -8936,6 +8956,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8950,6 +8971,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 6",
+      "seed": 18,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -8962,9 +8984,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 1 | Player 1",
-   "p1_seed": null,
+   "p1_seed": 3,
    "p2_name": "Team 6 | Player 8",
-   "p2_seed": null,
+   "p2_seed": 18,
    "round": -7,
    "round_name": "Losers Round 5",
    "state": 3,
@@ -8992,6 +9014,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 2",
+      "seed": 1,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9006,6 +9029,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 8,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9018,9 +9042,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 2 | Player 2",
-   "p1_seed": null,
+   "p1_seed": 1,
    "p2_name": "Player 7",
-   "p2_seed": null,
+   "p2_seed": 8,
    "round": 3,
    "round_name": "Winners Quarter-Final",
    "state": 3,
@@ -9048,6 +9072,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 4,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9062,6 +9087,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 4",
+      "seed": 5,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9074,9 +9100,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 5",
-   "p1_seed": null,
+   "p1_seed": 4,
    "p2_name": "Team 4 | Player 4",
-   "p2_seed": null,
+   "p2_seed": 5,
    "round": 3,
    "round_name": "Winners Quarter-Final",
    "state": 3,
@@ -9104,6 +9130,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 6",
+      "seed": 18,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9118,6 +9145,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 5",
+      "seed": 7,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9130,9 +9158,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 6 | Player 8",
-   "p1_seed": null,
+   "p1_seed": 18,
    "p2_name": "Team 5 | Player 6",
-   "p2_seed": null,
+   "p2_seed": 7,
    "round": 3,
    "round_name": "Winners Quarter-Final",
    "state": 3,
@@ -9160,6 +9188,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9174,6 +9203,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 6,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9186,9 +9216,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 1 | Player 1",
-   "p1_seed": null,
+   "p1_seed": 3,
    "p2_name": "Team 3 | Player 3",
-   "p2_seed": null,
+   "p2_seed": 6,
    "round": 3,
    "round_name": "Winners Quarter-Final",
    "state": 3,
@@ -9216,6 +9246,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 4",
+      "seed": 5,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9230,6 +9261,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 11,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9242,9 +9274,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 4 | Player 4",
-   "p1_seed": null,
+   "p1_seed": 5,
    "p2_name": "Player 11",
-   "p2_seed": null,
+   "p2_seed": 11,
    "round": -6,
    "round_name": "Losers Round 4",
    "state": 3,
@@ -9272,6 +9304,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 8,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9286,6 +9319,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 10,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9298,9 +9332,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 7",
-   "p1_seed": null,
+   "p1_seed": 8,
    "p2_name": "Player 10",
-   "p2_seed": null,
+   "p2_seed": 10,
    "round": -6,
    "round_name": "Losers Round 4",
    "state": 3,
@@ -9328,6 +9362,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9342,6 +9377,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 15,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9354,9 +9390,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 1 | Player 1",
-   "p1_seed": null,
+   "p1_seed": 3,
    "p2_name": "Player 12",
-   "p2_seed": null,
+   "p2_seed": 15,
    "round": -6,
    "round_name": "Losers Round 4",
    "state": 3,
@@ -9384,6 +9420,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 6",
+      "seed": 18,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9398,6 +9435,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 9,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9410,9 +9448,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 6 | Player 8",
-   "p1_seed": null,
+   "p1_seed": 18,
    "p2_name": "Player 9",
-   "p2_seed": null,
+   "p2_seed": 9,
    "round": -6,
    "round_name": "Losers Round 4",
    "state": 3,
@@ -9440,6 +9478,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 11,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9454,6 +9493,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 25,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9466,9 +9506,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 11",
-   "p1_seed": null,
+   "p1_seed": 11,
    "p2_name": "Player 16",
-   "p2_seed": null,
+   "p2_seed": 25,
    "round": -5,
    "round_name": "Losers Round 3",
    "state": 3,
@@ -9496,6 +9536,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 10,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9510,6 +9551,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 21,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9522,9 +9564,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 10",
-   "p1_seed": null,
+   "p1_seed": 10,
    "p2_name": "Player 13",
-   "p2_seed": null,
+   "p2_seed": 21,
    "round": -5,
    "round_name": "Losers Round 3",
    "state": 3,
@@ -9552,6 +9594,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 15,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9566,6 +9609,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 7",
+      "seed": 23,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9578,9 +9622,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 12",
-   "p1_seed": null,
+   "p1_seed": 15,
    "p2_name": "Team 7 | Player 15",
-   "p2_seed": null,
+   "p2_seed": 23,
    "round": -5,
    "round_name": "Losers Round 3",
    "state": 3,
@@ -9608,6 +9652,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 9,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9622,6 +9667,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 22,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9634,9 +9680,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 9",
-   "p1_seed": null,
+   "p1_seed": 9,
    "p2_name": "Player 14",
-   "p2_seed": null,
+   "p2_seed": 22,
    "round": -5,
    "round_name": "Losers Round 3",
    "state": 3,
@@ -9664,6 +9710,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 2",
+      "seed": 1,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9678,6 +9725,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 11",
+      "seed": 17,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9690,9 +9738,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 2 | Player 2",
-   "p1_seed": null,
+   "p1_seed": 1,
    "p2_name": "Team 11 | Player 22",
-   "p2_seed": null,
+   "p2_seed": 17,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -9720,6 +9768,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 8,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9734,6 +9783,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 9,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9746,9 +9796,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 7",
-   "p1_seed": null,
+   "p1_seed": 8,
    "p2_name": "Player 9",
-   "p2_seed": null,
+   "p2_seed": 9,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -9776,6 +9826,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 4,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9790,6 +9841,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 9",
+      "seed": 13,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9802,9 +9854,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 5",
-   "p1_seed": null,
+   "p1_seed": 4,
    "p2_name": "Team 9 | Player 19",
-   "p2_seed": null,
+   "p2_seed": 13,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -9832,6 +9884,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 4",
+      "seed": 5,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9846,6 +9899,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 12,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9858,9 +9912,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 4 | Player 4",
-   "p1_seed": null,
+   "p1_seed": 5,
    "p2_name": "Player 18",
-   "p2_seed": null,
+   "p2_seed": 12,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -9888,6 +9942,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 8",
+      "seed": 2,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9902,6 +9957,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 6",
+      "seed": 18,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9914,9 +9970,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 8 | Player 17",
-   "p1_seed": null,
+   "p1_seed": 2,
    "p2_name": "Team 6 | Player 8",
-   "p2_seed": null,
+   "p2_seed": 18,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -9944,6 +10000,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 5",
+      "seed": 7,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9958,6 +10015,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 10,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -9970,9 +10028,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 5 | Player 6",
-   "p1_seed": null,
+   "p1_seed": 7,
    "p2_name": "Player 10",
-   "p2_seed": null,
+   "p2_seed": 10,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -10000,6 +10058,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 1",
+      "seed": 3,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10014,6 +10073,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 12",
+      "seed": 19,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10026,9 +10086,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 1 | Player 1",
-   "p1_seed": null,
+   "p1_seed": 3,
    "p2_name": "Team 12 | Player 23",
-   "p2_seed": null,
+   "p2_seed": 19,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -10056,6 +10116,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 6,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10070,6 +10131,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 11,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10082,9 +10144,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 3 | Player 3",
-   "p1_seed": null,
+   "p1_seed": 6,
    "p2_name": "Player 11",
-   "p2_seed": null,
+   "p2_seed": 11,
    "round": 2,
    "round_name": "Winners Round 2",
    "state": 3,
@@ -10112,6 +10174,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 11,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10126,6 +10189,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 10",
+      "seed": 16,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10138,9 +10202,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 11",
-   "p1_seed": null,
+   "p1_seed": 11,
    "p2_name": "Team 10 | Player 21",
-   "p2_seed": null,
+   "p2_seed": 16,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10168,6 +10232,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 12",
+      "seed": 19,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10182,6 +10247,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 25,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10194,9 +10260,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 12 | Player 23",
-   "p1_seed": null,
+   "p1_seed": 19,
    "p2_name": "Player 16",
-   "p2_seed": null,
+   "p2_seed": 25,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10224,6 +10290,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 10,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10238,6 +10305,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 20,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10250,9 +10318,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 10",
-   "p1_seed": null,
+   "p1_seed": 10,
    "p2_name": "Player 24",
-   "p2_seed": null,
+   "p2_seed": 20,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10280,6 +10348,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 8",
+      "seed": 2,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10294,6 +10363,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 21,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10306,9 +10376,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 8 | Player 17",
-   "p1_seed": null,
+   "p1_seed": 2,
    "p2_name": "Player 13",
-   "p2_seed": null,
+   "p2_seed": 21,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10336,6 +10406,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 12,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10350,6 +10421,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 15,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10362,9 +10434,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 18",
-   "p1_seed": null,
+   "p1_seed": 12,
    "p2_name": "Player 12",
-   "p2_seed": null,
+   "p2_seed": 15,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10392,6 +10464,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 9",
+      "seed": 13,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10406,6 +10479,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 7",
+      "seed": 23,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10418,9 +10492,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 9 | Player 19",
-   "p1_seed": null,
+   "p1_seed": 13,
    "p2_name": "Team 7 | Player 15",
-   "p2_seed": null,
+   "p2_seed": 23,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10448,6 +10522,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 9,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10462,6 +10537,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 14,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10474,9 +10550,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 9",
-   "p1_seed": null,
+   "p1_seed": 9,
    "p2_name": "Team 3 | Player 20",
-   "p2_seed": null,
+   "p2_seed": 14,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10504,6 +10580,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 11",
+      "seed": 17,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10518,6 +10595,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 22,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10530,9 +10608,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 11 | Player 22",
-   "p1_seed": null,
+   "p1_seed": 17,
    "p2_name": "Player 14",
-   "p2_seed": null,
+   "p2_seed": 22,
    "round": -4,
    "round_name": "Losers Round 2",
    "state": 3,
@@ -10560,6 +10638,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 25,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10574,6 +10653,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 24,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10586,9 +10666,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 16",
-   "p1_seed": null,
+   "p1_seed": 25,
    "p2_name": "Player 25",
-   "p2_seed": null,
+   "p2_seed": 24,
    "round": -3,
    "round_name": "Losers Round 1",
    "state": 3,
@@ -10616,6 +10696,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 10",
+      "seed": 16,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10630,6 +10711,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 11",
+      "seed": 17,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10642,9 +10724,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 10 | Player 21",
-   "p1_seed": null,
+   "p1_seed": 16,
    "p2_name": "Team 11 | Player 22",
-   "p2_seed": null,
+   "p2_seed": 17,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -10672,6 +10754,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 8,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10686,6 +10769,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 25,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10698,9 +10782,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 7",
-   "p1_seed": null,
+   "p1_seed": 8,
    "p2_name": "Player 16",
-   "p2_seed": null,
+   "p2_seed": 25,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -10728,6 +10812,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 9,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10742,6 +10827,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 24,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10754,9 +10840,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 9",
-   "p1_seed": null,
+   "p1_seed": 9,
    "p2_name": "Player 25",
-   "p2_seed": null,
+   "p2_seed": 24,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -10784,6 +10870,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 9",
+      "seed": 13,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10798,6 +10885,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 20,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10810,9 +10898,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 9 | Player 19",
-   "p1_seed": null,
+   "p1_seed": 13,
    "p2_name": "Player 24",
-   "p2_seed": null,
+   "p2_seed": 20,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -10840,6 +10928,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 12,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10854,6 +10943,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 21,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10866,9 +10956,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 18",
-   "p1_seed": null,
+   "p1_seed": 12,
    "p2_name": "Player 13",
-   "p2_seed": null,
+   "p2_seed": 21,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -10896,6 +10986,7 @@
       "losses": "0",
       "name": null,
       "prefix": null,
+      "seed": 15,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10910,6 +11001,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 6",
+      "seed": 18,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10922,9 +11014,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 12",
-   "p1_seed": null,
+   "p1_seed": 15,
    "p2_name": "Team 6 | Player 8",
-   "p2_seed": null,
+   "p2_seed": 18,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -10952,6 +11044,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 10,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10966,6 +11059,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 7",
+      "seed": 23,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -10978,9 +11072,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 10",
-   "p1_seed": null,
+   "p1_seed": 10,
    "p2_name": "Team 7 | Player 15",
-   "p2_seed": null,
+   "p2_seed": 23,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -11008,6 +11102,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 3",
+      "seed": 14,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -11022,6 +11117,7 @@
       "losses": "0",
       "name": null,
       "prefix": "Team 12",
+      "seed": 19,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -11034,9 +11130,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Team 3 | Player 20",
-   "p1_seed": null,
+   "p1_seed": 14,
    "p2_name": "Team 12 | Player 23",
-   "p2_seed": null,
+   "p2_seed": 19,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,
@@ -11064,6 +11160,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 11,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -11078,6 +11175,7 @@
       "losses": "0",
       "name": null,
       "prefix": "",
+      "seed": 22,
       "winPercentage": "N/A",
       "wins": "0"
      }
@@ -11090,9 +11188,9 @@
    "isPools": false,
    "numSeeds": 25,
    "p1_name": "Player 11",
-   "p1_seed": null,
+   "p1_seed": 11,
    "p2_name": "Player 14",
-   "p2_seed": null,
+   "p2_seed": 22,
    "round": 1,
    "round_name": "Winners Round 1",
    "state": 3,

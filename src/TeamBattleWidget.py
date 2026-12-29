@@ -15,7 +15,7 @@ from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 from .TeamBattleModeEnum import TeamBattleModeEnum
 from .TeamPlayerWidget import TeamPlayerWidget
-from .Theme import IconLabel, ThemedIcon
+from .Theme import IconLabel, LevelButton, ThemedIcon
 from .WidgetLayouts import BuildBattleTeam
 
 
@@ -240,8 +240,7 @@ class TeamBattleWidget(QDockWidget):
 
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
-        self.eyeBt.setFixedSize(26, 26)
-        self.eyeBt.setIconSize(QSize(18, 18))
+        LevelButton(self.eyeBt)
         self.eyeBt.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         menu = QMenu()
         self.eyeBt.setMenu(menu)

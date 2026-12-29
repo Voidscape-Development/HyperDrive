@@ -6,7 +6,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
-from .Theme import ReadableOn, Theme, ThemedIcon
+from .Theme import LevelButton, LevelLabel, ReadableOn, TextIcon, Theme, ThemedIcon
 
 STAGE_OFF = "off"
 STAGE_NEUTRAL = "neutral"
@@ -119,22 +119,20 @@ class Stepper(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(4)
 
-        self.btLess = QToolButton()
-        self.btLess.setText("−")
-        self.btLess.setObjectName("stepButton")
+        self.btLess = LevelButton(QToolButton())
+        self.btLess.setIcon(ThemedIcon("assets/icons/minus.svg"))
         self.btLess.setAutoRepeat(True)
         self.btLess.clicked.connect(lambda: self.Step(-1))
         layout.addWidget(self.btLess)
 
-        self.label = QLabel()
+        self.label = LevelLabel(QLabel())
         self.label.setObjectName("stepValue")
         self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.label.setMinimumWidth(QFontMetrics(self.label.font()).horizontalAdvance("000") + 4)
         layout.addWidget(self.label)
 
-        self.btMore = QToolButton()
-        self.btMore.setText("+")
-        self.btMore.setObjectName("stepButton")
+        self.btMore = LevelButton(QToolButton())
+        self.btMore.setIcon(ThemedIcon("assets/icons/plus.svg"))
         self.btMore.setAutoRepeat(True)
         self.btMore.clicked.connect(lambda: self.Step(1))
         layout.addWidget(self.btMore)
@@ -273,7 +271,8 @@ class StrikeOrderEditor(QWidget):
         layout.addLayout(self.rowsLayout)
         self.rows = []
 
-        self.btAddStep = QPushButton(QApplication.translate("app", "+ Add a Step"))
+        self.btAddStep = QPushButton(QApplication.translate("app", "Add a Step"))
+        self.btAddStep.setIcon(TextIcon("assets/icons/plus.svg", color="muted"))
         self.btAddStep.setObjectName("dashedButton")
         self.btAddStep.setAutoDefault(False)
         self.btAddStep.clicked.connect(self.AddStep)
@@ -314,18 +313,20 @@ class StrikeOrderEditor(QWidget):
             rowLayout = QHBoxLayout(row)
             rowLayout.setContentsMargins(8, 4, 4, 4)
             rowLayout.setSpacing(8)
-            chip = QLabel(striker)
+            chip = LevelLabel(QLabel(striker))
             chip.setObjectName(f"striker{striker}")
             chip.setFixedSize(22, 22)
             chip.setAlignment(Qt.AlignmentFlag.AlignCenter)
             rowLayout.addWidget(chip)
-            label = QLabel(QApplication.translate("app", "Player {0} Strikes").format(striker))
+            label = LevelLabel(
+                QLabel(QApplication.translate("app", "Player {0} Strikes").format(striker))
+            )
             rowLayout.addWidget(label, 1)
             stepper = Stepper(1, 20, label.text())
             stepper.SetValue(count)
             stepper.valueChanged.connect(lambda value, i=i: self.SetCount(i, value))
             rowLayout.addWidget(stepper)
-            remove = QToolButton()
+            remove = LevelButton(QToolButton())
             remove.setObjectName("flatButton")
             remove.setIcon(ThemedIcon("assets/icons/cancel.svg"))
             remove.setIconSize(QSize(12, 12))
@@ -427,7 +428,7 @@ class BanEditor(QWidget):
         self.fixedRow = QWidget()
         fixed = QHBoxLayout(self.fixedRow)
         fixed.setContentsMargins(0, 0, 0, 0)
-        fixed.addWidget(QLabel(QApplication.translate("app", "Winner Bans")), 1)
+        fixed.addWidget(LevelLabel(QLabel(QApplication.translate("app", "Winner Bans"))), 1)
         self.banCount = Stepper(0, 20, QApplication.translate("app", "Banned Stages"))
         self.banCount.valueChanged.connect(lambda _: self.changed.emit())
         fixed.addWidget(self.banCount)
@@ -441,7 +442,8 @@ class BanEditor(QWidget):
         self.bestOfLayout = QVBoxLayout()
         self.bestOfLayout.setSpacing(6)
         bestOf.addLayout(self.bestOfLayout)
-        self.btAddBestOf = QPushButton(QApplication.translate("app", "+ Add a Best-of"))
+        self.btAddBestOf = QPushButton(QApplication.translate("app", "Add a Best-of"))
+        self.btAddBestOf.setIcon(TextIcon("assets/icons/plus.svg", color="muted"))
         self.btAddBestOf.setObjectName("dashedButton")
         self.btAddBestOf.setAutoDefault(False)
         self.btAddBestOf.clicked.connect(self.AddBestOf)
@@ -452,7 +454,7 @@ class BanEditor(QWidget):
         self.SetValues(0, {})
 
     def Unit(self):
-        label = QLabel(QApplication.translate("app", "stages"))
+        label = LevelLabel(QLabel(QApplication.translate("app", "stages")))
         label.setObjectName("muted")
         return label
 
@@ -499,7 +501,7 @@ class BanEditor(QWidget):
         layout = QHBoxLayout(row)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
-        layout.addWidget(QLabel(QApplication.translate("app", "Best Of")))
+        layout.addWidget(LevelLabel(QLabel(QApplication.translate("app", "Best Of"))))
         gamesBox = QSpinBox()
         gamesBox.setRange(1, 99)
         gamesBox.setValue(games)
@@ -512,7 +514,7 @@ class BanEditor(QWidget):
         bansBox.valueChanged.connect(lambda _: self.changed.emit())
         layout.addWidget(bansBox)
         layout.addWidget(self.Unit())
-        remove = QToolButton()
+        remove = LevelButton(QToolButton())
         remove.setObjectName("flatButton")
         remove.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         remove.setIconSize(QSize(12, 12))

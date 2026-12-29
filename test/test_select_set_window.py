@@ -310,6 +310,12 @@ def TestSelection():
     Settle()
     assert Rows(window) == [(STATUS_CALLED, 1), 6]
     assert window.details.sides[1]["members"].text() == "Corr, Lux"
+    # A player's sponsor is set apart from the tag; a team's name is left whole
+    name = window.details.sides[0]["name"]
+    window.details.SetSet(Set(9, "VOID | Kai <3", "Mira"))
+    assert name.text().endswith('">VOID</span> Kai &lt;3'), name.text()
+    window.details.SetSet(Set(9, "A | x / B | y", "Duo", entrants=[[{}, {}], [{}, {}]]))
+    assert name.text() == "A | x / B | y"
     Finish(window, SETS)
     assert window.stationFilter.currentData() == "6"
     window.close()

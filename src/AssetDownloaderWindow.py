@@ -18,7 +18,7 @@ from .AssetDownloader import (
 from .GameAssetManager import GameAssetManager
 from .Helpers import AssetCatalog
 from .Helpers.AssetCatalog import BASE_FILES, STATE_INSTALLED, STATE_NEW, STATE_UPDATE
-from .Theme import TextIcon, Theme, ThemedIcon
+from .Theme import LevelButton, TextIcon, Theme, ThemedIcon
 
 LOGO_WIDTH = 64
 LOGO_HEIGHT = 36
@@ -132,6 +132,24 @@ def Pill(text, colors):
     )
     pill.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Fixed)
     return pill
+
+
+# The corners of a check mark in a square of side 1
+CHECK_MARK = [(0.28, 0.5), (0.43, 0.65), (0.72, 0.34)]
+
+
+def CheckMark(side, color):
+    """A bold check mark, to draw on a disc side pixels across."""
+    pixmap = QPixmap(side * 2, side * 2)
+    pixmap.setDevicePixelRatio(2)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    cap, join = Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin
+    painter.setPen(QPen(color, side * 0.12, Qt.PenStyle.SolidLine, cap, join))
+    painter.drawPolyline([QPointF(x * side, y * side) for x, y in CHECK_MARK])
+    painter.end()
+    return pixmap
 
 
 def Button(text=""):
@@ -483,22 +501,42 @@ class DownloadRow(QWidget):
         self.progress.setFixedSize(260, 6)
         layout.addWidget(self.progress)
 
-        self.cancelButton = QToolButton()
-        self.cancelButton.setText("✕")
+        # Cancel, retry or the check mark, in the middle of a slot as wide as
+        # the widest of them: the bars before it line up whatever each pack
+        # is doing
+        slot = QWidget()
+        slotLayout = QHBoxLayout(slot)
+        slotLayout.setContentsMargins(0, 0, 0, 0)
+        layout.addWidget(slot)
+
+        self.cancelButton = LevelButton(QToolButton())
+        self.cancelButton.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         self.cancelButton.setAccessibleName(
             QApplication.translate("app", "Cancel {0}").format(job.packName)
         )
         self.cancelButton.setToolTip(QApplication.translate("app", "Cancel"))
         self.cancelButton.clicked.connect(lambda: downloader.Cancel(job))
-        layout.addWidget(self.cancelButton)
 
         self.retryButton = Button(QApplication.translate("app", "Retry"))
         self.retryButton.clicked.connect(lambda: downloader.Retry(job))
-        layout.addWidget(self.retryButton)
 
-        self.doneLabel = Label("✓", colors["ok"], bold=True)
+        # A check mark on a disc of the "installed" color, where the cancel
+        # button was and as big
+        self.doneLabel = QLabel()
+        side = self.cancelButton.maximumWidth()
+        self.doneLabel.setFixedSize(side, side)
+        self.doneLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.doneLabel.setPixmap(CheckMark(side, colors["window"]))
+        self.doneLabel.setStyleSheet(
+            f"background: {colors['ok'].name()}; border-radius: {side // 2}px;"
+        )
         self.doneLabel.setAccessibleName(QApplication.translate("app", "Installed"))
-        layout.addWidget(self.doneLabel)
+        self.doneLabel.setToolTip(QApplication.translate("app", "Installed"))
+
+        trailing = [self.cancelButton, self.retryButton, self.doneLabel]
+        for widget in trailing:
+            slotLayout.addWidget(widget, 0, Qt.AlignmentFlag.AlignCenter)
+        slot.setFixedWidth(max(widget.sizeHint().width() for widget in trailing))
 
         # The parts of a big pack being downloaded, under its name: a line
         # each, with its bar under the pack's
@@ -516,7 +554,7 @@ class DownloadRow(QWidget):
             bar.setTextVisible(False)
             bar.setFixedSize(260, 4)
             lineLayout.addWidget(bar)
-            lineLayout.addSpacing(14 + self.cancelButton.sizeHint().width())
+            lineLayout.addSpacing(14 + slot.width())
             rows.addWidget(line)
             self.partLines.append((line, label, bar))
 
@@ -629,14 +667,19 @@ class DownloadsPanel(QFrame):
         self.cancelAllButton = Button(QApplication.translate("app", "Cancel All"))
         self.cancelAllButton.clicked.connect(downloader.CancelAll)
         header.addWidget(self.cancelAllButton)
-        self.collapseButton = QToolButton()
+        self.collapseButton = LevelButton(QToolButton())
         self.collapseButton.setCheckable(True)
-        self.collapseButton.setArrowType(Qt.ArrowType.DownArrow)
         self.collapseButton.setAccessibleName(
             QApplication.translate("app", "Show or Hide the Downloads")
         )
         self.collapseButton.toggled.connect(self.SetCollapsed)
         header.addWidget(self.collapseButton)
+
+        # A line under the header, as far in as the rows
+        self.divider = QFrame()
+        self.divider.setFixedHeight(1)
+        self.divider.setStyleSheet(f"background: {colors['border'].name()}; margin: 0 20px;")
+        layout.addWidget(self.divider)
 
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
@@ -648,6 +691,7 @@ class DownloadsPanel(QFrame):
         self.listLayout.addStretch()
         self.scroll.setWidget(self.list)
         layout.addWidget(self.scroll)
+        self.SetCollapsed(False)
 
         downloader.signals.jobsChanged.connect(self.Refresh)
         downloader.signals.jobProgress.connect(self.UpdateJob)
@@ -655,9 +699,9 @@ class DownloadsPanel(QFrame):
 
     def SetCollapsed(self, collapsed):
         self.scroll.setVisible(not collapsed)
-        self.collapseButton.setArrowType(
-            Qt.ArrowType.UpArrow if collapsed else Qt.ArrowType.DownArrow
-        )
+        self.divider.setVisible(not collapsed)
+        chevron = "chevron_right" if collapsed else "chevron_down"
+        self.collapseButton.setIcon(ThemedIcon(f"assets/icons/{chevron}.svg"))
 
     def Refresh(self):
         jobs = self.window.downloader.jobs
