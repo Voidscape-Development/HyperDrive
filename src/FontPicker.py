@@ -127,12 +127,25 @@ class FontRowDelegate(QStyledItemDelegate):
             painter.setBrush(c["hover"])
             painter.drawRoundedRect(box, Theme.Radius(), Theme.Radius())
 
+        # Everything on one line: the middle of the pill, with each text's
+        # capitals around it, as the pill's are. A font's line isn't even
+        # around them, and less so from one font to the next.
+        pillHeight = QFontMetrics(small).height() + 4
+        line = rect.top() + (rect.height() - pillHeight) // 2 + pillHeight / 2
+
+        def Text(font, text, right=False):
+            metrics = QFontMetricsF(font)
+            capitals = metrics.tightBoundingRect("H").height() or metrics.capHeight()
+            x = rect.right() - metrics.horizontalAdvance(text) if right else rect.left()
+            painter.setFont(font)
+            painter.drawText(QPointF(x, line + capitals / 2), text)
+
         # A check before the font in use
         if family.name == self.current:
             pen = QPen(c["accentText"], 2)
             pen.setCapStyle(Qt.PenCapStyle.RoundCap)
             painter.setPen(pen)
-            x, y = rect.left() + 1, rect.center().y()
+            x, y = rect.left() + 1, line
             painter.drawPolyline([QPointF(x, y), QPointF(x + 4, y + 4), QPointF(x + 11, y - 4)])
         rect.setLeft(rect.left() + 22)
 
@@ -142,13 +155,17 @@ class FontRowDelegate(QStyledItemDelegate):
         else:
             text = SourceNames()[family.source]
             width = QFontMetrics(small).horizontalAdvance(text) + 16
-            pill = QRect(rect.right() - width, rect.top(), width, rect.height())
+            # DrawPill puts it a pixel under the middle
+            pill = QRect(rect.right() - width, rect.top() - 1, width, rect.height())
             background, foreground, border = {
                 SOURCE_BUNDLED: (c["selected"], c["accentText"], None),
                 SOURCE_IMPORTED: (c["raised"], c["text"], None),
                 SOURCE_SYSTEM: (None, c["muted"], c["border"]),
                 SOURCE_MISSING: (Theme.Colors()["dangerSoft"], Theme.Colors()["danger"], None),
             }[family.source]
+            if family.source == SOURCE_BUNDLED and option.state & QStyle.StateFlag.State_Selected:
+                # Its tint is the selection's: outlined there
+                background, border = None, c["accentText"]
             DrawPill(painter, pill, text, small, background, foreground, border)
             rect.setRight(pill.left() - 10)
             styles = len(family.faces)
@@ -159,19 +176,16 @@ class FontRowDelegate(QStyledItemDelegate):
                 if styles > 1
                 else ""
             )
-        painter.setFont(small)
         painter.setPen(c["muted"])
-        painter.drawText(rect, middle | Qt.AlignmentFlag.AlignRight, meta)
+        Text(small, meta, right=True)
         rect.setRight(rect.right() - QFontMetrics(small).horizontalAdvance(meta) - 10)
 
         if family.source in (SOURCE_DEFAULT, SOURCE_MISSING):
             font, name = QFont(option.font), family.name or self.default[0]
         else:
             font, name = Fonts.QtFont(family.name, ScaledFont(option.font, 1.35)), family.name
-        painter.setFont(font)
         painter.setPen(c["text"])
-        name = QFontMetrics(font).elidedText(name, Qt.TextElideMode.ElideRight, rect.width())
-        painter.drawText(rect, middle | Qt.AlignmentFlag.AlignLeft, name)
+        Text(font, QFontMetrics(font).elidedText(name, Qt.TextElideMode.ElideRight, rect.width()))
         painter.restore()
 
 
