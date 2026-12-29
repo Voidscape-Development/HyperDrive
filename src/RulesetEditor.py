@@ -6,7 +6,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
-from .Theme import ReadableOn, Theme, ThemedIcon
+from .Theme import LevelButton, ReadableOn, TextIcon, Theme, ThemedIcon
 
 STAGE_OFF = "off"
 STAGE_NEUTRAL = "neutral"
@@ -119,9 +119,8 @@ class Stepper(QWidget):
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(4)
 
-        self.btLess = QToolButton()
-        self.btLess.setText("−")
-        self.btLess.setObjectName("stepButton")
+        self.btLess = LevelButton(QToolButton())
+        self.btLess.setIcon(ThemedIcon("assets/icons/minus.svg"))
         self.btLess.setAutoRepeat(True)
         self.btLess.clicked.connect(lambda: self.Step(-1))
         layout.addWidget(self.btLess)
@@ -132,9 +131,8 @@ class Stepper(QWidget):
         self.label.setMinimumWidth(QFontMetrics(self.label.font()).horizontalAdvance("000") + 4)
         layout.addWidget(self.label)
 
-        self.btMore = QToolButton()
-        self.btMore.setText("+")
-        self.btMore.setObjectName("stepButton")
+        self.btMore = LevelButton(QToolButton())
+        self.btMore.setIcon(ThemedIcon("assets/icons/plus.svg"))
         self.btMore.setAutoRepeat(True)
         self.btMore.clicked.connect(lambda: self.Step(1))
         layout.addWidget(self.btMore)
@@ -273,7 +271,8 @@ class StrikeOrderEditor(QWidget):
         layout.addLayout(self.rowsLayout)
         self.rows = []
 
-        self.btAddStep = QPushButton(QApplication.translate("app", "+ Add a Step"))
+        self.btAddStep = QPushButton(QApplication.translate("app", "Add a Step"))
+        self.btAddStep.setIcon(TextIcon("assets/icons/plus.svg", color="muted"))
         self.btAddStep.setObjectName("dashedButton")
         self.btAddStep.setAutoDefault(False)
         self.btAddStep.clicked.connect(self.AddStep)
@@ -325,7 +324,7 @@ class StrikeOrderEditor(QWidget):
             stepper.SetValue(count)
             stepper.valueChanged.connect(lambda value, i=i: self.SetCount(i, value))
             rowLayout.addWidget(stepper)
-            remove = QToolButton()
+            remove = LevelButton(QToolButton())
             remove.setObjectName("flatButton")
             remove.setIcon(ThemedIcon("assets/icons/cancel.svg"))
             remove.setIconSize(QSize(12, 12))
@@ -441,7 +440,8 @@ class BanEditor(QWidget):
         self.bestOfLayout = QVBoxLayout()
         self.bestOfLayout.setSpacing(6)
         bestOf.addLayout(self.bestOfLayout)
-        self.btAddBestOf = QPushButton(QApplication.translate("app", "+ Add a Best-of"))
+        self.btAddBestOf = QPushButton(QApplication.translate("app", "Add a Best-of"))
+        self.btAddBestOf.setIcon(TextIcon("assets/icons/plus.svg", color="muted"))
         self.btAddBestOf.setObjectName("dashedButton")
         self.btAddBestOf.setAutoDefault(False)
         self.btAddBestOf.clicked.connect(self.AddBestOf)
@@ -512,7 +512,7 @@ class BanEditor(QWidget):
         bansBox.valueChanged.connect(lambda _: self.changed.emit())
         layout.addWidget(bansBox)
         layout.addWidget(self.Unit())
-        remove = QToolButton()
+        remove = LevelButton(QToolButton())
         remove.setObjectName("flatButton")
         remove.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         remove.setIconSize(QSize(12, 12))

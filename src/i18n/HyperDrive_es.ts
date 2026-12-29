@@ -5497,7 +5497,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../RulesetEditor.py" line="276"/>
-        <source>+ Add a Step</source>
+        <source>Add a Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5558,7 +5558,7 @@ Drop an image here.</source>
     </message>
     <message>
         <location filename="../RulesetEditor.py" line="444"/>
-        <source>+ Add a Best-of</source>
+        <source>Add a Best-of</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

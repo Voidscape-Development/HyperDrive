@@ -31,7 +31,7 @@ from .RulesetEditor import (
 from .ScoreboardManager import ScoreboardManager
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import STATUS_OK_COLOR, PartStyle, TextIcon, Theme, ThemedIcon
+from .Theme import STATUS_OK_COLOR, LevelButton, PartStyle, TextIcon, Theme, ThemedIcon
 
 # Below this width, the rules column goes under the stages
 NARROW_WIDTH = 1000
@@ -124,7 +124,6 @@ def _Style(colors, r):
         border-radius: 5px; font-weight: bold;
     }}
     QLabel#stepValue {{ font-weight: bold; }}
-    QToolButton#stepButton {{ min-width: 18px; font-weight: bold; }}
     QToolButton#flatButton {{ background: transparent; border: 1px solid transparent; }}
     QToolButton#flatButton:hover {{ border-color: {c["border"]}; }}
     QPushButton#dashedButton {{
@@ -410,7 +409,7 @@ class ScoreboardStageWidget(QDockWidget):
             link.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
             link.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
             grid.addWidget(link, row, 1)
-            copy = QToolButton()
+            copy = LevelButton(QToolButton())
             copy.setIcon(ThemedIcon("assets/icons/copy.svg"))
             copy.setIconSize(QSize(14, 14))
             copy.setToolTip(QApplication.translate("app", "Copy the Link"))
