@@ -23,13 +23,17 @@ HyperDrive restarts: a banner offers to restart it for you.
 
 HyperDrive's own look. Pick a theme from the cards: **Dark**, **Light**, **Follow System**,
 then the ready-made themes, **Midnight**, **Graphite** and **OLED Black** (dark),
-**Synthwave** and **Forest** (colorful dark), **Paper** and **Soft Blue** (light), and **High
-Contrast Dark** and **High Contrast Light**, then your own themes.
+**Synthwave** and **Forest** (colorful dark), **Paper** and **Soft Blue** (light), the looks
+shared with the [layout themes](layout-themes.md) of the same names (**Crimson**, **Inferno**,
+**Espresso**, **Abyss**, **Glacier**, **Frost**, **Pitch**, **Voltage**, **Arcade**,
+**Blackout**, **Dusk**, **Royal** and **Sunset**, dark; **Rosé**, **Sakura** and **Sage**,
+light), and **High Contrast Dark** and **High Contrast Light**, then your own themes.
 
 - **Accent Color** (Dark, Light and Follow system): pick one of the swatches or any color.
 - **Interface Size** (on restart).
 - **New from Current** makes your own theme from the one in use, with your own colors,
-  corner roundness, spacing and font. Right-click your theme's card to rename or delete it.
+  corner roundness, spacing and font. **Base Color** works every color out from one you
+  pick, for a dark theme or, with **Light Theme** checked, a light one; adjust any of them after. Right-click your theme's card to rename or delete it.
   **Import…** and **Export…** share themes as files.
 - **Team Colors for New Sets**: the scoreboard's starting team colors.
 

@@ -29,6 +29,8 @@ from src.Theme import (
     THEME_DARK,
     THEME_LIGHT,
     BuiltinTheme,
+    ClosestBuiltinMode,
+    ColorsFromBase,
     Contrast,
     ExportTheme,
     ImportTheme,
@@ -175,6 +177,21 @@ def TestMode():
 
     Settings({"theme": "nonsense"})
     assert Theme.Mode() == THEME_DARK
+
+
+def TestColorsFromBase():
+    for base in ("#ff4d5e", "#2dd4bf", "#7c3aed", "#808080", "#000000", "#ffffff", "#ffff00"):
+        for light in (False, True):
+            colors = ColorsFromBase(base, light)
+            assert list(colors) == COLOR_KEYS
+            assert NormalizeTheme({"colors": colors}, "x")["colors"] == colors, (base, light)
+            assert ClosestBuiltinMode(colors) == (THEME_LIGHT if light else THEME_DARK)
+            for background in ("window", "surface", "raised"):
+                assert Contrast(colors["text"], colors[background]) >= 7, (base, light)
+                assert Contrast(colors["muted"], colors[background]) >= 4.5, (base, light)
+            assert Contrast(colors["accent"], colors["window"]) >= 3, (base, light)
+    # A color that already shows is the accent as picked
+    assert ColorsFromBase("#2dd4bf")["accent"] == "#2dd4bf"
 
 
 def TestPresets():

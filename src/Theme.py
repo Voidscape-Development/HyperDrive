@@ -97,6 +97,13 @@ _BUILTIN_COLORS = {
     },
 }
 
+
+def _Preset(colors, radius=None):
+    # A preset from its colors, in COLOR_KEYS' order
+    preset = {"colors": dict(zip(COLOR_KEYS, colors.split()))}
+    return preset if radius is None else {**preset, "radius": radius}
+
+
 # Ready-made themes to start from. They can't be edited, but "New custom
 # theme..." copies the one in use. Names are in PresetNames().
 _PRESETS = {
@@ -181,6 +188,23 @@ _PRESETS = {
         },
         "radius": 8,
     },
+    # The same looks as the layout themes of the same names
+    "crimson": _Preset("#170d0f #211316 #2e1a1f #4a2a31 #f5e9ea #b89a9f #ff4d5e"),
+    "inferno": _Preset("#140b08 #1f110b #2c1810 #4a2818 #fbeee6 #bc9c8a #ff7a1a", 2),
+    "espresso": _Preset("#1b1512 #251d18 #322720 #4a3a30 #f2e8dd #b5a08d #e0a458"),
+    "abyss": _Preset("#071a1e #0c252b #13343c #1f4c57 #e2f4f5 #8ab3b8 #2dd4bf", 8),
+    "glacier": _Preset("#0b1b2e #10263f #163452 #23496f #f0f9ff #8fb0cc #7dd3fc", 10),
+    "frost": _Preset("#242933 #2e3440 #3b4252 #4c566a #eceff4 #a9b4c8 #88c0d0"),
+    "pitch": _Preset("#08170f #0d2117 #143021 #22492f #f1f8f3 #8fb39c #b6f23c", 4),
+    "voltage": _Preset("#0d0f12 #14171c #1e2229 #2f3541 #eef1f5 #949cab #b6f23c", 3),
+    "arcade": _Preset("#020a04 #06140a #0a1f0e #1f6b2a #d6ffd0 #7fc487 #39ff14", 0),
+    "blackout": _Preset("#0a0a0a #121212 #1c1c1c #333333 #ffffff #a0a0a0 #ff3347", 0),
+    "dusk": _Preset("#16161d #1e1e28 #292936 #3c3c4f #e8e8f2 #9a9ab0 #a78bfa", 10),
+    "royal": _Preset("#140a26 #1d1036 #2a1650 #45297a #fbf5ff #b3a0d0 #e9c46a"),
+    "sunset": _Preset("#24102f #32153f #431c50 #6a2c66 #fff1f5 #d0a3bf #ff6b4a", 12),
+    "rose": _Preset("#faf0f1 #ffffff #f3e1e4 #e0c4c9 #2d1b1f #755860 #d6336c", 8),
+    "sakura": _Preset("#fdf2f8 #ffffff #fbe3ef #f0c2d8 #3b1026 #7a5068 #7c3aed", 12),
+    "sage": _Preset("#eef4ef #fbfdfb #dfeae1 #bfd0c3 #1a2a20 #53685a #15803d"),
     # Borders in the text color and square corners, so every control's edge
     # stands out
     "high_contrast_dark": {
@@ -276,6 +300,28 @@ def ReadableOn(background, color, ratio=4.5):
     return color
 
 
+def ColorsFromBase(base, light=False):
+    """A whole theme's colors worked out from one: the backgrounds, borders and
+    text tinted with its hue, and the color itself, kept visible, as the accent."""
+    base = QColor(base)
+    hue, tint = max(base.hslHueF(), 0), min(base.hslSaturationF(), 0.35)
+    # Each color's lightness in a dark theme, then in a light one
+    levels = {
+        "window": (0.08, 0.95),
+        "surface": (0.115, 0.99),
+        "raised": (0.16, 0.91),
+        "border": (0.26, 0.8),
+        "text": (0.93, 0.13),
+        "muted": (0.66, 0.38),
+    }
+    colors = {key: QColor.fromHslF(hue, tint, level[light]) for key, level in levels.items()}
+    colors["muted"] = ReadableOn(colors["raised"], colors["muted"])
+    accent = ReadableOn(colors["window"], base, 3)
+    # Black can't be lightened, nor white darkened
+    colors["accent"] = accent if Contrast(accent, colors["window"]) >= 3 else colors["text"]
+    return {key: colors[key].name() for key in COLOR_KEYS}
+
+
 def BuiltinTheme(mode, accent=DEFAULT_ACCENT):
     colors = dict(_BUILTIN_COLORS[mode])
     accent = QColor(accent).name() if QColor(accent).isValid() else DEFAULT_ACCENT
@@ -303,6 +349,22 @@ def PresetNames():
         "forest": QApplication.translate("settings.appearance", "Forest"),
         "paper": QApplication.translate("settings.appearance", "Paper"),
         "soft_blue": QApplication.translate("settings.appearance", "Soft Blue"),
+        "crimson": QApplication.translate("settings.appearance", "Crimson"),
+        "inferno": QApplication.translate("settings.appearance", "Inferno"),
+        "espresso": QApplication.translate("settings.appearance", "Espresso"),
+        "abyss": QApplication.translate("settings.appearance", "Abyss"),
+        "glacier": QApplication.translate("settings.appearance", "Glacier"),
+        "frost": QApplication.translate("settings.appearance", "Frost"),
+        "pitch": QApplication.translate("settings.appearance", "Pitch"),
+        "voltage": QApplication.translate("settings.appearance", "Voltage"),
+        "arcade": QApplication.translate("settings.appearance", "Arcade"),
+        "blackout": QApplication.translate("settings.appearance", "Blackout"),
+        "dusk": QApplication.translate("settings.appearance", "Dusk"),
+        "royal": QApplication.translate("settings.appearance", "Royal"),
+        "sunset": QApplication.translate("settings.appearance", "Sunset"),
+        "rose": QApplication.translate("settings.appearance", "Rosé"),
+        "sakura": QApplication.translate("settings.appearance", "Sakura"),
+        "sage": QApplication.translate("settings.appearance", "Sage"),
         "high_contrast_dark": QApplication.translate("settings.appearance", "High Contrast Dark"),
         "high_contrast_light": QApplication.translate("settings.appearance", "High Contrast Light"),
     }

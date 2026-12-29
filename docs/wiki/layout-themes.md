@@ -26,6 +26,26 @@ shared look to get started quickly:
 | Clean Minimal | Slate and soft indigo, rounded corners, text as typed, calmer animations |
 | Classic Broadcast | Navy and gold, a TV sports look in Roboto Condensed and UPPERCASE |
 | Daytime | Light backgrounds with dark text and blue highlights, rounded corners |
+| Crimson | Dark warm red, Saira Condensed and UPPERCASE |
+| Inferno | Charcoal with orange and amber, square corners, UPPERCASE, quick animations |
+| Espresso | Warm brown and caramel in Roboto Condensed and UPPERCASE |
+| Abyss | Deep sea teal with an orange second team, rounded corners |
+| Glacier | Deep blue with icy cyan, rounded corners, calmer animations |
+| Frost | Muted arctic blue-grey, flat colors, calmer animations |
+| Pitch | Turf green with lime and yellow in Roboto Condensed and UPPERCASE |
+| Voltage | Near-black with electric lime, square corners, UPPERCASE, quick animations |
+| Arcade | Phosphor green and amber on black, square corners, UPPERCASE, quick animations |
+| Blackout | Black and white with one red, square corners, UPPERCASE, no gradients |
+| Dusk | Charcoal with soft violet and pink, rounded corners, calmer animations |
+| Royal | Deep purple and gold, UPPERCASE |
+| Sunset | Magenta fading to plum with coral and gold, very rounded corners |
+| Rosé | Light blush pink with raspberry, in Roboto |
+| Sakura | Light pink with raspberry and violet, rounded corners |
+| Sage | Light green-grey with deep green and amber, rounded corners |
+
+Those sixteen have an application theme of the same name in
+[Settings › Appearance](hyperdrive://open/settings/appearance), so HyperDrive's window can
+match the layouts.
 
 They only change colors, fonts, corners and animations, never what the layouts show
 (avatars, seeds, pronouns, flags...), so switching between them never hides anything.
@@ -42,6 +62,11 @@ can watch them in OBS.
 layouts take the theme's colors and corners at all. While it's off, the options that need it
 are dimmed and each layout keeps its own colors and corners; the font, text case and outline,
 what's shown and the animations still apply.
+
+**Base Color**, under it, works the theme's colors out from one you pick: it becomes the
+primary color and team 1, its opposite is team 2, and the backgrounds, lines and text are
+tinted with it, dark or, with **Light Theme** checked, light. Fonts, corners and what's shown
+stay as they are, and every color can still be changed after.
 
 **Find an option in any section** (Ctrl+F) leaves only the options that match. A dot before
 an option means it isn't at its default; ↶ next to it puts the default back.

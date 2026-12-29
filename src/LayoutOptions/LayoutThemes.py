@@ -15,6 +15,7 @@ from qtpy.QtGui import QColor
 from qtpy.QtWidgets import QApplication
 
 from ..StateManager import StateManager
+from ..Theme import ColorsFromBase, Contrast
 
 THEMES_FILE = "./user_data/layout_themes.json"
 THEME_FILE_VERSION = 1
@@ -813,7 +814,93 @@ def BuiltinThemeNames():
         BUILTIN_PREFIX + "clean_minimal": _tr("Clean Minimal"),
         BUILTIN_PREFIX + "classic_broadcast": _tr("Classic Broadcast"),
         BUILTIN_PREFIX + "daytime": _tr("Daytime"),
+        BUILTIN_PREFIX + "crimson": _tr("Crimson"),
+        BUILTIN_PREFIX + "inferno": _tr("Inferno"),
+        BUILTIN_PREFIX + "espresso": _tr("Espresso"),
+        BUILTIN_PREFIX + "abyss": _tr("Abyss"),
+        BUILTIN_PREFIX + "glacier": _tr("Glacier"),
+        BUILTIN_PREFIX + "frost": _tr("Frost"),
+        BUILTIN_PREFIX + "pitch": _tr("Pitch"),
+        BUILTIN_PREFIX + "voltage": _tr("Voltage"),
+        BUILTIN_PREFIX + "arcade": _tr("Arcade"),
+        BUILTIN_PREFIX + "blackout": _tr("Blackout"),
+        BUILTIN_PREFIX + "dusk": _tr("Dusk"),
+        BUILTIN_PREFIX + "royal": _tr("Royal"),
+        BUILTIN_PREFIX + "sunset": _tr("Sunset"),
+        BUILTIN_PREFIX + "rose": _tr("Rosé"),
+        BUILTIN_PREFIX + "sakura": _tr("Sakura"),
+        BUILTIN_PREFIX + "sage": _tr("Sage"),
     }
+
+
+def _Look(colors, teams, fills, style=None, speed=None, light=False):
+    """A built-in theme's values from its palette. colors: primary, secondary,
+    text, bracket lines. teams: the two teams' colors, then their score text
+    colors (team 1's is also the bracket scores' text). fills: the background,
+    the chips, the bracket scores and sponsors, each a color or a gradient as
+    "color color2 direction". style: the font, text case and the two corner radii,
+    or None to leave them out."""
+    primary, secondary, text, lines = colors.split()
+    background, chip, score, sponsor = (
+        Fill(*fill[:2], True, " ".join(fill[2:])) if len(fill) > 1 else Fill(*fill)
+        for fill in map(str.split, fills)
+    )
+    font, case, radius, chipRadius = style.split() if style else [None] * 4
+    teamKeys = ("team1_color", "team2_color", "team1_score_color", "team2_score_color")
+    return {
+        "general": {
+            "apply_colors": True,
+            "primary_color": primary,
+            "secondary_color": secondary,
+            "text_color": text,
+            "background": background,
+            **(
+                {
+                    "font_family": font,
+                    "text_case": case,
+                    "border_radius": int(radius),
+                    "chip_radius": int(chipRadius),
+                }
+                if style
+                else {}
+            ),
+        },
+        **({"animation": {"speed": speed}} if speed else {}),
+        "teams": dict(zip(teamKeys, teams.split())),
+        "chip": {"text_color": text, "background": chip},
+        "bracket": {
+            "score_background": score,
+            "sponsor_background": sponsor,
+            "winner_color": primary,
+            "lines_color": lines,
+            "focus_color": primary,
+        },
+        "stage_strike": {
+            "striked_color": "#b3ffffff" if light else "#c0" + secondary[1:],
+            "selected_color": primary,
+        },
+    }
+
+
+def ValuesFromBase(base, light=False):
+    """A theme's colors worked out from one, as the values to change: the base
+    color as the primary color and team 1, its opposite hue as team 2, and the
+    backgrounds, lines and text tinted with it. Fonts, corners and what's shown
+    aren't in it."""
+    c = ColorsFromBase(base, light)
+    accent = QColor(c["accent"])
+    hue, saturation, lightness, _ = accent.getHslF()
+    team2 = QColor.fromHslF((max(hue, 0) + 0.5) % 1, saturation, lightness).name()
+    score1, score2 = (
+        max("#ffffff", "#000000", key=lambda color: Contrast(color, team))
+        for team in (c["accent"], team2)
+    )
+    return _Look(
+        f"{c['accent']} {c['window']} {c['text']} {c['border']}",
+        f"{c['accent']} {team2} {score1} {score2}",
+        [f"{c['surface']} {c['window']} to bottom", c["raised"], c["accent"], c["border"]],
+        light=light,
+    )
 
 
 # Their values, over the defaults. They only change how the layouts look
@@ -938,6 +1025,112 @@ _BUILTIN_VALUES = {
         },
         "stage_strike": {"striked_color": "#b3ffffff", "selected_color": "#2563eb"},
     },
+    # The same looks as the application themes of the same names
+    BUILTIN_PREFIX + "crimson": _Look(
+        "#ff4d5e #170d0f #f5e9ea #6b3a44",
+        "#ff4d5e #f5e9ea #170d0f #170d0f",
+        ["#2e1a1f #170d0f to bottom", "#3a2127", "#ff4d5e", "#4a2a31"],
+        "SairaCondensed uppercase 2 2",
+    ),
+    BUILTIN_PREFIX + "inferno": _Look(
+        "#ff7a1a #140b08 #ffffff #8a3716",
+        "#ff3b30 #ffb300 #140b08 #140b08",
+        ["#2a0f08 #0d0706 to bottom right", "#2a140c", "#ffb300 #ff7a1a to bottom", "#4a2818"],
+        "SairaCondensed uppercase 0 2",
+        speed=140,
+    ),
+    BUILTIN_PREFIX + "espresso": _Look(
+        "#e0a458 #1b1512 #f2e8dd #6b5445",
+        "#e0a458 #f2e8dd #1b1512 #1b1512",
+        ["#322720 #1b1512 to bottom", "#3d3027", "#e0a458", "#4a3a30"],
+        "RobotoCondensed uppercase 4 3",
+    ),
+    BUILTIN_PREFIX + "abyss": _Look(
+        "#2dd4bf #071a1e #e2f4f5 #2f6c7a",
+        "#2dd4bf #fb923c #071a1e #071a1e",
+        ["#13343c #071a1e to bottom right", "#163d46", "#2dd4bf", "#1f4c57"],
+        "NotoSans none 8 6",
+    ),
+    BUILTIN_PREFIX + "glacier": _Look(
+        "#7dd3fc #0b1b2e #f0f9ff #3b6a94",
+        "#fb7185 #38bdf8 #0b1b2e #0b1b2e",
+        ["#12304d #0b1b2e to bottom", "#163a5c", "#e0f2fe", "#23496f"],
+        "NotoSans none 10 6",
+        speed=85,
+    ),
+    BUILTIN_PREFIX + "frost": _Look(
+        "#88c0d0 #2e3440 #eceff4 #616e88",
+        "#bf616a #5e81ac #ffffff #ffffff",
+        ["#2e3440", "#3b4252", "#4c566a", "#434c5e"],
+        "NotoSans none 6 4",
+        speed=85,
+    ),
+    BUILTIN_PREFIX + "pitch": _Look(
+        "#b6f23c #08170f #ffffff #2f6b47",
+        "#facc15 #f8fafc #08170f #08170f",
+        ["#0f2a1b #08170f to bottom", "#143524", "#b6f23c", "#22492f"],
+        "RobotoCondensed uppercase 4 3",
+    ),
+    BUILTIN_PREFIX + "voltage": _Look(
+        "#b6f23c #0d0f12 #eef1f5 #4a5262",
+        "#b6f23c #eef1f5 #0d0f12 #0d0f12",
+        ["#0d0f12", "#1e2229", "#b6f23c", "#2f3541"],
+        "SairaCondensed uppercase 0 0",
+        speed=150,
+    ),
+    BUILTIN_PREFIX + "arcade": _Look(
+        "#39ff14 #020a04 #d6ffd0 #1f6b2a",
+        "#39ff14 #ffb000 #020a04 #020a04",
+        ["#020a04", "#0a1f0e", "#39ff14", "#0f3315"],
+        "Roboto uppercase 0 0",
+        speed=150,
+    ),
+    BUILTIN_PREFIX + "blackout": _Look(
+        "#ffffff #000000 #ffffff #555555",
+        "#e11d2e #ffffff #ffffff #000000",
+        ["#0a0a0a", "#1c1c1c", "#e11d2e", "#333333"],
+        "Roboto uppercase 0 0",
+    ),
+    BUILTIN_PREFIX + "dusk": _Look(
+        "#a78bfa #16161d #e8e8f2 #55556e",
+        "#a78bfa #f0abfc #16161d #16161d",
+        ["#292936 #16161d to bottom right", "#2f2f3e", "#a78bfa", "#3c3c4f"],
+        "NotoSans none 12 8",
+        speed=85,
+    ),
+    BUILTIN_PREFIX + "royal": _Look(
+        "#e9c46a #1a0f2e #fbf5ff #5b3a94",
+        "#e9c46a #9d4edd #1a0f2e #ffffff",
+        ["#2a1650 #140a26 to bottom right", "#33205c", "#e9c46a #c79a2e to bottom", "#45297a"],
+        "SairaCondensed uppercase 6 4",
+    ),
+    BUILTIN_PREFIX + "sunset": _Look(
+        "#ffd166 #2b0f3a #ffffff #d0608a",
+        "#ff6b4a #ffd166 #2b0f3a #2b0f3a",
+        ["#b3245f #2b0f3a to bottom", "#2b0f3a", "#ffb347 #ff6b4a to bottom", "#6a2c66"],
+        "NotoSans none 14 10",
+    ),
+    BUILTIN_PREFIX + "rose": _Look(
+        "#d6336c #f3e1e4 #2d1b1f #cfa5ad",
+        "#d6336c #2d1b1f #ffffff #ffffff",
+        ["#faf0f1 #f3e1e4 to bottom", "#ffffff", "#d6336c", "#f3e1e4"],
+        "Roboto layout 4 4",
+        light=True,
+    ),
+    BUILTIN_PREFIX + "sakura": _Look(
+        "#be185d #fce7f3 #3b1026 #e9a8c6",
+        "#db2777 #7c3aed #ffffff #ffffff",
+        ["#fff5f9 #fde2ee to bottom", "#ffffff", "#be185d", "#fce7f3"],
+        "NotoSans none 12 8",
+        light=True,
+    ),
+    BUILTIN_PREFIX + "sage": _Look(
+        "#15803d #dfeae1 #1a2a20 #9db5a3",
+        "#15803d #b45309 #ffffff #ffffff",
+        ["#fbfdfb #eef4ef to bottom", "#ffffff", "#15803d", "#dfeae1"],
+        "NotoSans none 8 6",
+        light=True,
+    ),
 }
 
 

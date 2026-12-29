@@ -18,7 +18,9 @@ from ..Theme import (
     THEME_SYSTEM,
     UI_SCALES,
     BuiltinTheme,
+    ClosestBuiltinMode,
     ColorLabels,
+    ColorsFromBase,
     DefaultColors,
     ExportTheme,
     ImportTheme,
@@ -213,6 +215,24 @@ class AppearanceSettings(SettingsPage):
         self.deleteButton.clicked.connect(self.Delete)
         self.editor.header.addWidget(self.deleteButton)
 
+        base = QWidget()
+        baseLayout = QHBoxLayout(base)
+        baseLayout.setContentsMargins(0, 0, 0, 0)
+        self.baseLight = QCheckBox(_tr("Light Theme"))
+        self.baseLight.toggled.connect(self.ColorsFromBase)
+        baseLayout.addWidget(self.baseLight)
+        self.baseButton = ColorButton(disable_right_click=True)
+        self.baseButton.colorChanged.connect(self.ColorsFromBase)
+        baseLayout.addWidget(self.baseButton)
+        self.editor.AddRow(
+            SettingRow(
+                _tr("Base Color"),
+                base,
+                _tr("Pick one color and every color below is worked out from it"),
+                reset=False,
+            )
+        )
+
         colors = QWidget()
         colorGrid = QGridLayout(colors)
         colorGrid.setContentsMargins(0, 0, 0, 0)
@@ -363,6 +383,8 @@ class AppearanceSettings(SettingsPage):
             for key, button in self.colorButtons.items():
                 button.setColor(self.editing["colors"][key])
             self.UpdateResetButtons()
+            self.baseButton.setColor(self.editing["colors"]["accent"])
+            self.baseLight.setChecked(ClosestBuiltinMode(self.editing["colors"]) == THEME_LIGHT)
             self.radiusSlider.setValue(self.editing["radius"])
             self.radiusLabel.setText(f"{self.editing['radius']} px")
             self.spacingSelect.setCurrentIndex(self.spacingSelect.findData(self.editing["spacing"]))
@@ -434,6 +456,13 @@ class AppearanceSettings(SettingsPage):
     def ColorEdited(self, key, color):
         self.Edit(lambda theme: theme["colors"].__setitem__(key, color))
         self.UpdateResetButtons()
+
+    def ColorsFromBase(self):
+        if self.updating or self.editing is None:
+            return
+        colors = ColorsFromBase(self.baseButton.color(), self.baseLight.isChecked())
+        for key, button in self.colorButtons.items():
+            button.setColor(colors[key])
 
     def ResetColor(self, key):
         if self.editing is None:
