@@ -44,7 +44,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         "real_name",
         "pronoun",
         "socials",
-        "birthday",
         "locationLabel",
         "country",
         "state",
@@ -187,11 +186,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         seed.valueChanged.emit(seed.value())
 
         SeedManager.signals.seed_changed.connect(self.SeedOverrideChanged)
-
-        self.findChild(QCheckBox, "birthday").toggled.connect(
-            lambda state, element=c: [StateManager.Set(f"{self.path}.birthday", state)]
-        )
-        self.findChild(QCheckBox, "birthday").toggled.emit(False)
 
         for c in self.findChildren(QComboBox):
             c.currentIndexChanged.connect(

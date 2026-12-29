@@ -1,6 +1,17 @@
+from html import escape
+
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
+
+
+def TagHtml(sponsor, tag):
+    """A sponsor and tag as rich text, the sponsor in the accent color like
+    PlayerTagDelegate draws it."""
+    if not sponsor:
+        return escape(tag)
+    color = QApplication.palette().color(QPalette.ColorRole.Link).name()
+    return f'<span style="color: {color}">{escape(sponsor)}</span> {escape(tag)}'
 
 
 class PlayerTagDelegate(QStyledItemDelegate):

@@ -11,7 +11,7 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .Helpers.CountryHelper import CountryHelper
-from .Helpers.CustomPlayerCompleter import PlayerTagDelegate
+from .Helpers.CustomPlayerCompleter import PlayerTagDelegate, TagHtml
 from .Helpers.DynamicExport import DynamicExport
 from .Helpers.MediaHelper import (
     AVATAR_DIR,
@@ -26,7 +26,6 @@ from .Settings.Controls import (
     Aside,
     Description,
     SearchField,
-    SettingRow,
     SettingsGroup,
     SettingsPage,
 )
@@ -151,8 +150,8 @@ class PlayerMediaTab(QWidget):
             QApplication.translate("app", "Player Media"),
             QApplication.translate(
                 "app",
-                "Players in the database and anyone with files. Type a sponsor and tag on the "
-                "right for someone else.",
+                "Players in the database and anyone with files. A player's Media button "
+                "opens theirs here.",
             ),
         )
         layout.addWidget(page, 1)
@@ -193,24 +192,15 @@ class PlayerMediaTab(QWidget):
             right.addWidget(group)
             return box
 
-        group = SettingsGroup()
-        right.addWidget(group)
-        self.sponsor = QLineEdit()
-        group.AddRow(
-            SettingRow(QApplication.translate("app", "Sponsor"), self.sponsor, reset=False)
-        )
-        self.tag = QLineEdit()
-        group.AddRow(SettingRow(QApplication.translate("app", "Tag"), self.tag, reset=False))
-        for field in [self.sponsor, self.tag]:
-            field.setFixedWidth(FIELD_WIDTH)
-
-        # Reloads once typing stops
-        self.reloadTimer = QTimer(self)
-        self.reloadTimer.setSingleShot(True)
-        self.reloadTimer.setInterval(300)
-        self.reloadTimer.timeout.connect(self.LoadPerson)
-        self.sponsor.textEdited.connect(lambda _: self.reloadTimer.start())
-        self.tag.textEdited.connect(lambda _: self.reloadTimer.start())
+        # (sponsor, tag) of the person shown
+        self.person = ("", "")
+        self.title = QLabel()
+        font = self.title.font()
+        font.setPointSize(font.pointSize() + 3)
+        font.setBold(True)
+        self.title.setFont(font)
+        self.title.setTextFormat(Qt.TextFormat.RichText)
+        right.addWidget(self.title)
 
         # Avatar
         avatarBox = QHBoxLayout()
@@ -416,26 +406,26 @@ class PlayerMediaTab(QWidget):
         """Shows the media of this person, e.g. from a player's Media button"""
         if not self.ConfirmDiscard():
             return
-        self.sponsor.setText(team or "")
-        self.tag.setText(name or "")
+        self.person = ((team or "").strip(), (name or "").strip())
         self.LoadPerson()
         if name:
             self.SelectPerson()
 
     def Person(self) -> tuple[str, str]:
-        return self.sponsor.text().strip(), self.tag.text().strip()
+        return self.person
 
     def LoadPerson(self):
         if not self.ConfirmDiscard():
             return
         team, name = self.Person()
         hasName = bool(name)
+        self.title.setText(TagHtml(team, name))
 
         # Avatar
         avatar = MediaHelper.FindAvatar(team, name) if hasName else None
         self.avatarPreview.SetImage(avatar)
         if not hasName:
-            avatarText = QApplication.translate("app", "Type a tag, or pick someone on the left.")
+            avatarText = QApplication.translate("app", "Pick someone on the left.")
         elif avatar:
             avatarText = QApplication.translate("app", "From {0}").format(
                 os.path.relpath(avatar, "./user_data")

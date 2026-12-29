@@ -237,7 +237,6 @@ class ScoreboardWidget(QWidget):
                 "show_social",
             ],
             [QApplication.translate("app", "Seed"), ["seed", "seedLabel"], "show_seed"],
-            [QApplication.translate("app", "Birthday"), ["birthday"], "show_birthday"],
             [
                 QApplication.translate("app", "Location"),
                 ["locationLabel", "state", "country"],

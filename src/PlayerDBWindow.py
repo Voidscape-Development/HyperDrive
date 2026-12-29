@@ -10,7 +10,7 @@ from .GameAssetManager import GameAssetManager, LocaleKeys, Localized
 from .Helpers import SocialsHelper
 from .Helpers.CharacterIconHelper import PlaceholderPixmap
 from .Helpers.CountryHelper import CountryHelper
-from .Helpers.CustomPlayerCompleter import PlayerTagDelegate
+from .Helpers.CustomPlayerCompleter import PlayerTagDelegate, TagHtml
 from .Helpers.DictHelper import deep_clone
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.PronounHelper import PronounHelper
@@ -173,7 +173,9 @@ class MainRow(QWidget):
         removeBt = QPushButton()
         removeBt.setIcon(ThemedIcon("./assets/icons/cancel.svg"))
         removeBt.setToolTip(QApplication.translate("app", "Remove Character"))
-        removeBt.setSizePolicy(QSizePolicy.Policy.Maximum, QSizePolicy.Policy.Fixed)
+        # As tall as the dropdowns, and narrow: the skin's gets the room
+        removeBt.setSizePolicy(QSizePolicy.Policy.Fixed, QSizePolicy.Policy.Minimum)
+        removeBt.setFixedWidth(26)
         removeBt.clicked.connect(lambda: self.removed.emit(self))
         self.layout().addWidget(removeBt)
 
@@ -300,6 +302,7 @@ class PlayersTab(QWidget):
         font.setPointSize(font.pointSize() + 3)
         font.setBold(True)
         self.formTitle.setFont(font)
+        self.formTitle.setTextFormat(Qt.TextFormat.RichText)
         form.addWidget(self.formTitle)
         # What changed, or why it couldn't be saved
         self.formStatus = QLabel()
@@ -805,7 +808,12 @@ class PlayersTab(QWidget):
     def UpdateButtons(self):
         self.saveBt.setEnabled(self.dirty or self.editingTag is None)
         self.revertBt.setEnabled(self.dirty)
-        self.formTitle.setText(self.editingTag or QApplication.translate("app", "New Player"))
+        player = PlayerDB.database.get(self.editingTag) or {}
+        self.formTitle.setText(
+            TagHtml(player.get("prefix"), player.get("gamerTag") or self.editingTag)
+            if self.editingTag
+            else QApplication.translate("app", "New Player")
+        )
         data, loaded = (
             # A field for each social, as in the form (Twitter has its own)
             {
