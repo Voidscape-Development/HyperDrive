@@ -509,12 +509,12 @@ class DownloadRow(QWidget):
         self.progress.setFixedSize(260, 6)
         layout.addWidget(self.progress)
 
-        # Cancel, retry or the check mark, in a slot as wide as the widest of
-        # them: the bars before it line up whatever each pack is doing
+        # Cancel, retry or the check mark, in the middle of a slot as wide as
+        # the widest of them: the bars before it line up whatever each pack
+        # is doing
         slot = QWidget()
         slotLayout = QHBoxLayout(slot)
         slotLayout.setContentsMargins(0, 0, 0, 0)
-        slotLayout.addStretch()
         layout.addWidget(slot)
 
         self.cancelButton = SquareButton()
@@ -543,7 +543,7 @@ class DownloadRow(QWidget):
 
         trailing = [self.cancelButton, self.retryButton, self.doneLabel]
         for widget in trailing:
-            slotLayout.addWidget(widget)
+            slotLayout.addWidget(widget, 0, Qt.AlignmentFlag.AlignCenter)
         slot.setFixedWidth(max(widget.sizeHint().width() for widget in trailing))
 
         # The parts of a big pack being downloaded, under its name: a line
