@@ -13,7 +13,6 @@ from .Helpers.BadWordFilter import BadWordFilter
 from .Helpers.CountryHelper import CountryHelper
 from .Helpers.CustomPlayerCompleter import CustomPlayerCompleter
 from .Helpers.PronounHelper import PronounHelper
-from .PlayerCardLayout import BuildTeamPlayer
 from .PlayerDB import PlayerDB
 from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
@@ -21,6 +20,7 @@ from .SocialsWidget import SocialsChips
 from .StateManager import StateManager
 from .TeamBattleModeEnum import TeamBattleModeEnum
 from .Theme import SetLabelIcon, ThemedIcon
+from .WidgetLayouts import BuildTeamPlayer
 
 
 class TeamPlayerWidgetSignals(QObject):
@@ -64,6 +64,7 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             QApplication.translate("app", "Location"),
         )
         self.socialsChips.changed.connect(self.ExportSocials)
+        self.fields["socials"] = self.socialsChips
 
         # custom_textbox_layout = QHBoxLayout()
         # self.custom_textbox = QPlainTextEdit()
@@ -490,49 +491,21 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
             StateManager.BlockSaving()
             with self.dataLock:
                 with other.dataLock:
-                    tmpData = []
-
-                    # Save state
-                    for w in [self, other]:
-                        data = {}
-                        for widget in w.findChildren(QWidget):
-                            if type(widget) == QLineEdit:
-                                data[widget.objectName()] = widget.text()
-                            if isinstance(widget, QComboBox):
-                                data[widget.objectName()] = widget.currentIndex()
-                            if type(widget) == QPlainTextEdit:
-                                data[widget.objectName()] = widget.toPlainText()
-                            if type(widget) == QCheckBox:
-                                data[widget.objectName()] = widget.isChecked()
-                            if type(widget) == QSpinBox:
-                                data[widget.objectName()] = widget.value()
-                        data["online_avatar"] = StateManager.Get(f"{w.path}.online_avatar")
-                        data["id"] = StateManager.Get(f"{w.path}.id")
-                        data["city"] = StateManager.Get(f"{w.path}.city")
-                        data["_socials"] = w.socialsChips.Socials()
-                        tmpData.append(data)
-
-                    # Load state
-                    for i, w in enumerate([other, self]):
-                        for objName in tmpData[i]:
-                            widget = w.findChild(QWidget, objName)
-                            if widget:
-                                if type(widget) == QLineEdit:
-                                    widget.setText(tmpData[i][objName])
-                                    widget.editingFinished.emit()
-                                if isinstance(widget, QComboBox):
-                                    widget.setCurrentIndex(tmpData[i][objName])
-                                if type(widget) == QPlainTextEdit:
-                                    widget.setPlainText(tmpData[i][objName])
-                                if type(widget) == QCheckBox:
-                                    widget.setChecked(tmpData[i][objName])
-                                if type(widget) == QSpinBox:
-                                    widget.setValue(tmpData[i][objName])
+                    saved = [
+                        (
+                            w.FieldValues(),
+                            StateManager.Get(f"{w.path}.online_avatar"),
+                            StateManager.Get(f"{w.path}.city"),
+                            w.socialsChips.Socials(),
+                        )
+                        for w in [self, other]
+                    ]
+                    for w, (values, avatar, city, socials) in zip([other, self], saved):
+                        w.SetFieldValues(values)
                         QCoreApplication.processEvents()
-                        w.ExportPlayerImages(tmpData[i]["online_avatar"])
-                        # w.ExportPlayerId(tmpData[i]["id"])
-                        StateManager.Set(f"{w.path}.city", tmpData[i]["city"])
-                        w.socialsChips.SetSocials(tmpData[i]["_socials"])
+                        w.ExportPlayerImages(avatar)
+                        StateManager.Set(f"{w.path}.city", city)
+                        w.socialsChips.SetSocials(socials)
                         w.ExportActiveStatus()
                         w.ExportEliminatedStatus()
         finally:
@@ -650,40 +623,11 @@ class TeamPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def DoClear(self, no_mains=False, keep_battle_values=False):
         with self.dataLock:
-            for c in self.findChildren(QLineEdit):
-                if c.objectName() != "" and c.objectName() != "qt_spinbox_lineedit":
-                    if c.text() != "":
-                        c.setText("")
-                        c.editingFinished.emit()
-
-            for c in self.findChildren(QSpinBox):
-                # Setting the stocks to 0 would eliminate the player: go back
-                # to the battle mode's starting value instead
-                if c is self.dynamicSpinner:
-                    if not keep_battle_values:
-                        self.ResetDynamicSpinner()
-                    continue
-                c.setValue(0)
-                c.lineEdit().editingFinished.emit()
-
-            for c in self.findChildren(QPlainTextEdit):
-                if c.toPlainText() != "":
-                    c.clear()
-                    c.textChanged.emit()
-
-            for c in self.findChildren(QComboBox):
-                if no_mains:
-                    for charelem in self.character_elements:
-                        for i in range(len(charelem)):
-                            if charelem[i] == c:
-                                break
-                        else:
-                            c.setCurrentIndex(0)
-                        continue  # only executed if the inner loop DID break
-                else:
-                    c.setCurrentIndex(0)
-
-            self.socialsChips.Clear()
+            # Setting the stocks to 0 would eliminate the player: go back to
+            # the battle mode's starting value instead
+            self.ClearFields(no_mains, keep=[self.dynamicSpinner])
+            if not keep_battle_values:
+                self.ResetDynamicSpinner()
 
     # =====================================================
     # EXPORT CALLS

@@ -13,7 +13,7 @@ package = types.ModuleType("src")
 package.__path__ = [os.path.abspath("src")]
 sys.modules["src"] = package
 
-from qtpy.QtWidgets import QApplication, QLineEdit
+from qtpy.QtWidgets import QApplication
 
 app = QApplication(sys.argv)
 
@@ -248,11 +248,11 @@ w.playsNumber.setValue(6)
 w.playerNumber.setValue(2)
 
 # Team name and logo
-teamName = w.team1column.findChild(QLineEdit, "teamName")
+teamName = w.team1column.teamName
 teamName.setText("No Logo Team")
 teamName.editingFinished.emit()
 check(StateManager.Get("team_battle.team.1.sponsor") == "No Logo Team", "exports the team name")
-shortName = w.team2column.findChild(QLineEdit, "teamShortName")
+shortName = w.team2column.teamShortName
 shortName.setText(" NCAT ")
 shortName.editingFinished.emit()
 check(StateManager.Get("team_battle.team.2.short_name") == "NCAT", "exports the team's short name")

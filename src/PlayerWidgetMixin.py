@@ -30,9 +30,83 @@ def _IndexOf(combo: QComboBox, en_name):
     return 0
 
 
+# How each kind of field is read and set
+_VALUES = [
+    (QLineEdit, QLineEdit.text, QLineEdit.setText),
+    (QSpinBox, QSpinBox.value, QSpinBox.setValue),
+    (QPlainTextEdit, QPlainTextEdit.toPlainText, QPlainTextEdit.setPlainText),
+    (QComboBox, QComboBox.currentIndex, QComboBox.setCurrentIndex),
+    (QCheckBox, QCheckBox.isChecked, QCheckBox.setChecked),
+]
+
+
 class PlayerWidgetMixin:
     """Methods shared by ScoreboardPlayerWidget and TeamPlayerWidget. They
-    use the widgets' path, dataLock, character_elements and child fields."""
+    use the widgets' path, dataLock, character_elements and fields."""
+
+    # =====================================================
+    # FIELDS: one list for the display options, swapping and clearing
+    # =====================================================
+    def Fields(self):
+        """Everything on the card by name: its fields, then each character
+        row's dropdowns."""
+        fields = dict(self.fields)
+        for i, (_, character, skin, variant) in enumerate(self.character_elements, 1):
+            fields[f"character_{i}"] = character
+            fields[f"character_color_{i}"] = skin
+            fields[f"variant_{i}"] = variant
+        return fields
+
+    def SetElementVisible(self, name, visible):
+        """Shows or hides one of the fields from the display options"""
+        if name in self.fields:
+            self.fields[name].setVisible(visible)
+
+    def FieldValues(self):
+        """What's in each field, for SetFieldValues of another card"""
+        return {
+            name: get(field)
+            for name, field in self.Fields().items()
+            for kind, get, _ in _VALUES
+            if isinstance(field, kind)
+        }
+
+    def SetFieldValues(self, values):
+        fields = self.Fields()
+        edits = []
+        for name in values.keys() & fields.keys():
+            field = fields[name]
+            next(set_ for kind, _, set_ in _VALUES if isinstance(field, kind))(field, values[name])
+            if isinstance(field, QLineEdit):
+                edits.append(field)
+        # Only once every field is set, so the name/team handlers run on the
+        # final name instead of a mix of both players' (each run exports
+        # images, sponsors...)
+        for field in edits:
+            field.editingFinished.emit()
+
+    def ClearFields(self, no_mains=False, keep=()):
+        """Empties the fields, but for the ones in keep and, with no_mains,
+        the characters."""
+        if no_mains:
+            keep = [*keep, *(c for row in self.character_elements for c in row)]
+        fields = [f for f in self.Fields().values() if all(f is not k for k in keep)]
+        for kind in (QLineEdit, QSpinBox, QPlainTextEdit, QComboBox):
+            for field in fields:
+                if not isinstance(field, kind):
+                    continue
+                if kind is QLineEdit and field.text():
+                    field.setText("")
+                    field.editingFinished.emit()
+                elif kind is QSpinBox:
+                    field.setValue(0)
+                    field.lineEdit().editingFinished.emit()
+                elif kind is QPlainTextEdit and field.toPlainText():
+                    field.clear()
+                    field.textChanged.emit()
+                elif kind is QComboBox:
+                    field.setCurrentIndex(0)
+        self.socialsChips.Clear()
 
     def GetCurrentPlayerTag(self):
         gamerTag = self.nameEdit.text()

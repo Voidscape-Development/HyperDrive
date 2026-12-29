@@ -385,8 +385,7 @@ def TestDefaultBestOf():
     class Column(QWidget):
         def __init__(self):
             super().__init__()
-            for name in ("score_left", "score_right", "best_of"):
-                QSpinBox(self).setObjectName(name)
+            self.score_left, self.score_right, self.best_of = (QSpinBox(self) for _ in range(3))
 
     class Board(Scoreboard):
         UsesDefaultBestOf = ScoreboardWidget.UsesDefaultBestOf
@@ -396,10 +395,10 @@ def TestDefaultBestOf():
         def __init__(self):
             super().__init__()
             self.scoreColumn = Column()
-            self.team1column = self.team2column = QWidget()
+            self.team1column = self.team2column = types.SimpleNamespace(losers=QCheckBox())
 
         def BestOf(self):
-            return self.scoreColumn.findChild(QSpinBox, "best_of").value()
+            return self.scoreColumn.best_of.value()
 
     try:
         for provider, expected in [("StartGG", 3), ("Other", 0)]:
@@ -412,7 +411,7 @@ def TestDefaultBestOf():
 
         # Auto updates leave a best-of changed by hand
         board = Board()
-        board.scoreColumn.findChild(QSpinBox, "best_of").setValue(5)
+        board.scoreColumn.best_of.setValue(5)
         scoreboardModule.TournamentDataManager.instance = types.SimpleNamespace(
             provider=types.SimpleNamespace(NAME="StartGG")
         )

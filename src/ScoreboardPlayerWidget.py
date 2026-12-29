@@ -14,7 +14,6 @@ from .Helpers.CountryHelper import CountryHelper
 from .Helpers.CustomPlayerCompleter import CustomPlayerCompleter
 from .Helpers.PronounHelper import PronounHelper
 from .Helpers.QtHelper import OnFirstFocus
-from .PlayerCardLayout import BuildScoreboardPlayer
 from .PlayerDB import PlayerDB
 from .PlayerDrag import CharacterRow
 from .PlayerWidgetMixin import PlayerWidgetMixin
@@ -24,6 +23,7 @@ from .SocialsWidget import SocialsChips
 from .StateManager import StateManager
 from .Theme import SetLabelIcon, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
+from .WidgetLayouts import BuildScoreboardPlayer
 
 
 class ScoreboardPlayerWidgetSignals(QObject):
@@ -90,6 +90,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
         custom_textbox_layout.addWidget(self.custom_textbox)
         self.layout().addLayout(custom_textbox_layout, 98, 2, 1, 1)
         self.custom_textbox.setObjectName("custom_textbox")
+        self.fields |= {"socials": self.socialsChips, "custom_textbox": self.custom_textbox}
         self.custom_textbox.setMaximumHeight(100)
         self.custom_textbox.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Maximum)
         self.custom_textbox.setPlaceholderText(
@@ -365,7 +366,6 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # DISPLAY
     # =====================================================
     def SetElementVisible(self, name, visible):
-        """Shows or hides one of the fields from the display options"""
         self.displayElements.add(name)
         if visible:
             self.hiddenElements.discard(name)
@@ -395,7 +395,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     def UpdateVisibility(self):
         names = self.displayElements | set(ScoreboardPlayerWidget.DETAIL_ELEMENTS)
         for name in names:
-            widget = self.findChild(QWidget, name)
+            widget = self.fields.get(name)
             if widget is None:
                 continue
             folded = not self.detailsShown and name in ScoreboardPlayerWidget.DETAIL_ELEMENTS
@@ -439,63 +439,29 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             other._swapping = True
             with self.dataLock:
                 with other.dataLock:
-                    tmpData = []
-
-                    # Save state
-                    for w in [self, other]:
-                        data = {}
-                        for widget in w.findChildren(QWidget):
-                            # Unnamed widgets (e.g. the line edits inside
-                            # editable combo boxes) can't be found again by
-                            # name, and loading them would hit another widget
-                            if not widget.objectName():
-                                continue
-                            if type(widget) == QLineEdit:
-                                data[widget.objectName()] = widget.text()
-                            if isinstance(widget, QComboBox):
-                                data[widget.objectName()] = widget.currentIndex()
-                            if type(widget) == QPlainTextEdit:
-                                data[widget.objectName()] = widget.toPlainText()
-                            if type(widget) == QCheckBox:
-                                data[widget.objectName()] = widget.isChecked()
-                        data["online_avatar"] = StateManager.Get(f"{w.path}.online_avatar")
-                        data["id"] = StateManager.Get(f"{w.path}.id")
-                        data["seed"] = StateManager.Get(f"{w.path}.seed")
-                        data["wins"] = StateManager.Get(f"{w.path}.wins")
-                        data["losses"] = StateManager.Get(f"{w.path}.losses")
-                        data["winPercentage"] = StateManager.Get(f"{w.path}.winPercentage")
-                        data["city"] = StateManager.Get(f"{w.path}.city")
-                        data["_socials"] = w.socialsChips.Socials()
-                        tmpData.append(data)
-
-                    # Load state
-                    for i, w in enumerate([other, self]):
-                        lineEdits = []
-                        for objName in tmpData[i]:
-                            widget = w.findChild(QWidget, objName)
-                            if widget:
-                                if type(widget) == QLineEdit:
-                                    widget.setText(tmpData[i][objName])
-                                    lineEdits.append(widget)
-                                if isinstance(widget, QComboBox):
-                                    widget.setCurrentIndex(tmpData[i][objName])
-                                if type(widget) == QPlainTextEdit:
-                                    widget.setPlainText(tmpData[i][objName])
-                                if type(widget) == QCheckBox:
-                                    widget.setChecked(tmpData[i][objName])
-                        # Only once every field is set, so the name/team
-                        # handlers run on the final name instead of a mix of
-                        # both players' (each run exports images, sponsors...)
-                        for widget in lineEdits:
-                            widget.editingFinished.emit()
-                        w.ExportPlayerId(tmpData[i]["id"])
-                        StateManager.Set(f"{w.path}.online_avatar", tmpData[i]["online_avatar"])
-                        StateManager.Set(f"{w.path}.seed", tmpData[i]["seed"])
-                        StateManager.Set(f"{w.path}.wins", tmpData[i]["wins"])
-                        StateManager.Set(f"{w.path}.losses", tmpData[i]["losses"])
-                        StateManager.Set(f"{w.path}.winPercentage", tmpData[i]["winPercentage"])
-                        StateManager.Set(f"{w.path}.city", tmpData[i]["city"])
-                        w.socialsChips.SetSocials(tmpData[i]["_socials"])
+                    keys = [
+                        "online_avatar",
+                        "id",
+                        "seed",
+                        "wins",
+                        "losses",
+                        "winPercentage",
+                        "city",
+                    ]
+                    saved = [
+                        (
+                            w.FieldValues(),
+                            {key: StateManager.Get(f"{w.path}.{key}") for key in keys},
+                            w.socialsChips.Socials(),
+                        )
+                        for w in [self, other]
+                    ]
+                    for w, (values, state, socials) in zip([other, self], saved):
+                        w.SetFieldValues(values)
+                        w.ExportPlayerId(state.pop("id"))
+                        for key, value in state.items():
+                            StateManager.Set(f"{w.path}.{key}", value)
+                        w.socialsChips.SetSocials(socials)
         finally:
             self._swapping = False
             other._swapping = False
@@ -676,34 +642,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
     def DoClear(self, no_mains=False):
         with self.dataLock:
-            for c in self.findChildren(QLineEdit):
-                if c.objectName() != "" and c.objectName() != "qt_spinbox_lineedit":
-                    if c.text() != "":
-                        c.setText("")
-                        c.editingFinished.emit()
-
-            for c in self.findChildren(QSpinBox):
-                c.setValue(0)
-                c.lineEdit().editingFinished.emit()
-
-            for c in self.findChildren(QPlainTextEdit):
-                if c.toPlainText() != "":
-                    c.clear()
-                    c.textChanged.emit()
-
-            for c in self.findChildren(QComboBox):
-                if no_mains:
-                    for charelem in self.character_elements:
-                        for i in range(len(charelem)):
-                            if charelem[i] == c:
-                                break
-                        else:
-                            c.setCurrentIndex(0)
-                        continue  # only executed if the inner loop DID break
-                else:
-                    c.setCurrentIndex(0)
-
-            self.socialsChips.Clear()
+            self.ClearFields(no_mains)
 
         StateManager.Unset(f"{self.path}.online_avatar")
         StateManager.Unset(f"{self.path}.wins")

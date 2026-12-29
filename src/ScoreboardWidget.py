@@ -4,7 +4,6 @@ import socket
 from copy import deepcopy
 
 from loguru import logger
-from qtpy import uic
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -17,7 +16,6 @@ from .GameReportController import GameReportController
 from .GamesPopup import GamePopup, GamesSheetPopup
 from .GamesTracker import GamesTracker
 from .Helpers.DictHelper import deep_get
-from .Helpers.DirHelper import ResolvePath
 from .Helpers.HeadToHead import HeadToHead, MirrorSet
 from .Helpers.LocaleHelper import LocaleHelper
 from .Helpers.MediaHelper import MediaHelper
@@ -39,6 +37,7 @@ from .StatsUtil import StatsUtil
 from .Theme import COMBO_ARROW_WIDTH, CountSpin, TextIcon, ThemedIcon
 from .TournamentDataManager import TournamentDataManager
 from .TrackingBar import MODE_SET, MODE_STATION, MODE_STREAM, NextQueued, QueueOf, TrackingBar
+from .WidgetLayouts import BuildScoreboardScore, BuildScoreboardTeam
 
 empty = {}
 
@@ -331,14 +330,10 @@ class ScoreboardWidget(QWidget):
         self.selectSetWindow = SelectSetWindow(self)
         self.selectStationWindow = SelectStationWindow(self)
 
-        self.team1column = uic.loadUi(ResolvePath("src/layout/ScoreboardTeam.ui"))
+        self.team1column = BuildScoreboardTeam()
         self.columns.layout().addWidget(self.team1column)
-        self.team1column.findChild(QLabel, "teamLabel").setText(
-            QApplication.translate("app", "TEAM {0}").format(1)
-        )
-        self.team1column.findChild(QLabel, "teamLabel").setSizePolicy(
-            QSizePolicy.MinimumExpanding, QSizePolicy.Minimum
-        )
+        self.team1column.teamLabel.setText(QApplication.translate("app", "TEAM {0}").format(1))
+        self.team1column.teamLabel.setSizePolicy(QSizePolicy.MinimumExpanding, QSizePolicy.Minimum)
 
         colorGroup1 = QWidget()
         colorGroup1.setLayout(QHBoxLayout())
@@ -363,11 +358,7 @@ class ScoreboardWidget(QWidget):
 
         colorGroup1.layout().addWidget(self.colorButton1)
 
-        self.team1column.findChild(QHBoxLayout, "horizontalLayout_2").layout().insertWidget(
-            0, colorGroup1
-        )
-        self.team1column.findChild(QScrollArea).setWidget(QWidget())
-        self.team1column.findChild(QScrollArea).widget().setLayout(QVBoxLayout())
+        self.team1column.header.insertWidget(0, colorGroup1)
 
         for c in self.team1column.findChildren(QLineEdit):
             c.editingFinished.connect(
@@ -390,21 +381,17 @@ class ScoreboardWidget(QWidget):
             )
             c.toggled.emit(False)
 
-        self.scoreColumn = uic.loadUi(ResolvePath("src/layout/ScoreboardScore.ui"))
+        self.scoreColumn = BuildScoreboardScore()
         self.columns.layout().addWidget(self.scoreColumn)
 
         colorGroup2 = QWidget()
         colorGroup2.setLayout(QHBoxLayout())
         colorGroup2.setSizePolicy(QSizePolicy.Policy.Minimum, QSizePolicy.Policy.Minimum)
 
-        self.team2column = uic.loadUi(ResolvePath("src/layout/ScoreboardTeam.ui"))
+        self.team2column = BuildScoreboardTeam()
         self.columns.layout().addWidget(self.team2column)
-        self.team2column.findChild(QLabel, "teamLabel").setText(
-            QApplication.translate("app", "TEAM {0}").format(2)
-        )
-        self.team2column.findChild(QLabel, "teamLabel").setSizePolicy(
-            QSizePolicy.MinimumExpanding, QSizePolicy.Minimum
-        )
+        self.team2column.teamLabel.setText(QApplication.translate("app", "TEAM {0}").format(2))
+        self.team2column.teamLabel.setSizePolicy(QSizePolicy.MinimumExpanding, QSizePolicy.Minimum)
 
         DEFAULT_TEAM2_COLOR = SettingsManager.Get("general.team_2_default_color", "#2e89ff")
         self.colorButton2 = ColorButton(color=DEFAULT_TEAM2_COLOR)
@@ -425,12 +412,7 @@ class ScoreboardWidget(QWidget):
 
         colorGroup2.layout().addWidget(self.colorButton2)
 
-        self.team2column.findChild(QHBoxLayout, "horizontalLayout_2").layout().insertWidget(
-            0, colorGroup2
-        )
-
-        self.team2column.findChild(QScrollArea).setWidget(QWidget())
-        self.team2column.findChild(QScrollArea).widget().setLayout(QVBoxLayout())
+        self.team2column.header.insertWidget(0, colorGroup2)
 
         for c in self.team2column.findChildren(QLineEdit):
             c.editingFinished.connect(
@@ -496,7 +478,7 @@ class ScoreboardWidget(QWidget):
 
         self.btGames = QPushButton(QApplication.translate("app", "Games"))
         self.btGames.clicked.connect(self.OpenGames)
-        self.scoreColumn.findChild(QHBoxLayout, "actionsRow").addWidget(self.btGames)
+        self.scoreColumn.actionsRow.addWidget(self.btGames)
 
         # A square per game under the score, in the color of the team that
         # won it; clicking one opens that game's pop-up
@@ -506,19 +488,19 @@ class ScoreboardWidget(QWidget):
         self.gamesTracker.setObjectName("gamesTracker")
         self.gamesTracker.gameClicked.connect(self.OpenGame)
         self.gamesTracker.winnerPicked.connect(self.gameReport.SetWinner)
-        scoreLayout = self.scoreColumn.findChild(QGroupBox, "scoreGroupBox").layout()
-        scoresRow = self.scoreColumn.findChild(QHBoxLayout, "horizontalLayout_2")
+        scoreLayout = self.scoreColumn.scoreGroupBox.layout()
+        scoresRow = self.scoreColumn.scoresRow
         scoreLayout.insertWidget(scoreLayout.indexOf(scoresRow) + 1, self.gamesTracker)
         self.gameReport.signals.gamesChanged.connect(self.UpdateGamesTracker)
         self.colorButton1.colorChanged.connect(lambda _: self.UpdateGamesTracker())
         self.colorButton2.colorChanged.connect(lambda _: self.UpdateGamesTracker())
         self.UpdateGamesTracker()
 
-        bestOf = self.scoreColumn.findChild(QSpinBox, "best_of")
+        bestOf = self.scoreColumn.best_of
         bestOf.valueChanged.connect(self.ExportBestOf)
         # The usual lengths, one click away: the spinner is for any other.
         # Clicking the one in use clears the best of.
-        bestOfRow = self.scoreColumn.findChild(QHBoxLayout, "horizontalLayout")
+        bestOfRow = self.scoreColumn.bestOfRow
         for i, games in enumerate((3, 5, 7, 9)):
             button = QPushButton(str(games))
             button.setCheckable(True)
@@ -529,39 +511,39 @@ class ScoreboardWidget(QWidget):
             bestOfRow.insertWidget(i, button)
         bestOf.valueChanged.emit(0)
 
-        self.scoreColumn.findChild(QSpinBox, "score_left").valueChanged.connect(
+        self.scoreColumn.score_left.valueChanged.connect(
             lambda value: [
                 StateManager.Set(f"score.{self.scoreboardNumber}.team.1.score", value),
                 self.gameReport.ScoreChanged(0, value),
             ]
         )
-        self.scoreColumn.findChild(QSpinBox, "score_left").valueChanged.emit(0)
+        self.scoreColumn.score_left.valueChanged.emit(0)
 
-        self.scoreColumn.findChild(QSpinBox, "score_right").valueChanged.connect(
+        self.scoreColumn.score_right.valueChanged.connect(
             lambda value: [
                 StateManager.Set(f"score.{self.scoreboardNumber}.team.2.score", value),
                 self.gameReport.ScoreChanged(1, value),
             ]
         )
-        self.scoreColumn.findChild(QSpinBox, "score_right").valueChanged.emit(0)
+        self.scoreColumn.score_right.valueChanged.emit(0)
 
-        self.team1column.findChild(QLineEdit, "teamName").editingFinished.connect(
+        self.team1column.teamName.editingFinished.connect(
             lambda: [
-                self.ExportTeamLogo("1", self.team1column.findChild(QLineEdit, "teamName").text()),
+                self.ExportTeamLogo("1", self.team1column.teamName.text()),
                 self.ExportLosersStatus(
                     "1",
-                    self.team1column.findChild(QLineEdit, "teamName").text(),
-                    self.team1column.findChild(QCheckBox, "losers").isChecked(),
+                    self.team1column.teamName.text(),
+                    self.team1column.losers.isChecked(),
                 ),
             ]
         )
-        self.team2column.findChild(QLineEdit, "teamName").editingFinished.connect(
+        self.team2column.teamName.editingFinished.connect(
             lambda: [
-                self.ExportTeamLogo("2", self.team2column.findChild(QLineEdit, "teamName").text()),
+                self.ExportTeamLogo("2", self.team2column.teamName.text()),
                 self.ExportLosersStatus(
                     "2",
-                    self.team2column.findChild(QLineEdit, "teamName").text(),
-                    self.team2column.findChild(QCheckBox, "losers").isChecked(),
+                    self.team2column.teamName.text(),
+                    self.team2column.losers.isChecked(),
                 ),
             ]
         )
@@ -569,21 +551,19 @@ class ScoreboardWidget(QWidget):
 
         self.teamsSwapped = False
 
-        btReset = self.scoreColumn.findChild(QPushButton, "btResetScore")
+        btReset = self.scoreColumn.btResetScore
         btReset.clicked.connect(
             lambda: [
                 self.ResetScore(),
-                self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.emit(
-                    self.scoreColumn.findChild(QSpinBox, "best_of").value()
-                ),
+                self.scoreColumn.best_of.valueChanged.emit(self.scoreColumn.best_of.value()),
             ]
         )
         btReset.setIcon(TextIcon("assets/icons/undo.svg", color="danger"))
         btReset.setProperty("danger", True)
 
-        btSwap = self.scoreColumn.findChild(QPushButton, "btSwapTeams")
+        btSwap = self.scoreColumn.btSwapTeams
         btSwap.clicked.connect(self.SwapTeams)
-        btClear = self.scoreColumn.findChild(QPushButton, "btClearAll")
+        btClear = self.scoreColumn.btClearAll
         btClear.clicked.connect(self.ClearAllClicked)
         # Icons alone, named by a tooltip that shows right away
         self.quickTips = QuickToolTips(self)
@@ -613,19 +593,17 @@ class ScoreboardWidget(QWidget):
             button.installEventFilter(self.quickTips)
 
         # Add default and user tournament phase title files
-        self.scoreColumn.findChild(QComboBox, "phase").addItem("")
-        LocaleHelper.LoadPhaseNamesToWidget(self.scoreColumn.findChild(QComboBox, "phase"))
+        self.scoreColumn.phase.addItem("")
+        LocaleHelper.LoadPhaseNamesToWidget(self.scoreColumn.phase)
 
-        self.scoreColumn.findChild(QComboBox, "match").addItem("")
-        LocaleHelper.LoadMatchNamesToWidget(self.scoreColumn.findChild(QComboBox, "match"))
+        self.scoreColumn.match.addItem("")
+        LocaleHelper.LoadMatchNamesToWidget(self.scoreColumn.match)
         LocaleHelper.signals.termsChanged.connect(self.ReloadTournamentTerms)
 
         GameAssetManager.instance.signals.onLoad.connect(
             lambda: [
                 self.SetDefaultsFromAssets(),
-                self.scoreColumn.findChild(QSpinBox, "best_of").valueChanged.emit(
-                    self.scoreColumn.findChild(QSpinBox, "best_of").value()
-                ),
+                self.scoreColumn.best_of.valueChanged.emit(self.scoreColumn.best_of.value()),
             ]
         )
 
@@ -635,10 +613,10 @@ class ScoreboardWidget(QWidget):
     def ReloadTournamentTerms(self):
         # The match and phase names were edited in the settings
         LocaleHelper.RefreshNamesInWidget(
-            self.scoreColumn.findChild(QComboBox, "phase"), LocaleHelper.LoadPhaseNamesToWidget
+            self.scoreColumn.phase, LocaleHelper.LoadPhaseNamesToWidget
         )
         LocaleHelper.RefreshNamesInWidget(
-            self.scoreColumn.findChild(QComboBox, "match"), LocaleHelper.LoadMatchNamesToWidget
+            self.scoreColumn.match, LocaleHelper.LoadMatchNamesToWidget
         )
 
     def SetDefaultsFromAssets(self):
@@ -719,16 +697,16 @@ class ScoreboardWidget(QWidget):
             )
             self.playerWidgets.append(p)
 
-            self.team1column.findChild(QScrollArea).widget().layout().addWidget(p)
+            self.team1column.players.addWidget(p)
             p.SetCharactersPerPlayer(self.charNumber.value())
             p.SetDetailsShown(not self.compactAction.isChecked())
-            self.team1column.findChild(QCheckBox, "losers").toggled.connect(
+            self.team1column.losers.toggled.connect(
                 lambda: [
                     p.SetLosers,
                     self.ExportLosersStatus(
                         "1",
-                        self.team1column.findChild(QLineEdit, "teamName").text(),
-                        self.team1column.findChild(QCheckBox, "losers").isChecked(),
+                        self.team1column.teamName.text(),
+                        self.team1column.losers.isChecked(),
                     ),
                 ]
             )
@@ -753,16 +731,16 @@ class ScoreboardWidget(QWidget):
             )
             self.playerWidgets.append(p)
 
-            self.team2column.findChild(QScrollArea).widget().layout().addWidget(p)
+            self.team2column.players.addWidget(p)
             p.SetCharactersPerPlayer(self.charNumber.value())
             p.SetDetailsShown(not self.compactAction.isChecked())
-            self.team2column.findChild(QCheckBox, "losers").toggled.connect(
+            self.team2column.losers.toggled.connect(
                 lambda: [
                     p.SetLosers,
                     self.ExportLosersStatus(
                         "2",
-                        self.team2column.findChild(QLineEdit, "teamName").text(),
-                        self.team2column.findChild(QCheckBox, "losers").isChecked(),
+                        self.team2column.teamName.text(),
+                        self.team2column.losers.isChecked(),
                     ),
                 ]
             )
@@ -804,19 +782,19 @@ class ScoreboardWidget(QWidget):
                         StateManager.Unset(f"score.{self.scoreboardNumber}.team.{team}.player.{k}")
 
         if number > 1:
-            self.team1column.findChild(QLineEdit, "teamName").setVisible(True)
-            self.team2column.findChild(QLineEdit, "teamName").setVisible(True)
-            self.team1column.findChild(QLabel, "teamLabel").setVisible(False)
-            self.team2column.findChild(QLabel, "teamLabel").setVisible(False)
+            self.team1column.teamName.setVisible(True)
+            self.team2column.teamName.setVisible(True)
+            self.team1column.teamLabel.setVisible(False)
+            self.team2column.teamLabel.setVisible(False)
         else:
-            self.team1column.findChild(QLineEdit, "teamName").setVisible(False)
-            self.team1column.findChild(QLineEdit, "teamName").setText("")
-            self.team1column.findChild(QLineEdit, "teamName").editingFinished.emit()
-            self.team2column.findChild(QLineEdit, "teamName").setVisible(False)
-            self.team2column.findChild(QLineEdit, "teamName").setText("")
-            self.team2column.findChild(QLineEdit, "teamName").editingFinished.emit()
-            self.team1column.findChild(QLabel, "teamLabel").setVisible(True)
-            self.team2column.findChild(QLabel, "teamLabel").setVisible(True)
+            self.team1column.teamName.setVisible(False)
+            self.team1column.teamName.setText("")
+            self.team1column.teamName.editingFinished.emit()
+            self.team2column.teamName.setVisible(False)
+            self.team2column.teamName.setText("")
+            self.team2column.teamName.editingFinished.emit()
+            self.team1column.teamLabel.setVisible(True)
+            self.team2column.teamLabel.setVisible(True)
 
         # After Compact Player Cards and the Players heading
         for x, element in enumerate(self.elements, start=2):
@@ -827,11 +805,11 @@ class ScoreboardWidget(QWidget):
         # Connected once per player widget: connecting every existing player
         # on each call made the export run several times per edit
         for field in ("name", "team"):
-            p.findChild(QLineEdit, field).editingFinished.connect(
+            p.fields[field].editingFinished.connect(
                 lambda: self.ExportLosersStatus(
                     team,
-                    teamColumn.findChild(QLineEdit, "teamName").text(),
-                    teamColumn.findChild(QCheckBox, "losers").isChecked(),
+                    teamColumn.teamName.text(),
+                    teamColumn.losers.isChecked(),
                 )
             )
 
@@ -881,25 +859,21 @@ class ScoreboardWidget(QWidget):
             # Scores. Signals are blocked because each score change would
             # make the games window add/remove wins (and rebuild itself), losing
             # which games were won; gameReport.Swap() below swaps them as is.
-            scoreLeft = self.scoreColumn.findChild(QSpinBox, "score_left").value()
-            scoreRight = self.scoreColumn.findChild(QSpinBox, "score_right").value()
+            scoreLeft = self.scoreColumn.score_left.value()
+            scoreRight = self.scoreColumn.score_right.value()
             self.StageResultsToScore(scoreRight, scoreLeft)
 
             # Losers
-            losersLeft = self.team1column.findChild(QCheckBox, "losers").isChecked()
-            self.team1column.findChild(QCheckBox, "losers").setChecked(
-                self.team2column.findChild(QCheckBox, "losers").isChecked()
-            )
-            self.team2column.findChild(QCheckBox, "losers").setChecked(losersLeft)
+            losersLeft = self.team1column.losers.isChecked()
+            self.team1column.losers.setChecked(self.team2column.losers.isChecked())
+            self.team2column.losers.setChecked(losersLeft)
 
             # Team Names
-            teamNameLeft = self.team1column.findChild(QLineEdit, "teamName").text()
-            self.team1column.findChild(QLineEdit, "teamName").setText(
-                self.team2column.findChild(QLineEdit, "teamName").text()
-            )
-            self.team2column.findChild(QLineEdit, "teamName").setText(teamNameLeft)
-            self.team1column.findChild(QLineEdit, "teamName").editingFinished.emit()
-            self.team2column.findChild(QLineEdit, "teamName").editingFinished.emit()
+            teamNameLeft = self.team1column.teamName.text()
+            self.team1column.teamName.setText(self.team2column.teamName.text())
+            self.team2column.teamName.setText(teamNameLeft)
+            self.team1column.teamName.editingFinished.emit()
+            self.team2column.teamName.editingFinished.emit()
 
             self.gameReport.Swap()
             self.teamsSwapped = not self.teamsSwapped
@@ -958,19 +932,19 @@ class ScoreboardWidget(QWidget):
     # SCORE
     # =====================================================
     def ResetScore(self):
-        self.scoreColumn.findChild(QSpinBox, "score_left").setValue(0)
-        self.scoreColumn.findChild(QSpinBox, "score_right").setValue(0)
+        self.scoreColumn.score_left.setValue(0)
+        self.scoreColumn.score_right.setValue(0)
 
     def ClearScore(self):
         for c in self.scoreColumn.findChildren(QComboBox):
             c.setCurrentText("")
             c.lineEdit().editingFinished.emit()
 
-        self.scoreColumn.findChild(QSpinBox, "score_left").setValue(0)
-        self.scoreColumn.findChild(QSpinBox, "score_right").setValue(0)
+        self.scoreColumn.score_left.setValue(0)
+        self.scoreColumn.score_right.setValue(0)
 
-        self.team1column.findChild(QCheckBox, "losers").setChecked(False)
-        self.team2column.findChild(QCheckBox, "losers").setChecked(False)
+        self.team1column.losers.setChecked(False)
+        self.team2column.losers.setChecked(False)
 
     def ClearAllClicked(self):
         answer = QMessageBox.question(
@@ -995,12 +969,12 @@ class ScoreboardWidget(QWidget):
             StateManager.Unset(f"score.{self.scoreboardNumber}.stage_strike")
 
     def StageResultsToScore(self, team_1_score, team_2_score):
-        with QSignalBlocker(self.scoreColumn.findChild(QSpinBox, "score_left")):
-            self.scoreColumn.findChild(QSpinBox, "score_left").setValue(team_1_score)
+        with QSignalBlocker(self.scoreColumn.score_left):
+            self.scoreColumn.score_left.setValue(team_1_score)
             StateManager.Set(f"score.{self.scoreboardNumber}.team.1.score", team_1_score)
 
-        with QSignalBlocker(self.scoreColumn.findChild(QSpinBox, "score_right")):
-            self.scoreColumn.findChild(QSpinBox, "score_right").setValue(team_2_score)
+        with QSignalBlocker(self.scoreColumn.score_right):
+            self.scoreColumn.score_right.setValue(team_2_score)
             StateManager.Set(f"score.{self.scoreboardNumber}.team.2.score", team_2_score)
 
     # =====================================================
@@ -1239,8 +1213,8 @@ class ScoreboardWidget(QWidget):
 
             round_name = data.get("round_name")
             if round_name:
-                self.scoreColumn.findChild(QComboBox, "match").setCurrentText(round_name)
-                self.scoreColumn.findChild(QComboBox, "match").lineEdit().editingFinished.emit()
+                self.scoreColumn.match.setCurrentText(round_name)
+                self.scoreColumn.match.lineEdit().editingFinished.emit()
                 StateManager.Set(f"score.{self.scoreboardNumber}.match", round_name)
 
             tournament_phase = data.get("tournament_phase")
@@ -1267,13 +1241,13 @@ class ScoreboardWidget(QWidget):
                         elif "Top" not in phase:
                             tournament_phase = f"{phase} - {tournament_phase}"
 
-                self.scoreColumn.findChild(QComboBox, "phase").setCurrentText(tournament_phase)
-                self.scoreColumn.findChild(QComboBox, "phase").lineEdit().editingFinished.emit()
+                self.scoreColumn.phase.setCurrentText(tournament_phase)
+                self.scoreColumn.phase.lineEdit().editingFinished.emit()
                 StateManager.Set(f"score.{self.scoreboardNumber}.phase", tournament_phase)
 
             scoreContainers = [
-                self.scoreColumn.findChild(QSpinBox, "score_left"),
-                self.scoreColumn.findChild(QSpinBox, "score_right"),
+                self.scoreColumn.score_left,
+                self.scoreColumn.score_right,
             ]
             if reverseTeams:
                 scoreContainers.reverse()
@@ -1295,17 +1269,17 @@ class ScoreboardWidget(QWidget):
                         scoreContainers[1].setValue(0)
 
             if data.get("bestOf"):
-                self.scoreColumn.findChild(QSpinBox, "best_of").setValue(data.get("bestOf"))
+                self.scoreColumn.best_of.setValue(data.get("bestOf"))
             elif data.get("overwrite") and self.UsesDefaultBestOf():
                 # start.gg has no best-of for offline events yet. Only when
                 # the set first loads, so one changed by hand stays.
-                self.scoreColumn.findChild(QSpinBox, "best_of").setValue(
+                self.scoreColumn.best_of.setValue(
                     SettingsManager.Get("general.startgg_default_best_of", 0)
                 )
 
             losersContainers = [
-                self.team1column.findChild(QCheckBox, "losers"),
-                self.team2column.findChild(QCheckBox, "losers"),
+                self.team1column.losers,
+                self.team2column.losers,
             ]
             if reverseTeams:
                 losersContainers.reverse()
@@ -1341,8 +1315,8 @@ class ScoreboardWidget(QWidget):
                             teamNames = [data.get("p1_name"), data.get("p2_name")]
                             if self.teamsSwapped:
                                 teamNames.reverse()
-                            teamColumns[t].findChild(QLineEdit, "teamName").setText(teamNames[t])
-                            teamColumns[t].findChild(QLineEdit, "teamName").editingFinished.emit()
+                            teamColumns[t].teamName.setText(teamNames[t])
+                            teamColumns[t].teamName.editingFinished.emit()
 
                         for p, player in enumerate(team):
                             if p >= len(teamInstance):
@@ -1561,8 +1535,8 @@ class ScoreboardWidget(QWidget):
     def CommandScoreChange(self, team: int, change: int):
         if team in (0, 1):
             scoreContainers = [
-                self.scoreColumn.findChild(QSpinBox, "score_left"),
-                self.scoreColumn.findChild(QSpinBox, "score_right"),
+                self.scoreColumn.score_left,
+                self.scoreColumn.score_right,
             ]
             scoreContainers[team].setValue(scoreContainers[team].value() + change)
 
@@ -1579,11 +1553,11 @@ class ScoreboardWidget(QWidget):
             return
         column = [self.team1column, self.team2column][team]
         if data.get("name") is not None:
-            teamName = column.findChild(QLineEdit, "teamName")
+            teamName = column.teamName
             teamName.setText(str(data.get("name")))
             teamName.editingFinished.emit()
         if data.get("losers") is not None:
-            column.findChild(QCheckBox, "losers").setChecked(bool(data.get("losers")))
+            column.losers.setChecked(bool(data.get("losers")))
         if data.get("color"):
             self.CommandTeamColor(team, data.get("color"))
 
@@ -1644,7 +1618,7 @@ class ScoreboardWidget(QWidget):
     def RefreshTeamLogos(self):
         """After a team logo is changed in the Players & Media window"""
         for team, column in (("1", self.team1column), ("2", self.team2column)):
-            self.ExportTeamLogo(team, column.findChild(QLineEdit, "teamName").text())
+            self.ExportTeamLogo(team, column.teamName.text())
 
     def ExportLosersStatus(self, team, team_name, is_in_losers):
         merged_team_name = deepcopy(team_name)
