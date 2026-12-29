@@ -839,9 +839,10 @@ class PlayersTab(QWidget):
             self.ShowStatus("", "muted")
 
     def ShowSocials(self, shown):
-        self.socialsToggle.setArrowType(
-            Qt.ArrowType.DownArrow if shown else Qt.ArrowType.RightArrow
-        )
+        # The app's own chevron, level with the header's capitals: Qt's arrow
+        # is at the middle of the line whatever the font
+        chevron = "chevron_down" if shown else "chevron_right"
+        self.socialsToggle.setIcon(TextIcon(f"./assets/icons/{chevron}.svg"))
         for line, row in self.socialsGroup.entries:
             row.setVisible(shown)
             if line:
