@@ -5,12 +5,16 @@ from qtpy.QtWidgets import *
 
 class PlayerTagDelegate(QStyledItemDelegate):
     """A player's tag with its sponsor in bold, in the accent color. The
-    item's UserRole data is the player."""
+    item's data under role is the player (only its prefix is read)."""
+
+    def __init__(self, parent=None, role=Qt.ItemDataRole.UserRole):
+        super().__init__(parent)
+        self.role = role
 
     def paint(self, painter, option, index):
         option = QStyleOptionViewItem(option)
         self.initStyleOption(option, index)
-        player = index.data(Qt.ItemDataRole.UserRole)
+        player = index.data(self.role)
         sponsor = (player.get("prefix") or "") + " " if isinstance(player, dict) else " "
         if sponsor == " " or not option.text.startswith(sponsor):
             return super().paint(painter, option, index)

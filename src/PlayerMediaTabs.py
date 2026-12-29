@@ -11,6 +11,7 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from .Helpers.CountryHelper import CountryHelper
+from .Helpers.CustomPlayerCompleter import PlayerTagDelegate
 from .Helpers.DynamicExport import DynamicExport
 from .Helpers.MediaHelper import (
     AVATAR_DIR,
@@ -33,6 +34,8 @@ from .Theme import TextIcon
 
 PersonRole = Qt.ItemDataRole.UserRole + 1
 PathRole = Qt.ItemDataRole.UserRole + 2
+# {"prefix": sponsor} of a person in the list, for PlayerTagDelegate
+SponsorRole = Qt.ItemDataRole.UserRole + 3
 # Of the pane about the selected player, and of the fields in it
 ASIDE_WIDTH = 400
 FIELD_WIDTH = 210
@@ -122,6 +125,10 @@ class ImagePreview(QLabel):
         )
 
 
+def PersonKey(person):
+    return tuple(part.strip().upper() for part in person)
+
+
 class PlayerMediaTab(QWidget):
     """A person's avatar, custom data and sponsor logos, by sponsor and tag.
     Works for anyone, saved in the player database or not."""
@@ -168,6 +175,7 @@ class PlayerMediaTab(QWidget):
         self.list.setModel(self.proxy)
         self.list.setIconSize(QSize(24, 24))
         self.list.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        self.list.setItemDelegate(PlayerTagDelegate(self.list, SponsorRole))
         self.list.selectionModel().currentChanged.connect(self.PersonSelected)
         page.AddWidget(self.list, 1)
 
@@ -373,6 +381,7 @@ class PlayerMediaTab(QWidget):
                 continue
             item = QStandardItem(f"{team} {name}" if team else name)
             item.setData((team, name), PersonRole)
+            item.setData({"prefix": team}, SponsorRole)
             if hasAvatar:
                 item.setIcon(QIcon(avatar))
             notes = []
@@ -383,10 +392,23 @@ class PlayerMediaTab(QWidget):
             item.setToolTip("\n".join(notes))
             self.model.appendRow(item)
         self.proxy.sort(0)
+        self.SelectPerson()
+
+    def SelectPerson(self):
+        """Selects the person shown in the list, or shows the first one
+        when there's nobody yet."""
+        person = PersonKey(self.Person())
+        for row in range(self.proxy.rowCount()):
+            index = self.proxy.index(row, 0)
+            if not person[1] or PersonKey(index.data(PersonRole)) == person:
+                self.list.setCurrentIndex(index)
+                return self.list.scrollTo(index)
+        self.list.clearSelection()
 
     def PersonSelected(self, current, _previous=None):
         person = current.data(PersonRole) if current.isValid() else None
-        if person is None:
+        # The same person is the list being filled again
+        if person is None or PersonKey(person) == PersonKey(self.Person()):
             return
         self.SetPerson(*person)
 
@@ -397,6 +419,8 @@ class PlayerMediaTab(QWidget):
         self.sponsor.setText(team or "")
         self.tag.setText(name or "")
         self.LoadPerson()
+        if name:
+            self.SelectPerson()
 
     def Person(self) -> tuple[str, str]:
         return self.sponsor.text().strip(), self.tag.text().strip()
