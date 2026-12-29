@@ -252,7 +252,7 @@ class TeamBattleWidget(QDockWidget):
         self.elements = [
             [
                 QApplication.translate("app", "Socials"),
-                ["twitter", "twitterLabel", "socials"],
+                ["socials"],
                 "show_social",
             ],
             [
