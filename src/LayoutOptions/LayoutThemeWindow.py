@@ -44,6 +44,7 @@ from .LayoutThemes import (
     LayoutThemes,
     LayoutThemeSchema,
     NormalizeValue,
+    ValuesFromBase,
 )
 
 # Edits are saved and exported after this long without another change
@@ -510,6 +511,19 @@ class LayoutThemeWindow(QDialog):
         editor.widget.setAccessibleName(_tr("Use This Theme's Colors in Layouts"))
         layout.addWidget(colors)
 
+        base = QHBoxLayout()
+        base.addWidget(QLabel(_tr("Base Color")))
+        base.addWidget(
+            Description(_tr("Pick one color and the theme's colors are worked out from it")), 1
+        )
+        self.baseLight = QCheckBox(_tr("Light Theme"))
+        self.baseLight.toggled.connect(self.ColorsFromBase)
+        base.addWidget(self.baseLight)
+        self.baseButton = ColorButton(disable_right_click=True)
+        self.baseButton.colorChanged.connect(self.ColorsFromBase)
+        base.addWidget(self.baseButton)
+        layout.addLayout(base)
+
         self.search = QLineEdit()
         self.search.setPlaceholderText(_tr("Find an option in any section"))
         self.search.setClearButtonEnabled(True)
@@ -811,6 +825,9 @@ class LayoutThemeWindow(QDialog):
         for (sectionKey, fieldKey), editor in self.editors.items():
             editor.Fill(theme["values"][sectionKey][fieldKey])
         self.UpdateStates(theme)
+        general = theme["values"]["general"]
+        self.baseButton.setColor(QColor(general["primary_color"]).name())
+        self.baseLight.setChecked(QColor(general["background"]["color"]).lightnessF() >= 0.5)
         self.updating = False
 
     def RefreshGallery(self):
@@ -969,6 +986,21 @@ class LayoutThemeWindow(QDialog):
         self.editing["values"][sectionKey][field.key] = value
         self.UpdateStates(self.editing)
         self.applyTimer.start()
+
+    def ColorsFromBase(self):
+        if self.updating:
+            return
+        values = ValuesFromBase(self.baseButton.color(), self.baseLight.isChecked())
+        fields = [
+            (section.key, field)
+            for section in LayoutThemeSchema()
+            for field in section.fields
+            if field.key in values.get(section.key, {})
+        ]
+        for sectionKey, field in fields:
+            self.editors[(sectionKey, field.key)].Fill(values[sectionKey][field.key])
+        for sectionKey, field in fields:
+            self.Edited(sectionKey, field)
 
     def Reset(self, sectionKey, fields):
         for field in fields:

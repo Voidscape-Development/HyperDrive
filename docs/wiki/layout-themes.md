@@ -63,6 +63,11 @@ layouts take the theme's colors and corners at all. While it's off, the options 
 are dimmed and each layout keeps its own colors and corners; the font, text case and outline,
 what's shown and the animations still apply.
 
+**Base Color**, under it, works the theme's colors out from one you pick: it becomes the
+primary color and team 1, its opposite is team 2, and the backgrounds, lines and text are
+tinted with it, dark or, with **Light Theme** checked, light. Fonts, corners and what's shown
+stay as they are, and every color can still be changed after.
+
 **Find an option in any section** (Ctrl+F) leaves only the options that match. A dot before
 an option means it isn't at its default; ↶ next to it puts the default back.
 

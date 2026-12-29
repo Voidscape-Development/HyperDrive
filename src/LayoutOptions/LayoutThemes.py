@@ -15,6 +15,7 @@ from qtpy.QtGui import QColor
 from qtpy.QtWidgets import QApplication
 
 from ..StateManager import StateManager
+from ..Theme import ColorsFromBase, Contrast
 
 THEMES_FILE = "./user_data/layout_themes.json"
 THEME_FILE_VERSION = 1
@@ -832,18 +833,19 @@ def BuiltinThemeNames():
     }
 
 
-def _Look(colors, teams, fills, style, speed=None, light=False):
+def _Look(colors, teams, fills, style=None, speed=None, light=False):
     """A built-in theme's values from its palette. colors: primary, secondary,
     text, bracket lines. teams: the two teams' colors, then their score text
     colors (team 1's is also the bracket scores' text). fills: the background,
     the chips, the bracket scores and sponsors, each a color or a gradient as
-    "color color2 direction". style: the font, text case and the two corner radii."""
+    "color color2 direction". style: the font, text case and the two corner radii,
+    or None to leave them out."""
     primary, secondary, text, lines = colors.split()
     background, chip, score, sponsor = (
         Fill(*fill[:2], True, " ".join(fill[2:])) if len(fill) > 1 else Fill(*fill)
         for fill in map(str.split, fills)
     )
-    font, case, radius, chipRadius = style.split()
+    font, case, radius, chipRadius = style.split() if style else [None] * 4
     teamKeys = ("team1_color", "team2_color", "team1_score_color", "team2_score_color")
     return {
         "general": {
@@ -852,10 +854,16 @@ def _Look(colors, teams, fills, style, speed=None, light=False):
             "secondary_color": secondary,
             "text_color": text,
             "background": background,
-            "font_family": font,
-            "text_case": case,
-            "border_radius": int(radius),
-            "chip_radius": int(chipRadius),
+            **(
+                {
+                    "font_family": font,
+                    "text_case": case,
+                    "border_radius": int(radius),
+                    "chip_radius": int(chipRadius),
+                }
+                if style
+                else {}
+            ),
         },
         **({"animation": {"speed": speed}} if speed else {}),
         "teams": dict(zip(teamKeys, teams.split())),
@@ -872,6 +880,27 @@ def _Look(colors, teams, fills, style, speed=None, light=False):
             "selected_color": primary,
         },
     }
+
+
+def ValuesFromBase(base, light=False):
+    """A theme's colors worked out from one, as the values to change: the base
+    color as the primary color and team 1, its opposite hue as team 2, and the
+    backgrounds, lines and text tinted with it. Fonts, corners and what's shown
+    aren't in it."""
+    c = ColorsFromBase(base, light)
+    accent = QColor(c["accent"])
+    hue, saturation, lightness, _ = accent.getHslF()
+    team2 = QColor.fromHslF((max(hue, 0) + 0.5) % 1, saturation, lightness).name()
+    score1, score2 = (
+        max("#ffffff", "#000000", key=lambda color: Contrast(color, team))
+        for team in (c["accent"], team2)
+    )
+    return _Look(
+        f"{c['accent']} {c['window']} {c['text']} {c['border']}",
+        f"{c['accent']} {team2} {score1} {score2}",
+        [f"{c['surface']} {c['window']} to bottom", c["raised"], c["accent"], c["border"]],
+        light=light,
+    )
 
 
 # Their values, over the defaults. They only change how the layouts look

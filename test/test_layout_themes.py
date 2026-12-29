@@ -36,6 +36,7 @@ from src.LayoutOptions.LayoutThemes import (
     LayoutThemeSchema,
     NormalizeLayoutTheme,
     StateExport,
+    ValuesFromBase,
 )
 
 
@@ -451,6 +452,26 @@ def TestApplyColorsFields():
     print("TestApplyColorsFields: OK")
 
 
+def TestValuesFromBase():
+    from src.Theme import Contrast
+
+    for base in ("#ff4d5e", "#2dd4bf", "#808080", "#000000", "#ffffff"):
+        for light in (False, True):
+            values = ValuesFromBase(base, light)
+            # Only colors: the fonts, corners and what's shown stay as they are
+            assert "font_family" not in values["general"] and "animation" not in values
+            theme = NormalizeLayoutTheme({"values": values}, "x")["values"]
+            for sectionKey, fields in values.items():
+                for fieldKey, value in fields.items():
+                    assert theme[sectionKey][fieldKey] == value, (base, light, fieldKey)
+            general, teams = values["general"], values["teams"]
+            assert Contrast(general["text_color"], values["chip"]["background"]["color"]) >= 7
+            for team in ("team1", "team2"):
+                assert Contrast(teams[team + "_score_color"], teams[team + "_color"]) >= 4.5
+    assert ValuesFromBase("#2dd4bf")["general"]["primary_color"] == "#2dd4bf"
+    print("TestValuesFromBase: OK")
+
+
 def TestBuiltinThemes():
     import re
 
@@ -520,6 +541,7 @@ if __name__ == "__main__":
     TestSchema()
     TestApplyColorsFields()
     TestBuiltinThemes()
+    TestValuesFromBase()
     TestNormalize()
     TestCss()
     TestLayoutDefaults()
