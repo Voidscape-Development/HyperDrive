@@ -160,6 +160,14 @@ def Button(text=""):
     return button
 
 
+def SquareButton():
+    """An icon's button, as tall as the buttons with text next to it."""
+    button = QToolButton()
+    side = Button("X").sizeHint().height()
+    button.setFixedSize(side, side)
+    return button
+
+
 def PackName(catalog, game, pack):
     # The catalog names base files after the game
     if pack == BASE_FILES:
@@ -509,7 +517,7 @@ class DownloadRow(QWidget):
         slotLayout.addStretch()
         layout.addWidget(slot)
 
-        self.cancelButton = QToolButton()
+        self.cancelButton = SquareButton()
         self.cancelButton.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         self.cancelButton.setAccessibleName(
             QApplication.translate("app", "Cancel {0}").format(job.packName)
@@ -523,7 +531,7 @@ class DownloadRow(QWidget):
         # A check mark on a disc of the "installed" color, where the cancel
         # button was and as big
         self.doneLabel = QLabel()
-        side = self.cancelButton.sizeHint().width()
+        side = self.cancelButton.maximumWidth()
         self.doneLabel.setFixedSize(side, side)
         self.doneLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.doneLabel.setPixmap(CheckMark(side, colors["window"]))
@@ -667,7 +675,7 @@ class DownloadsPanel(QFrame):
         self.cancelAllButton = Button(QApplication.translate("app", "Cancel All"))
         self.cancelAllButton.clicked.connect(downloader.CancelAll)
         header.addWidget(self.cancelAllButton)
-        self.collapseButton = QToolButton()
+        self.collapseButton = SquareButton()
         self.collapseButton.setCheckable(True)
         self.collapseButton.setArrowType(Qt.ArrowType.DownArrow)
         self.collapseButton.setAccessibleName(
