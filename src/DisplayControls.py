@@ -27,9 +27,11 @@ from .StateManager import StateManager
 from .Theme import STATUS_OK_COLOR, PartStyle, Theme, ThemedIcon
 
 SETTINGS_KEY = "display_controls"
-# Tiles in a row of the window, a tile's padding at its sides and the gap
-# between its eye and its name
+# Tiles in a row of the window at least, and the width each needs for another
+# column to be added; a tile's padding at its sides and the gap between its
+# eye and its name
 TILE_COLUMNS = 2
+TILE_WIDTH = 170
 TILE_PADDING = 8
 TILE_GAP = 6
 
@@ -304,6 +306,9 @@ def _Style(colors, r):
 
 
 class DisplayControlsWidget(QDockWidget):
+    # Tiles in a row, for the width it has
+    columns = TILE_COLUMNS
+
     def __init__(self, *args):
         super().__init__(*args)
         self.setWindowTitle(QApplication.translate("app", "Display Controls"))
@@ -394,8 +399,6 @@ class DisplayControlsWidget(QDockWidget):
                 sections.addWidget(self.groupName)
             grid = QGridLayout()
             grid.setSpacing(6)
-            for column in range(TILE_COLUMNS):
-                grid.setColumnStretch(column, 1)
             sections.addLayout(grid)
             sections.addSpacing(6)
             self.sections[kind] = (heading, title, grid, {})
@@ -409,6 +412,14 @@ class DisplayControlsWidget(QDockWidget):
 
         DisplayControls.signals.changed.connect(self.Update)
         self.Update()
+
+    def resizeEvent(self, event):
+        super().resizeEvent(event)
+        if self.Columns() != self.columns:
+            self.ApplyFilter()
+
+    def Columns(self):
+        return max(TILE_COLUMNS, self.widget().width() // TILE_WIDTH)
 
     def showEvent(self, event):
         # The theme may have changed while this was closed
@@ -452,14 +463,18 @@ class DisplayControlsWidget(QDockWidget):
     def ApplyFilter(self):
         """Lays out the tiles the filter leaves, by name"""
         text = self.filter.text().strip().lower()
+        self.columns = self.Columns()
         for _heading, _title, grid, tiles in self.sections.values():
             while grid.count():
                 grid.takeAt(0)
+            # Columns of the same width, and none for the ones no longer used
+            for column in range(max(self.columns, grid.columnCount())):
+                grid.setColumnStretch(column, int(column < self.columns))
             index = 0
             for name in sorted(tiles, key=str.lower):
                 tiles[name].setVisible(text in name.lower())
                 if text in name.lower():
-                    grid.addWidget(tiles[name], index // TILE_COLUMNS, index % TILE_COLUMNS)
+                    grid.addWidget(tiles[name], index // self.columns, index % self.columns)
                     index += 1
 
     # =====================================================

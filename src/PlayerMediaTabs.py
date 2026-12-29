@@ -1,4 +1,4 @@
-"""The Player Database window's tabs for the files of players, sponsors and
+"""The Players & Media window's tabs for the files of players, sponsors and
 teams in user_data: avatars, custom data, sponsor logos and team logos."""
 
 import os

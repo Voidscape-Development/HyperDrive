@@ -247,8 +247,6 @@ class TeamBattleWidget(QDockWidget):
         menu = QMenu()
         self.eyeBt.setMenu(menu)
 
-        menu.addSection(QApplication.translate("app", "Players"))
-
         self.elements = [
             [
                 QApplication.translate("app", "Socials"),
@@ -394,7 +392,7 @@ class TeamBattleWidget(QDockWidget):
         self.signals.reset_all_stocks.connect(self.ResetAllStocks)
         self.signals.reset_everything.connect(self.ResetEverything)
         self.signals.dynamicSpinner_changed.connect(self.TotalScoreExport)
-        # A team logo was changed in the Player Database window
+        # A team logo was changed in the Players & Media window
         MediaHelper.signals.changed.connect(self.RefreshTeamLogos)
 
         self.signals.team1_next_active_player.connect(self.Team1NextUp)

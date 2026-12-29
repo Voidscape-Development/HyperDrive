@@ -4,7 +4,7 @@ HyperDrive keeps the players you save in a local database (`user_data/players.db
 their real name, pronouns, location, socials and mains are filled in whenever you type their
 tag, with or without a tournament loaded.
 
-Open it from ☰ › [Player database](hyperdrive://open/player-database). Its six pages are listed down the left.
+Open the **Players & Media** window from ☰ › [Players & Media](hyperdrive://open/player-database). Its six pages are listed down the left.
 
 ## Players
 

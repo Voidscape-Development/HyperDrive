@@ -391,7 +391,7 @@ commentators (`commentary.N`), the player lists (`player_list.slot.N.player.P`
 and `bracket.players.slot.N.player.P`) and team battle players. People
 without a folder, or with an empty one, have no `custom`.
 
-The files can be managed in the app, in the Player Database window's *Player
+The files can be managed in the app, in the Players & Media window's *Player
 media* tab (also opened by the *Media...* button of a player or commentator),
 which also sets avatars. Its *Sponsor logos* and *Team logos* tabs manage
 `user_data/sponsor_logo/` and `user_data/team_logo/`.

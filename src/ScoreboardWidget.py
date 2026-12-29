@@ -227,6 +227,12 @@ class ScoreboardWidget(QWidget):
         menu = QMenu()
         self.eyeBt.setMenu(menu)
 
+        # Player cards with only the tag, sponsor and characters; each card
+        # can still show its other fields
+        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
+        self.compactAction.setCheckable(True)
+        self.compactAction.setChecked(SettingsManager.Get("display_options.compact_players", False))
+        self.compactAction.toggled.connect(self.SetCompactPlayers)
         menu.addSection("Players")
 
         self.elements = [
@@ -259,14 +265,6 @@ class ScoreboardWidget(QWidget):
                     action, element[1]
                 )
             )
-
-        # Player cards with only the tag, sponsor and characters; each card
-        # can still show its other fields
-        menu.addSeparator()
-        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
-        self.compactAction.setCheckable(True)
-        self.compactAction.setChecked(SettingsManager.Get("display_options.compact_players", False))
-        self.compactAction.toggled.connect(self.SetCompactPlayers)
 
         self.playerWidgets: list[ScoreboardPlayerWidget] = []
         self.team1playerWidgets: list[ScoreboardPlayerWidget] = []
@@ -820,7 +818,8 @@ class ScoreboardWidget(QWidget):
             self.team1column.findChild(QLabel, "teamLabel").setVisible(True)
             self.team2column.findChild(QLabel, "teamLabel").setVisible(True)
 
-        for x, element in enumerate(self.elements, start=1):
+        # After Compact Player Cards and the Players heading
+        for x, element in enumerate(self.elements, start=2):
             action: QAction = self.eyeBt.menu().actions()[x]
             self.ToggleElements(action, element[1])
 
@@ -1643,7 +1642,7 @@ class ScoreboardWidget(QWidget):
         )
 
     def RefreshTeamLogos(self):
-        """After a team logo is changed in the Player Database window"""
+        """After a team logo is changed in the Players & Media window"""
         for team, column in (("1", self.team1column), ("2", self.team2column)):
             self.ExportTeamLogo(team, column.findChild(QLineEdit, "teamName").text())
 

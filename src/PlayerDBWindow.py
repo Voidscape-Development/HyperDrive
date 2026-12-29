@@ -1142,7 +1142,7 @@ class PlayerDBWindow(QDialog):
     def __init__(self, parent=None):
         super().__init__(parent)
         PlayerDBWindow.instance = self
-        self.setWindowTitle(QApplication.translate("app", "Player Database"))
+        self.setWindowTitle(QApplication.translate("app", "Players & Media"))
         self.setWindowFlags(Qt.WindowType.Window)
         self.resize(1280, 760)
 

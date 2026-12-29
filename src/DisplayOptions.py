@@ -67,7 +67,6 @@ class DisplayOptionsButton(QToolButton):
         menu = QMenu(self)
         self.setMenu(menu)
 
-        menu.addSection(QApplication.translate("app", "Players"))
         self.actions_ = []
         for element in self.elements:
             action: QAction = menu.addAction(element[0])

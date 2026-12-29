@@ -71,6 +71,14 @@ class CommentaryWidget(QDockWidget):
         menu = QMenu()
         self.eyeBt.setMenu(menu)
 
+        # Commentator cards with only the tag, sponsor and characters; each
+        # card can still show its other fields
+        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
+        self.compactAction.setCheckable(True)
+        self.compactAction.setChecked(
+            SettingsManager.Get("display_options.compact_commentators", False)
+        )
+        self.compactAction.toggled.connect(self.SetCompactPlayers)
         menu.addSection("Players")
 
         self.elements = [
@@ -103,16 +111,6 @@ class CommentaryWidget(QDockWidget):
                     action, element[1]
                 )
             )
-
-        # Commentator cards with only the tag, sponsor and characters; each
-        # card can still show its other fields
-        menu.addSeparator()
-        self.compactAction = menu.addAction(QApplication.translate("app", "Compact Player Cards"))
-        self.compactAction.setCheckable(True)
-        self.compactAction.setChecked(
-            SettingsManager.Get("display_options.compact_commentators", False)
-        )
-        self.compactAction.toggled.connect(self.SetCompactPlayers)
 
         row.layout().addStretch()
         row.layout().addWidget(self.eyeBt)
@@ -159,7 +157,8 @@ class CommentaryWidget(QDockWidget):
 
         GameAssetManager.instance.signals.onLoad.connect(self.SetDefaultsFromAssets)
 
-        for x, element in enumerate(self.elements, start=1):
+        # After Compact Player Cards and the Players heading
+        for x, element in enumerate(self.elements, start=2):
             action: QAction = self.eyeBt.menu().actions()[x]
             self.ToggleElements(action, element[1])
 

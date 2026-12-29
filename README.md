@@ -19,7 +19,7 @@ HTML overlays that you add to OBS or any other streaming software as browser sou
   upset alerts and starting soon screens. They share theme options that you can change from the app.
 - **A local player database** that you can edit in the app or from a browser.
 - **Player media:** avatars, sponsor logos, team logos and custom player data (a bio, a
-  stats file, an image) managed from the Player Database window, or by dropping files in
+  stats file, an image) managed from the Players & Media window, or by dropping files in
   `user_data`. The layouts get changes live
   (see [`docs/layout-data.md`](docs/layout-data.md#custom-player-data-custom)).
 - **Web pages for your phone or a second screen:** a dashboard that runs the event from a
@@ -144,9 +144,9 @@ streams. The plugin's code is in [`streamdeck/`](streamdeck).
 
 ## Player database
 
-Players are saved in `user_data/players.db`. You can edit them in the Player Database window,
+Players are saved in `user_data/players.db`. You can edit them in the Players & Media window,
 or from a browser at `/admin`. The first time this version runs, it imports any existing
-`local_players.json` and renames that file to `local_players.json.bak`. The Player Database
+`local_players.json` and renames that file to `local_players.json.bak`. The Players & Media
 window can still import and export the JSON format.
 
 ## Running from source
