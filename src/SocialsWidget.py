@@ -6,7 +6,7 @@ from qtpy.QtWidgets import *
 
 from .FlowLayout import FlowLayout
 from .Helpers import SocialsHelper
-from .Theme import SetLabelIcon, ThemedIcon
+from .Theme import LABEL_ICON_SIZE, SetLabelIcon, ThemedIcon
 
 # A copy of the icons is in layout/icons for the layouts; the app doesn't
 # load files from the layout folder
@@ -23,13 +23,13 @@ def PlatformIcon(platform):
     return ThemedIcon(path) if os.path.isfile(path) else None
 
 
-def SetPlatformIcon(label: QLabel, platform):
+def SetPlatformIcon(label: QLabel, platform, size=LABEL_ICON_SIZE):
     """Shows the platform's icon in label instead of its text, with the
     platform's name as tooltip. Returns False when it has no icon."""
     icon = PlatformIcon(platform)
     if icon is None:
         return False
-    SetLabelIcon(label, f"{ICONS_DIR}/{platform}.svg", SocialsHelper.Label(platform))
+    SetLabelIcon(label, f"{ICONS_DIR}/{platform}.svg", SocialsHelper.Label(platform), size)
     return True
 
 

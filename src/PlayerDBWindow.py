@@ -36,7 +36,7 @@ from .Settings.Controls import (
 )
 from .SettingsManager import SettingsManager
 from .SocialsWidget import SetPlatformIcon
-from .Theme import TextIcon, Theme, ThemedIcon
+from .Theme import LABEL_ICON_SIZE, TextIcon, Theme, ThemedIcon
 
 TagRole = Qt.ItemDataRole.UserRole + 1
 # A player's mains (en_names) in the Players list, and the player in the Seeds list
@@ -359,13 +359,14 @@ class PlayersTab(QWidget):
             key = "twitter" if platform == "twitter" else "social." + platform
             edit = self.socialEdits[platform] = Field(self.socialsGroup, name, QLineEdit(), key)
             icon = QLabel()
-            if SetPlatformIcon(icon, platform):
-                # Centred on the name's letters, which sit below its line's middle
+            row = edit.parentWidget()
+            # As odd or even as the name is tall: both are centred on the row's
+            # middle, like the field, instead of half a pixel off it
+            size = LABEL_ICON_SIZE + (row.label.sizeHint().height() - LABEL_ICON_SIZE) % 2
+            if SetPlatformIcon(icon, platform, size):
                 icon.setAlignment(Qt.AlignmentFlag.AlignCenter)
-                icon.setContentsMargins(0, 2, 0, 0)
-                titleLine = edit.parentWidget().titleLine
-                titleLine.insertWidget(0, icon, 0, Qt.AlignmentFlag.AlignVCenter)
-                titleLine.setAlignment(edit.parentWidget().label, Qt.AlignmentFlag.AlignVCenter)
+                row.titleLine.insertWidget(0, icon, 0, Qt.AlignmentFlag.AlignVCenter)
+                row.titleLine.setAlignment(row.label, Qt.AlignmentFlag.AlignVCenter)
         self.twitter = self.socialEdits["twitter"]
         # The player's socials on platforms without a row, kept as they are
         self.otherSocials = {}
