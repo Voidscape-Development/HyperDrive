@@ -206,7 +206,7 @@ def TestChips():
     chips.Merge({"twitter": "", "twitch": "beasttv"})
     chips.Merge({"youtube": "yt"})
     assert chips.Socials() == {"twitter": "beast", "twitch": "beasttv", "youtube": "yt"}
-    assert Texts() == ["beast", "beasttv", "yt", "+"]
+    assert Texts() == ["beast", "beasttv", "yt", ""]
 
     # A chip turns into a field; what's typed is taken over once
     chips.Edit("twitch")
@@ -234,7 +234,7 @@ def TestChips():
     assert "youtube" not in chips.Socials()
 
     chips.Clear()
-    assert chips.Socials() == {} and Texts() == ["+"]
+    assert chips.Socials() == {} and Texts() == [""]
     chips.FillMenu()
     assert len(chips.addButton.menu().actions()) == len(SocialsHelper.PLATFORM_KEYS)
     print("TestChips: OK")

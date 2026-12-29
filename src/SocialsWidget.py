@@ -57,7 +57,7 @@ class SocialsChips(QWidget):
 
         # Kept through every rebuild: it's the one with the menu open
         self.addButton = QToolButton()
-        self.addButton.setText("+")
+        self.addButton.setIcon(ThemedIcon("assets/icons/plus.svg"))
         self.addButton.setToolTip(QApplication.translate("app", "Add a Social"))
         self.addButton.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.addButton.setStyleSheet("QToolButton::menu-indicator { image: none; }")
