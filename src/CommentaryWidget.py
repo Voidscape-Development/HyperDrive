@@ -66,7 +66,6 @@ class CommentaryWidget(QDockWidget):
         self.eyeBt = QToolButton()
         self.eyeBt.setIcon(ThemedIcon("assets/icons/eye.svg"))
         self.eyeBt.setSizePolicy(QSizePolicy.Maximum, QSizePolicy.Fixed)
-        col.layout().addWidget(self.eyeBt, Qt.AlignmentFlag.AlignRight)
         self.eyeBt.setPopupMode(QToolButton.InstantPopup)
         menu = QMenu()
         self.eyeBt.setMenu(menu)
@@ -112,8 +111,8 @@ class CommentaryWidget(QDockWidget):
                 )
             )
 
-        row.layout().addStretch()
         row.layout().addWidget(self.eyeBt)
+        row.layout().addStretch()
         col.layout().addWidget(row)
 
         dashboardUrl = (
@@ -121,15 +120,19 @@ class CommentaryWidget(QDockWidget):
             "/commentary-dashboard"
         )
         dashboardLabel = QLabel(
+            QApplication.translate("app", "Dashboard: {0}").format(
+                f"<a href='{dashboardUrl}'>{dashboardUrl}</a>"
+            )
+        )
+        dashboardLabel.setToolTip(
             QApplication.translate(
                 "app",
-                "Open {0} in a browser for the commentary dashboard: the players' info and "
-                "stats, and what's up next.",
-            ).format(f"<a href='{dashboardUrl}'>{dashboardUrl}</a>")
+                "The commentary dashboard, in a browser: the players' info and stats, and "
+                "what's up next.",
+            )
         )
-        dashboardLabel.setWordWrap(True)
         dashboardLabel.setOpenExternalLinks(True)
-        col.layout().addWidget(dashboardLabel)
+        row.layout().addWidget(dashboardLabel)
 
         scrollArea = QScrollArea()
         scrollArea.setFrameShadow(QFrame.Shadow.Plain)

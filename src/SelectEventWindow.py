@@ -135,19 +135,6 @@ def DotIcon(color):
     return icon
 
 
-def TileStyle(colors):
-    # The box a logo, or initials in its place, sits in
-    return (
-        f"background: {colors['tile'].name()}; border-radius: {Theme.Radius() + 2}px;"
-        f"color: {colors['muted'].name()}; font-weight: bold;"
-    )
-
-
-def Initials(name):
-    words = [w for w in (name or "").split() if w[:1].isalnum()]
-    return "".join(w[0] for w in words[:2]).upper() or "?"
-
-
 class EventCard(QWidget):
     def __init__(self, provider, event, parent=None):
         super().__init__(parent)
@@ -247,8 +234,8 @@ class TournamentHeader(QWidget):
 
         self.tile = QLabel()
         self.tile.setFixedSize(TOURNAMENT_ICON_SIZE, TOURNAMENT_ICON_SIZE)
-        self.tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.tile.setStyleSheet(TileStyle(ThemeColors()) + "font-size: 22px;")
+        # HyperDrive's, until the tournament's is loaded or when it has none
+        self.SetTile(QImage("assets/icons/icon.png"))
         layout.addWidget(self.tile)
         layout.addSpacing(8)
         self.name = QLabel()
@@ -264,7 +251,6 @@ class TournamentHeader(QWidget):
 
     def SetTournament(self, name, dates, events):
         self.name.setText(name)
-        self.tile.setText(Initials(name))
         colors = ThemeColors()
         self.detail.setText(
             f'<b style="color: {colors["highlight"].name()}">{dates}</b>'
@@ -283,6 +269,10 @@ class TournamentHeader(QWidget):
             Qt.AspectRatioMode.IgnoreAspectRatio,
             Qt.TransformationMode.SmoothTransformation,
         )
+        self.SetTile(image)
+        self.update()
+
+    def SetTile(self, image):
         scale = self.devicePixelRatioF()
         size = round(TOURNAMENT_ICON_SIZE * scale)
         icon = QPixmap(size, size)
@@ -305,9 +295,7 @@ class TournamentHeader(QWidget):
         )
         painter.end()
         icon.setDevicePixelRatio(scale)
-        self.tile.setStyleSheet("")
         self.tile.setPixmap(icon)
-        self.update()
 
     def paintEvent(self, event):
         if self.backdrop.isNull():
@@ -473,7 +461,7 @@ class SelectEventWindow(QDialog):
                 )
             )
             worker.signals.result.connect(self.tournament.SetIcon)
-            # Without its icon, the tournament keeps its initials
+            # Without its icon, the tournament keeps HyperDrive's
             worker.signals.error.connect(
                 lambda error: logger.warning(f"Tournament icon: {error[1]}")
             )
