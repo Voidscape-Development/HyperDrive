@@ -1123,6 +1123,7 @@ class Theme:
             "check": ThemeIcon("check", c["onAccent"]),
             "dot": ThemeIcon("dot", c["onAccent"]),
             "checkDisabled": ThemeIcon("check", c["disabled"]),
+            "menuCheck": ThemeIcon("check", c["text"]),
             "dotDisabled": ThemeIcon("dot", c["disabled"]),
             "close": ThemeIcon("close", c["muted"]),
             "closeHover": ThemeIcon("close", c["text"]),
@@ -1305,7 +1306,13 @@ class Theme:
         QMenu::item {{
             padding: {pad["menu"]}; padding-left: {menuLeft}px; border-radius: {max(r - 2, 0)}px;
         }}
-        QMenu::indicator {{ left: 4px; }}
+        /* Placed and drawn here, so a check mark is at the left on every system */
+        QMenu::indicator {{
+            subcontrol-origin: padding; subcontrol-position: left center;
+            width: 14px; height: 14px; left: 8px;
+        }}
+        QMenu::indicator:checked {{ image: url({icons["menuCheck"]}); }}
+        QMenu::indicator:checked:disabled {{ image: url({icons["checkDisabled"]}); }}
         QMenu::item:selected {{ background: {c["accentSoft"]}; }}
         QMenu::item:disabled {{ color: {c["disabled"]}; }}
         QMenu::separator {{ height: 1px; background: {c["border"]}; margin: 4px 8px; }}
