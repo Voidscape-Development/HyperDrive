@@ -683,6 +683,12 @@ class DownloadsPanel(QFrame):
         self.collapseButton.toggled.connect(self.SetCollapsed)
         header.addWidget(self.collapseButton)
 
+        # A line under the header, as far in as the rows
+        self.divider = QFrame()
+        self.divider.setFixedHeight(1)
+        self.divider.setStyleSheet(f"background: {colors['border'].name()}; margin: 0 20px;")
+        layout.addWidget(self.divider)
+
         self.scroll = QScrollArea()
         self.scroll.setWidgetResizable(True)
         self.scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -701,6 +707,7 @@ class DownloadsPanel(QFrame):
 
     def SetCollapsed(self, collapsed):
         self.scroll.setVisible(not collapsed)
+        self.divider.setVisible(not collapsed)
         chevron = "chevron_right" if collapsed else "chevron_down"
         self.collapseButton.setIcon(ThemedIcon(f"assets/icons/{chevron}.svg"))
 
