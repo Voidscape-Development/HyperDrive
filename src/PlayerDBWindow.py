@@ -919,26 +919,49 @@ class SeedsTab(SettingsPage):
         self.refreshTimer.setInterval(0)
         self.refreshTimer.timeout.connect(self.RefreshList)
 
+        # The list with its filters on the left: three short columns, not
+        # across the whole window. Seeding by hand on the right
+        columns = self.AddLayout(QHBoxLayout(), 1)
+        columns.setSpacing(16)
+        listBox = QWidget()
+        listBox.setMaximumWidth(self.TABLE_WIDTH)
+        left = QVBoxLayout(listBox)
+        left.setContentsMargins(0, 0, 0, 0)
+        left.setSpacing(12)
+        columns.addWidget(listBox, 1)
+        right = QVBoxLayout()
+        right.setSpacing(12)
+        columns.addLayout(right, 1)
+
+        filterRow = QHBoxLayout()
+        left.addLayout(filterRow)
+        self.search = SearchField(QApplication.translate("app", "Search players..."))
+        filterRow.addWidget(self.search, 1)
+        self.onlySeeded = QCheckBox(QApplication.translate("app", "Only Seeded Players"))
+        self.onlySeeded.setChecked(True)
+        self.onlySeeded.toggled.connect(lambda _: self.RefreshList())
+        filterRow.addWidget(self.onlySeeded)
+
         # Seed a player that may not be in the list yet
-        addBox = QWidget()
-        addRow = QHBoxLayout(addBox)
-        addRow.setContentsMargins(0, 0, 0, 0)
-        self.AddGroup().AddRow(
-            SettingRow(
-                QApplication.translate("app", "Seed a Player by Hand"),
-                addBox,
-                QApplication.translate("app", "Also someone who isn't in the list yet"),
-                reset=False,
-            )
+        group = SettingsGroup(QApplication.translate("app", "Seed a Player by Hand"))
+        group.setMaximumWidth(self.TABLE_WIDTH)
+        right.addWidget(group)
+        addBox = QVBoxLayout()
+        addBox.setContentsMargins(12, 6, 12, 10)
+        addBox.setSpacing(8)
+        group.layout.addLayout(addBox)
+        addBox.addWidget(
+            Description(QApplication.translate("app", "Also someone who isn't in the list yet"))
         )
         self.addTag = QLineEdit()
-        self.addTag.setMinimumWidth(FIELD_WIDTH)
         self.addTag.setPlaceholderText(QApplication.translate("app", "Player tag"))
         self.tagCompleter = QCompleter()
         self.tagCompleter.setCaseSensitivity(Qt.CaseSensitivity.CaseInsensitive)
         self.tagCompleter.setFilterMode(Qt.MatchFlag.MatchContains)
         self.addTag.setCompleter(self.tagCompleter)
-        addRow.addWidget(self.addTag, 3)
+        addBox.addWidget(self.addTag)
+        addRow = QHBoxLayout()
+        addBox.addLayout(addRow)
         self.addSeed = QSpinBox()
         self.addSeed.setRange(1, 100000)
         self.addSeed.setPrefix(QApplication.translate("app", "Seed") + " ")
@@ -948,17 +971,9 @@ class SeedsTab(SettingsPage):
         self.addBt.clicked.connect(self.AddSeed)
         self.addTag.returnPressed.connect(self.AddSeed)
         addRow.addWidget(self.addBt)
-
-        filterRow = self.AddLayout(QHBoxLayout())
-        self.search = SearchField(QApplication.translate("app", "Search players..."))
-        filterRow.addWidget(self.search, 1)
-        self.onlySeeded = QCheckBox(QApplication.translate("app", "Only Seeded Players"))
-        self.onlySeeded.setChecked(True)
-        self.onlySeeded.toggled.connect(lambda _: self.RefreshList())
-        filterRow.addWidget(self.onlySeeded)
         self.countLabel = Description("")
-        self.countLabel.setWordWrap(False)
-        filterRow.addWidget(self.countLabel)
+        right.addWidget(self.countLabel)
+        right.addStretch()
 
         self.model = QStandardItemModel()
         self.model.itemChanged.connect(self.ItemChanged)
@@ -985,11 +1000,7 @@ class SeedsTab(SettingsPage):
             self.COLUMN_PLAYER, PlayerTagDelegate(self.table, PlayerRole)
         )
         self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
-        # Three short columns: not across the whole window
-        self.table.setMaximumWidth(self.TABLE_WIDTH)
-        tableRow = self.AddLayout(QHBoxLayout(), 1)
-        tableRow.addWidget(self.table, 1)
-        tableRow.addStretch()
+        left.addWidget(self.table, 1)
 
         self.resetBt = QPushButton(QApplication.translate("app", "Use Imported Seed"))
         self.resetBt.setIcon(TextIcon("./assets/icons/undo.svg"))
