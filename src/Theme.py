@@ -734,6 +734,14 @@ def LevelButton(button):
     return button
 
 
+def LevelLabel(label):
+    """Lifts a label's text to the middle of its line, level with the icons
+    of the buttons next to it: some fonts draw their capitals lower (see
+    CapDrop)."""
+    label.setContentsMargins(0, 0, 0, 2 * Theme.CapDrop())
+    return label
+
+
 def IconLabel(icon, name):
     """A label showing an icon from assets/icons, with name as its tooltip."""
     label = QLabel(name)

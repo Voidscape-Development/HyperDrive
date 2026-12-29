@@ -6,7 +6,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
-from .Theme import LevelButton, ReadableOn, TextIcon, Theme, ThemedIcon
+from .Theme import LevelButton, LevelLabel, ReadableOn, TextIcon, Theme, ThemedIcon
 
 STAGE_OFF = "off"
 STAGE_NEUTRAL = "neutral"
@@ -125,7 +125,7 @@ class Stepper(QWidget):
         self.btLess.clicked.connect(lambda: self.Step(-1))
         layout.addWidget(self.btLess)
 
-        self.label = QLabel()
+        self.label = LevelLabel(QLabel())
         self.label.setObjectName("stepValue")
         self.label.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.label.setMinimumWidth(QFontMetrics(self.label.font()).horizontalAdvance("000") + 4)
@@ -313,12 +313,14 @@ class StrikeOrderEditor(QWidget):
             rowLayout = QHBoxLayout(row)
             rowLayout.setContentsMargins(8, 4, 4, 4)
             rowLayout.setSpacing(8)
-            chip = QLabel(striker)
+            chip = LevelLabel(QLabel(striker))
             chip.setObjectName(f"striker{striker}")
             chip.setFixedSize(22, 22)
             chip.setAlignment(Qt.AlignmentFlag.AlignCenter)
             rowLayout.addWidget(chip)
-            label = QLabel(QApplication.translate("app", "Player {0} Strikes").format(striker))
+            label = LevelLabel(
+                QLabel(QApplication.translate("app", "Player {0} Strikes").format(striker))
+            )
             rowLayout.addWidget(label, 1)
             stepper = Stepper(1, 20, label.text())
             stepper.SetValue(count)
@@ -426,7 +428,7 @@ class BanEditor(QWidget):
         self.fixedRow = QWidget()
         fixed = QHBoxLayout(self.fixedRow)
         fixed.setContentsMargins(0, 0, 0, 0)
-        fixed.addWidget(QLabel(QApplication.translate("app", "Winner Bans")), 1)
+        fixed.addWidget(LevelLabel(QLabel(QApplication.translate("app", "Winner Bans"))), 1)
         self.banCount = Stepper(0, 20, QApplication.translate("app", "Banned Stages"))
         self.banCount.valueChanged.connect(lambda _: self.changed.emit())
         fixed.addWidget(self.banCount)
@@ -452,7 +454,7 @@ class BanEditor(QWidget):
         self.SetValues(0, {})
 
     def Unit(self):
-        label = QLabel(QApplication.translate("app", "stages"))
+        label = LevelLabel(QLabel(QApplication.translate("app", "stages")))
         label.setObjectName("muted")
         return label
 
@@ -499,7 +501,7 @@ class BanEditor(QWidget):
         layout = QHBoxLayout(row)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(8)
-        layout.addWidget(QLabel(QApplication.translate("app", "Best Of")))
+        layout.addWidget(LevelLabel(QLabel(QApplication.translate("app", "Best Of"))))
         gamesBox = QSpinBox()
         gamesBox.setRange(1, 99)
         gamesBox.setValue(games)

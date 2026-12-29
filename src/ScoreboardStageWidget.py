@@ -284,6 +284,10 @@ class ScoreboardStageWidget(QDockWidget):
         self.btSave.setDefault(True)
         self.btSave.setAutoDefault(False)
         row.addWidget(self.btSave)
+        # As wide as each other: Save's longer text made it the big one
+        buttons = [self.btClear, self.btDelete, self.btSave]
+        for button in buttons:
+            button.setMinimumWidth(max(b.sizeHint().width() for b in buttons))
         outer.addWidget(rulesetBar)
 
         scroll = QScrollArea()
