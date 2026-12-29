@@ -73,9 +73,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         uic.loadUi(ResolvePath("src/layout/ScoreboardPlayer.ui"), self)
 
-        # The socials are chips in the place of the Twitter field, which stays as their hidden store
-        self.socialsChips = SocialsChips.Attach(self.findChild(QLineEdit, "twitter"))
-        self.findChild(QLabel, "twitterLabel").hide()
+        self.socialsChips = SocialsChips(self)
+        self.findChild(QHBoxLayout, "socialsLayout").insertWidget(0, self.socialsChips)
         SetLabelIcon(
             self.findChild(QLabel, "seedLabel"),
             "assets/icons/seed_leaf.svg",
@@ -478,7 +477,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
                         data["losses"] = StateManager.Get(f"{w.path}.losses")
                         data["winPercentage"] = StateManager.Get(f"{w.path}.winPercentage")
                         data["city"] = StateManager.Get(f"{w.path}.city")
-                        data["_socials"] = w.socialsChips.Others()
+                        data["_socials"] = w.socialsChips.Socials()
                         tmpData.append(data)
 
                     # Load state
@@ -508,7 +507,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
                         StateManager.Set(f"{w.path}.losses", tmpData[i]["losses"])
                         StateManager.Set(f"{w.path}.winPercentage", tmpData[i]["winPercentage"])
                         StateManager.Set(f"{w.path}.city", tmpData[i]["city"])
-                        w.socialsChips.SetOthers(tmpData[i]["_socials"])
+                        w.socialsChips.SetSocials(tmpData[i]["_socials"])
         finally:
             self._swapping = False
             other._swapping = False
@@ -588,21 +587,14 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             if data.get("city"):
                 self.ExportPlayerCity(data.get("city"))
 
-            twitter = self.findChild(QWidget, "twitter")
-            if data.get("twitter") and data.get("twitter") != twitter.text():
-                data["twitter"] = BadWordFilter.Censor(data["twitter"], data.get("country_code"))
-                twitter.setText(f"{data.get('twitter')}")
-                twitter.editingFinished.emit()
-
-            if data.get("socials"):
-                # Added to the ones loaded from the DB before, so accounts
-                # only typed in locally are kept
-                self.socialsChips.MergeOthers(
-                    {
-                        platform: BadWordFilter.Censor(handle, data.get("country_code"))
-                        for platform, handle in SocialsHelper.Clean(data.get("socials")).items()
-                    }
-                )
+            # Added to the ones loaded from the DB before, so accounts
+            # only typed in locally are kept
+            self.socialsChips.Merge(
+                {
+                    platform: BadWordFilter.Censor(handle, data.get("country_code"))
+                    for platform, handle in SocialsHelper.Get(data).items()
+                }
+            )
 
             if (
                 data.get("custom_textbox")
@@ -740,7 +732,7 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
             "prefix": self.findChild(QWidget, "team").text(),
             "gamerTag": self.findChild(QWidget, "name").text(),
             "name": self.findChild(QWidget, "real_name").text(),
-            "twitter": self.findChild(QWidget, "twitter").text(),
+            "twitter": self.socialsChips.Socials().get("twitter", ""),
             "socials": self.socialsChips.Socials(),
             "pronoun": self.findChild(QWidget, "pronoun").text(),
             "custom_textbox": "\\n".join(self.custom_textbox.toPlainText().splitlines()),
@@ -802,7 +794,9 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
     # EXPORT CALLS
     # =====================================================
     def ExportSocials(self):
-        StateManager.Set(f"{self.path}.socials", self.socialsChips.Socials())
+        socials = self.socialsChips.Socials()
+        StateManager.Set(f"{self.path}.twitter", socials.get("twitter", ""))
+        StateManager.Set(f"{self.path}.socials", socials)
         self.instanceSignals.dataChanged.emit()
 
     def ComboBoxIndexChanged(self, element: QComboBox):
