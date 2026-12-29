@@ -895,6 +895,9 @@ class PlayersTab(QWidget):
 
 
 class SeedsTab(SettingsPage):
+    # Of the list, and of each of its seed columns
+    TABLE_WIDTH = 620
+    SEED_COLUMN_WIDTH = 140
     COLUMN_PLAYER = 0
     COLUMN_IMPORTED = 1
     COLUMN_SEED = 2
@@ -982,8 +985,11 @@ class SeedsTab(SettingsPage):
             self.COLUMN_PLAYER, PlayerTagDelegate(self.table, PlayerRole)
         )
         self.table.setHorizontalScrollMode(QAbstractItemView.ScrollMode.ScrollPerPixel)
-        self.table.horizontalHeader().setStretchLastSection(True)
-        self.AddWidget(self.table, 1)
+        # Three short columns: not across the whole window
+        self.table.setMaximumWidth(self.TABLE_WIDTH)
+        tableRow = self.AddLayout(QHBoxLayout(), 1)
+        tableRow.addWidget(self.table, 1)
+        tableRow.addStretch()
 
         self.resetBt = QPushButton(QApplication.translate("app", "Use Imported Seed"))
         self.resetBt.setIcon(TextIcon("./assets/icons/undo.svg"))
@@ -1055,9 +1061,11 @@ class SeedsTab(SettingsPage):
 
                 importedItem = QStandardItem(str(imported) if imported else "")
                 importedItem.setEditable(False)
+                importedItem.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 importedItem.setData(imported or 10**9, Qt.ItemDataRole.UserRole)
 
                 seedItem = QStandardItem()
+                seedItem.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
                 seedItem.setData(seed or 0, Qt.ItemDataRole.EditRole)
                 # Unseeded players sort last
                 seedItem.setData(seed or 10**9, Qt.ItemDataRole.UserRole)
@@ -1071,8 +1079,12 @@ class SeedsTab(SettingsPage):
 
                 self.model.appendRow([playerItem, importedItem, seedItem])
 
-            self.table.resizeColumnsToContents()
-            self.table.setColumnWidth(0, max(200, min(self.table.columnWidth(0), 320)))
+            # The player takes the room the seeds leave
+            header = self.table.horizontalHeader()
+            header.setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
+            header.setSectionResizeMode(self.COLUMN_PLAYER, QHeaderView.ResizeMode.Stretch)
+            for column in (self.COLUMN_IMPORTED, self.COLUMN_SEED):
+                self.table.setColumnWidth(column, self.SEED_COLUMN_WIDTH)
             self.table.verticalScrollBar().setValue(scroll)
 
             self.countLabel.setText(
