@@ -111,7 +111,8 @@ class ScoreboardPlayerWidget(PlayerWidgetMixin, QGroupBox):
 
         bottom_buttons_layout = QHBoxLayout()
         bottom_buttons_layout.setSpacing(4)
-        self.layout().addLayout(bottom_buttons_layout, 99, 0, 1, 3)
+        # Across every column, like the characters: the grid has an empty last one
+        self.layout().addLayout(bottom_buttons_layout, 99, 0, 1, -1)
 
         self.save_bt = QPushButton(QApplication.translate("app", "Save New Player"))
         self.save_bt.setFont(QFont(self.save_bt.font().family(), 9))
