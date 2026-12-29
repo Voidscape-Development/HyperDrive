@@ -6,6 +6,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
+from ..Fonts import Fonts
 from ..Theme import Blend, Theme
 from .LayoutThemes import APPLY_COLORS_FIELDS, DEFAULT_GRADIENT_POSITION, DefaultValues
 
@@ -210,12 +211,8 @@ class LayoutThemePreview(QWidget):
         return self.V("general", "chip_radius" if small else "border_radius")
 
     def Font(self, size, bold=True):
-        font = QFont(self.font())
-        family = self.values["general"]["font_family"]
-        if family:
-            font.setFamily(family)
+        font = Fonts.QtFont(self.values["general"]["font_family"], self.font(), bold)
         font.setPixelSize(size)
-        font.setBold(bold)
         return font
 
     def Case(self, text):

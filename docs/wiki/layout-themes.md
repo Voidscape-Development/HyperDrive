@@ -85,6 +85,26 @@ an option means it isn't at its default; ↶ next to it puts the default back.
 
 **Layout Default** (e.g. for the font or text case) means each layout keeps its own.
 
+## Fonts
+
+A font option shows the font chosen, in that font. Click it to choose another: fonts are
+listed by where they're from, each drawn in its own face, with a search, and a sample (type
+your own text in it) of the one selected.
+
+| Fonts | In layouts |
+| - | - |
+| **Included** with HyperDrive | Work on any computer, with nothing to install |
+| **Added** by you with **Add Font File…** (`.ttf` or `.otf`, kept in `user_data/fonts`) | The same, and they're sent with the theme when you export it |
+| **System**: the ones installed on this computer | Only show where they're installed: on another computer running OBS, layouts use their own font instead. The option is marked ⚠ |
+
+**Style**, for the theme's font, picks one of the font's weights, and **Italic**. **Automatic**
+leaves the weights to each layout. A weight becomes the layouts' normal weight and their bold
+text gets as much heavier, so names and scores still stand out. The bracket focus fonts have
+their weight options next to them instead.
+
+A font from a theme someone shared that isn't on this computer is marked in red and listed
+as **Not Available**: add its file, or pick another.
+
 An option with **Own…** (a color or corners of its own) only applies once switched on: off,
 it follows the rest of the theme.
 
@@ -94,8 +114,8 @@ lower keeps the first color close to its side, higher spreads it further across.
 
 ## Sharing themes
 
-- **Export…** saves the theme in use to a file.
-- **Import…** loads a theme someone shared.
+- **Export…** saves the theme in use to a file, with the font files you added that it uses.
+- **Import…** loads a theme someone shared, and adds its fonts to yours.
 - ✎ next to the name renames your theme, and ⊗ deletes it. Right-click a theme in the list
   for the same.
 

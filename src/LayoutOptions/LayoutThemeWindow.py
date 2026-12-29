@@ -7,6 +7,7 @@ from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
 from ..ColorButton import ColorButton
+from ..FontPicker import FontButton
 from ..Settings.Controls import (
     Badge,
     Banner,
@@ -247,14 +248,18 @@ class FieldEditor:
             self.get = self.widget.value
             self.set = self.widget.setValue
         elif type == FIELD_FONT:
-            self.widget = QComboBox()
-            self.widget.setMaxVisibleItems(20)
-            self.widget.addItem(_tr("Layout Default"), "")
-            for family in QFontDatabase.families():
-                self.widget.addItem(family, family)
-            self.widget.currentIndexChanged.connect(lambda i: onChange())
-            self.get = self.widget.currentData
-            self.set = self.SetFont
+            # The bracket focus fonts have a weight option of their own
+            self.widget = FontButton(
+                (_tr("Layout Default"), _tr("Each layout keeps its own font")),
+                _tr("Layout theme")
+                + " · "
+                + " › ".join(t for t in [field.group, field.label] if t),
+                layouts=True,
+                styles=field.key == "font_family",
+            )
+            self.widget.changed.connect(onChange)
+            self.get = self.widget.Value
+            self.set = self.widget.SetValue
         else:
             self.widget = QLineEdit()
             self.widget.textChanged.connect(lambda t: onChange())
@@ -263,14 +268,6 @@ class FieldEditor:
 
         if field.tooltip and style == "check":
             self.widget.setToolTip("\n".join(textwrap.wrap(field.tooltip, 40)))
-
-    def SetFont(self, family):
-        index = self.widget.findData(family)
-        if index < 0:
-            # A font from a shared theme that isn't installed here
-            self.widget.addItem(family, family)
-            index = self.widget.count() - 1
-        self.widget.setCurrentIndex(index)
 
     def Fill(self, value):
         self.widget.blockSignals(True)

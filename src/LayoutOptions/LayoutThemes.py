@@ -14,6 +14,7 @@ from loguru import logger
 from qtpy.QtGui import QColor
 from qtpy.QtWidgets import QApplication
 
+from ..Fonts import Fonts, ParseFont
 from ..StateManager import StateManager
 from ..Theme import ColorsFromBase, Contrast
 
@@ -488,7 +489,7 @@ def LayoutThemeSchema():
                     _tr("Font"),
                     FIELD_FONT,
                     "",
-                    tooltip=_tr("Leave empty to use each layout's own font"),
+                    tooltip=_tr("Layout Default: each layout keeps its own font"),
                 ),
                 Field(
                     "text_case",
@@ -1259,7 +1260,7 @@ def CssValue(field, value):
     if field.type == FIELD_FONT:
         if not value:
             return "inherit"
-        return '"' + value.replace('"', "").replace("\\", "") + '"'
+        return '"' + ParseFont(value)[0].replace('"', "").replace("\\", "") + '"'
     return None
 
 
@@ -1274,12 +1275,26 @@ def CssVariables(theme, schema=None):
     return css
 
 
+def FontValues(theme, schema=None):
+    """The theme's fonts, as the font fields have them"""
+    return [
+        theme["values"][section.key][field.key]
+        for section in schema or LayoutThemeSchema()
+        for field in section.fields
+        if field.type == FIELD_FONT and theme["values"][section.key][field.key]
+    ]
+
+
 def StateExport(theme, schema=None):
     css = CssVariables(theme, schema)
     return {
         "name": theme["name"],
         "values": theme["values"],
         "css": css,
+        # Rules of the same font are the same: once each
+        "fonts": list(
+            {str(rule): rule for v in FontValues(theme, schema) for rule in Fonts.Faces(v)}.values()
+        ),
         "stylesheet": ":root {\n" + "".join(f"  {k}: {v};\n" for k, v in css.items()) + "}\n",
     }
 
@@ -1288,7 +1303,12 @@ def StateExport(theme, schema=None):
 # THEME FILES
 # =====================================================
 def ExportLayoutTheme(theme, path):
-    data = {"hyperdrive_layout_theme": THEME_FILE_VERSION, **NormalizeLayoutTheme(theme)}
+    theme = NormalizeLayoutTheme(theme)
+    data = {"hyperdrive_layout_theme": THEME_FILE_VERSION, **theme}
+    # The fonts the user added go with it, so it looks the same elsewhere
+    fonts = Fonts.Embed(FontValues(theme))
+    if fonts:
+        data["fonts"] = fonts
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
@@ -1306,7 +1326,9 @@ def ImportLayoutTheme(path):
     ):
         raise ValueError("Not a HyperDrive layout theme")
     name = data.get("name") or os.path.splitext(os.path.basename(path))[0]
-    return NormalizeLayoutTheme(data, name)
+    theme = NormalizeLayoutTheme(data, name)
+    Fonts.Install(data.get("fonts"))
+    return theme
 
 
 # =====================================================

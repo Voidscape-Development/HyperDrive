@@ -529,8 +529,9 @@ HD.layouts = {};
     // Every theme value as --<section>-<field>, for layouts that want them
     const css = theme.css || {};
     const props = { ...css };
-    const font = get("general", "font_family", "");
-    if (font) props["--font"] = `"${String(font).replace(/["\\]/g, "")}", ${FONT_FALLBACK}`;
+    // Quoted by HyperDrive, without the style picked with it
+    const font = css["--general-font-family"];
+    if (font && font !== "inherit") props["--font"] = `${font}, ${FONT_FALLBACK}`;
     // Text on the winner highlight, which can be light (the default amber)
     props["--on-bracket-winner-color"] = textOn(css["--bracket-winner-color"]);
     if (colors) {
@@ -550,7 +551,17 @@ HD.layouts = {};
       sheet.id = "hd-layout-theme";
       document.head.appendChild(sheet);
     }
-    sheet.textContent = `:root {\n${Object.entries(props)
+    // The theme's font files (from HyperDrive's folder, two up from a layout)
+    // and its system fonts' picked styles
+    const quoted = (text) => `"${String(text).replace(/["\\\n]/g, "")}"`;
+    const faces = (theme.fonts || []).map((face) => {
+      const src = face.src
+        ? `url(${quoted("../../" + encodeURI(face.src))})`
+        : (face.local || []).map((name) => `local(${quoted(name)})`).join(", ");
+      const variation = face.variation ? ` font-variation-settings: "wght" ${Number(face.variation)};` : "";
+      return `@font-face { font-family: ${quoted(face.family)}; font-weight: ${face.weight}; font-style: ${face.style}; src: ${src};${variation} }\n`;
+    });
+    sheet.textContent = `${faces.join("")}:root {\n${Object.entries(props)
       .filter(([, v]) => v != null && v !== "")
       .map(([k, v]) => `  ${k}: ${v};\n`)
       .join("")}}\n`;

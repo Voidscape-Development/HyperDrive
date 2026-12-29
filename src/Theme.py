@@ -12,6 +12,7 @@ from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
 
+from .Fonts import Fonts
 from .SettingsManager import SettingsManager
 
 THEME_DARK = "dark"
@@ -418,7 +419,12 @@ def NormalizeTheme(data, name=None):
 # THEME FILES
 # =====================================================
 def ExportTheme(theme, path):
-    data = {"hyperdrive_theme": THEME_FILE_VERSION, **NormalizeTheme(theme)}
+    theme = NormalizeTheme(theme)
+    data = {"hyperdrive_theme": THEME_FILE_VERSION, **theme}
+    # A font the user added goes with it
+    fonts = Fonts.Embed([theme["font"]])
+    if fonts:
+        data["fonts"] = fonts
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
 
@@ -434,7 +440,9 @@ def ImportTheme(path):
     if not isinstance(data, dict) or not ("hyperdrive_theme" in data or "tsh_theme" in data):
         raise ValueError("Not a HyperDrive theme")
     name = data.get("name") or os.path.splitext(os.path.basename(path))[0]
-    return NormalizeTheme(data, name)
+    theme = NormalizeTheme(data, name)
+    Fonts.Install(data.get("fonts"))
+    return theme
 
 
 # =====================================================
@@ -1036,10 +1044,7 @@ class Theme:
         colors = Theme.Colors(theme)
         app.setPalette(Theme.Palette(colors))
 
-        font = QFont(Theme._defaultFont)
-        if theme["font"]:
-            font.setFamily(theme["font"])
-        app.setFont(font)
+        app.setFont(Fonts.QtFont(theme["font"], Theme._defaultFont))
 
         # A list lays out every row again when its style changes, even while
         # hidden: with uniform sizes it only measures the first. Each player
@@ -1174,7 +1179,7 @@ class Theme:
         # the same padding: they take less, so a row of them is one height
         spinTop = max(inputV - 2 - Theme.CapDrop(), 0)
         spinBottom = max(2 * inputV - 3 - spinTop, 0)
-        font = theme["font"].replace('"', "")
+        font = Fonts.QtFont(theme["font"]).family().replace('"', "") if theme["font"] else ""
         fontRule = f'QWidget {{ font-family: "{font}"; }}' if font else ""
         drop = max(-1, min(Theme.CapDrop(), 3))
         icons = {
