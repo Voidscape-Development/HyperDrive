@@ -106,6 +106,8 @@ class SocialsChips(QWidget):
             elif platform in socials:
                 self.flow.addWidget(self.Chip(platform, socials[platform]))
         self.flow.addWidget(self.addButton)
+        # Removing chips alone doesn't lay the row out again
+        self.flow.invalidate()
         self.updateGeometry()
         if self.editor is not None:
             self.editor.show()
