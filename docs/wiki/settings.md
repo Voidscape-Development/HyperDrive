@@ -32,7 +32,8 @@ light), and **High Contrast Dark** and **High Contrast Light**, then your own th
 - **Accent Color** (Dark, Light and Follow system): pick one of the swatches or any color.
 - **Interface Size** (on restart).
 - **New from Current** makes your own theme from the one in use, with your own colors,
-  corner roundness, spacing and font. Right-click your theme's card to rename or delete it.
+  corner roundness, spacing and font. **Base Color** works every color out from one you
+  pick, for a dark theme or, with **Light Theme** checked, a light one; adjust any of them after. Right-click your theme's card to rename or delete it.
   **Import…** and **Export…** share themes as files.
 - **Team Colors for New Sets**: the scoreboard's starting team colors.
 

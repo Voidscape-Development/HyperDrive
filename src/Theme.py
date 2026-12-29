@@ -300,6 +300,28 @@ def ReadableOn(background, color, ratio=4.5):
     return color
 
 
+def ColorsFromBase(base, light=False):
+    """A whole theme's colors worked out from one: the backgrounds, borders and
+    text tinted with its hue, and the color itself, kept visible, as the accent."""
+    base = QColor(base)
+    hue, tint = max(base.hslHueF(), 0), min(base.hslSaturationF(), 0.35)
+    # Each color's lightness in a dark theme, then in a light one
+    levels = {
+        "window": (0.08, 0.95),
+        "surface": (0.115, 0.99),
+        "raised": (0.16, 0.91),
+        "border": (0.26, 0.8),
+        "text": (0.93, 0.13),
+        "muted": (0.66, 0.38),
+    }
+    colors = {key: QColor.fromHslF(hue, tint, level[light]) for key, level in levels.items()}
+    colors["muted"] = ReadableOn(colors["raised"], colors["muted"])
+    accent = ReadableOn(colors["window"], base, 3)
+    # Black can't be lightened, nor white darkened
+    colors["accent"] = accent if Contrast(accent, colors["window"]) >= 3 else colors["text"]
+    return {key: colors[key].name() for key in COLOR_KEYS}
+
+
 def BuiltinTheme(mode, accent=DEFAULT_ACCENT):
     colors = dict(_BUILTIN_COLORS[mode])
     accent = QColor(accent).name() if QColor(accent).isValid() else DEFAULT_ACCENT
