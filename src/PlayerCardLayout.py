@@ -1,7 +1,8 @@
 """The fields of the player cards (ScoreboardPlayerWidget, TeamPlayerWidget).
 
-The object names are what the display options, swapping and clearing find the
-fields by. The texts are in the "Form" context: these were .ui files, and
+Each field is an attribute of the card (card.nameEdit...). The object names
+are what the display options, swapping and clearing find fields by, and the
+keys they're exported under. The texts are in the "Form" context: these were .ui files, and
 that's where their translations are."""
 
 from qtpy.QtCore import *
@@ -66,76 +67,72 @@ def _Card(card):
     return grid
 
 
-def _Tag():
-    sponsor = _Edit("team", translate("Form", "Sponsor"), Policy.Maximum)
-    sponsor.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-    return sponsor, _Edit("name", translate("Form", "GamerTag"), Policy.Expanding)
+def _Tag(card):
+    card.teamEdit = _Edit("team", translate("Form", "Sponsor"), Policy.Maximum)
+    card.teamEdit.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+    card.nameEdit = _Edit("name", translate("Form", "GamerTag"), Policy.Expanding)
+    return card.teamEdit, card.nameEdit
 
 
-def _Location():
-    return _Row(
-        "locationLayout",
-        _Label("locationLabel", translate("Form", "LOCATION")),
-        _Combo("country", translate("Form", "Region")),
-        _Combo("state", translate("Form", "Country")),
-    )
+def _Location(card):
+    card.locationLabel = _Label("locationLabel", translate("Form", "LOCATION"))
+    card.countryCombo = _Combo("country", translate("Form", "Region"))
+    card.stateCombo = _Combo("state", translate("Form", "Country"))
+    return _Row("locationLayout", card.locationLabel, card.countryCombo, card.stateCombo)
 
 
-def _Characters():
+def _Characters(card):
     """The box the widget fills with a row for each character"""
-    box = _Named(QGroupBox(translate("Form", "CHARACTERS")), "characters", 8, True)
-    QVBoxLayout(box).setContentsMargins(-1, 2, -1, 6)
-    return box
+    card.character_container = _Named(
+        QGroupBox(translate("Form", "CHARACTERS")), "characters", 8, True
+    )
+    QVBoxLayout(card.character_container).setContentsMargins(-1, 2, -1, 6)
+    return card.character_container
 
 
 def BuildScoreboardPlayer(card):
     grid = _Card(card)
-    title = _Named(QLabel(translate("Form", "PLAYER")), "title", 10, True)
-    title.setMargin(24)
-    grid.addLayout(_Row("titleContainer", title, *_Tag()), 1, 2)
+    card.titleLabel = _Named(QLabel(translate("Form", "PLAYER")), "title", 10, True)
+    card.titleLabel.setMargin(24)
+    card.titleRow = _Row("titleContainer", card.titleLabel, *_Tag(card))
+    grid.addLayout(card.titleRow, 1, 2)
 
-    seed = _Named(QSpinBox(), "seed", None, policy=Policy.Maximum)
-    seed.setMaximum(100000)
+    card.seedLabel = _Label("seedLabel", translate("Form", "SEED"))
+    # In the theme's font, like the other spin boxes
+    card.seedSpin = _Named(QSpinBox(), "seed", None, policy=Policy.Maximum)
+    card.seedSpin.setMaximum(100000)
+    card.realNameEdit = _Edit("real_name", translate("Form", "Real Name"), Policy.Preferred)
+    card.pronounEdit = _Edit("pronoun", translate("Form", "Pronouns"), Policy.Preferred)
     grid.addLayout(
-        _Row(
-            "seedLayout",
-            _Label("seedLabel", translate("Form", "SEED")),
-            seed,
-            _Edit("real_name", translate("Form", "Real Name"), Policy.Preferred),
-            _Edit("pronoun", translate("Form", "Pronouns"), Policy.Preferred),
-        ),
+        _Row("seedLayout", card.seedLabel, card.seedSpin, card.realNameEdit, card.pronounEdit),
         2,
         2,
     )
-    grid.addLayout(_Row("socialsLayout"), 6, 2)
-    grid.addLayout(_Location(), 12, 2)
-    grid.addWidget(_Characters(), 15, 0, 1, 4)
+    card.socialsRow = _Row("socialsLayout")
+    grid.addLayout(card.socialsRow, 6, 2)
+    grid.addLayout(_Location(card), 12, 2)
+    grid.addWidget(_Characters(card), 15, 0, 1, 4)
 
 
 def BuildTeamPlayer(card):
     grid = _Card(card)
-    grid.addLayout(
-        _Row("nameInfo", *_Tag(), _Edit("pronoun", translate("Form", "Pronouns"), Policy.Maximum)),
-        1,
-        1,
-    )
-    grid.addWidget(_Characters(), 13, 0, 1, 3)
-    grid.addLayout(_Location(), 12, 1)
-    grid.addLayout(_Row("socialsLayout"), 5, 1)
+    card.pronounEdit = _Edit("pronoun", translate("Form", "Pronouns"), Policy.Maximum)
+    grid.addLayout(_Row("nameInfo", *_Tag(card), card.pronounEdit), 1, 1)
+    grid.addWidget(_Characters(card), 13, 0, 1, 3)
+    grid.addLayout(_Location(card), 12, 1)
+    card.socialsRow = _Row("socialsLayout")
+    grid.addLayout(card.socialsRow, 5, 1)
 
-    stocksLabel = _Label("dynamicLabel", translate("Form", "STOCKS/LIVES"), Policy.Preferred, 90)
-    stocksLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    stocks = _Named(QSpinBox(), "dynamicSpinner", 8, True, Policy.Fixed)
-    stocks.setMaximumWidth(100)
-    stocks.setAlignment(Qt.AlignmentFlag.AlignCenter)
-    grid.addLayout(
-        _Row(
-            "titleContainer",
-            _Named(QCheckBox(translate("Form", "ACTIVE")), "activePlayer", 8, True),
-            _Named(QCheckBox(translate("Form", "ELIMINATED")), "dead", 8, True),
-            stocksLabel,
-            stocks,
-        ),
-        0,
-        1,
+    card.activeCheck = _Named(QCheckBox(translate("Form", "ACTIVE")), "activePlayer", 8, True)
+    card.deadCheck = _Named(QCheckBox(translate("Form", "ELIMINATED")), "dead", 8, True)
+    card.stocksLabel = _Label(
+        "dynamicLabel", translate("Form", "STOCKS/LIVES"), Policy.Preferred, 90
     )
+    card.stocksLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    card.dynamicSpinner = _Named(QSpinBox(), "dynamicSpinner", 8, True, Policy.Fixed)
+    card.dynamicSpinner.setMaximumWidth(100)
+    card.dynamicSpinner.setAlignment(Qt.AlignmentFlag.AlignCenter)
+    card.titleRow = _Row(
+        "titleContainer", card.activeCheck, card.deadCheck, card.stocksLabel, card.dynamicSpinner
+    )
+    grid.addLayout(card.titleRow, 0, 1)

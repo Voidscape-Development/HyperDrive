@@ -35,8 +35,8 @@ class PlayerWidgetMixin:
     use the widgets' path, dataLock, character_elements and child fields."""
 
     def GetCurrentPlayerTag(self):
-        gamerTag = self.findChild(QWidget, "name").text()
-        prefix = self.findChild(QWidget, "team").text()
+        gamerTag = self.nameEdit.text()
+        prefix = self.teamEdit.text()
         return prefix + " " + gamerTag if prefix else gamerTag
 
     def SavedMains(self):
@@ -46,8 +46,8 @@ class PlayerWidgetMixin:
 
     def ExportPlayerImages(self, onlineAvatar=None):
         with self.dataLock:
-            team = self.findChild(QLineEdit, "team").text()
-            name = self.findChild(QLineEdit, "name").text()
+            team = self.teamEdit.text()
+            name = self.nameEdit.text()
 
             StateManager.Set(f"{self.path}.online_avatar", onlineAvatar)
 
@@ -126,7 +126,7 @@ class PlayerWidgetMixin:
                     variant.setCurrentIndex(variantIndex)
 
     def LoadStates(self, index):
-        country = self.findChild(QComboBox, "country").currentData(Qt.ItemDataRole.UserRole)
+        country = self.countryCombo.currentData(Qt.ItemDataRole.UserRole)
         countryData = CountryHelper.countries.get((country or {}).get("code"), {})
 
         stateModel = QStandardItemModel()
@@ -147,7 +147,7 @@ class PlayerWidgetMixin:
             item.setData(f"{stateData['name']} ({state_code})", Qt.ItemDataRole.EditRole)
             stateModel.appendRow(item)
 
-        state: QComboBox = self.findChild(QComboBox, "state")
+        state: QComboBox = self.stateCombo
         state.setModel(stateModel)
         state.setCurrentIndex(0)
 
