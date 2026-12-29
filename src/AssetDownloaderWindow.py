@@ -135,7 +135,7 @@ def Pill(text, colors):
 
 
 # The corners of a check mark in a square of side 1
-CHECK_MARK = [(0.28, 0.52), (0.43, 0.67), (0.72, 0.36)]
+CHECK_MARK = [(0.28, 0.5), (0.43, 0.65), (0.72, 0.34)]
 
 
 def CheckMark(side, color):
@@ -677,7 +677,6 @@ class DownloadsPanel(QFrame):
         header.addWidget(self.cancelAllButton)
         self.collapseButton = SquareButton()
         self.collapseButton.setCheckable(True)
-        self.collapseButton.setArrowType(Qt.ArrowType.DownArrow)
         self.collapseButton.setAccessibleName(
             QApplication.translate("app", "Show or Hide the Downloads")
         )
@@ -694,6 +693,7 @@ class DownloadsPanel(QFrame):
         self.listLayout.addStretch()
         self.scroll.setWidget(self.list)
         layout.addWidget(self.scroll)
+        self.SetCollapsed(False)
 
         downloader.signals.jobsChanged.connect(self.Refresh)
         downloader.signals.jobProgress.connect(self.UpdateJob)
@@ -701,9 +701,8 @@ class DownloadsPanel(QFrame):
 
     def SetCollapsed(self, collapsed):
         self.scroll.setVisible(not collapsed)
-        self.collapseButton.setArrowType(
-            Qt.ArrowType.UpArrow if collapsed else Qt.ArrowType.DownArrow
-        )
+        chevron = "chevron_right" if collapsed else "chevron_down"
+        self.collapseButton.setIcon(ThemedIcon(f"assets/icons/{chevron}.svg"))
 
     def Refresh(self):
         jobs = self.window.downloader.jobs
