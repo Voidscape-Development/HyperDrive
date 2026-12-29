@@ -134,6 +134,24 @@ def Pill(text, colors):
     return pill
 
 
+# The corners of a check mark in a square of side 1
+CHECK_MARK = [(0.28, 0.52), (0.43, 0.67), (0.72, 0.36)]
+
+
+def CheckMark(side, color):
+    """A bold check mark, to draw on a disc side pixels across."""
+    pixmap = QPixmap(side * 2, side * 2)
+    pixmap.setDevicePixelRatio(2)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    cap, join = Qt.PenCapStyle.RoundCap, Qt.PenJoinStyle.RoundJoin
+    painter.setPen(QPen(color, side * 0.12, Qt.PenStyle.SolidLine, cap, join))
+    painter.drawPolyline([QPointF(x * side, y * side) for x, y in CHECK_MARK])
+    painter.end()
+    return pixmap
+
+
 def Button(text=""):
     """A button that Enter doesn't press: in a dialog, buttons take Enter by
     default, and only the download button should."""
@@ -483,22 +501,42 @@ class DownloadRow(QWidget):
         self.progress.setFixedSize(260, 6)
         layout.addWidget(self.progress)
 
+        # Cancel, retry or the check mark, in a slot as wide as the widest of
+        # them: the bars before it line up whatever each pack is doing
+        slot = QWidget()
+        slotLayout = QHBoxLayout(slot)
+        slotLayout.setContentsMargins(0, 0, 0, 0)
+        slotLayout.addStretch()
+        layout.addWidget(slot)
+
         self.cancelButton = QToolButton()
-        self.cancelButton.setText("✕")
+        self.cancelButton.setIcon(ThemedIcon("assets/icons/cancel.svg"))
         self.cancelButton.setAccessibleName(
             QApplication.translate("app", "Cancel {0}").format(job.packName)
         )
         self.cancelButton.setToolTip(QApplication.translate("app", "Cancel"))
         self.cancelButton.clicked.connect(lambda: downloader.Cancel(job))
-        layout.addWidget(self.cancelButton)
 
         self.retryButton = Button(QApplication.translate("app", "Retry"))
         self.retryButton.clicked.connect(lambda: downloader.Retry(job))
-        layout.addWidget(self.retryButton)
 
-        self.doneLabel = Label("✓", colors["ok"], bold=True)
+        # A check mark on a disc of the "installed" color, where the cancel
+        # button was and as big
+        self.doneLabel = QLabel()
+        side = self.cancelButton.sizeHint().width()
+        self.doneLabel.setFixedSize(side, side)
+        self.doneLabel.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.doneLabel.setPixmap(CheckMark(side, colors["window"]))
+        self.doneLabel.setStyleSheet(
+            f"background: {colors['ok'].name()}; border-radius: {side // 2}px;"
+        )
         self.doneLabel.setAccessibleName(QApplication.translate("app", "Installed"))
-        layout.addWidget(self.doneLabel)
+        self.doneLabel.setToolTip(QApplication.translate("app", "Installed"))
+
+        trailing = [self.cancelButton, self.retryButton, self.doneLabel]
+        for widget in trailing:
+            slotLayout.addWidget(widget)
+        slot.setFixedWidth(max(widget.sizeHint().width() for widget in trailing))
 
         # The parts of a big pack being downloaded, under its name: a line
         # each, with its bar under the pack's
@@ -516,7 +554,7 @@ class DownloadRow(QWidget):
             bar.setTextVisible(False)
             bar.setFixedSize(260, 4)
             lineLayout.addWidget(bar)
-            lineLayout.addSpacing(14 + self.cancelButton.sizeHint().width())
+            lineLayout.addSpacing(14 + slot.width())
             rows.addWidget(line)
             self.partLines.append((line, label, bar))
 
