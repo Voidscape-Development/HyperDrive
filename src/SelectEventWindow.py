@@ -1,3 +1,4 @@
+import requests
 from loguru import logger
 from qtpy.QtCore import *
 from qtpy.QtGui import *
@@ -18,7 +19,11 @@ from .TournamentDataProvider.TournamentEventLookup import (
 )
 from .Workers import Worker
 
-SIDEBAR_WIDTH = 248
+SIDEBAR_WIDTH = 264
+# Of the tournament's icon at the top of the sidebar, and how strong its
+# colors are behind the tournament before they fade out
+TOURNAMENT_ICON_SIZE = 76
+BACKDROP_OPACITY = 0.6
 # Of the game's logo behind an event, and how far it is from the card's right
 LOGO_OPACITY = 0.3
 LOGO_RIGHT = 110
@@ -229,6 +234,99 @@ class EventCard(QWidget):
         )
 
 
+class TournamentHeader(QWidget):
+    """The tournament at the top of the sidebar: its icon, name and dates, on
+    the icon's colors fading down into the bar."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        self.backdrop = QImage()
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(16, 20, 16, 22)
+        layout.setSpacing(4)
+
+        self.tile = QLabel()
+        self.tile.setFixedSize(TOURNAMENT_ICON_SIZE, TOURNAMENT_ICON_SIZE)
+        self.tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.tile.setStyleSheet(TileStyle(ThemeColors()) + "font-size: 22px;")
+        layout.addWidget(self.tile)
+        layout.addSpacing(8)
+        self.name = QLabel()
+        self.name.setWordWrap(True)
+        font = self.name.font()
+        font.setBold(True)
+        font.setPointSizeF(font.pointSizeF() * 1.5)
+        self.name.setFont(font)
+        layout.addWidget(self.name)
+        self.detail = QLabel()
+        self.detail.setWordWrap(True)
+        layout.addWidget(self.detail)
+
+    def SetTournament(self, name, dates, events):
+        self.name.setText(name)
+        self.tile.setText(Initials(name))
+        colors = ThemeColors()
+        self.detail.setText(
+            f'<b style="color: {colors["highlight"].name()}">{dates}</b>'
+            f'<br><span style="color: {colors["muted"].name()}">{events}</span>'
+        )
+
+    def SetIcon(self, data):
+        """data: the icon's file, as downloaded"""
+        image = QImage.fromData(data)
+        if image.isNull():
+            return
+        # A few pixels of it, stretched over the header: its colors, blurred
+        self.backdrop = image.scaled(
+            3,
+            3,
+            Qt.AspectRatioMode.IgnoreAspectRatio,
+            Qt.TransformationMode.SmoothTransformation,
+        )
+        scale = self.devicePixelRatioF()
+        size = round(TOURNAMENT_ICON_SIZE * scale)
+        icon = QPixmap(size, size)
+        icon.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(icon)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        clip = QPainterPath()
+        radius = (Theme.Radius() + 6) * scale
+        clip.addRoundedRect(QRectF(0, 0, size, size), radius, radius)
+        painter.setClipPath(clip)
+        painter.drawImage(
+            QRect(0, 0, size, size),
+            image.scaled(
+                size,
+                size,
+                Qt.AspectRatioMode.KeepAspectRatioByExpanding,
+                Qt.TransformationMode.SmoothTransformation,
+            ),
+            QRect(0, 0, size, size),
+        )
+        painter.end()
+        icon.setDevicePixelRatio(scale)
+        self.tile.setStyleSheet("")
+        self.tile.setPixmap(icon)
+        self.update()
+
+    def paintEvent(self, event):
+        if self.backdrop.isNull():
+            return
+        layer = QPixmap(self.size())
+        layer.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(layer)
+        painter.setRenderHint(QPainter.RenderHint.SmoothPixmapTransform)
+        painter.drawImage(layer.rect(), self.backdrop)
+        # Strongest at the top, gone at the bottom
+        fade = QLinearGradient(0, 0, 0, self.height())
+        fade.setColorAt(0, QColor(0, 0, 0, round(255 * BACKDROP_OPACITY)))
+        fade.setColorAt(1, QColor(0, 0, 0, 0))
+        painter.setCompositionMode(QPainter.CompositionMode.CompositionMode_DestinationIn)
+        painter.fillRect(layer.rect(), fade)
+        painter.end()
+        QPainter(self).drawPixmap(0, 0, layer)
+
+
 class SelectEventWindow(QDialog):
     def __init__(self, parent, threadPool, onEventSelected):
         super().__init__(parent)
@@ -247,27 +345,19 @@ class SelectEventWindow(QDialog):
         colors = ThemeColors()
 
         # The tournament, and what narrows its events down
-        sidebar, side = Sidebar(SIDEBAR_WIDTH)
+        sidebar, bar = Sidebar(SIDEBAR_WIDTH)
         layout.addWidget(sidebar)
-        tournament = QHBoxLayout()
-        tournament.setSpacing(10)
-        side.addLayout(tournament)
-        self.tile = QLabel()
-        self.tile.setFixedSize(44, 44)
-        self.tile.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        self.tile.setStyleSheet(TileStyle(colors))
-        tournament.addWidget(self.tile, 0, Qt.AlignmentFlag.AlignTop)
-        names = QVBoxLayout()
-        names.setSpacing(3)
-        tournament.addLayout(names, 1)
-        self.name = QLabel()
-        self.name.setWordWrap(True)
-        font = self.name.font()
+        # The tournament reaches the bar's edges; the rest keeps its margins
+        margins = bar.contentsMargins()
+        bar.setContentsMargins(0, 0, 1, margins.bottom())
+        self.tournament = TournamentHeader()
+        bar.addWidget(self.tournament)
+        side = QVBoxLayout()
+        side.setContentsMargins(margins.left(), 0, margins.right(), 0)
+        side.setSpacing(bar.spacing())
+        bar.addLayout(side, 1)
+        font = self.font()
         font.setBold(True)
-        self.name.setFont(font)
-        names.addWidget(self.name)
-        self.detail = Description("")
-        names.addWidget(self.detail)
 
         self.searchBar = SearchField(QApplication.translate("app", "Filter..."))
         self.searchBar.textChanged.connect(self.FilterList)
@@ -363,22 +453,31 @@ class SelectEventWindow(QDialog):
     def SetEvents(self, result):
         self.provider = result.get("provider")
         events = result.get("events", [])
-        name = result.get("tournamentName", "")
-        self.name.setText(name)
-        self.tile.setText(Initials(name))
         dates = sorted(
             QDateTime.fromSecsSinceEpoch(int(e["startAt"])).date()
             for e in events
             if e.get("startAt")
         )
-        detail = [
+        self.tournament.SetTournament(
+            result.get("tournamentName", ""),
             " - ".join(
                 QLocale().toString(d, QLocale.FormatType.ShortFormat)
                 for d in dict.fromkeys(dates[:1] + dates[-1:])
             ),
             QApplication.translate("app", "{0} events").format(len(events)),
-        ]
-        self.detail.setText("\n".join(d for d in detail if d))
+        )
+        if result.get("logo"):
+            worker = Worker(
+                lambda progress_callback=None, cancel_event=None: (
+                    requests.get(result["logo"], timeout=10).content
+                )
+            )
+            worker.signals.result.connect(self.tournament.SetIcon)
+            # Without its icon, the tournament keeps its initials
+            worker.signals.error.connect(
+                lambda error: logger.warning(f"Tournament icon: {error[1]}")
+            )
+            self.threadPool.start(worker)
         self.header.setText(
             QApplication.translate(
                 "app", "The event HyperDrive follows for its sets, entrants and bracket."
