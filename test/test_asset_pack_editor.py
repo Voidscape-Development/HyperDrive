@@ -91,7 +91,9 @@ def Test():
                 pass
 
         # An update brings what's new in the source, and keeps the copy's changes
-        path = lambda *parts: os.path.join(root, "game", *parts)
+        def path(*parts):
+            return os.path.join(root, "game", *parts)
+
         assert Source("game", "my_full", root) == "full" and Source("game", "full", root) is None
         theirs = ReadConfig("game", "full", root)
         theirs["version"] = 2
@@ -122,7 +124,10 @@ def Test():
                 "mario_dr": {"0": {"x": 3, "y": 4}},
             },
         }
-        read = lambda file: open(path("my_full", file)).read()
+
+        def read(file):
+            return open(path("my_full", file)).read()
+
         assert [read(f"full_{f}.png") for f in ("mario_0", "mario_1", "luigi_0")] == [
             "new",
             "mine",
