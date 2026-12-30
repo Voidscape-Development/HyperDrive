@@ -13,7 +13,8 @@ disappearing. It's also in the [web dashboard](web-pages.md#the-dashboard).
 - **Layouts**: every page in a layout folder (e.g. `scoreboard`) is turned on and off
   together. **Look for New Layout Folders** refreshes the list. **+** › **Add a Layout
   Folder...** adds layouts kept outside of `layout/` (a layout folder, or a folder of them
-  such as `layout-IG`): they stay where they are, and the same menu removes them. Layouts
+  such as `layout-IG`): they stay where they are, listed under **Added Layouts**, and the same menu removes them.
+  Links, the web dashboard and the Stream Deck control them like any other layout. Layouts
   go by their folder's name, so two folders with the same name are turned on and off
   together.
 - **Groups**: add `?display=<group>` (or several, `?display=main,top8`) to a layout's URL in

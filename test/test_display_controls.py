@@ -153,6 +153,7 @@ def TestManager():
             os.makedirs(os.path.join(other, "layout-IG", "ig_scoreboard"))
             open(os.path.join(other, "layout-IG", "ig_scoreboard", "index.html"), "w").close()
             again.SetAddedDir(os.path.join(other, "layout-IG"))
+            assert again.addedFolders == {"ig_scoreboard"}
             assert again.Set("folder", "ig_scoreboard", "hide")["shown"] is False
             assert DisplayControls(root).Get("folder", "ig_scoreboard")["shown"] is False
             assert not os.path.exists(os.path.join(root, "ig_scoreboard"))

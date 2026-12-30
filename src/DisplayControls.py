@@ -32,6 +32,8 @@ SETTINGS_KEY = "display_controls"
 # Tiles in a row of the window at least, and the width each needs for another
 # column to be added; a tile's padding at its sides and the gap between its
 # eye and its name
+# The window's section for the folders of added layout folders
+SECTION_ADDED = "added"
 TILE_COLUMNS = 2
 TILE_WIDTH = 170
 TILE_PADDING = 8
@@ -54,7 +56,7 @@ class DisplayControls:
         saved = SettingsManager.Get(SETTINGS_KEY, {}) or {}
         # Layout folders outside of layout/, added by the user
         self.addedDirs = [str(d) for d in saved.get("dirs") or []]
-        self.folders = LayoutFolders(layoutDir, *self.addedDirs)
+        self.FindFolders()
         self.folderValues = {
             str(k): v is not False for k, v in (saved.get("folders") or {}).items()
         }
@@ -71,8 +73,13 @@ class DisplayControls:
     def State(self):
         return BuildState(self.folders, self.folderValues, self.groupValues)
 
-    def RefreshFolders(self):
+    def FindFolders(self):
         self.folders = LayoutFolders(self.layoutDir, *self.addedDirs)
+        # Those only in the added folders: the window lists them apart
+        self.addedFolders = set(self.folders) - set(LayoutFolders(self.layoutDir))
+
+    def RefreshFolders(self):
+        self.FindFolders()
         self.Export()
 
     def SetAddedDir(self, path, added=True):
@@ -81,7 +88,7 @@ class DisplayControls:
         by their folder's name, like the others."""
         path = os.path.abspath(path)
         self.addedDirs = [d for d in self.addedDirs if d != path] + [path] * added
-        self.folders = LayoutFolders(self.layoutDir, *self.addedDirs)
+        self.FindFolders()
         self._Save()
 
     def _Save(self):
@@ -397,6 +404,11 @@ class DisplayControlsWidget(QDockWidget):
                     "Layouts with ?display=<group> in their URL are also hidden with their group",
                 ),
             ),
+            (
+                SECTION_ADDED,
+                QApplication.translate("app", "Added Layouts"),
+                QApplication.translate("app", "From the layout folders added with +"),
+            ),
             (KIND_FOLDER, QApplication.translate("app", "Layouts"), ""),
         ):
             row = QHBoxLayout()
@@ -456,15 +468,24 @@ class DisplayControlsWidget(QDockWidget):
         if controls is None:
             return
         state = controls.State()
-        for kind, values in ((KIND_GROUP, state["groups"]), (KIND_FOLDER, state["folders"])):
+        added = {f: v for f, v in state["folders"].items() if f in controls.addedFolders}
+        own = {f: v for f, v in state["folders"].items() if f not in added}
+        for kind, values in (
+            (KIND_GROUP, state["groups"]),
+            (SECTION_ADDED, added),
+            (KIND_FOLDER, own),
+        ):
             heading, title, _grid, tiles = self.sections[kind]
             heading.setText(f"{title.upper()}  {len(values)}")
+            heading.setVisible(kind != SECTION_ADDED or bool(values))
             for name in list(tiles):
                 if name not in values:
                     tiles.pop(name).deleteLater()
             for name, shown in values.items():
                 if name not in tiles:
-                    tiles[name] = DisplayTile(kind, name)
+                    tiles[name] = DisplayTile(
+                        KIND_GROUP if kind == KIND_GROUP else KIND_FOLDER, name
+                    )
                 tiles[name].SetShown(shown)
         values = list(state["groups"].values()) + list(state["folders"].values())
         shown = sum(values)
