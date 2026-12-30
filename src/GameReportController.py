@@ -162,11 +162,13 @@ class GameReportController(QObject):
     def ScoreboardCharacters(self, team):
         result = []
         for p in range(1, self.PlayersPerTeam() + 1):
+            # Keyed by number as the player widget sets them, by text once
+            # the state was loaded from its file
+            characters = (
+                StateManager.Get(f"score.{self.number}.team.{team}.player.{p}.character") or {}
+            )
             for c in range(1, self.CharactersPerPlayer() + 1):
-                character = (
-                    StateManager.Get(f"score.{self.number}.team.{team}.player.{p}.character.{c}")
-                    or {}
-                )
+                character = characters.get(c) or characters.get(str(c)) or {}
                 result.append(character.get("en_name"))
         return result
 
