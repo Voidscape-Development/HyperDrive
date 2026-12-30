@@ -71,7 +71,6 @@ def _Style(colors, r):
         border-color: {c["accent"]}; font-weight: bold;
     }}
     QToolButton[segment="true"]:disabled {{ color: {c["disabled"]}; }}
-    QFrame#focusStatus {{ background: {c["accentSoft"]}; border-radius: 14px; }}
     """
 
 
@@ -273,19 +272,19 @@ class BracketFocusBar(QWidget):
         self.btClearSelection.clicked.connect(self.view.ClearSelection)
         layout.addWidget(self.btClearSelection)
 
-        # What the layout shows, a pill on the right
+        # What the layout shows, a pill: the bracket widget puts it in its
+        # header, next to the source button
         self.statusPill = QFrame()
         self.statusPill.setObjectName("focusStatus")
         self.statusPill.setMaximumWidth(320)
         pillLayout = QHBoxLayout(self.statusPill)
-        pillLayout.setContentsMargins(10, 6, 10, 6)
+        pillLayout.setContentsMargins(10, 3, 10, 3)
         self.status = ElidedLabel()
         self.status.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         font = self.status.font()
         font.setBold(True)
         self.status.setFont(font)
         pillLayout.addWidget(self.status)
-        row.addWidget(self.statusPill, 0, Qt.AlignmentFlag.AlignTop)
 
         self.view.signals.selectionChanged.connect(self.UpdateSelection)
         self.view.signals.unselected.connect(self.Unselected)

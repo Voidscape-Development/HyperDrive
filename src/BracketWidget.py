@@ -178,6 +178,7 @@ def _Style(colors, r):
         border-radius: 13px; padding: 3px 10px;
     }}
     QToolButton#sourceChip:hover {{ border-color: {c["accent"]}; }}
+    QFrame#focusStatus {{ background: {c["accentSoft"]}; border-radius: 11px; }}
     QFrame#sourcePopup, QFrame#viewOverlay {{
         background: {c["surface"]}; border: 1px solid {c["border"]}; border-radius: {r + 2}px;
     }}
@@ -485,6 +486,7 @@ class BracketWidget(QDockWidget):
             self.view, leading=[(self.limitExport, self.limitExportNumber), (self.projectedExport,)]
         )
         onStreamLayout.addWidget(self.focusBar)
+        tabsRow.insertWidget(tabsRow.indexOf(self.btSource), self.focusBar.statusPill)
         contents.layout().addWidget(self.onStream)
 
         # The bracket

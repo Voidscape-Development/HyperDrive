@@ -48,17 +48,17 @@ def Resolve(action, shown):
 # =====================================================
 # LAYOUT FOLDERS
 # =====================================================
-def LayoutFolders(root):
+def LayoutFolders(root, *added):
     """The layout folders in root: every folder with a page in it, by name
     (the layouts know theirs from their URL, so it's the name, not the
-    path). Sorted, without duplicates."""
+    path). Sorted, without duplicates. added: folders outside of root the
+    user added, each one a layout folder or a folder of them (layout-IG)."""
     folders = set()
-    if not os.path.isdir(root):
-        return []
-    for path, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in IGNORED_FOLDERS and not d.startswith(".")]
-        if path != root and any(f.lower().endswith(".html") for f in files):
-            folders.add(os.path.basename(path))
+    for top in (root, *added):
+        for path, dirs, files in os.walk(top):
+            dirs[:] = [d for d in dirs if d not in IGNORED_FOLDERS and not d.startswith(".")]
+            if path != root and any(f.lower().endswith(".html") for f in files):
+                folders.add(os.path.basename(os.path.abspath(path)))
     return sorted(folders, key=str.lower)
 
 

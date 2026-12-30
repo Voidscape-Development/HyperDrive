@@ -31,6 +31,21 @@ Packs go in `user_data/games/<game>/`. The assets come from the community
 [StreamHelperAssets](https://github.com/joaorb64/StreamHelperAssets/) database: to add a
 game or fix a character, contribute there.
 
+## Copying a pack and editing eyesights
+
+A pack's *eyesights* are where each character's eyes are in its images: the layouts center
+on them. To change them, or to keep a version of a pack of your own, open ☰ ›
+[Asset Pack Editor](hyperdrive://open/asset-pack-editor) and pick the game and the pack.
+
+- **Copy Pack...** copies the pack as a pack of its own, in `user_data/games/<game>/<name>/`.
+  Asset updates replace a downloaded pack's files, your changes included; they leave a copy
+  alone. A layout uses the copy with its folder name as its `asset_key`.
+- Pick an image in the list, then click (or drag) on the character's eyes. It's saved right
+  away. A skin without an eyesight of its own (no ●, a dashed mark) has the character's
+  first; **Remove Eyesight** takes it back there.
+
+The game's assets load again when the window closes.
+
 ## Picking the game
 
 The game dropdown at the top of the window picks the game; it's set for you when a
