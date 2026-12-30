@@ -216,9 +216,10 @@ def Setup(bestOf=5, scoreboardCharacters=(None, None), names=("Tweek", "MkLeo"),
         for i, character in enumerate(characters):
             p, c = divmod(i, perPlayer)
             if character:
-                FakeState.data[f"score.1.team.{team}.player.{p + 1}.character.{c + 1}"] = {
-                    "en_name": character
-                }
+                # Keyed by number, as ScoreboardPlayerWidget.CharactersChanged sets them
+                FakeState.data.setdefault(f"score.1.team.{team}.player.{p + 1}.character", {})[
+                    c + 1
+                ] = {"en_name": character}
     FakeReporter.token = False
     scoreboard = FakeScoreboard(players, perPlayer)
     controller = GameReportController(scoreboard)
