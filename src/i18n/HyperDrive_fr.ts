@@ -5,7 +5,7 @@
     <name>About</name>
     <message>
         <location filename="../AboutWidget.py" line="12"/>
-        <location filename="../HyperDrive.py" line="900"/>
+        <location filename="../HyperDrive.py" line="904"/>
         <source>About</source>
         <translation>À propos du programme</translation>
     </message>
@@ -610,7 +610,7 @@
 <context>
     <name>Settings</name>
     <message>
-        <location filename="../HyperDrive.py" line="895"/>
+        <location filename="../HyperDrive.py" line="899"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
@@ -674,7 +674,7 @@
         <translation>Paramètres de la miniature</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="200"/>
+        <location filename="../BracketWidget.py" line="201"/>
         <location filename="../HyperDrive.py" line="418"/>
         <source>Bracket</source>
         <translation>Arbre</translation>
@@ -689,10 +689,10 @@
         <location filename="../ScoreboardManager.py" line="59"/>
         <location filename="../ScoreboardManager.py" line="95"/>
         <location filename="../ScoreboardManager.py" line="108"/>
-        <location filename="../BracketFocusBar.py" line="232"/>
+        <location filename="../BracketFocusBar.py" line="231"/>
         <location filename="../StreamQueueWidget.py" line="180"/>
         <location filename="../StreamQueueWidget.py" line="456"/>
-        <location filename="../HyperDrive.py" line="1582"/>
+        <location filename="../HyperDrive.py" line="1594"/>
         <source>Scoreboard</source>
         <translation>Tableau des scores</translation>
     </message>
@@ -733,14 +733,14 @@
     </message>
     <message>
         <location filename="../HyperDrive.py" line="745"/>
-        <location filename="../HyperDrive.py" line="1530"/>
+        <location filename="../HyperDrive.py" line="1542"/>
         <source>Check for Updates</source>
         <translation>Vérifier les mises à jour</translation>
     </message>
     <message>
         <location filename="../AssetDownloaderWindow.py" line="882"/>
         <location filename="../HyperDrive.py" line="749"/>
-        <location filename="../HyperDrive.py" line="967"/>
+        <location filename="../HyperDrive.py" line="971"/>
         <source>Download Assets</source>
         <translation>Télécharger des ressources</translation>
     </message>
@@ -761,7 +761,7 @@
         <translation>Échec de la récupération de la version depuis Github</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1472"/>
+        <location filename="../HyperDrive.py" line="1484"/>
         <source>Updater</source>
         <translation>Mise à jour</translation>
     </message>
@@ -770,7 +770,7 @@
         <translation>Nouvelle version disponible : </translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1489"/>
+        <location filename="../HyperDrive.py" line="1501"/>
         <source>Update to latest version?</source>
         <translation>Voulez-vous installer la nouvelle version ?</translation>
     </message>
@@ -781,7 +781,7 @@
     <message>
         <location filename="../ScoreboardStageWidget.py" line="725"/>
         <location filename="../AssetDownloaderWindow.py" line="365"/>
-        <location filename="../HyperDrive.py" line="1501"/>
+        <location filename="../HyperDrive.py" line="1513"/>
         <source>Update</source>
         <translation>Mettre à jour</translation>
     </message>
@@ -796,7 +796,7 @@
         <location filename="../AssetDownloaderWindow.py" line="852"/>
         <location filename="../SelectEventWindow.py" line="414"/>
         <location filename="../TournamentDataManager.py" line="458"/>
-        <location filename="../HyperDrive.py" line="1503"/>
+        <location filename="../HyperDrive.py" line="1515"/>
         <location filename="../Helpers/DownloadHelper.py" line="217"/>
         <source>Cancel</source>
         <translation>Annuler</translation>
@@ -806,7 +806,7 @@
         <translation>Téléchargement de la mise à jour...</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1445"/>
+        <location filename="../HyperDrive.py" line="1457"/>
         <source>Failed to fetch version from github:</source>
         <translation>Échec de la récupération de la version depuis Github :</translation>
     </message>
@@ -816,109 +816,144 @@
         <translation>Le programme va maintenant se fermer.</translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="314"/>
+        <location filename="../DisplayControls.py" line="335"/>
         <location filename="../HyperDrive.py" line="464"/>
         <source>Display Controls</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="334"/>
+        <location filename="../DisplayControls.py" line="355"/>
         <source>Show All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="337"/>
+        <location filename="../DisplayControls.py" line="358"/>
         <source>Hide All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="342"/>
+        <location filename="../DisplayControls.py" line="363"/>
         <source>Look for New Layout Folders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="372"/>
+        <location filename="../DisplayControls.py" line="401"/>
         <source>Groups</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="373"/>
+        <location filename="../DisplayControls.py" line="402"/>
         <source>Layouts with ?display=&lt;group&gt; in their URL are also hidden with their group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="378"/>
+        <location filename="../DisplayControls.py" line="412"/>
         <source>Layouts</source>
         <translation>Layouts</translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="388"/>
+        <location filename="../DisplayControls.py" line="422"/>
         <source>Group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="395"/>
+        <location filename="../DisplayControls.py" line="429"/>
         <source>New group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="391"/>
+        <location filename="../DisplayControls.py" line="425"/>
         <source>Add Group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="241"/>
+        <location filename="../DisplayControls.py" line="262"/>
         <source>Links for a Stream Deck</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="263"/>
+        <location filename="../DisplayControls.py" line="284"/>
         <source>Copy Toggle Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="264"/>
+        <location filename="../DisplayControls.py" line="285"/>
         <source>Copy Show Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="265"/>
+        <location filename="../DisplayControls.py" line="286"/>
         <source>Copy Hide Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="273"/>
+        <location filename="../DisplayControls.py" line="294"/>
         <source>Copy State Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="279"/>
+        <location filename="../DisplayControls.py" line="300"/>
         <source>Copy Layout URL Parameter</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="283"/>
+        <location filename="../DisplayControls.py" line="304"/>
         <source>Remove Group</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="346"/>
+        <location filename="../DisplayControls.py" line="369"/>
+        <source>Layout Folders Outside of HyperDrive&apos;s layout Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="375"/>
         <source>Filter layouts and groups</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="408"/>
+        <location filename="../DisplayControls.py" line="409"/>
+        <source>Added Layouts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="410"/>
+        <source>From the layout folders added with +</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="442"/>
         <source>Hidden layouts stay hidden after a restart.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="450"/>
+        <location filename="../DisplayControls.py" line="493"/>
         <source>Everything shown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../DisplayControls.py" line="452"/>
+        <location filename="../DisplayControls.py" line="495"/>
         <source>{0} of {1} shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="526"/>
+        <source>Add a Layout Folder...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="531"/>
+        <source>Remove {0}</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="537"/>
+        <source>Add a Layout Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../DisplayControls.py" line="545"/>
+        <source>That folder has no layout page (.html) in it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -960,8 +995,8 @@
     </message>
     <message>
         <location filename="../HyperDrive.py" line="566"/>
-        <location filename="../HyperDrive.py" line="1344"/>
-        <location filename="../HyperDrive.py" line="1353"/>
+        <location filename="../HyperDrive.py" line="1356"/>
+        <location filename="../HyperDrive.py" line="1365"/>
         <source>Events in This Tournament</source>
         <translation type="unfinished"></translation>
     </message>
@@ -983,32 +1018,37 @@
         <translation>Récupérer les sets terminés récemment depuis StartGG</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="755"/>
+        <location filename="../HyperDrive.py" line="754"/>
+        <source>Asset Pack Editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../HyperDrive.py" line="759"/>
         <source>Players &amp;&amp; Media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1347"/>
+        <location filename="../HyperDrive.py" line="1359"/>
         <source>Select event...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1600"/>
+        <location filename="../HyperDrive.py" line="1612"/>
         <source>Double-click or right-click a tab to rename it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1625"/>
+        <location filename="../HyperDrive.py" line="1637"/>
         <source>Rename scoreboard...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1636"/>
+        <location filename="../HyperDrive.py" line="1648"/>
         <source>Name of Scoreboard {0}:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1638"/>
+        <location filename="../HyperDrive.py" line="1650"/>
         <source>Leave it empty for the default name.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1024,13 +1064,13 @@
     </message>
     <message>
         <location filename="../HyperDrive.py" line="684"/>
-        <location filename="../HyperDrive.py" line="1387"/>
+        <location filename="../HyperDrive.py" line="1399"/>
         <source>Workspace</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../HyperDrive.py" line="696"/>
-        <location filename="../HyperDrive.py" line="1396"/>
+        <location filename="../HyperDrive.py" line="1408"/>
         <source>Widgets</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1040,7 +1080,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="758"/>
+        <location filename="../HyperDrive.py" line="762"/>
         <source>Seed Editor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1049,7 +1089,7 @@
         <translation>Migrer des graphismes externes</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="782"/>
+        <location filename="../HyperDrive.py" line="786"/>
         <source>Program Language</source>
         <translation>Langue du programme</translation>
     </message>
@@ -1058,7 +1098,7 @@
         <translation>La langue du programme a été modifiée.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="793"/>
+        <location filename="../HyperDrive.py" line="797"/>
         <source>System Language</source>
         <translation>Langue système</translation>
     </message>
@@ -1071,8 +1111,8 @@
         <translation>La langue d&apos;export a été changée.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="830"/>
-        <location filename="../HyperDrive.py" line="867"/>
+        <location filename="../HyperDrive.py" line="834"/>
+        <location filename="../HyperDrive.py" line="871"/>
         <source>Same as Program Language</source>
         <translation>Identique à la langue du programme</translation>
     </message>
@@ -1090,12 +1130,12 @@
         <translation>Renommer un tableau</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1224"/>
+        <location filename="../HyperDrive.py" line="1236"/>
         <source>Waiting for a tournament</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1220"/>
+        <location filename="../HyperDrive.py" line="1232"/>
         <source>Pulling...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1105,37 +1145,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="947"/>
+        <location filename="../HyperDrive.py" line="951"/>
         <source>Game Options</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1222"/>
+        <location filename="../HyperDrive.py" line="1234"/>
         <source>Auto pull off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1230"/>
+        <location filename="../HyperDrive.py" line="1242"/>
         <source>Next pull in {0}s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1268"/>
+        <location filename="../HyperDrive.py" line="1280"/>
         <source>Load Tournament</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1276"/>
+        <location filename="../HyperDrive.py" line="1288"/>
         <source>Loading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1400"/>
+        <location filename="../HyperDrive.py" line="1412"/>
         <source>{0} hidden</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1479"/>
+        <location filename="../HyperDrive.py" line="1491"/>
         <source>New Version Available:</source>
         <translation>Nouvelle version disponible :</translation>
     </message>
@@ -1148,12 +1188,12 @@
         <translation>Mise à jour réussie. Le programme va maintenant se fermer.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1519"/>
+        <location filename="../HyperDrive.py" line="1531"/>
         <source>You&apos;re already using the latest version</source>
         <translation>Vous utilisez déjà la dernière version du programme</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1533"/>
+        <location filename="../HyperDrive.py" line="1545"/>
         <source>Update available!</source>
         <translation>Mise à jour disponible !</translation>
     </message>
@@ -1202,7 +1242,7 @@
     <message>
         <location filename="../SelectSetWindow.py" line="520"/>
         <location filename="../SelectSetWindow.py" line="590"/>
-        <location filename="../BracketFocusBar.py" line="143"/>
+        <location filename="../BracketFocusBar.py" line="142"/>
         <source>Round</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1303,8 +1343,8 @@
         <location filename="../SelectEventWindow.py" line="192"/>
         <location filename="../SelectEventWindow.py" line="557"/>
         <location filename="../TournamentInfoWidget.py" line="936"/>
-        <location filename="../HyperDrive.py" line="1290"/>
-        <location filename="../HyperDrive.py" line="1363"/>
+        <location filename="../HyperDrive.py" line="1302"/>
+        <location filename="../HyperDrive.py" line="1375"/>
         <source>{0} entrants</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1316,7 +1356,7 @@
     </message>
     <message>
         <location filename="../SelectEventWindow.py" line="362"/>
-        <location filename="../HyperDrive.py" line="1341"/>
+        <location filename="../HyperDrive.py" line="1353"/>
         <source>Loading events...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1365,7 +1405,7 @@
         <translation>Nom du jeu</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="790"/>
+        <location filename="../HyperDrive.py" line="794"/>
         <source>Program language changed successfully.</source>
         <translation>La langue du programme a été modifiée.</translation>
     </message>
@@ -1382,22 +1422,22 @@
         <translation>La langue par défaut des noms de phase a été modifiée.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="818"/>
+        <location filename="../HyperDrive.py" line="822"/>
         <source>Game Asset Language</source>
         <translation>Langue de la terminologie du jeu</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="827"/>
+        <location filename="../HyperDrive.py" line="831"/>
         <source>Game Asset Language changed successfully.</source>
         <translation>La langue de la terminologie du jeu a été modifiée.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="855"/>
+        <location filename="../HyperDrive.py" line="859"/>
         <source>Tournament Term Language</source>
         <translation>Langue de la terminologie de tournoi</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="864"/>
+        <location filename="../HyperDrive.py" line="868"/>
         <source>Tournament term language changed successfully.</source>
         <translation>La langue de la terminologie de tournoi a été modifiée.</translation>
     </message>
@@ -1430,12 +1470,12 @@
         <translation>Contribuer aux ressources</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="959"/>
+        <location filename="../HyperDrive.py" line="963"/>
         <source>Modded Content</source>
         <translation>Contenu moddé</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="954"/>
+        <location filename="../HyperDrive.py" line="958"/>
         <source>Reload Game Assets</source>
         <translation>Recharger les ressources du jeu</translation>
     </message>
@@ -1448,27 +1488,27 @@
         <translation>Récupérer les sets terminés récemment depuis ParryGG</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1427"/>
+        <location filename="../HyperDrive.py" line="1439"/>
         <source>Updates aren&apos;t available for HyperDrive yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1491"/>
+        <location filename="../HyperDrive.py" line="1503"/>
         <source>NOTE: This will open a new tab in your browser and close HyperDrive.</source>
         <translation>NOTE : Cela ouvrira un nouvel onglet dans votre navigateur web par défaut et fermera HyperDrive.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1574"/>
+        <location filename="../HyperDrive.py" line="1586"/>
         <source>Remove the Last Scoreboard</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1584"/>
+        <location filename="../HyperDrive.py" line="1596"/>
         <source>Add a scoreboard, for another stream or station</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1635"/>
+        <location filename="../HyperDrive.py" line="1647"/>
         <source>Change Tab Title</source>
         <translation>Modifier le nom d’un tableau des scores</translation>
     </message>
@@ -1527,8 +1567,8 @@
         <translation>Mise à jour réussie.</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1425"/>
-        <location filename="../HyperDrive.py" line="1517"/>
+        <location filename="../HyperDrive.py" line="1437"/>
+        <location filename="../HyperDrive.py" line="1529"/>
         <source>Info</source>
         <translation>Information</translation>
     </message>
@@ -2005,19 +2045,19 @@
         <translation>Commentateur {0}</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="792"/>
+        <location filename="../BracketWidget.py" line="794"/>
         <location filename="../PlayerListWidget.py" line="64"/>
         <source>Number of Slots</source>
         <translation>Nombre d&apos;emplacements</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="796"/>
+        <location filename="../BracketWidget.py" line="798"/>
         <location filename="../PlayerListWidget.py" line="68"/>
         <source>Players per Slot</source>
         <translation>Nombre de joueurs par emplacement</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="393"/>
+        <location filename="../BracketWidget.py" line="394"/>
         <source>Update Sets</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2032,7 +2072,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="802"/>
+        <location filename="../BracketWidget.py" line="804"/>
         <location filename="../TeamBattleWidget.py" line="179"/>
         <location filename="../ScoreboardWidget.py" line="199"/>
         <location filename="../PlayerListWidget.py" line="73"/>
@@ -2732,7 +2772,7 @@
         <location filename="../ScoreboardPlayerWidget.py" line="79"/>
         <location filename="../PlayerDBWindow.py" line="969"/>
         <location filename="../PlayerDBWindow.py" line="1047"/>
-        <location filename="../BracketWidget.py" line="1496"/>
+        <location filename="../BracketWidget.py" line="1498"/>
         <location filename="../DisplayOptions.py" line="20"/>
         <location filename="../ScoreboardWidget.py" line="244"/>
         <location filename="../PlayerListWidget.py" line="268"/>
@@ -2774,7 +2814,7 @@
     <message>
         <location filename="../HyperDrive.py" line="202"/>
         <location filename="../HyperDrive.py" line="240"/>
-        <location filename="../HyperDrive.py" line="1443"/>
+        <location filename="../HyperDrive.py" line="1455"/>
         <source>Warning</source>
         <translation>Attention</translation>
     </message>
@@ -3120,12 +3160,12 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="582"/>
+        <location filename="../ScoreboardWidget.py" line="585"/>
         <source>Who won each game of the set and with which characters, and reporting it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="575"/>
+        <location filename="../ScoreboardWidget.py" line="578"/>
         <source>Clear the players, scores, phase and match, and unlink the loaded set</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3146,7 +3186,7 @@
         <translation type="obsolete">Finale Winner, Demi-finale Loser, etc</translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="652"/>
+        <location filename="../ScoreboardWidget.py" line="655"/>
         <source>Load Set from {0}</source>
         <translation>Charger un set depuis {0}</translation>
     </message>
@@ -3158,12 +3198,12 @@
     </message>
     <message>
         <location filename="../TournamentInfoWidget.py" line="327"/>
-        <location filename="../ScoreboardWidget.py" line="952"/>
+        <location filename="../ScoreboardWidget.py" line="955"/>
         <source>Clear All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../ScoreboardWidget.py" line="953"/>
+        <location filename="../ScoreboardWidget.py" line="956"/>
         <source>Clear the players, scores, phase and match of this scoreboard, and unlink the loaded set?</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3184,7 +3224,7 @@
         <translation>Mise à jour automatique (Utilisateur)</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="404"/>
+        <location filename="../BracketWidget.py" line="405"/>
         <source>Auto Update</source>
         <translation>Mise à jour automatique</translation>
     </message>
@@ -3333,7 +3373,7 @@
     <message>
         <location filename="../SelectSetWindow.py" line="591"/>
         <location filename="../SelectSetWindow.py" line="773"/>
-        <location filename="../BracketWidget.py" line="365"/>
+        <location filename="../BracketWidget.py" line="366"/>
         <location filename="../StreamQueueWidget.py" line="92"/>
         <location filename="../TeamBattleWidget.py" line="220"/>
         <source>Phase</source>
@@ -3486,7 +3526,7 @@
         <location filename="../BracketView.py" line="315"/>
         <location filename="../PlayerDBWindow.py" line="438"/>
         <location filename="../PlayerDBWindow.py" line="1045"/>
-        <location filename="../BracketFocusBar.py" line="154"/>
+        <location filename="../BracketFocusBar.py" line="153"/>
         <source>Player</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3697,8 +3737,8 @@
     <message>
         <location filename="../PlayerDBWindow.py" line="236"/>
         <location filename="../PlayerDBWindow.py" line="1193"/>
-        <location filename="../BracketWidget.py" line="450"/>
-        <location filename="../BracketWidget.py" line="661"/>
+        <location filename="../BracketWidget.py" line="451"/>
+        <location filename="../BracketWidget.py" line="663"/>
         <location filename="../StreamQueueWidget.py" line="94"/>
         <location filename="../StreamQueueWidget.py" line="202"/>
         <location filename="../PlayerListWidget.py" line="111"/>
@@ -3708,7 +3748,7 @@
     <message>
         <location filename="../PlayerDBWindow.py" line="909"/>
         <location filename="../PlayerDBWindow.py" line="1196"/>
-        <location filename="../BracketWidget.py" line="715"/>
+        <location filename="../BracketWidget.py" line="717"/>
         <source>Seeds</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4184,7 +4224,7 @@
         <translation>Sélectionner un poste</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="656"/>
+        <location filename="../BracketWidget.py" line="658"/>
         <source>Type</source>
         <translation>Type</translation>
     </message>
@@ -4276,34 +4316,34 @@
         <location filename="../GameAssetManager.py" line="506"/>
         <location filename="../GameAssetManager.py" line="1354"/>
         <location filename="../GameAssetManager.py" line="1377"/>
-        <location filename="../HyperDrive.py" line="1042"/>
+        <location filename="../HyperDrive.py" line="1046"/>
         <source>Invalid JSON file</source>
         <translation>Fichier JSON Invalide</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="698"/>
+        <location filename="../BracketWidget.py" line="700"/>
         <source>Pair Next Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="700"/>
+        <location filename="../BracketWidget.py" line="702"/>
         <source>Pairs the next round from the current standings, avoiding rematches. Every set of the last round has to be finished first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="707"/>
+        <location filename="../BracketWidget.py" line="709"/>
         <source>Remove Last Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1495"/>
+        <location filename="../BracketWidget.py" line="1497"/>
         <source>Rank</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../ScoreboardStageWidget.py" line="254"/>
-        <location filename="../BracketWidget.py" line="650"/>
-        <location filename="../BracketWidget.py" line="1497"/>
+        <location filename="../BracketWidget.py" line="652"/>
+        <location filename="../BracketWidget.py" line="1499"/>
         <location filename="../PlayerListWidget.py" line="410"/>
         <source>Name</source>
         <translation type="unfinished"></translation>
@@ -4335,123 +4375,123 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="267"/>
+        <location filename="../BracketWidget.py" line="268"/>
         <source>New channel: shows a phase on its own, e.g. on another screen. Right-click a tab to rename or remove it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="276"/>
+        <location filename="../BracketWidget.py" line="277"/>
         <source>All Channels</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="300"/>
+        <location filename="../BracketWidget.py" line="301"/>
         <source>Show another phase on this channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="321"/>
+        <location filename="../BracketWidget.py" line="322"/>
         <source>Phases and players: show or hide the window to edit the phases and the player lists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="334"/>
+        <location filename="../BracketWidget.py" line="335"/>
         <source>Load a phase group from Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="354"/>
+        <location filename="../BracketWidget.py" line="355"/>
         <source>Reload the Phases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="368"/>
+        <location filename="../BracketWidget.py" line="369"/>
         <source>Phase Group</source>
         <translation type="unfinished">Groupe</translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="369"/>
+        <location filename="../BracketWidget.py" line="370"/>
         <source>Load</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="373"/>
+        <location filename="../BracketWidget.py" line="374"/>
         <source>Load the phase group, its players and its sets, and show it on this channel in place of the one loaded on it before. Loading it again reloads it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="382"/>
+        <location filename="../BracketWidget.py" line="383"/>
         <source>Results come from Start.GG. Changes made here only affect what&apos;s shown on stream.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="445"/>
+        <location filename="../BracketWidget.py" line="446"/>
         <source>Phases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="557"/>
+        <location filename="../BracketWidget.py" line="559"/>
         <source>Clear Manual Changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="559"/>
+        <location filename="../BracketWidget.py" line="561"/>
         <source>Puts back the players the bracket gives each set, undoing players placed by hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="540"/>
+        <location filename="../BracketWidget.py" line="542"/>
         <source>Fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="411"/>
+        <location filename="../BracketWidget.py" line="412"/>
         <source>Set Characters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="413"/>
+        <location filename="../BracketWidget.py" line="414"/>
         <source>Show the characters played in each set, as reported on Start.GG, instead of the players&apos; characters. Updates take longer.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="454"/>
+        <location filename="../BracketWidget.py" line="455"/>
         <source>Top</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="469"/>
+        <location filename="../BracketWidget.py" line="470"/>
         <source>Projected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="471"/>
+        <location filename="../BracketWidget.py" line="472"/>
         <source>Sets not played yet show the players projected by seeding, like Start.GG&apos;s projected bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="528"/>
+        <location filename="../BracketWidget.py" line="530"/>
         <source>Zoom Out</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="536"/>
+        <location filename="../BracketWidget.py" line="538"/>
         <source>Zoom In</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="541"/>
+        <location filename="../BracketWidget.py" line="543"/>
         <source>Zoom to the Whole Bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="553"/>
+        <location filename="../BracketWidget.py" line="555"/>
         <source>Some sets have players placed by hand</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="636"/>
-        <location filename="../BracketWidget.py" line="932"/>
+        <location filename="../BracketWidget.py" line="638"/>
+        <location filename="../BracketWidget.py" line="934"/>
         <source>New Phase</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4463,162 +4503,162 @@
     <message>
         <location filename="../SocialsWidget.py" line="144"/>
         <location filename="../PlayerMediaTabs.py" line="226"/>
-        <location filename="../BracketWidget.py" line="639"/>
+        <location filename="../BracketWidget.py" line="641"/>
         <location filename="../StreamQueueWidget.py" line="242"/>
         <location filename="../StreamQueueWidget.py" line="483"/>
         <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="666"/>
+        <location filename="../BracketWidget.py" line="668"/>
         <source>How many of the seeds start on the losers side (e.g. players coming from pools they didn&apos;t win). They&apos;re the last seeds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="672"/>
+        <location filename="../BracketWidget.py" line="674"/>
         <source>Starting in Losers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="676"/>
+        <location filename="../BracketWidget.py" line="678"/>
         <source>Grand Final Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="680"/>
+        <location filename="../BracketWidget.py" line="682"/>
         <source>3rd place match</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="685"/>
+        <location filename="../BracketWidget.py" line="687"/>
         <source>How many players go on to another phase instead of playing to a champion. Double elimination sends half from each side.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="691"/>
+        <location filename="../BracketWidget.py" line="693"/>
         <source>Players Going On</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="713"/>
+        <location filename="../BracketWidget.py" line="715"/>
         <source>Swiss Rounds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="732"/>
+        <location filename="../BracketWidget.py" line="734"/>
         <source>Move the Seed Up</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="736"/>
+        <location filename="../BracketWidget.py" line="738"/>
         <source>Move the Seed Down</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="739"/>
+        <location filename="../BracketWidget.py" line="741"/>
         <source>Take from phases...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="741"/>
+        <location filename="../BracketWidget.py" line="743"/>
         <source>Seeds this phase with the top players of other phases, spread out so players from the same pool don&apos;t meet early</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="748"/>
+        <location filename="../BracketWidget.py" line="750"/>
         <source>Player List Order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="750"/>
+        <location filename="../BracketWidget.py" line="752"/>
         <source>Seeds this phase with the player list, in its order</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="755"/>
-        <location filename="../BracketWidget.py" line="1411"/>
+        <location filename="../BracketWidget.py" line="757"/>
+        <location filename="../BracketWidget.py" line="1413"/>
         <source>Rebuild Bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="757"/>
+        <location filename="../BracketWidget.py" line="759"/>
         <source>Builds the bracket again from the seeds, clearing its results</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="765"/>
+        <location filename="../BracketWidget.py" line="767"/>
         <source>Loaded from Start.GG: results come from Start.GG. Changes made here only affect what&apos;s shown on stream.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="934"/>
+        <location filename="../BracketWidget.py" line="936"/>
         <source>Phases and players...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="940"/>
+        <location filename="../BracketWidget.py" line="942"/>
         <source>No Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="958"/>
+        <location filename="../BracketWidget.py" line="960"/>
         <source>{0} loaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="960"/>
+        <location filename="../BracketWidget.py" line="962"/>
         <source>Load a bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="964"/>
+        <location filename="../BracketWidget.py" line="966"/>
         <location filename="../TournamentInfoWidget.py" line="853"/>
         <source>Load from {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="996"/>
+        <location filename="../BracketWidget.py" line="998"/>
         <source>Phase {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1016"/>
+        <location filename="../BracketWidget.py" line="1018"/>
         <source>These channels show it too, and will show another phase: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1020"/>
+        <location filename="../BracketWidget.py" line="1022"/>
         <source>Remove Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1320"/>
+        <location filename="../BracketWidget.py" line="1322"/>
         <source>Players after the first place of each phase start in the losers side.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1552"/>
+        <location filename="../BracketWidget.py" line="1554"/>
         <source>Layouts show this channel with ?channel={0} in their URL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1556"/>
+        <location filename="../BracketWidget.py" line="1558"/>
         <source>Layouts without ?channel= in their URL show this channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1604"/>
+        <location filename="../BracketWidget.py" line="1606"/>
         <source>Also remove {0}, loaded from Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1998"/>
-        <location filename="../BracketWidget.py" line="2256"/>
+        <location filename="../BracketWidget.py" line="2000"/>
+        <location filename="../BracketWidget.py" line="2258"/>
         <source>{0}: its players, from Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1011"/>
+        <location filename="../BracketWidget.py" line="1013"/>
         <source>Remove {0}? Its results will be lost.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4626,96 +4666,96 @@
         <location filename="../BracketView.py" line="170"/>
         <location filename="../BracketView.py" line="331"/>
         <location filename="../BracketView.py" line="336"/>
-        <location filename="../BracketWidget.py" line="1183"/>
+        <location filename="../BracketWidget.py" line="1185"/>
         <source>Bye</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1202"/>
+        <location filename="../BracketWidget.py" line="1204"/>
         <source>{0}: going on {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1206"/>
+        <location filename="../BracketWidget.py" line="1208"/>
         <source>{0}: {1}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1231"/>
+        <location filename="../BracketWidget.py" line="1233"/>
         <source>L{0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1294"/>
-        <location filename="../BracketWidget.py" line="1300"/>
+        <location filename="../BracketWidget.py" line="1296"/>
+        <location filename="../BracketWidget.py" line="1302"/>
         <source>Take from Phases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1295"/>
+        <location filename="../BracketWidget.py" line="1297"/>
         <source>Add other phases (e.g. pools) first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1303"/>
+        <location filename="../BracketWidget.py" line="1305"/>
         <source>Phases to Take Players From:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1312"/>
+        <location filename="../BracketWidget.py" line="1314"/>
         <source>Players from Each Phase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1318"/>
+        <location filename="../BracketWidget.py" line="1320"/>
         <source>Lower Placements Start in Losers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1412"/>
+        <location filename="../BracketWidget.py" line="1414"/>
         <source>This builds {0} again and clears its results. Continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../BracketView.py" line="201"/>
-        <location filename="../BracketWidget.py" line="1498"/>
+        <location filename="../BracketWidget.py" line="1500"/>
         <source>W</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../BracketView.py" line="203"/>
-        <location filename="../BracketWidget.py" line="1499"/>
+        <location filename="../BracketWidget.py" line="1501"/>
         <source>L</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1500"/>
+        <location filename="../BracketWidget.py" line="1502"/>
         <source>D</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1501"/>
+        <location filename="../BracketWidget.py" line="1503"/>
         <source>Points</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="2006"/>
+        <location filename="../BracketWidget.py" line="2008"/>
         <source>Loaded {0} from Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="2139"/>
+        <location filename="../BracketWidget.py" line="2141"/>
         <source>Waiting for a loaded bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="514"/>
-        <location filename="../BracketWidget.py" line="2147"/>
+        <location filename="../BracketWidget.py" line="516"/>
+        <location filename="../BracketWidget.py" line="2149"/>
         <source>Next update in {0}s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1987"/>
+        <location filename="../BracketWidget.py" line="1989"/>
         <location filename="../StreamQueueWidget.py" line="808"/>
         <location filename="../StreamQueueWidget.py" line="823"/>
         <source>Start.GG</source>
@@ -4724,33 +4764,33 @@
     <message>
         <location filename="../AssetDownloaderWindow.py" line="992"/>
         <location filename="../GamesPopup.py" line="576"/>
-        <location filename="../BracketWidget.py" line="1502"/>
+        <location filename="../BracketWidget.py" line="1504"/>
         <location filename="../ScoreboardWidget.py" line="479"/>
         <source>Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="398"/>
+        <location filename="../BracketWidget.py" line="399"/>
         <source>Update only the set results of the loaded phase groups, without reloading their players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="406"/>
+        <location filename="../BracketWidget.py" line="407"/>
         <source>Update the set results of the loaded phase groups periodically. The interval can be changed in Settings &gt; General.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="456"/>
+        <location filename="../BracketWidget.py" line="457"/>
         <source>Only the sets of players that can still finish in the top N are sent to this channel&apos;s layouts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1503"/>
+        <location filename="../BracketWidget.py" line="1505"/>
         <source>Game diff.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1506"/>
+        <location filename="../BracketWidget.py" line="1508"/>
         <source>Buchholz</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4803,14 +4843,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="954"/>
+        <location filename="../BracketWidget.py" line="956"/>
         <location filename="../TournamentInfoWidget.py" line="863"/>
         <location filename="../StreamQueueWidget.py" line="126"/>
         <source>No tournament loaded</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="506"/>
+        <location filename="../BracketFocusBar.py" line="505"/>
         <location filename="../StreamQueueWidget.py" line="158"/>
         <source>{0} sets</source>
         <translation type="unfinished"></translation>
@@ -4995,7 +5035,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="247"/>
+        <location filename="../BracketFocusBar.py" line="246"/>
         <location filename="../StreamQueueWidget.py" line="579"/>
         <source> s</source>
         <translation type="unfinished"></translation>
@@ -5051,7 +5091,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="2142"/>
+        <location filename="../BracketWidget.py" line="2144"/>
         <location filename="../StreamQueueWidget.py" line="772"/>
         <source>Updating...</source>
         <translation type="unfinished"></translation>
@@ -5117,218 +5157,218 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="114"/>
+        <location filename="../BracketFocusBar.py" line="113"/>
         <source>What the bracket focus layout (layout/bracket_focus) zooms to. Ctrl+Click sets and round names to select them.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="917"/>
-        <location filename="../BracketWidget.py" line="1578"/>
+        <location filename="../BracketWidget.py" line="919"/>
+        <location filename="../BracketWidget.py" line="1580"/>
         <source>New channel...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1580"/>
+        <location filename="../BracketWidget.py" line="1582"/>
         <source>Rename channel...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1582"/>
-        <location filename="../BracketWidget.py" line="1594"/>
+        <location filename="../BracketWidget.py" line="1584"/>
+        <location filename="../BracketWidget.py" line="1596"/>
         <source>Remove Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="133"/>
+        <location filename="../BracketFocusBar.py" line="132"/>
         <source>Show the Whole Bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="137"/>
+        <location filename="../BracketFocusBar.py" line="136"/>
         <source>Zoom to the sets and rounds selected with Ctrl+Click, and highlight them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="269"/>
+        <location filename="../BracketFocusBar.py" line="268"/>
         <source>Unselect</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="188"/>
-        <location filename="../BracketFocusBar.py" line="478"/>
+        <location filename="../BracketFocusBar.py" line="187"/>
+        <location filename="../BracketFocusBar.py" line="477"/>
         <source>Previous Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="112"/>
+        <location filename="../BracketFocusBar.py" line="111"/>
         <source>Focus</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="132"/>
+        <location filename="../BracketFocusBar.py" line="131"/>
         <source>Whole</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="136"/>
-        <location filename="../BracketFocusBar.py" line="426"/>
+        <location filename="../BracketFocusBar.py" line="135"/>
+        <location filename="../BracketFocusBar.py" line="425"/>
         <source>Selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="144"/>
+        <location filename="../BracketFocusBar.py" line="143"/>
         <source>Zoom to a round; the arrows step through them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="147"/>
+        <location filename="../BracketFocusBar.py" line="146"/>
         <source>Side</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="148"/>
+        <location filename="../BracketFocusBar.py" line="147"/>
         <source>Zoom to the winners side (with the grand final) or the losers side, and dim the other</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="158"/>
+        <location filename="../BracketFocusBar.py" line="157"/>
         <source>Follow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="159"/>
+        <location filename="../BracketFocusBar.py" line="158"/>
         <source>Keep zooming to the set on a scoreboard: the one with its Start.GG set, or between its two players</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="165"/>
+        <location filename="../BracketFocusBar.py" line="164"/>
         <source>Tour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="192"/>
-        <location filename="../BracketFocusBar.py" line="483"/>
+        <location filename="../BracketFocusBar.py" line="191"/>
+        <location filename="../BracketFocusBar.py" line="482"/>
         <source>Next Round</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="206"/>
+        <location filename="../BracketFocusBar.py" line="205"/>
         <source>Winners</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="207"/>
+        <location filename="../BracketFocusBar.py" line="206"/>
         <source>The Winners Side and the Grand Final</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="211"/>
+        <location filename="../BracketFocusBar.py" line="210"/>
         <source>Losers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="212"/>
+        <location filename="../BracketFocusBar.py" line="211"/>
         <source>The Losers Side</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="424"/>
+        <location filename="../BracketFocusBar.py" line="423"/>
         <source>Selected ({0})</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="155"/>
-        <location filename="../BracketFocusBar.py" line="228"/>
+        <location filename="../BracketFocusBar.py" line="154"/>
+        <location filename="../BracketFocusBar.py" line="227"/>
         <source>Zoom to every set of a player, and highlight them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="236"/>
+        <location filename="../BracketFocusBar.py" line="235"/>
         <source>Scoreboard to Follow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="166"/>
+        <location filename="../BracketFocusBar.py" line="165"/>
         <source>Show the whole bracket, then each round in turn, over and over</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="243"/>
+        <location filename="../BracketFocusBar.py" line="242"/>
         <source>Each Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="248"/>
+        <location filename="../BracketFocusBar.py" line="247"/>
         <source>Time on each step of the tour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="271"/>
+        <location filename="../BracketFocusBar.py" line="270"/>
         <source>Unselect the sets and rounds selected with Ctrl+Click</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="327"/>
+        <location filename="../BracketFocusBar.py" line="326"/>
         <source>Name (layouts show it with ?channel=&lt;name&gt; in their URL):</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="342"/>
+        <location filename="../BracketFocusBar.py" line="341"/>
         <source>New Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="350"/>
+        <location filename="../BracketFocusBar.py" line="349"/>
         <source>Rename Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="337"/>
+        <location filename="../BracketFocusBar.py" line="336"/>
         <source>Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketWidget.py" line="1595"/>
+        <location filename="../BracketWidget.py" line="1597"/>
         <source>Remove the channel &quot;{0}&quot;? Layouts showing it will show nothing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="338"/>
+        <location filename="../BracketFocusBar.py" line="337"/>
         <source>There&apos;s already a channel named &quot;{0}&quot;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="438"/>
+        <location filename="../BracketFocusBar.py" line="437"/>
         <source>Player&apos;s run...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="476"/>
+        <location filename="../BracketFocusBar.py" line="475"/>
         <source>Previous Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="481"/>
+        <location filename="../BracketFocusBar.py" line="480"/>
         <source>Next Step</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="494"/>
+        <location filename="../BracketFocusBar.py" line="493"/>
         <source>Showing the whole bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="496"/>
+        <location filename="../BracketFocusBar.py" line="495"/>
         <source>Scoreboard {0}&apos;s set isn&apos;t in this bracket: showing the whole bracket</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="500"/>
+        <location filename="../BracketFocusBar.py" line="499"/>
         <source>Tour {0}/{1}: {2}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../BracketFocusBar.py" line="504"/>
+        <location filename="../BracketFocusBar.py" line="503"/>
         <source>Showing: {0}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6287,7 +6327,7 @@ Drop an image here.</source>
 <context>
     <name>layout_themes</name>
     <message>
-        <location filename="../HyperDrive.py" line="774"/>
+        <location filename="../HyperDrive.py" line="778"/>
         <source>Layout Themes</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6306,27 +6346,27 @@ Drop an image here.</source>
 <context>
     <name>punctuation</name>
     <message>
-        <location filename="../HyperDrive.py" line="1532"/>
+        <location filename="../HyperDrive.py" line="1544"/>
         <source>[</source>
         <translation>[</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1534"/>
+        <location filename="../HyperDrive.py" line="1546"/>
         <source>]</source>
         <translation>]</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1399"/>
+        <location filename="../HyperDrive.py" line="1411"/>
         <source>(</source>
         <translation>(</translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1388"/>
+        <location filename="../HyperDrive.py" line="1400"/>
         <source>:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../HyperDrive.py" line="1401"/>
+        <location filename="../HyperDrive.py" line="1413"/>
         <source>)</source>
         <translation>)</translation>
     </message>
