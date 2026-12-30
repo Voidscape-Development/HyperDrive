@@ -40,9 +40,16 @@ on them. To change them, or to keep a version of a pack of your own, open ☰ �
 - **Copy Pack...** copies the pack as a pack of its own, in `user_data/games/<game>/<name>/`.
   Asset updates replace a downloaded pack's files, your changes included; they leave a copy
   alone. A layout uses the copy with its folder name as its `asset_key`.
-- Pick an image in the list, then click (or drag) on the character's eyes. It's saved right
-  away. A skin without an eyesight of its own (no ●, a dashed mark) has the character's
-  first; **Remove Eyesight** takes it back there.
+- Pick an image in the list, then click (or drag) on the character's eyes. A skin without
+  an eyesight of its own (no ●, a dashed mark) has the character's first; **Remove
+  Eyesight** takes it back there.
+- Nothing is written until you **Save** (Ctrl+S): the title shows a `*` while there are
+  unsaved changes, and picking another pack or closing the window asks whether to save or
+  discard them. Copying a pack with unsaved changes takes them to the copy.
+- A copy follows the pack it was copied from: when that pack's update is downloaded, the
+  copy gets its new and changed images and eyesights by itself, and keeps the eyesights,
+  name and images you changed in it. **Update from Original** does the same on demand.
+  Copies made before this have no record of their original, and stay as they are.
 
 The game's assets load again when the window closes.
 

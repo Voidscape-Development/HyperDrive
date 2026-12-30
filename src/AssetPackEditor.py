@@ -1,7 +1,10 @@
 # The asset pack editor: copies a game's asset pack as a pack of its own and
 # sets its eyesights (where each character's eyes are, which the layouts
-# center on) by clicking on the images. Changes are saved to the pack's
-# config.json as they're made, and the games are loaded again when it closes.
+# center on) by clicking on the images. Changes are kept until they're saved
+# to the pack's config.json (leaving the pack or the window asks), a copy
+# can be brought up to date with the pack it was copied from, and the games
+# are loaded again when the window closes.
+import copy
 import os
 
 from qtpy.QtCore import *
@@ -102,21 +105,27 @@ class AssetPackEditor(QDialog):
     def __init__(self, parent=None, reload=None):
         """reload: loads the current game's assets again, once the games are"""
         super().__init__(parent)
-        self.setWindowTitle(_tr("Asset Pack Editor"))
+        self.title = _tr("Asset Pack Editor")
+        # [*] shows while there are unsaved changes
+        self.setWindowTitle(self.title + "[*]")
         self.resize(900, 640)
         self.reload = reload
         self.changed = False
+        # The pack's config as edited, and as it was read
         self.config = {}
+        self.saved = {}
+        # The game's and pack's indexes of the pack that's loaded
+        self.loaded = (-1, -1)
         self.names = {}
 
         layout = QVBoxLayout(self)
         top = QHBoxLayout()
         layout.addLayout(top)
         self.game = QComboBox()
-        self.game.currentIndexChanged.connect(lambda: self.LoadPacks())
+        self.game.currentIndexChanged.connect(lambda: self.Picked(self.LoadPacks))
         top.addWidget(self.game, 1)
         self.pack = QComboBox()
-        self.pack.currentIndexChanged.connect(self.LoadPack)
+        self.pack.currentIndexChanged.connect(lambda: self.Picked(self.LoadPack))
         top.addWidget(self.pack, 1)
         self.btCopy = QPushButton(_tr("Copy Pack..."))
         self.btCopy.setIcon(ThemedIcon("assets/icons/copy.svg"))
@@ -127,6 +136,15 @@ class AssetPackEditor(QDialog):
         )
         self.btCopy.clicked.connect(lambda: self.CopyPack())
         top.addWidget(self.btCopy)
+        self.btUpdate = QPushButton(_tr("Update from Original"))
+        self.btUpdate.setIcon(ThemedIcon("assets/icons/refresh.svg"))
+        self.btUpdate.setToolTip(
+            _tr(
+                "Brings a copy up to date with the pack it was copied from, keeping the eyesights and files changed in the copy. Downloading the original's updates does it too."
+            )
+        )
+        self.btUpdate.clicked.connect(self.UpdatePack)
+        top.addWidget(self.btUpdate)
         self.btFolder = QPushButton(_tr("Open Folder"))
         self.btFolder.clicked.connect(
             lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.abspath(self.PackDir())))
@@ -160,25 +178,37 @@ class AssetPackEditor(QDialog):
         self.btClear.setToolTip(_tr("The skin goes back to the character's first eyesight"))
         self.btClear.clicked.connect(lambda: self.SetEyesight(None))
         bottom.addWidget(self.btClear)
+        self.btSave = QPushButton(_tr("Save"))
+        self.btSave.setIcon(ThemedIcon("assets/icons/save.svg"))
+        self.btSave.setShortcut(QKeySequence.StandardKey.Save)
+        self.btSave.clicked.connect(self.Save)
+        bottom.addWidget(self.btSave)
 
-        for button in (self.btCopy, self.btFolder, self.btClear):
+        for button in (self.btCopy, self.btUpdate, self.btFolder, self.btClear, self.btSave):
             button.setAutoDefault(False)
 
     # =====================================================
     # WINDOW
     # =====================================================
     def Open(self):
-        self.game.blockSignals(True)
-        self.game.clear()
-        for game, name in AssetPackHelper.Games().items():
-            self.game.addItem(name, game)
-        current = (GameAssetManager.instance.selectedGame or {}).get("codename")
-        self.game.setCurrentIndex(max(0, self.game.findData(current)))
-        self.game.blockSignals(False)
-        self.LoadPacks()
+        # Not over a pack that's being edited
+        if not self.isVisible():
+            self.game.blockSignals(True)
+            self.game.clear()
+            for game, name in AssetPackHelper.Games().items():
+                self.game.addItem(name, game)
+            current = (GameAssetManager.instance.selectedGame or {}).get("codename")
+            self.game.setCurrentIndex(max(0, self.game.findData(current)))
+            self.game.blockSignals(False)
+            self.LoadPacks()
         self.show()
         self.raise_()
         self.activateWindow()
+
+    def reject(self):
+        # Closing the window, or Esc
+        if self.Confirm():
+            super().reject()
 
     def hideEvent(self, event):
         # The scoreboards and layouts get what changed
@@ -196,6 +226,54 @@ class AssetPackEditor(QDialog):
         return os.path.join(
             AssetPackHelper.GAMES_DIR, self.game.currentData() or "", self.pack.currentData() or ""
         )
+
+    # =====================================================
+    # SAVING
+    # =====================================================
+    def Save(self):
+        """Saves the changes to the pack's config. Returns whether it did."""
+        game, pack = (combo.itemData(i) for combo, i in zip((self.game, self.pack), self.loaded))
+        try:
+            # Over the file as it is now: it may have been updated since
+            config = AssetPackHelper.Merge(
+                self.saved, self.config, AssetPackHelper.ReadConfig(game, pack)
+            )
+            AssetPackHelper.WriteConfig(game, pack, config)
+        except (OSError, ValueError) as e:
+            QMessageBox.warning(self, self.title, str(e))
+            return False
+        self.config, self.saved = config, copy.deepcopy(config)
+        self.changed = True
+        self.Refresh()
+        return True
+
+    def Confirm(self):
+        """Asks what to do with unsaved changes. False to stay with them."""
+        if self.config == self.saved:
+            return True
+        buttons = QMessageBox.StandardButton
+        answer = QMessageBox.question(
+            self,
+            self.title,
+            _tr("Save the changes to this pack?"),
+            buttons.Save | buttons.Discard | buttons.Cancel,
+        )
+        if answer == buttons.Save:
+            return self.Save()
+        if answer == buttons.Discard:
+            self.config = copy.deepcopy(self.saved)
+            self.Refresh()
+        return answer == buttons.Discard
+
+    def Picked(self, load):
+        """Loads what was picked, or picks the loaded pack again if its
+        unsaved changes are kept."""
+        if self.Confirm():
+            return load()
+        for combo, index in zip((self.game, self.pack), self.loaded):
+            combo.blockSignals(True)
+            combo.setCurrentIndex(index)
+            combo.blockSignals(False)
 
     # =====================================================
     # PACKS
@@ -217,8 +295,11 @@ class AssetPackEditor(QDialog):
         game, pack = self.game.currentData(), self.pack.currentData()
         self.images.clear()
         self.config = AssetPackHelper.ReadConfig(game, pack) if pack else {}
+        self.saved = copy.deepcopy(self.config)
+        self.loaded = (self.game.currentIndex(), self.pack.currentIndex())
         for enabled in (self.btCopy, self.btFolder):
             enabled.setEnabled(bool(pack))
+        self.btUpdate.setEnabled(bool(pack and AssetPackHelper.Source(game, pack)))
         for codename, skin, file in AssetPackHelper.PackImages(game, pack) if pack else []:
             item = QListWidgetItem()
             item.setData(IMAGE_ROLE, (codename, skin, file))
@@ -256,7 +337,33 @@ class AssetPackEditor(QDialog):
             QMessageBox.warning(self, title, str(e))
         else:
             self.changed = True
+            # Unsaved changes go to the copy, still unsaved
+            saved, config = self.saved, self.config
             self.LoadPacks(folder)
+            self.config = AssetPackHelper.Merge(saved, config, self.saved)
+            self.Refresh()
+
+    def UpdatePack(self):
+        if not self.Confirm():
+            return
+        game, pack = self.game.currentData(), self.pack.currentData()
+        try:
+            QApplication.setOverrideCursor(Qt.CursorShape.WaitCursor)
+            try:
+                copied = AssetPackHelper.UpdatePack(game, pack)
+            finally:
+                QApplication.restoreOverrideCursor()
+        except (OSError, ValueError, KeyError) as e:
+            return QMessageBox.warning(self, self.title, str(e))
+        self.changed = True
+        self.LoadPack()
+        QMessageBox.information(
+            self,
+            self.title,
+            _tr('Updated from "{0}": {1} new or changed files.').format(
+                AssetPackHelper.Source(game, pack), copied
+            ),
+        )
 
     # =====================================================
     # EYESIGHTS
@@ -273,8 +380,16 @@ class AssetPackEditor(QDialog):
             item = self.images.item(i)
             item.setHidden(text not in item.text().lower())
 
+    def Refresh(self):
+        # A character's first eyesight is also its other skins'
+        for i in range(self.images.count()):
+            self.UpdateItem(self.images.item(i))
+        self.ShowImage()
+
     def ShowImage(self):
         item = self.images.currentItem()
+        self.btSave.setEnabled(self.config != self.saved)
+        self.setWindowModified(self.config != self.saved)
         self.btClear.setEnabled(False)
         if item is None:
             self.view.SetImage("")
@@ -301,14 +416,4 @@ class AssetPackEditor(QDialog):
             return
         codename, skin, _file = item.data(IMAGE_ROLE)
         AssetPackHelper.SetEyesight(self.config, codename, skin, point)
-        try:
-            AssetPackHelper.WriteConfig(
-                self.game.currentData(), self.pack.currentData(), self.config
-            )
-        except OSError as e:
-            QMessageBox.warning(self, self.windowTitle(), str(e))
-        self.changed = True
-        # A character's first eyesight is also its other skins'
-        for i in range(self.images.count()):
-            self.UpdateItem(self.images.item(i))
-        self.ShowImage()
+        self.Refresh()

@@ -5,7 +5,7 @@ from qtpy.QtCore import *
 from qtpy.QtWidgets import *
 
 from src.GameAssetManager import GameAssetManager
-from src.Helpers import AssetCatalog
+from src.Helpers import AssetCatalog, AssetPackHelper
 from src.Helpers.QtHelper import gui_thread_async
 from src.Workers import Worker
 
@@ -272,7 +272,7 @@ class AssetDownloader(QObject):
         job._sample = None
 
         def Run(progress_callback, cancel_event):
-            return AssetCatalog.InstallPack(
+            ok = AssetCatalog.InstallPack(
                 job.game,
                 job.pack,
                 job.files,
@@ -282,6 +282,13 @@ class AssetDownloader(QObject):
                 # Read when the progress that follows arrives
                 onPart=lambda i, done, finished: job.parts.__setitem__(i, (done, finished)),
             )
+            # The pack's copies get what's new in it, and keep their changes
+            if ok:
+                try:
+                    AssetPackHelper.UpdateCopies(job.game, job.pack)
+                except Exception as e:
+                    logger.error(f"Couldn't update the copies of {job.game}/{job.pack}: {e}")
+            return ok
 
         worker = Worker(Run)
         job.cancelEvent = worker.cancel_event

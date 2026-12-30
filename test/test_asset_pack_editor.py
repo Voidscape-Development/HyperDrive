@@ -1,5 +1,6 @@
 # Checks the asset pack editor's helper: the games, packs and images found,
-# reading and setting eyesights, and copying a pack.
+# reading and setting eyesights, copying a pack and bringing a copy up to
+# date with the pack it was copied from.
 # Run from the repository root: python test/test_asset_pack_editor.py
 import json
 import os
@@ -88,6 +89,55 @@ def Test():
                 assert False, name
             except error:
                 pass
+
+        # An update brings what's new in the source, and keeps the copy's changes
+        path = lambda *parts: os.path.join(root, "game", *parts)
+        assert Source("game", "my_full", root) == "full" and Source("game", "full", root) is None
+        theirs = ReadConfig("game", "full", root)
+        theirs["version"] = 2
+        theirs["eyesights"] = {
+            "mario": {"0": {"x": 11, "y": 21}},
+            "mario_dr": {"0": {"x": 3, "y": 4}},
+        }
+        WriteConfig("game", "full", theirs, root)
+        ours = ReadConfig("game", "my_full", root)
+        SetEyesight(ours, "mario", 0, (7, 8))
+        ours["name"] = "My Full!"
+        WriteConfig("game", "my_full", ours, root)
+        for file, text, mtime in (
+            ("full/full_mario_0.png", "new", 2000),
+            ("full/full_mario_1.png", "new", 2000),
+            ("full/full_luigi_0.png", "new", 2000),
+            ("my_full/full_mario_1.png", "mine", 3000),
+        ):
+            with open(path(file), "w") as f:
+                f.write(text)
+            os.utime(path(file), (mtime, mtime))
+        assert UpdateCopies("game", "full", root) == ["my_full"]
+        assert ReadConfig("game", "my_full", root) == {
+            **theirs,
+            "name": "My Full!",
+            "eyesights": {
+                "mario": {"0": {"x": 7, "y": 8}, "1": {"x": 5, "y": 6}},
+                "mario_dr": {"0": {"x": 3, "y": 4}},
+            },
+        }
+        read = lambda file: open(path("my_full", file)).read()
+        assert [read(f"full_{f}.png") for f in ("mario_0", "mario_1", "luigi_0")] == [
+            "new",
+            "mine",
+            "new",
+        ]
+        # Nothing new the second time, and the source's later changes still arrive
+        assert UpdatePack("game", "my_full", root) == 0
+        del theirs["eyesights"]["mario_dr"]
+        WriteConfig("game", "full", theirs, root)
+        UpdatePack("game", "my_full", root)
+        assert "mario_dr" not in ReadConfig("game", "my_full", root)["eyesights"]
+        # A copy of a pack in the base files is updated with them
+        CopyPack("game", "base_files/icon", "Icons", root)
+        assert UpdateCopies("game", "base_files", root) == ["icons"]
+        assert UpdateCopies("nothing", "full", root) == []
     print("Test: OK")
 
 
