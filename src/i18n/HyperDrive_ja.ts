@@ -3112,7 +3112,7 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="269"/>
+        <location filename="../GameReportController.py" line="271"/>
         <location filename="../GamesPopup.py" line="799"/>
         <source>Clear Games</source>
         <translation type="unfinished"></translation>
@@ -3125,7 +3125,7 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="203"/>
+        <location filename="../GameReportController.py" line="205"/>
         <location filename="../GamesTracker.py" line="207"/>
         <location filename="../GamesTracker.py" line="208"/>
         <location filename="../GamesPopup.py" line="757"/>
@@ -3133,13 +3133,13 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="205"/>
+        <location filename="../GameReportController.py" line="207"/>
         <location filename="../GamesTracker.py" line="209"/>
         <source>Draw</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="207"/>
+        <location filename="../GameReportController.py" line="209"/>
         <location filename="../GamesTracker.py" line="210"/>
         <source>Not Played</source>
         <translation type="unfinished"></translation>
@@ -3156,139 +3156,139 @@ p, li { white-space: pre-wrap; }
         <translation>チーム{0}</translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="211"/>
+        <location filename="../GameReportController.py" line="213"/>
         <source>Stage: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="219"/>
+        <location filename="../GameReportController.py" line="221"/>
         <source>Click to edit, right-click to set the winner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="385"/>
-        <location filename="../GameReportController.py" line="533"/>
+        <location filename="../GameReportController.py" line="387"/>
+        <location filename="../GameReportController.py" line="535"/>
         <source>Set a Start.GG API token in Settings &gt; API Keys to report sets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="389"/>
+        <location filename="../GameReportController.py" line="391"/>
         <source>Load a set from Start.GG to report it</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="391"/>
+        <location filename="../GameReportController.py" line="393"/>
         <source>This set&apos;s bracket hasn&apos;t started on Start.GG yet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="395"/>
+        <location filename="../GameReportController.py" line="397"/>
         <source>Waiting for the set&apos;s players from Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="466"/>
-        <location filename="../GameReportController.py" line="472"/>
-        <location filename="../GameReportController.py" line="480"/>
+        <location filename="../GameReportController.py" line="468"/>
+        <location filename="../GameReportController.py" line="474"/>
+        <location filename="../GameReportController.py" line="482"/>
         <source>Report Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="473"/>
+        <location filename="../GameReportController.py" line="475"/>
         <source>The set has no winner yet: the score is tied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="481"/>
+        <location filename="../GameReportController.py" line="483"/>
         <source>Report {0} {1} - {2} {3} to Start.GG?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="485"/>
+        <location filename="../GameReportController.py" line="487"/>
         <source>{0} game(s) with their characters and stages will be sent.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="499"/>
-        <location filename="../GameReportController.py" line="503"/>
+        <location filename="../GameReportController.py" line="501"/>
+        <location filename="../GameReportController.py" line="505"/>
         <source>Reset Set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="504"/>
+        <location filename="../GameReportController.py" line="506"/>
         <source>Reset this set on Start.GG? Its result and games there are cleared (sets that depend on it too). The games here are kept.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="532"/>
-        <location filename="../GameReportController.py" line="543"/>
-        <location filename="../GameReportController.py" line="556"/>
+        <location filename="../GameReportController.py" line="534"/>
+        <location filename="../GameReportController.py" line="545"/>
+        <location filename="../GameReportController.py" line="558"/>
         <source>Start.GG API Token</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="544"/>
+        <location filename="../GameReportController.py" line="546"/>
         <source>The token works. It belongs to {0}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="548"/>
+        <location filename="../GameReportController.py" line="550"/>
         <source>Sets can only be reported if this account is an admin of the tournament.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="557"/>
+        <location filename="../GameReportController.py" line="559"/>
         <source>The token doesn&apos;t work: {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="619"/>
+        <location filename="../GameReportController.py" line="621"/>
         <source>Live on Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="270"/>
+        <location filename="../GameReportController.py" line="272"/>
         <source>Clear the results, stages and characters of every game?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="593"/>
+        <location filename="../GameReportController.py" line="595"/>
         <source>Waiting to send...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="594"/>
+        <location filename="../GameReportController.py" line="596"/>
         <source>Sending to Start.GG...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="595"/>
+        <location filename="../GameReportController.py" line="597"/>
         <source>Games sent to Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="596"/>
+        <location filename="../GameReportController.py" line="598"/>
         <location filename="../GamesPopup.py" line="120"/>
         <source>Reported to Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="597"/>
+        <location filename="../GameReportController.py" line="599"/>
         <source>Couldn&apos;t reach Start.GG.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="598"/>
+        <location filename="../GameReportController.py" line="600"/>
         <source>Start.GG error:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="612"/>
+        <location filename="../GameReportController.py" line="614"/>
         <source>This set is finished on Start.GG</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../GameReportController.py" line="615"/>
+        <location filename="../GameReportController.py" line="617"/>
         <source>Games are sent when the set is reported</source>
         <translation type="unfinished"></translation>
     </message>
