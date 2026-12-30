@@ -501,6 +501,7 @@ class ScoreboardWidget(QWidget):
         # The usual lengths, one click away: the spinner is for any other.
         # Clicking the one in use clears the best of.
         bestOfRow = self.scoreColumn.bestOfRow
+        self.bestOfButtons = []
         for i, games in enumerate((3, 5, 7, 9)):
             button = QPushButton(str(games))
             button.setCheckable(True)
@@ -509,6 +510,8 @@ class ScoreboardWidget(QWidget):
             button.clicked.connect(lambda checked, g=games: bestOf.setValue(g if checked else 0))
             bestOf.valueChanged.connect(lambda value, b=button, g=games: b.setChecked(value == g))
             bestOfRow.insertWidget(i, button)
+            self.bestOfButtons.append(button)
+        self.UpdateBestOfButtons()
         bestOf.valueChanged.emit(0)
 
         self.scoreColumn.score_left.valueChanged.connect(
@@ -1588,6 +1591,12 @@ class ScoreboardWidget(QWidget):
     # =====================================================
     # EXPORTS
     # =====================================================
+    def UpdateBestOfButtons(self):
+        """The preset buttons can be turned off in the settings, leaving the spinner"""
+        shown = SettingsManager.Get("general.best_of_buttons", True)
+        for button in self.bestOfButtons:
+            button.setVisible(shown)
+
     def ExportBestOf(self, value):
         with StateManager.SaveBlock():
             StateManager.Set(f"score.{self.scoreboardNumber}.best_of", value)

@@ -116,6 +116,8 @@ In [Settings › Scoreboard](hyperdrive://open/settings/scoreboard):
 - **Update the Loaded Set Automatically** (and how often, **Check Every**) / **Update the
   score automatically**: the Start.GG updates. Turn them off to stop them.
 - **Default Best-of for Start.GG Sets**: for sets Start.GG doesn't give one.
+- **Show the Best-of Preset Buttons**: off hides the 3, 5, 7 and 9 buttons, leaving the
+  number box.
 - **Fill in Characters When a Set Loads**: off, the characters you set stay.
 - **Wait Before Loading a Tracked Stream's Next Set**: 0 loads it at once.
 - **Players Can Change the Score**: players report game winners from the

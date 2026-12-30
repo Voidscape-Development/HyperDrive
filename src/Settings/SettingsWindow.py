@@ -20,6 +20,7 @@ from ..Scheduler import (
     TRACKING_NEXT_SET_DEFAULT_DELAY_SECS,
     Scheduler,
 )
+from ..ScoreboardManager import ScoreboardManager
 from ..SettingsManager import SettingsManager
 from ..Theme import ThemedIcon
 from .AppearanceSettings import AppearanceSettings
@@ -349,6 +350,19 @@ class SettingsWindow(QDialog):
                     "Off: the score only changes when you or the stage striking app change it",
                 ),
                 invert=True,
+            ),
+            Setting(
+                "general.best_of_buttons",
+                TYPE_TOGGLE,
+                True,
+                _tr("settings.best_of_buttons", "Show the Best-of Preset Buttons"),
+                _tr(
+                    "settings.best_of_buttons",
+                    "The 3, 5, 7 and 9 buttons next to the scoreboard's best-of. Off: only the number box",
+                ),
+                lambda: [
+                    s.UpdateBestOfButtons() for s in ScoreboardManager.instance.scoreboardholder
+                ],
             ),
             # Until start.gg gives offline events a best-of too (ScoreboardWidget.ChangeSetData)
             Setting(

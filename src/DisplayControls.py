@@ -15,6 +15,7 @@ from .Helpers.DisplayControlsHelper import (
     KIND_FOLDER,
     KIND_GROUP,
     BuildState,
+    ImportLayoutFolder,
     LayoutFolders,
     MatchFolder,
     NormalizeAction,
@@ -342,6 +343,11 @@ class DisplayControlsWidget(QDockWidget):
         self.btRefresh.setToolTip(QApplication.translate("app", "Look for New Layout Folders"))
         self.btRefresh.clicked.connect(lambda: DisplayControls.instance.RefreshFolders())
         top.addWidget(self.btRefresh)
+        self.btImport = QPushButton()
+        self.btImport.setIcon(ThemedIcon("./assets/icons/download.svg"))
+        self.btImport.setToolTip(QApplication.translate("app", "Import a Layout Folder"))
+        self.btImport.clicked.connect(self.ImportFolder)
+        top.addWidget(self.btImport)
 
         self.filter = SearchField(QApplication.translate("app", "Filter layouts and groups"))
         self.filter.textChanged.connect(self.ApplyFilter)
@@ -476,6 +482,40 @@ class DisplayControlsWidget(QDockWidget):
                 if text in name.lower():
                     grid.addWidget(tiles[name], index // self.columns, index % self.columns)
                     index += 1
+
+    def ImportFolder(self, source=None):
+        """Copies a layout folder picked by the user into layout/"""
+        title = QApplication.translate("app", "Import a Layout Folder")
+        source = source or QFileDialog.getExistingDirectory(self, title)
+        if not source:
+            return
+        controls = DisplayControls.instance
+        try:
+            try:
+                name = ImportLayoutFolder(source, controls.layoutDir)
+            except FileExistsError as e:
+                answer = QMessageBox.question(
+                    self,
+                    title,
+                    QApplication.translate(
+                        "app", 'There\'s already a layout folder named "{0}". Replace its files?'
+                    ).format(e),
+                )
+                if answer != QMessageBox.StandardButton.Yes:
+                    return
+                name = ImportLayoutFolder(source, controls.layoutDir, replace=True)
+        except ValueError:
+            QMessageBox.warning(
+                self,
+                title,
+                QApplication.translate("app", "That folder has no layout page (.html) in it."),
+            )
+            return
+        except OSError as e:
+            QMessageBox.warning(self, title, str(e))
+            return
+        controls.RefreshFolders()
+        self.filter.setText(name)
 
     # =====================================================
     # GROUPS

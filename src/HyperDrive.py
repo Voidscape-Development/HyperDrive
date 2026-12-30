@@ -750,6 +750,10 @@ class Window(QMainWindow):
         action.setIcon(ThemedIcon("assets/icons/download.svg"))
         action.triggered.connect(lambda: AssetDownloader.instance.DownloadAssets(self))
         self.downloadAssetsAction = action
+        self.assetPackEditor = None
+        action = self.optionsBt.menu().addAction(QApplication.translate("app", "Asset Pack Editor"))
+        action.setIcon(ThemedIcon("assets/icons/pencil.svg"))
+        action.triggered.connect(self.OpenAssetPackEditor)
 
         self.playerDBWindow = PlayerDBWindow(self)
         action = self.optionsBt.menu().addAction(QApplication.translate("app", "Players && Media"))
@@ -1075,6 +1079,7 @@ class Window(QMainWindow):
         WikiWindow.RegisterAppLink(
             "download-assets", lambda: AssetDownloader.instance.DownloadAssets(self)
         )
+        WikiWindow.RegisterAppLink("asset-pack-editor", self.OpenAssetPackEditor)
         WikiWindow.RegisterAppLink(
             "set-tournament",
             lambda: TournamentDataManager.instance.SetStartggEventSlug(self),
@@ -1111,6 +1116,13 @@ class Window(QMainWindow):
         if url == "":
             self.gameSelect.setCurrentIndex(0)
             GameAssetManager.instance.selectedGame = {}
+
+    def OpenAssetPackEditor(self):
+        if self.assetPackEditor is None:
+            from .AssetPackEditor import AssetPackEditor
+
+            self.assetPackEditor = AssetPackEditor(self, self.gameReloadAction.trigger)
+        self.assetPackEditor.Open()
 
     def ReloadGames(self):
         logger.info("Reload games")

@@ -11,7 +11,9 @@ disappearing. It's also in the [web dashboard](web-pages.md#the-dashboard).
 ## Layouts and groups
 
 - **Layouts**: every page in a layout folder (e.g. `scoreboard`) is turned on and off
-  together. **Look for New Layout Folders** refreshes the list.
+  together. **Look for New Layout Folders** refreshes the list, and **Import a Layout
+  Folder** copies a layout folder from anywhere on your computer into `layout/`, where
+  layouts find the files they share.
 - **Groups**: add `?display=<group>` (or several, `?display=main,top8`) to a layout's URL in
   OBS, and that page is also turned off with its group. Groups show up once a page using
   them is open, or add one with **+ Group**.

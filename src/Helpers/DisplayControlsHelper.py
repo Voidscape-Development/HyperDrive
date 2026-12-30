@@ -4,6 +4,7 @@
 # it can be tested on its own.
 
 import os
+import shutil
 
 KIND_FOLDER = "folder"
 KIND_GROUP = "group"
@@ -60,6 +61,23 @@ def LayoutFolders(root):
         if path != root and any(f.lower().endswith(".html") for f in files):
             folders.add(os.path.basename(path))
     return sorted(folders, key=str.lower)
+
+
+def ImportLayoutFolder(source, root, replace=False):
+    """Copies a layout folder (one with a page in it) into root, where the
+    layouts find layout/include. Returns its name there. ValueError if it has
+    no page, FileExistsError if root has one by that name and replace is off."""
+    source = os.path.abspath(source)
+    name = os.path.basename(source)
+    target = os.path.join(os.path.abspath(root), name)
+    pages = os.path.isdir(source) and [f for f in os.listdir(source) if f.lower().endswith(".html")]
+    if not pages or name in IGNORED_FOLDERS:
+        raise ValueError(name)
+    if source != target:
+        if os.path.exists(target) and not replace:
+            raise FileExistsError(name)
+        shutil.copytree(source, target, dirs_exist_ok=True)
+    return name
 
 
 def MatchFolder(name, folders):
