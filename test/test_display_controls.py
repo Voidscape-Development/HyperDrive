@@ -21,7 +21,6 @@ from src.StateManager import StateManager
 StateManager.Set = lambda key, value: StateManager.state.__setitem__(key, value)
 
 from src.Helpers.DisplayControlsHelper import (
-    ImportLayoutFolder,
     IsVisible,
     LayoutFolders,
     MatchFolder,
@@ -68,19 +67,17 @@ def TestHelper():
         assert MatchFolder("nope", folders) is None
     assert LayoutFolders("/does/not/exist") == []
 
-    # Importing a layout folder copies it in
+    # Folders added from outside of layout/: a folder of layouts, or one layout
     with tempfile.TemporaryDirectory() as root, tempfile.TemporaryDirectory() as other:
         MakeLayouts(other)
-        assert ImportLayoutFolder(os.path.join(other, "scoreboard"), root) == "scoreboard"
-        assert LayoutFolders(root) == ["scoreboard"]
-        for folder, error in (("scoreboard", FileExistsError), ("empty", ValueError)):
-            try:
-                ImportLayoutFolder(os.path.join(other, folder), root)
-                assert False, folder
-            except error:
-                pass
-        assert ImportLayoutFolder(os.path.join(other, "scoreboard"), root, replace=True)
-        assert ImportLayoutFolder(os.path.join(root, "scoreboard"), root) == "scoreboard"
+        os.makedirs(os.path.join(root, "bracket"))
+        open(os.path.join(root, "bracket", "index.html"), "w").close()
+        assert LayoutFolders(root, os.path.join(other, "commentators")) == [
+            "bracket",
+            "commentators",
+        ]
+        assert len(LayoutFolders(root, other)) == 5
+        assert LayoutFolders(root, os.path.join(other, "empty"), "/does/not/exist") == ["bracket"]
 
     state = {"folders": {"scoreboard": False, "bracket": True}, "groups": {"main": False}}
     assert not IsVisible(state, "scoreboard")
@@ -150,6 +147,17 @@ def TestManager():
         open(os.path.join(root, "bracket", "index.html"), "w").close()
         again.RefreshFolders()
         assert again.State()["folders"]["bracket"] is True
+
+        # A folder added from elsewhere is controlled where it is, and kept
+        with tempfile.TemporaryDirectory() as other:
+            os.makedirs(os.path.join(other, "layout-IG", "ig_scoreboard"))
+            open(os.path.join(other, "layout-IG", "ig_scoreboard", "index.html"), "w").close()
+            again.SetAddedDir(os.path.join(other, "layout-IG"))
+            assert again.Set("folder", "ig_scoreboard", "hide")["shown"] is False
+            assert DisplayControls(root).Get("folder", "ig_scoreboard")["shown"] is False
+            assert not os.path.exists(os.path.join(root, "ig_scoreboard"))
+            again.SetAddedDir(os.path.join(other, "layout-IG"), False)
+            assert again.Set("folder", "ig_scoreboard", "show") == {"error": "NO_FOLDER"}
 
         assert changes
     print("TestManager: OK")

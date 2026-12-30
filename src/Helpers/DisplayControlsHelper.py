@@ -4,7 +4,6 @@
 # it can be tested on its own.
 
 import os
-import shutil
 
 KIND_FOLDER = "folder"
 KIND_GROUP = "group"
@@ -49,35 +48,18 @@ def Resolve(action, shown):
 # =====================================================
 # LAYOUT FOLDERS
 # =====================================================
-def LayoutFolders(root):
+def LayoutFolders(root, *added):
     """The layout folders in root: every folder with a page in it, by name
     (the layouts know theirs from their URL, so it's the name, not the
-    path). Sorted, without duplicates."""
+    path). Sorted, without duplicates. added: folders outside of root the
+    user added, each one a layout folder or a folder of them (layout-IG)."""
     folders = set()
-    if not os.path.isdir(root):
-        return []
-    for path, dirs, files in os.walk(root):
-        dirs[:] = [d for d in dirs if d not in IGNORED_FOLDERS and not d.startswith(".")]
-        if path != root and any(f.lower().endswith(".html") for f in files):
-            folders.add(os.path.basename(path))
+    for top in (root, *added):
+        for path, dirs, files in os.walk(top):
+            dirs[:] = [d for d in dirs if d not in IGNORED_FOLDERS and not d.startswith(".")]
+            if path != root and any(f.lower().endswith(".html") for f in files):
+                folders.add(os.path.basename(os.path.abspath(path)))
     return sorted(folders, key=str.lower)
-
-
-def ImportLayoutFolder(source, root, replace=False):
-    """Copies a layout folder (one with a page in it) into root, where the
-    layouts find layout/include. Returns its name there. ValueError if it has
-    no page, FileExistsError if root has one by that name and replace is off."""
-    source = os.path.abspath(source)
-    name = os.path.basename(source)
-    target = os.path.join(os.path.abspath(root), name)
-    pages = os.path.isdir(source) and [f for f in os.listdir(source) if f.lower().endswith(".html")]
-    if not pages or name in IGNORED_FOLDERS:
-        raise ValueError(name)
-    if source != target:
-        if os.path.exists(target) and not replace:
-            raise FileExistsError(name)
-        shutil.copytree(source, target, dirs_exist_ok=True)
-    return name
 
 
 def MatchFolder(name, folders):

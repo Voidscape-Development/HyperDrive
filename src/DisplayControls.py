@@ -4,6 +4,8 @@
 # restart. The layouts play their show animation when turned on and their
 # hide animation when turned off (see layout/include/globals.js).
 
+import os
+
 from qtpy.QtCore import *
 from qtpy.QtGui import *
 from qtpy.QtWidgets import *
@@ -15,7 +17,6 @@ from .Helpers.DisplayControlsHelper import (
     KIND_FOLDER,
     KIND_GROUP,
     BuildState,
-    ImportLayoutFolder,
     LayoutFolders,
     MatchFolder,
     NormalizeAction,
@@ -50,8 +51,10 @@ class DisplayControls:
     def __init__(self, layoutDir="./layout"):
         DisplayControls.instance = self
         self.layoutDir = layoutDir
-        self.folders = LayoutFolders(layoutDir)
         saved = SettingsManager.Get(SETTINGS_KEY, {}) or {}
+        # Layout folders outside of layout/, added by the user
+        self.addedDirs = [str(d) for d in saved.get("dirs") or []]
+        self.folders = LayoutFolders(layoutDir, *self.addedDirs)
         self.folderValues = {
             str(k): v is not False for k, v in (saved.get("folders") or {}).items()
         }
@@ -69,8 +72,17 @@ class DisplayControls:
         return BuildState(self.folders, self.folderValues, self.groupValues)
 
     def RefreshFolders(self):
-        self.folders = LayoutFolders(self.layoutDir)
+        self.folders = LayoutFolders(self.layoutDir, *self.addedDirs)
         self.Export()
+
+    def SetAddedDir(self, path, added=True):
+        """Adds a layout folder outside of layout/ (or a folder of them), or
+        takes it out. It stays where it is: its layouts are shown and hidden
+        by their folder's name, like the others."""
+        path = os.path.abspath(path)
+        self.addedDirs = [d for d in self.addedDirs if d != path] + [path] * added
+        self.folders = LayoutFolders(self.layoutDir, *self.addedDirs)
+        self._Save()
 
     def _Save(self):
         # Only switched folders are saved: new layouts start out shown
@@ -79,6 +91,7 @@ class DisplayControls:
             {
                 "folders": {k: v for k, v in self.folderValues.items() if v is False},
                 "groups": self.groupValues,
+                "dirs": self.addedDirs,
             },
         )
         self.Export()
@@ -344,9 +357,12 @@ class DisplayControlsWidget(QDockWidget):
         self.btRefresh.clicked.connect(lambda: DisplayControls.instance.RefreshFolders())
         top.addWidget(self.btRefresh)
         self.btImport = QPushButton()
-        self.btImport.setIcon(ThemedIcon("./assets/icons/download.svg"))
-        self.btImport.setToolTip(QApplication.translate("app", "Import a Layout Folder"))
-        self.btImport.clicked.connect(self.ImportFolder)
+        self.btImport.setIcon(ThemedIcon("./assets/icons/plus.svg"))
+        self.btImport.setToolTip(
+            QApplication.translate("app", "Layout Folders Outside of HyperDrive's layout Folder")
+        )
+        self.btImport.setMenu(QMenu(self.btImport))
+        self.btImport.menu().aboutToShow.connect(self.BuildImportMenu)
         top.addWidget(self.btImport)
 
         self.filter = SearchField(QApplication.translate("app", "Filter layouts and groups"))
@@ -483,39 +499,32 @@ class DisplayControlsWidget(QDockWidget):
                     grid.addWidget(tiles[name], index // self.columns, index % self.columns)
                     index += 1
 
+    def BuildImportMenu(self):
+        menu = self.btImport.menu()
+        menu.clear()
+        menu.addAction(QApplication.translate("app", "Add a Layout Folder..."), self.ImportFolder)
+        if DisplayControls.instance.addedDirs:
+            menu.addSeparator()
+        for path in DisplayControls.instance.addedDirs:
+            menu.addAction(
+                QApplication.translate("app", "Remove {0}").format(path),
+                lambda path=path: DisplayControls.instance.SetAddedDir(path, False),
+            )
+
     def ImportFolder(self, source=None):
-        """Copies a layout folder picked by the user into layout/"""
-        title = QApplication.translate("app", "Import a Layout Folder")
+        """Adds a layout folder picked by the user, where it is"""
+        title = QApplication.translate("app", "Add a Layout Folder")
         source = source or QFileDialog.getExistingDirectory(self, title)
         if not source:
             return
-        controls = DisplayControls.instance
-        try:
-            try:
-                name = ImportLayoutFolder(source, controls.layoutDir)
-            except FileExistsError as e:
-                answer = QMessageBox.question(
-                    self,
-                    title,
-                    QApplication.translate(
-                        "app", 'There\'s already a layout folder named "{0}". Replace its files?'
-                    ).format(e),
-                )
-                if answer != QMessageBox.StandardButton.Yes:
-                    return
-                name = ImportLayoutFolder(source, controls.layoutDir, replace=True)
-        except ValueError:
+        if not LayoutFolders("", source):
             QMessageBox.warning(
                 self,
                 title,
                 QApplication.translate("app", "That folder has no layout page (.html) in it."),
             )
             return
-        except OSError as e:
-            QMessageBox.warning(self, title, str(e))
-            return
-        controls.RefreshFolders()
-        self.filter.setText(name)
+        DisplayControls.instance.SetAddedDir(source)
 
     # =====================================================
     # GROUPS
