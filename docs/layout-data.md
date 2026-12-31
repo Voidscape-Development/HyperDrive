@@ -424,6 +424,17 @@ t.set(".card", HD.img(HD.customFile(t.player, "card")));
 
 `player_presentation` shows `bio` under the player's name.
 
+## `lower_third`
+
+What the Lower Third window shows, `null` while there's none:
+
+```json
+{"active": {"title": "Up next: Grand Finals", "subtitle": "Best of 5"}}
+```
+
+HyperDrive sets `active` back to `null` when its duration is up, so layouts
+only follow it: `layout/lower_third` animates in and out as it changes.
+
 ## `layout_theme`
 
 The theme picked in Layout themes:

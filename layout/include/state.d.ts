@@ -851,6 +851,19 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  interface LowerThirdCard {
+    title?: string | null;
+    subtitle?: string | null;
+    [key: string]: any;
+  }
+
+  /** The Lower Third window. */
+  interface LowerThird {
+    /** The one on screen, `null` when there's none */
+    active?: LowerThirdCard | null;
+    [key: string]: any;
+  }
+
   /** The theme picked in Layout themes. globals.js applies it. */
   interface LayoutTheme {
     name?: string | null;
@@ -895,6 +908,7 @@ declare namespace HDState {
     /** The event's last completed sets, most recent first */
     completed_sets?: Record<string, CompletedSet> | null;
     team_battle?: TeamBattle | null;
+    lower_third?: LowerThird | null;
     layout_theme?: LayoutTheme | null;
     display?: Display | null;
     /** In out/program_state.json only: when it was written. Not sent over the socket */
@@ -903,5 +917,5 @@ declare namespace HDState {
   }
 
   /** The state's top-level keys */
-  type Section = "score" | "tournamentInfo" | "game" | "provider_videogame" | "commentary" | "bracket" | "player_list" | "player_lists" | "stream_queue" | "completed_sets" | "team_battle" | "layout_theme" | "display" | "timestamp";
+  type Section = "score" | "tournamentInfo" | "game" | "provider_videogame" | "commentary" | "bracket" | "player_list" | "player_lists" | "stream_queue" | "completed_sets" | "team_battle" | "lower_third" | "layout_theme" | "display" | "timestamp";
 }

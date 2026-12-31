@@ -736,7 +736,18 @@ class TeamBattle(StateModel):
 
 
 # ---------------------------------------------------------------------------
-# layout_theme, display
+# lower_third, layout_theme, display
+
+
+class LowerThirdCard(StateModel):
+    title: str | None = None
+    subtitle: str | None = None
+
+
+class LowerThird(StateModel):
+    """The Lower Third window."""
+
+    active: LowerThirdCard | None = F("The one on screen, `null` when there's none")
 
 
 class LayoutTheme(StateModel):
@@ -788,6 +799,7 @@ class State(StateModel):
         "The event's last completed sets, most recent first"
     )
     team_battle: TeamBattle | None = None
+    lower_third: LowerThird | None = None
     layout_theme: LayoutTheme | None = None
     display: Display | None = None
     timestamp: float | None = F(

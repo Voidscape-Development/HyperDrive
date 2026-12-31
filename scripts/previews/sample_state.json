@@ -10201,6 +10201,12 @@
       }
     }
   },
+  "lower_third": {
+    "active": {
+      "subtitle": "Top 8 starts at 7 PM",
+      "title": "Welcome to HyperDrive Open"
+    }
+  },
   "player_list": {
     "slot": {
       "1": {

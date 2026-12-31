@@ -1,0 +1,75 @@
+/* ═══════════════════════════════════════════════════════════
+   LOWER THIRD — index.css
+   A card with the title and subtitle typed in HyperDrive's Lower
+   Third tab, at the bottom left, center or right (position).
+   Fonts and design tokens come from ../main.css (loaded first).
+   ═══════════════════════════════════════════════════════════ */
+
+body {
+  font-family: var(--font);
+  font-weight: 700;
+  overflow: hidden;
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  color: var(--text-color);
+}
+
+.container {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 60px;
+  display: flex;
+}
+
+.position_center .container {
+  justify-content: center;
+}
+
+.position_right .container {
+  justify-content: flex-end;
+}
+
+/* Hidden until one is shown */
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 360px;
+  min-height: 124px;
+  padding: 0 34px 0 36px;
+  box-sizing: border-box;
+  border-radius: var(--border-radius);
+  background: var(--bg-fill, var(--bg-color));
+  box-shadow:
+    inset 6px 0 0 var(--accent-color),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+}
+
+.title {
+  height: 52px;
+  max-width: 1100px;
+  font-size: 48px;
+}
+
+.subtitle {
+  height: 36px;
+  max-width: 1100px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent-color);
+}
+
+.title .text,
+.subtitle .text {
+  justify-content: flex-start;
+}
+
+.no_title .title,
+.no_subtitle .subtitle {
+  display: none;
+}

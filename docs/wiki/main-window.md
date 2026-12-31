@@ -33,6 +33,7 @@ both at once. HyperDrive remembers where you put them.
 | [Player List](hyperdrive://open/player-list) | [Player list](player-list.md) |
 | [Bracket](hyperdrive://open/bracket) | [Bracket](bracket.md) |
 | [Stream Queue](hyperdrive://open/stream-queue) | [Stream queue](stream-queue.md) |
+| [Lower Third](hyperdrive://open/lower-third) | [Lower third](lower-third.md) |
 | [Display Controls](hyperdrive://open/display-controls) | [Display controls](display-controls.md) |
 | [Crew/Team Battle](hyperdrive://open/team-battle) | [Crew/team battle](team-battle.md) |
 

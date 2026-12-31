@@ -41,6 +41,7 @@ OBS runs on another computer, use HyperDrive's computer's address instead of `12
 | `player_presentation`, `player_presentation_clean`, `character_gallery`, `character_line` | Player intros and characters |
 | `commentators` | Commentator names and socials (see [Commentary](commentary.md)) |
 | `socials` | Lower thirds with a player's or the commentators' social media accounts, taking turns |
+| `lower_third` | A title and subtitle typed in HyperDrive, shown on demand (see [Lower third](lower-third.md)) |
 | `stage_strike`, `stage_strike_display` | The stage strike as it happens (see [Stage strike](stage-strike.md)) |
 | `ruleset` | The ruleset's stage list, also printable |
 | `bracket`, `bracket_ultimate`, `bracket_focus` | Brackets, standings and a zooming bracket (see [Bracket](bracket.md)) |

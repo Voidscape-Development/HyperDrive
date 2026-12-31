@@ -31,6 +31,7 @@ from src.BracketWidget import BracketWidget  # noqa: E402
 from src.GameAssetManager import GameAssetManager  # noqa: E402
 from src.Helpers import CompletedSetsHelper  # noqa: E402
 from src.Helpers.DynamicExport import DynamicExport  # noqa: E402
+from src.LowerThirdWidget import LowerThirdWidget  # noqa: E402
 from src.PlayerListWidget import PlayerListWidget  # noqa: E402
 from src.ScoreboardManager import ScoreboardManager  # noqa: E402
 from src.StateManager import StateManager  # noqa: E402
@@ -132,6 +133,14 @@ def set_stats():
 def set_commentary():
     for i, data in enumerate(SAMPLE["commentators"], start=1):
         WebServer.actions.set_commentary_data(i, data)
+
+
+def set_lower_third(window):
+    lowerThird = window.findChildren(LowerThirdWidget)[0]
+    lowerThird.title.setText("Welcome to HyperDrive Open")
+    lowerThird.subtitle.setText("Top 8 starts at 7 PM")
+    lowerThird.seconds.setValue(0)
+    lowerThird.Show()
 
 
 def set_player_list(window):
@@ -255,6 +264,7 @@ def main():
         set_games,
         set_stats,
         set_commentary,
+        lambda: set_lower_third(window),
         lambda: set_player_list(window),
         set_team_battle,
         set_bracket,
