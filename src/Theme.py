@@ -305,7 +305,7 @@ def ColorsFromBase(base, light=False):
     """A whole theme's colors worked out from one: the backgrounds, borders and
     text tinted with its hue, and the color itself, kept visible, as the accent."""
     base = QColor(base)
-    hue, tint = max(base.hslHueF(), 0), min(base.hslSaturationF(), 0.35)
+    hue, tint = max(base.hslHueF(), 0), min(base.hslSaturationF(), 0.6)
     # Each color's lightness in a dark theme, then in a light one
     levels = {
         "window": (0.08, 0.95),
@@ -317,9 +317,11 @@ def ColorsFromBase(base, light=False):
     }
     colors = {key: QColor.fromHslF(hue, tint, level[light]) for key, level in levels.items()}
     colors["muted"] = ReadableOn(colors["raised"], colors["muted"])
-    accent = ReadableOn(colors["window"], base, 3)
+    # As picked unless it would all but vanish into the window: text on and in
+    # the accent is worked out apart, so it needn't read as text itself
+    accent = ReadableOn(colors["window"], base, 1.5)
     # Black can't be lightened, nor white darkened
-    colors["accent"] = accent if Contrast(accent, colors["window"]) >= 3 else colors["text"]
+    colors["accent"] = accent if Contrast(accent, colors["window"]) >= 1.5 else colors["text"]
     return {key: colors[key].name() for key in COLOR_KEYS}
 
 
