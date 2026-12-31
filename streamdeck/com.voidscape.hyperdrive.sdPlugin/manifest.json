@@ -152,6 +152,23 @@
 			}
 		},
 		{
+			"Name": "Lower Third",
+			"UUID": "com.voidscape.hyperdrive.lower-third",
+			"Icon": "imgs/actions/lower-third",
+			"Tooltip": "Shows a lower third: a preset, or what's typed in HyperDrive. Lit while it's on screen; press again to hide it.",
+			"PropertyInspectorPath": "ui/lower-third.html",
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/keys/lower-third",
+					"ShowTitle": false
+				}
+			],
+			"SupportedInMultiActions": true
+		},
+		{
 			"Name": "Layout Theme",
 			"UUID": "com.voidscape.hyperdrive.layout-theme",
 			"Icon": "imgs/actions/layout-theme",

@@ -254,6 +254,21 @@ export function displayShown(state: State, target: DisplayTarget): boolean | und
 }
 
 // ---------------------------------------------------------------------------
+// Lower third
+
+export type LowerThird = { title?: string; subtitle?: string };
+export type LowerThirdPreset = LowerThird & { name: string };
+
+/** The presets saved in the Lower Third tab. */
+export function lowerThirdPresets(state: State): LowerThirdPreset[] {
+	return get<LowerThirdPreset[]>(state, "lower_third.presets") ?? [];
+}
+
+/** The lower third on screen, null when there's none, or undefined if HyperDrive doesn't say. */
+export const lowerThirdActive = (state: State): LowerThird | null | undefined =>
+	get<State>(state, "lower_third") && (get<LowerThird>(state, "lower_third.active") ?? null);
+
+// ---------------------------------------------------------------------------
 // Layout themes
 
 export type LayoutTheme = { id: string; name: string };

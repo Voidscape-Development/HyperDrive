@@ -744,10 +744,16 @@ class LowerThirdCard(StateModel):
     subtitle: str | None = None
 
 
+class LowerThirdPreset(LowerThirdCard):
+    name: str | None = F("The title and subtitle, which links and the Stream Deck pick it by")
+    seconds: int | None = F("How long it's shown, `0` until it's hidden")
+
+
 class LowerThird(StateModel):
     """The Lower Third window."""
 
     active: LowerThirdCard | None = F("The one on screen, `null` when there's none")
+    presets: list[LowerThirdPreset] | None = F("The ones saved, in the window's order")
 
 
 class LayoutTheme(StateModel):

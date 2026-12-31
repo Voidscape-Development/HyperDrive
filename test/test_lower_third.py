@@ -1,6 +1,6 @@
 # Checks the Lower Third tab: showing and hiding a lower third
 # (lower_third.active), hiding it by itself when its duration is up, its
-# presets and the menu that inserts tokens.
+# presets, its web actions and the menu that inserts tokens.
 # Run from the repository root: python test/test_lower_third.py
 import os
 import sys
@@ -116,6 +116,64 @@ def TestPresets():
     assert widget.presets.count() == 1
 
 
+def TestWebActions():
+    from src.WebServerActions import WebServerActions
+
+    SettingsManager.Set(
+        "lower_third.presets",
+        [
+            {"title": "Break", "subtitle": "", "seconds": 0},
+            {"title": "{p1} vs {p2}", "subtitle": "{phase}", "seconds": 12},
+        ],
+    )
+    widget = LowerThirdWidget()
+    actions = WebServerActions.__new__(WebServerActions)
+    named = [
+        {"title": "Break", "subtitle": "", "seconds": 0, "name": "Break"},
+        {
+            "title": "{p1} vs {p2}",
+            "subtitle": "{phase}",
+            "seconds": 12,
+            "name": "{p1} vs {p2} — {phase}",
+        },
+    ]
+    assert actions.lower_third() == {"active": None, "presets": named}
+    assert StateManager.state["lower_third.presets"] == named
+
+    # A preset by number or by name, with its own duration
+    shown = {"title": "{p1} vs {p2}", "subtitle": "{phase}"}
+    assert actions.lower_third("show", "2")["active"] == shown == Active()
+    assert widget.timer.interval() == 12000 and widget.hideBt.isEnabled()
+    assert actions.lower_third("show", "break")["active"]["title"] == "Break"
+    assert not widget.timer.isActive()
+    assert actions.lower_third("show", "nope") == ("UNKNOWN_PRESET", 404)
+    assert actions.lower_third("nope") == ("UNKNOWN_ACTION", 400)
+
+    # toggle hides the one that's up, and shows another over it
+    assert actions.lower_third("toggle", "Break")["active"] is None
+    actions.lower_third("toggle", "Break")
+    assert actions.lower_third("toggle", 2)["active"]["subtitle"] == "{phase}"
+    # Without a preset or text it hides whatever is up
+    assert actions.lower_third("toggle")["active"] is None
+
+    # Text given, for the tab's duration unless it has its own
+    widget.seconds.setValue(7)
+    assert actions.lower_third("show", None, " Hello ", None)["active"] == {
+        "title": "Hello",
+        "subtitle": "",
+    }
+    assert widget.timer.interval() == 7000
+    actions.lower_third("show", None, "Hello", "World", 0)
+    assert Active()["subtitle"] == "World" and not widget.timer.isActive()
+    assert actions.lower_third("hide")["active"] is None
+
+    # What's typed, when there's any
+    assert actions.lower_third("show") == ("NOTHING_TO_SHOW", 400)
+    widget.title.setText("Typed")
+    assert actions.lower_third("toggle")["active"]["title"] == "Typed"
+    widget.Hide()
+
+
 def TestTokenMenu():
     widget = LowerThirdWidget()
     menu = widget.findChild(QToolButton).menu()
@@ -124,6 +182,6 @@ def TestTokenMenu():
     assert widget.title.text() == "Winner: {p1}", widget.title.text()
 
 
-for test in (TestShowAndHide, TestDuration, TestPresets, TestTokenMenu):
+for test in (TestShowAndHide, TestDuration, TestPresets, TestWebActions, TestTokenMenu):
     test()
     print(f"{test.__name__} OK")

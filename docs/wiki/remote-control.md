@@ -26,6 +26,7 @@ too, with their parameters in the address or in a JSON body.
 | `/scoreboardN-stats-refresh` | Gets the players' stats again: head-to-head, last sets, past events and upset factor |
 | `/stream-queue/load-next?stream=<name>` (or `?scoreboard=N`) | Loads a stream's next set into its scoreboard |
 | `/display/...` | Shows or hides layouts (see [Display controls](display-controls.md)) |
+| `/lower-third/...` | Shows or hides a lower third (see [Lower third](lower-third.md#links-and-the-stream-deck)) |
 | `/layout-theme/<theme>` | Uses a [layout theme](layout-themes.md), by its name, or `next` / `previous` |
 | `/layout-themes` | The themes and the one in use: `{"active", "themes": [{"id", "name"}]}` |
 | `/team-battle-teamT-scoreup`, `/team-battle-teamT-next-player` | Crew battles |

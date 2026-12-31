@@ -71,6 +71,20 @@ describe("views", () => {
 		expect(views.stageKey(t, {}, state).bottom).toBe("Pick a stage");
 	});
 
+	it("lights the lower third on screen", () => {
+		const presets = [{ name: "Break", title: "Break", subtitle: "" }, { name: "A — B", title: "A", subtitle: "B" }];
+		const up = (active: unknown): State => ({ lower_third: { active, presets } });
+		expect(views.lowerThirdKey(t, { what: "preset:A — B" }, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "on", bottom: "A — B" });
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, up({ title: "A", subtitle: "B" })).state).toBe("off");
+		expect(views.lowerThirdKey(t, { what: "preset:Gone" }, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "off", bottom: "Gone" });
+		// What's typed: lit while any is up
+		expect(views.lowerThirdKey(t, {}, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "on", bottom: "What's typed" });
+		expect(views.lowerThirdKey(t, {}, up(null)).state).toBe("off");
+		expect(views.lowerThirdKey(t, { what: "hide" }, up(null))).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		// A HyperDrive without lower thirds
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, state).state).toBeUndefined();
+	});
+
 	it("lights the layout theme in use", () => {
 		expect(views.layoutThemeKey(t, { theme: "default" }, state)).toMatchObject({ state: "on", main: "Default" });
 		expect(views.layoutThemeKey(t, { theme: "builtin:daytime" }, state)).toMatchObject({ state: "off", main: "Daytime" });

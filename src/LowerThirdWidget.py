@@ -1,6 +1,9 @@
+from urllib.parse import quote
+
 from qtpy.QtCore import *
 from qtpy.QtWidgets import *
 
+from .DisplayControls import DisplayURL
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 
@@ -28,10 +31,14 @@ def Tokens():
 class LowerThirdWidget(QDockWidget):
     """A title and subtitle that the lower_third layout shows (lower_third.active)
     until it's hidden, or for a number of seconds, and the ones saved as
-    presets. The layout fills in the tokens in them."""
+    presets. The layout fills in the tokens in them. Links, the Stream Deck
+    and socket.io clients show and hide them through Run()."""
+
+    instance: "LowerThirdWidget" = None
 
     def __init__(self, *args):
         super().__init__(*args)
+        LowerThirdWidget.instance = self
         self.setWindowTitle(QApplication.translate("app", "Lower Third"))
         self.setAllowedAreas(Qt.DockWidgetArea.AllDockWidgetAreas)
 
@@ -91,7 +98,7 @@ class LowerThirdWidget(QDockWidget):
         self.timer.setSingleShot(True)
         self.timer.timeout.connect(self.Hide)
 
-        self.showBt.clicked.connect(self.Show)
+        self.showBt.clicked.connect(lambda: self.Show())
         self.hideBt.clicked.connect(self.Hide)
         self.title.returnPressed.connect(self.Show)
         self.subtitle.returnPressed.connect(self.Show)
@@ -102,6 +109,8 @@ class LowerThirdWidget(QDockWidget):
         self.presets = QListWidget()
         self.presets.itemClicked.connect(lambda item: self.Load(self.presets.row(item)))
         self.presets.itemDoubleClicked.connect(lambda item: self.Show())
+        self.presets.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.presets.customContextMenuRequested.connect(self.LinksMenu)
         presets.addWidget(self.presets)
         saveBt = QPushButton(QApplication.translate("app", "Save as Preset"))
         saveBt.clicked.connect(self.SavePreset)
@@ -117,40 +126,114 @@ class LowerThirdWidget(QDockWidget):
         # None is left on screen from the last time HyperDrive ran
         self.Hide()
 
-    def Show(self):
-        title, subtitle = self.title.text().strip(), self.subtitle.text().strip()
-        if not (title or subtitle):
-            return
-        StateManager.Set("lower_third.active", {"title": title, "subtitle": subtitle})
-        self.hideBt.setEnabled(True)
-        self.timer.stop()
-        if self.seconds.value():
-            self.timer.start(self.seconds.value() * 1000)
-
-    def Hide(self):
-        self.timer.stop()
-        StateManager.Set("lower_third.active", None)
-        self.hideBt.setEnabled(False)
-
-    # =====================================================
-    # PRESETS
-    # =====================================================
-    def SetPresets(self, presets):
-        """Lists the presets ({"title", "subtitle", "seconds"}) and saves them"""
-        self.presetList = presets
-        self.presets.clear()
-        self.presets.addItems(
-            [" — ".join(filter(None, (p["title"], p["subtitle"]))) for p in presets]
-        )
-        if SettingsManager.Get(PRESETS_KEY, []) != presets:
-            SettingsManager.Set(PRESETS_KEY, presets)
-
-    def SavePreset(self):
-        preset = {
+    def Typed(self):
+        """What's in the fields, as a preset"""
+        return {
             "title": self.title.text().strip(),
             "subtitle": self.subtitle.text().strip(),
             "seconds": self.seconds.value(),
         }
+
+    def Show(self, card=None):
+        """Shows a preset, or what's typed. False when it has no text."""
+        card = card or self.Typed()
+        if not (card["title"] or card["subtitle"]):
+            return False
+        self.active = {"title": card["title"], "subtitle": card["subtitle"]}
+        StateManager.Set("lower_third.active", self.active)
+        self.hideBt.setEnabled(True)
+        self.timer.stop()
+        if card["seconds"]:
+            self.timer.start(card["seconds"] * 1000)
+        return True
+
+    def Hide(self):
+        self.timer.stop()
+        self.active = None
+        StateManager.Set("lower_third.active", None)
+        self.hideBt.setEnabled(False)
+
+    # =====================================================
+    # WEB ACTIONS
+    # =====================================================
+    def State(self):
+        return {"active": self.active, "presets": self.Named()}
+
+    def Run(self, action, preset=None, title=None, subtitle=None, seconds=None):
+        """show, hide or toggle, for a web action. What: a preset (its
+        number from 1, or its name), else the title and subtitle given (for
+        seconds, or the duration set here), else what's typed. toggle hides
+        it if it's the one on screen (any, without a preset or text) and
+        shows it otherwise. Returns an error and its HTTP status, or None."""
+        card = None
+        if preset is not None:
+            card = self.Find(preset)
+            if card is None:
+                return "UNKNOWN_PRESET", 404
+        elif title or subtitle:
+            card = {
+                "title": str(title or "").strip(),
+                "subtitle": str(subtitle or "").strip(),
+                "seconds": self.seconds.value() if seconds is None else max(seconds, 0),
+            }
+        up = self.active is not None and (
+            card is None or self.active == {"title": card["title"], "subtitle": card["subtitle"]}
+        )
+        if action == "hide" or (action == "toggle" and up):
+            self.Hide()
+        elif action not in ("show", "toggle"):
+            return "UNKNOWN_ACTION", 400
+        elif not self.Show(card):
+            return "NOTHING_TO_SHOW", 400
+
+    def Find(self, preset):
+        """A preset by its number (from 1) or its name, whatever the case"""
+        preset = str(preset).strip()
+        if preset.isdigit() and 0 < int(preset) <= len(self.presetList):
+            return self.presetList[int(preset) - 1]
+        return next((p for p in self.Named() if p["name"].lower() == preset.lower()), None)
+
+    def LinksMenu(self, pos):
+        """A preset's links, for a Stream Deck's Website action and the like"""
+        row = self.presets.row(self.presets.itemAt(pos))
+        if row < 0:
+            return
+        menu = QMenu(self)
+        for action, text in (
+            ("toggle", QApplication.translate("app", "Copy Toggle Link")),
+            ("show", QApplication.translate("app", "Copy Show Link")),
+        ):
+            url = (
+                f"{DisplayURL(f'/lower-third/{action}')}?preset={quote(self.Named()[row]['name'])}"
+            )
+            menu.addAction(text, lambda url=url: QApplication.clipboard().setText(url))
+        menu.addAction(
+            QApplication.translate("app", "Copy Hide Link"),
+            lambda: QApplication.clipboard().setText(DisplayURL("/lower-third/hide")),
+        )
+        menu.exec(self.presets.mapToGlobal(pos))
+
+    # =====================================================
+    # PRESETS
+    # =====================================================
+    def Named(self):
+        """The presets with their name: the title and subtitle"""
+        return [
+            {**p, "name": " — ".join(filter(None, (p["title"], p["subtitle"])))}
+            for p in self.presetList
+        ]
+
+    def SetPresets(self, presets):
+        """Lists the presets ({"title", "subtitle", "seconds"}) and saves them"""
+        self.presetList = presets
+        self.presets.clear()
+        self.presets.addItems([p["name"] for p in self.Named()])
+        StateManager.Set("lower_third.presets", self.Named())
+        if SettingsManager.Get(PRESETS_KEY, []) != presets:
+            SettingsManager.Set(PRESETS_KEY, presets)
+
+    def SavePreset(self):
+        preset = self.Typed()
         if (preset["title"] or preset["subtitle"]) and preset not in self.presetList:
             self.SetPresets([*self.presetList, preset])
 

@@ -26,6 +26,10 @@
 		"Name": "Display Controls",
 		"Tooltip": "Shows, hides or toggles a layout folder, a group or everything. Lit while shown."
 	},
+	"com.voidscape.hyperdrive.lower-third": {
+		"Name": "Lower Third",
+		"Tooltip": "Shows a lower third: a preset, or what's typed in HyperDrive. Lit while it's on screen; press again to hide it."
+	},
 	"com.voidscape.hyperdrive.layout-theme": {
 		"Name": "Layout Theme",
 		"Tooltip": "Switches the layouts' theme: a given one (lit while in use), or the next or previous one."
@@ -102,6 +106,10 @@
 		"hidden": "Hidden",
 		"show": "Show",
 		"hide": "Hide",
+		"lowerThird": "Lower third",
+		"lowerThirdTyped": "What's typed",
+		"lowerThirdHide": "Hide the one shown",
+		"presets": "Presets",
 		"layoutTheme": "Theme",
 		"nextTheme": "Next theme",
 		"previousTheme": "Previous theme",

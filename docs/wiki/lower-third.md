@@ -34,6 +34,27 @@ set from scoreboard 2. Layout makers can use any path of the
 [layout data](making-layouts.md#whats-in-the-data), e.g. `{tournamentInfo.hashtag}`, within
 `score`, `tournamentInfo` and `commentary`.
 
+## Links and the Stream Deck
+
+The [Stream Deck plugin](stream-deck.md) has a Lower Third action: a key shows a preset or
+what's typed in the tab, is lit while it's on screen, and hides it when pressed again.
+
+For other tools (Stream Deck's *Website* action, Bitfocus Companion…), right-click a preset
+and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links are:
+
+| Link | |
+| - | - |
+| `/lower-third/show?preset=<preset>` | Shows a preset, by its number in the list (from 1) or its name as listed |
+| `/lower-third/show?title=<text>&subtitle=<text>&seconds=<n>` | Shows any text, tokens included. Without `seconds`, for the tab's duration |
+| `/lower-third/show` | Shows what's typed in the tab |
+| `/lower-third/toggle` | The same three, but hides it if it's the one on screen. Without a preset or text, hides whichever is up |
+| `/lower-third/hide` | Hides the one on screen |
+| `/lower-third` | What's on screen and the presets: `{"active": {"title", "subtitle"} or null, "presets": [{"name", "title", "subtitle", "seconds"}]}` |
+
+Each answers like `/lower-third`, or with an error and nothing changed: `404` for a preset
+that doesn't exist, `400` when there's nothing to show. Over socket.io, emit `lower_third`
+with `{"action": "show", "preset": 1}`. See [Remote control](remote-control.md).
+
 ## In OBS
 
 Add `layout/lower_third/index.html` to OBS once (see [OBS setup](obs-setup.md)): it's

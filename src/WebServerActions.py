@@ -1040,6 +1040,23 @@ class WebServerActions(QObject):
             DisplayControls.instance.AddGroups(groups)
 
     # =====================================================
+    # LOWER THIRD
+    # =====================================================
+    # action is "show", "hide", "toggle" or None to only answer what's on
+    # screen and the presets (see LowerThirdWidget.Run)
+    def lower_third(self, action=None, preset=None, title=None, subtitle=None, seconds=None):
+        from .LowerThirdWidget import LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        if widget is None:
+            return "NO_LOWER_THIRD", 503
+        if action is not None:
+            error = widget.Run(action, preset, title, subtitle, seconds)
+            if error:
+                return error
+        return widget.State()
+
+    # =====================================================
     # LAYOUT THEMES
     # =====================================================
     def layout_themes(self):

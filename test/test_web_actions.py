@@ -328,6 +328,11 @@ CASES = {
         None,
         ("folder", "scoreboard", "toggle"),
     ),
+    "lower_third": (
+        ("GET", "/lower-third/toggle?preset=Break&title=T&subtitle=S&seconds=5"),
+        {"action": "toggle", "preset": "Break", "title": "T", "subtitle": "S", "seconds": 5},
+        ("toggle", "Break", "T", "S", 5),
+    ),
     "display_register": (None, {"groups": ["main"]}, (["main"],)),
     "layout_themes": (("GET", "/layout-themes"), None, ()),
     "set_layout_theme": (("GET", "/layout-theme/next"), {"name": "next"}, ("next",)),

@@ -426,10 +426,14 @@ t.set(".card", HD.img(HD.customFile(t.player, "card")));
 
 ## `lower_third`
 
-What the Lower Third window shows, `null` while there's none:
+What the Lower Third window shows, `null` while there's none, and its
+presets (for the Stream Deck and the like: layouts only need `active`):
 
 ```json
-{"active": {"title": "Up next: Grand Finals", "subtitle": "Best of 5"}}
+{
+  "active": {"title": "Up next: Grand Finals", "subtitle": "Best of 5"},
+  "presets": [{"name": "Break — Back in 5", "title": "Break", "subtitle": "Back in 5", "seconds": 0}]
+}
 ```
 
 The text is as typed, tokens included (`{p1} vs {p2}`): the layout fills

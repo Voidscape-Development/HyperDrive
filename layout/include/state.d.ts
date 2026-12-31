@@ -857,10 +857,22 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  interface LowerThirdPreset {
+    title?: string | null;
+    subtitle?: string | null;
+    /** The title and subtitle, which links and the Stream Deck pick it by */
+    name?: string | null;
+    /** How long it's shown, `0` until it's hidden */
+    seconds?: number | null;
+    [key: string]: any;
+  }
+
   /** The Lower Third window. */
   interface LowerThird {
     /** The one on screen, `null` when there's none */
     active?: LowerThirdCard | null;
+    /** The ones saved, in the window's order */
+    presets?: LowerThirdPreset[] | null;
     [key: string]: any;
   }
 

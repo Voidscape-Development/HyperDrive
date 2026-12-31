@@ -30,6 +30,8 @@ export type LoadPlayerSettings = { scoreboard?: string; who?: "player" | "commen
 export type GameSettings = { game?: string; mods?: boolean };
 export type TournamentSettings = { url?: string };
 export type DisplaySettings = { target?: string; action?: "toggle" | "show" | "hide" };
+/** what: "typed" (what's typed in HyperDrive), "hide", or "preset:<name>" */
+export type LowerThirdSettings = { what?: string };
 /** theme: a theme's id, or "next" / "previous" */
 export type LayoutThemeSettings = { theme?: string };
 export type BattleScoreSettings = { team?: string; direction?: "up" | "down" };
@@ -257,6 +259,26 @@ export function stepDisplayTarget(state: State, current: string | undefined, tic
 	const index = current ? targets.indexOf(current) : -1;
 	const next = (((index < 0 ? 0 : index + ticks) % targets.length) + targets.length) % targets.length;
 	return targets[next];
+}
+
+// ---------------------------------------------------------------------------
+// Lower third
+
+/** The name of the preset a key shows, if it shows one */
+export const lowerThirdPreset = (s: LowerThirdSettings): string | undefined =>
+	s.what?.startsWith("preset:") ? s.what.slice("preset:".length) : undefined;
+
+export function lowerThirdKey(t: Translate, s: LowerThirdSettings, state: State): Look {
+	const active = hd.lowerThirdActive(state);
+	const top = t("lowerThird");
+	if (s.what === "hide") {
+		return { icon: "eyeOff", top, bottom: t("hide") };
+	}
+	const name = lowerThirdPreset(s);
+	const preset = hd.lowerThirdPresets(state).find((x) => x.name === name);
+	// What's typed is lit while any is up: pressing it hides that one
+	const up = name === undefined ? !!active : !!active && active.title === preset?.title && active.subtitle === preset?.subtitle;
+	return { icon: "lowerThird", top, bottom: name ?? t("lowerThirdTyped"), state: active === undefined ? undefined : up ? "on" : "off" };
 }
 
 // ---------------------------------------------------------------------------
