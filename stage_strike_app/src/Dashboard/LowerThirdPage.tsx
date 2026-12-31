@@ -1,5 +1,5 @@
 import React from "react";
-import {ImagePlus, Link2, Play, Plus, Square, Trash2} from "lucide-react";
+import {Ban, ImagePlus, Images, Link2, Play, Plus, Square, Trash2} from "lucide-react";
 import {toast} from "sonner";
 import {dashboard, type LowerThirdCard, type LowerThirdChannel} from "./api";
 import {useHd} from "./stateTypes";
@@ -7,6 +7,7 @@ import {BASE_URL} from "../env";
 import {EmptyState, PageBody, PageHeader, Panel} from "./ui";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
+import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
 import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {Switch} from "@/components/ui/switch";
 
@@ -52,42 +53,92 @@ function Text({saved, field, onSave, onFocus, disabled}: {saved: string | number
     );
 }
 
-/** A lower third's picture: click to send one from this device, right-click for none */
-function Picture({cue}: {cue: LowerThirdCard}) {
+const pictureUrl = (image: string) => (/^(https?:|data:)/.test(image) ? image : `${BASE_URL}/${image}`);
+
+/**
+ * The picture library as a grid: pictures are added to it ahead of time, from
+ * this device, and removed with their corner's button. With onPick, also
+ * picks a lower third's picture ("" for none), current being the one it has.
+ */
+function Library({images, current, onPick}: {images: string[]; current?: string; onPick?: (image: string) => void}) {
     const input = React.useRef<HTMLInputElement>(null);
-    const src = /^(https?:|data:)/.test(cue.image) ? cue.image : `${BASE_URL}/${cue.image}`;
+    const add = async (files: File[]) => {
+        try {
+            const added = [];
+            for (const file of files) {
+                added.push((await dashboard.lowerThird.addImage(file)).image);
+            }
+            // One added for a lower third is its picture
+            if (added.length === 1) {
+                onPick?.(added[0]);
+            }
+        } catch {
+            toast.error("Couldn't add that picture (an image file, 10 MB at most).");
+        }
+    };
+    const tile = "relative flex size-24 flex-col items-center justify-center gap-1 rounded-md border p-1.5 text-xs text-muted-foreground hover:bg-accent";
     return (
-        <>
+        <div className="grid max-h-80 grid-cols-4 gap-2 overflow-y-auto">
             <input
                 ref={input}
                 type="file"
                 accept="image/*"
+                multiple
                 className="hidden"
                 onChange={(e) => {
-                    const file = e.target.files?.[0];
+                    const files = [...(e.target.files ?? [])];
                     e.target.value = "";
-                    if (file) {
-                        dashboard.lowerThird.setImage(cue.id, file).catch(() => toast.error("Couldn't use that picture (10 MB at most)."));
-                    }
+                    add(files);
                 }}
             />
-            <Button
-                variant="outline"
-                size="icon-sm"
-                className="overflow-hidden p-0 text-muted-foreground"
-                aria-label={`Picture of ${cue.name}`}
-                title="A picture on it: a logo, an avatar (right-click: none)"
-                onClick={() => input.current?.click()}
-                onContextMenu={(e) => {
-                    e.preventDefault();
-                    if (cue.image) {
-                        dashboard.lowerThird.edit(cue.id, {image: ""}).catch(failed);
-                    }
-                }}
-            >
-                {cue.image ? <img src={src} alt="" className="size-full object-contain"/> : <ImagePlus/>}
-            </Button>
-        </>
+            {onPick && <button type="button" className={tile} onClick={() => onPick("")}><Ban className="size-6"/>None</button>}
+            {images.map((image) => {
+                const name = image.split("/").pop();
+                return (
+                    <div key={image} className="group relative">
+                        <button type="button" title={name} aria-label={name} className={`${tile} ${image === current ? "border-primary ring-1 ring-primary" : ""}`} onClick={() => onPick?.(image)}>
+                            <img src={pictureUrl(image)} alt="" className="min-h-0 w-full flex-1 object-contain"/>
+                            <span className="w-full truncate text-center">{name}</span>
+                        </button>
+                        <Button variant="secondary" size="icon-xs" className="absolute top-1 right-1 opacity-0 group-hover:opacity-100 focus-visible:opacity-100" aria-label={`Remove ${name} from the library`} title="Remove from the library" onClick={() => dashboard.lowerThird.removeImage(image).catch(failed)}>
+                            <Trash2/>
+                        </Button>
+                    </div>
+                );
+            })}
+            <button type="button" className={`${tile} border-dashed`} onClick={() => input.current?.click()}><ImagePlus className="size-6"/>Add Pictures</button>
+        </div>
+    );
+}
+
+/** A lower third's picture: click to pick one from the library, right-click for none */
+function Picture({cue, images}: {cue: LowerThirdCard; images: string[]}) {
+    const [open, setOpen] = React.useState(false);
+    const pick = (image: string) => {
+        setOpen(false);
+        dashboard.lowerThird.edit(cue.id, {image}).catch(failed);
+    };
+    return (
+        <Popover open={open} onOpenChange={setOpen}>
+            <PopoverTrigger asChild>
+                <Button
+                    variant="outline"
+                    size="icon-sm"
+                    className="overflow-hidden p-0 text-muted-foreground"
+                    aria-label={`Picture of ${cue.name}`}
+                    title="A picture on it, from the picture library (right-click: none)"
+                    onContextMenu={(e) => {
+                        e.preventDefault();
+                        if (cue.image) {
+                            pick("");
+                        }
+                    }}
+                >
+                    {cue.image ? <img src={pictureUrl(cue.image)} alt="" className="size-full object-contain"/> : <ImagePlus/>}
+                </Button>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-auto"><Library images={images} current={cue.image} onPick={pick}/></PopoverContent>
+        </Popover>
     );
 }
 
@@ -126,13 +177,13 @@ function Look({of, edit}: {of: LowerThirdChannel; edit: (changes: Partial<LowerT
     );
 }
 
-function Row({cue, up, channels, onFocus}: {cue: LowerThirdCard; up: boolean; channels: Record<string, string>; onFocus: (input: HTMLInputElement) => void}) {
+function Row({cue, up, channels, images, onFocus}: {cue: LowerThirdCard; up: boolean; channels: Record<string, string>; images: string[]; onFocus: (input: HTMLInputElement) => void}) {
     const edit = (changes: Partial<LowerThirdCard>) => dashboard.lowerThird.edit(cue.id, changes).catch(failed);
     return (
         <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 last:border-0">
             <Text saved={cue.title} field="title" onFocus={onFocus} onSave={(title) => edit({title: String(title)})}/>
             <Text saved={cue.subtitle} field="subtitle" onFocus={onFocus} onSave={(subtitle) => edit({subtitle: String(subtitle)})}/>
-            <Picture cue={cue}/>
+            <Picture cue={cue} images={images}/>
             {Object.keys(channels).length > 1 && <Pick label="Channel" value={cue.channel} names={channels} onPick={(channel) => edit({channel})}/>}
             <Look of={cue} edit={edit}/>
             <Switch aria-label={`${cue.name} in the loop`} title="In the loop" checked={cue.loop} onCheckedChange={(loop) => edit({loop})}/>
@@ -197,6 +248,7 @@ export default function LowerThirdPage() {
     const playing = lowerThird?.playing ?? false;
     const channels = lowerThird?.channels ?? [];
     const names = Object.fromEntries(channels.map((c) => [c.name, c.name]));
+    const images = lowerThird?.images ?? [];
     const up = Object.values(lowerThird?.active ?? {}).filter((card) => !!card);
     // Where a token goes: the text last typed in
     const text = React.useRef<HTMLInputElement | null>(null);
@@ -228,7 +280,15 @@ export default function LowerThirdPage() {
             <Panel
                 title="Lower Thirds"
                 bodyClassName="p-0"
-                action={<Button size="sm" onClick={() => dashboard.lowerThird.add().catch(failed)}><Plus/>Add</Button>}
+                action={
+                    <div className="flex gap-2">
+                        <Popover>
+                            <PopoverTrigger asChild><Button size="sm" variant="outline" title="The picture library: the logos and avatars lower thirds pick from"><Images/>Pictures</Button></PopoverTrigger>
+                            <PopoverContent align="end" className="w-auto"><Library images={images}/></PopoverContent>
+                        </Popover>
+                        <Button size="sm" onClick={() => dashboard.lowerThird.add().catch(failed)}><Plus/>Add</Button>
+                    </div>
+                }
             >
                 <div className="flex flex-wrap items-center gap-1.5 border-b px-4 py-3">
                     <span className="mr-1 text-xs text-muted-foreground">Follows the scoreboard:</span>
@@ -240,7 +300,7 @@ export default function LowerThirdPage() {
                 </div>
                 {cues.length === 0
                     ? <div className="p-4"><EmptyState>No lower thirds yet. Add one, then type its title.</EmptyState></div>
-                    : cues.map((cue) => <Row key={cue.id} cue={cue} up={up.some((card) => card.id === cue.id)} channels={names} onFocus={(input) => (text.current = input)}/>)}
+                    : cues.map((cue) => <Row key={cue.id} cue={cue} up={up.some((card) => card.id === cue.id)} channels={names} images={images} onFocus={(input) => (text.current = input)}/>)}
             </Panel>
 
             {channels.length > 0 && <Channels channels={channels} up={lowerThird?.active ?? {}}/>}

@@ -36,10 +36,15 @@ body {
   align-items: flex-end;
 }
 
+/* A channel's place in the stack, taking no room until it shows one */
+.cell {
+  display: none;
+}
+
 /* Hidden until one is shown. --color is the lower third's own */
 .card {
   --accent: var(--color, var(--accent-color));
-  display: none;
+  display: flex;
   min-width: 360px;
   height: 124px;
   box-sizing: border-box;

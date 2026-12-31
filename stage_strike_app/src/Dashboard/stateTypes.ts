@@ -17,6 +17,8 @@ export interface LowerThirdState {
     // The one on screen in each channel
     active?: Record<string, LowerThirdCard | null>;
     channels?: LowerThirdChannel[];
+    // The picture library: paths from HyperDrive's folder
+    images?: string[];
     playing?: boolean;
     presets?: LowerThirdCard[];
 }

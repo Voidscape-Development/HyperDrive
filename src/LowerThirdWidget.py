@@ -10,7 +10,7 @@ from .ColorButton import ColorButton
 from .DisplayControls import DisplayURL
 from .SettingsManager import SettingsManager
 from .StateManager import StateManager
-from .Theme import LevelButton, ThemedIcon
+from .Theme import LevelButton, RoundPopup, ThemedIcon
 
 PRESETS_KEY = "lower_third.presets"
 CHANNELS_KEY = "lower_third.channels"
@@ -19,7 +19,8 @@ MAIN_CHANNEL = "main"
 # The pictures a browser may send, and how big
 IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
 MAX_IMAGE_BYTES = 10 * 1024 * 1024
-# Where the pictures picked for lower thirds are copied, so layouts can load them
+# The picture library: where the pictures for lower thirds are kept, so
+# layouts can load them
 IMAGES_DIR = "./user_data/lower_third"
 POSITIONS = ("left", "center", "right")
 STYLES = ("default", "solid", "minimal")
@@ -219,18 +220,110 @@ class CueRow(QWidget):
             QIcon(path) if path and os.path.isfile(path) else ThemedIcon("assets/icons/upload.svg")
         )
         self.imageBt.setToolTip(
-            QApplication.translate("app", "A picture on it: a logo, an avatar (right-click: none)")
+            QApplication.translate(
+                "app", "A picture on it, from the picture library (right-click: none)"
+            )
         )
 
     def PickImage(self):
-        path, _ = QFileDialog.getOpenFileName(
-            self,
-            QApplication.translate("app", "A Picture for the Lower Third"),
+        cue = self.owner.Find(self.id)
+        PicturePicker(
+            self.owner, cue["image"], lambda path: self.owner.Edit(self.id, {"image": path}, self)
+        ).Show(self.imageBt)
+
+
+class PicturePicker(QFrame):
+    """The picture library as a grid, to pick a lower third's picture from
+    (picked is given its path, "" for none), add pictures to, and with a
+    right-click remove them from. Without picked, only to manage it."""
+
+    def __init__(self, owner: "LowerThirdWidget", current="", picked=None):
+        super().__init__(owner, Qt.WindowType.Popup)
+        RoundPopup(self)
+        self.setAttribute(Qt.WidgetAttribute.WA_DeleteOnClose)
+        self.owner, self.current, self.picked = owner, current, picked
+        layout = QVBoxLayout(self)
+        self.grid = QListWidget()
+        self.grid.setViewMode(QListView.ViewMode.IconMode)
+        self.grid.setMovement(QListView.Movement.Static)
+        self.grid.setResizeMode(QListView.ResizeMode.Adjust)
+        self.grid.setIconSize(QSize(72, 56))
+        self.grid.setGridSize(QSize(100, 92))
+        self.grid.setWordWrap(True)
+        self.grid.setFixedSize(5 * 100 + 24, 3 * 92 + 8)
+        self.grid.itemClicked.connect(self.Pick)
+        self.grid.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
+        self.grid.customContextMenuRequested.connect(self.Menu)
+        layout.addWidget(self.grid)
+        bottom = QHBoxLayout()
+        layout.addLayout(bottom)
+        addBt = QPushButton(QApplication.translate("app", "Add Pictures..."))
+        addBt.setIcon(ThemedIcon("assets/icons/plus.svg"))
+        addBt.clicked.connect(self.Add)
+        bottom.addWidget(addBt)
+        hint = QLabel(QApplication.translate("app", "Right-click a picture to remove it"))
+        hint.setEnabled(False)
+        bottom.addWidget(hint, 1, Qt.AlignmentFlag.AlignRight)
+        self.Fill()
+
+    def Fill(self):
+        self.grid.clear()
+        tiles = [(p, QIcon(p), os.path.basename(p)) for p in self.owner.Images()]
+        if self.picked:
+            none = (ThemedIcon("assets/icons/cancel.svg"), QApplication.translate("app", "None"))
+            tiles.insert(0, ("", *none))
+        for path, icon, name in tiles:
+            item = QListWidgetItem(icon, name, self.grid)
+            item.setData(Qt.ItemDataRole.UserRole, path)
+            item.setToolTip(name)
+            item.setTextAlignment(Qt.AlignmentFlag.AlignHCenter)
+            if path == self.current:
+                self.grid.setCurrentItem(item)
+
+    def Pick(self, item):
+        if self.picked:
+            self.picked(item.data(Qt.ItemDataRole.UserRole))
+            self.close()
+
+    def Menu(self, pos):
+        item = self.grid.itemAt(pos)
+        if item is None or not item.data(Qt.ItemDataRole.UserRole):
+            return
+        menu = QMenu(self)
+        delete = menu.addAction(QApplication.translate("app", "Remove from the Library"))
+        if menu.exec(self.grid.viewport().mapToGlobal(pos)) is delete:
+            self.owner.DeleteImage(item.data(Qt.ItemDataRole.UserRole))
+            self.Fill()
+
+    def Add(self):
+        # Hidden first: a popup would close itself when the dialog opens
+        owner, current, picked, anchor = self.owner, self.current, self.picked, self.anchor
+        self.close()
+        paths, _ = QFileDialog.getOpenFileNames(
+            owner,
+            QApplication.translate("app", "Pictures for Lower Thirds"),
             "",
-            QApplication.translate("app", "Images") + " (*.png *.jpg *.jpeg *.webp *.svg *.gif)",
+            QApplication.translate("app", "Images") + f" (*{' *'.join(IMAGE_TYPES)})",
         )
-        if path:
-            self.owner.Edit(self.id, {"image": self.owner.ImportImage(path)}, self)
+        added = [owner.ImportImage(path) for path in paths]
+        # One added for a lower third is its picture; else back to the grid
+        if picked and len(added) == 1:
+            picked(added[0])
+        else:
+            PicturePicker(owner, current, picked).Show(anchor)
+
+    def Show(self, anchor: QWidget):
+        self.anchor = anchor
+        self.adjustSize()
+        position = anchor.mapToGlobal(QPoint(0, anchor.height()))
+        screen = QApplication.screenAt(position) or QApplication.primaryScreen()
+        if screen is not None:
+            area = screen.availableGeometry()
+            if position.y() + self.height() > area.bottom():
+                position.setY(anchor.mapToGlobal(QPoint(0, 0)).y() - self.height())
+            position.setX(max(area.left(), min(position.x(), area.right() - self.width())))
+        self.move(position)
+        self.show()
 
 
 class LowerThirdWidget(QDockWidget):
@@ -342,6 +435,14 @@ class LowerThirdWidget(QDockWidget):
             )
         bottom.addWidget(tokenBt)
         bottom.addStretch()
+        picturesBt = QPushButton(QApplication.translate("app", "Pictures..."))
+        picturesBt.setToolTip(
+            QApplication.translate(
+                "app", "The picture library: the logos and avatars lower thirds pick from"
+            )
+        )
+        picturesBt.clicked.connect(lambda: PicturePicker(self).Show(picturesBt))
+        bottom.addWidget(picturesBt)
         channelsBt = QPushButton(QApplication.translate("app", "Channels..."))
         channelsBt.setToolTip(
             QApplication.translate(
@@ -367,6 +468,7 @@ class LowerThirdWidget(QDockWidget):
         self.cues = [Card(p) for p in SettingsManager.Get(PRESETS_KEY, [])]
         # None is left on screen from the last time HyperDrive ran
         StateManager.Set("lower_third.active", {})
+        StateManager.Set("lower_third.images", self.Images())
         self.SetChannels(SettingsManager.Get(CHANNELS_KEY, []))
 
     # =====================================================
@@ -537,20 +639,50 @@ class LowerThirdWidget(QDockWidget):
         self.Rebuild()
         self.Save()
 
+    # =====================================================
+    # PICTURE LIBRARY
+    # =====================================================
+    def Images(self):
+        """The library's pictures, as paths from HyperDrive's folder"""
+        folder = IMAGES_DIR.removeprefix("./")
+        names = os.listdir(IMAGES_DIR) if os.path.isdir(IMAGES_DIR) else []
+        return [
+            f"{folder}/{n}" for n in sorted(names, key=str.lower) if n.lower().endswith(IMAGE_TYPES)
+        ]
+
     def ImportImage(self, path):
-        """Copies a picture where layouts can load it, and returns its path
-        from HyperDrive's folder"""
+        """Adds a picture's file to the library, and returns its path there"""
         with open(path, "rb") as file:
             return self.SaveImage(os.path.basename(path), file.read())
 
     def SaveImage(self, name, data):
-        """Saves a picture (its file's name and bytes) where layouts can
-        load it, and returns its path from HyperDrive's folder"""
+        """Adds a picture (its file's name and bytes) to the library, and
+        returns its path from HyperDrive's folder. One already there under
+        that name is kept, and this one numbered, unless it's the same."""
         os.makedirs(IMAGES_DIR, exist_ok=True)
-        name = f"{uuid.uuid4().hex[:8]}_{os.path.basename(name)}"
-        with open(f"{IMAGES_DIR}/{name}", "wb") as file:
-            file.write(data)
-        return f"{IMAGES_DIR.removeprefix('./')}/{name}"
+        stem, extension = os.path.splitext(os.path.basename(name))
+        for number in range(1, 1000):
+            path = f"{IMAGES_DIR}/{stem}{f' {number}' if number > 1 else ''}{extension}"
+            if not os.path.exists(path):
+                with open(path, "wb") as file:
+                    file.write(data)
+                break
+            with open(path, "rb") as file:
+                if file.read() == data:
+                    break
+        StateManager.Set("lower_third.images", self.Images())
+        return path.removeprefix("./")
+
+    def DeleteImage(self, path):
+        """Removes a picture from the library, and from the lower thirds
+        that had it. False when it isn't one of the library's."""
+        if path not in self.Images():
+            return False
+        os.remove(path)
+        for cue in [cue for cue in self.cues if cue["image"] == path]:
+            self.Edit(cue["id"], {"image": ""})
+        StateManager.Set("lower_third.images", self.Images())
+        return True
 
     # =====================================================
     # TOKENS
@@ -678,6 +810,7 @@ class LowerThirdWidget(QDockWidget):
             "playing": self.playing,
             "presets": self.Named(),
             "channels": self.channels,
+            "images": self.Images(),
         }
 
     def Run(self, action, preset=None, values=None):

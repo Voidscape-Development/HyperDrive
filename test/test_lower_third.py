@@ -260,19 +260,55 @@ def TestEditingTheOneOnScreen():
 
 
 def TestImage():
-    widget = Widget({"title": "Sponsor"})
     with tempfile.TemporaryDirectory() as folder:
         module.IMAGES_DIR = f"{folder}/lower_third"
+        widget = Widget({"title": "Sponsor"}, {"title": "Other"})
+        assert widget.Images() == [] and StateManager.state["lower_third.images"] == []
         source = os.path.join(folder, "logo.png")
         with open(source, "wb") as file:
             file.write(b"png")
+
+        # Added to the library under its name
         path = widget.ImportImage(source)
-        assert path.endswith("_logo.png") and os.path.isfile(path)
-        widget.Edit(widget.cues[0]["id"], {"image": path}, widget.Rows()[0])
+        assert path == f"{module.IMAGES_DIR}/logo.png" and os.path.isfile(path)
+        # The same again is the same one, another by that name is numbered
+        assert widget.SaveImage("logo.png", b"png") == path
+        other = widget.SaveImage("../logo.png", b"other")
+        assert other == f"{module.IMAGES_DIR}/logo 2.png"
+        with open(os.path.join(module.IMAGES_DIR, "notes.txt"), "w") as file:
+            file.write("not a picture")
+        assert widget.Images() == [other, path]
+        assert StateManager.state["lower_third.images"] == [other, path]
+        assert widget.State()["images"] == [other, path]
+
+        # The grid: none, then the library's, the lower third's selected
+        row = widget.Rows()[0]
+        widget.Edit(row.id, {"image": other}, row)
+        picker = module.PicturePicker(widget, other, lambda p: widget.Edit(row.id, {"image": p}))
+        tiles = [picker.grid.item(i) for i in range(picker.grid.count())]
+        assert [tile.text() for tile in tiles] == ["None", "logo 2.png", "logo.png"]
+        assert picker.grid.currentItem() is tiles[1]
+        picker.Pick(tiles[2])
         assert widget.cues[0]["image"] == path
-        # Right-click: none
+        # To manage the library: no "None", and picking does nothing
+        manage = module.PicturePicker(widget)
+        assert manage.grid.count() == 2
+        manage.Pick(manage.grid.item(1))
+        assert widget.cues[0]["image"] == path
+
+        # Right-click on the row's button: none
         widget.Rows()[0].imageBt.customContextMenuRequested.emit(module.QPoint())
         assert widget.cues[0]["image"] == ""
+
+        # Removed from the library, and from the lower thirds that had it
+        widget.Edit(widget.cues[0]["id"], {"image": path})
+        widget.Edit(widget.cues[1]["id"], {"image": other})
+        assert widget.DeleteImage(path) and not os.path.exists(path)
+        assert [cue["image"] for cue in widget.cues] == ["", other]
+        assert StateManager.state["lower_third.images"] == [other]
+        # Only the library's
+        assert not widget.DeleteImage(source) and os.path.isfile(source)
+        assert not widget.DeleteImage(f"{module.IMAGES_DIR}/../logo.png")
     module.IMAGES_DIR = "./user_data/lower_third"
 
 
@@ -417,17 +453,24 @@ def TestDashboard():
     assert Presets("edit", cue["id"], {"channel": "nope"})["presets"][0]["channel"] == "side"
     assert Presets("edit", "nope", {"loop": True}) == ("NOT_DONE", 404)
 
-    # A picture sent by the browser, kept under its own name only
+    # The library: a picture sent by the browser, kept under its own name only
     with tempfile.TemporaryDirectory() as folder:
         module.IMAGES_DIR = f"{folder}/lower_third"
-        path = Image(cue["id"], "../../logo.PNG", b"png")["presets"][0]["image"]
-        assert os.path.dirname(path) == module.IMAGES_DIR and path.endswith("_logo.PNG")
+        added = Image("../../logo.PNG", b"png")
+        path = added["image"]
+        assert path == f"{module.IMAGES_DIR}/logo.PNG" and added["images"] == [path]
         with open(path, "rb") as file:
             assert file.read() == b"png"
-        assert Image(cue["id"], "run.exe", b"x") == ("BAD_VALUE", 400)
-        assert Image(cue["id"], "empty.png", b"") == ("BAD_VALUE", 400)
-        assert Image("nope", "logo.png", b"png") == ("NOT_DONE", 404)
-        assert os.listdir(module.IMAGES_DIR) == [os.path.basename(path)]
+        assert Image("run.exe", b"x") == ("BAD_VALUE", 400)
+        assert Image("empty.png", b"") == ("BAD_VALUE", 400)
+        assert os.listdir(module.IMAGES_DIR) == ["logo.PNG"]
+        # Picked for a lower third, then removed from the library
+        assert Presets("edit", cue["id"], {"image": path})["presets"][0]["image"] == path
+        assert Image("nope.png") == ("NOT_DONE", 404)
+        assert Image("../lower_third/logo.PNG") == ("NOT_DONE", 404)
+        removed = Image("logo.PNG")
+        assert removed["images"] == [] and removed["presets"][0]["image"] == ""
+        assert os.listdir(module.IMAGES_DIR) == []
     module.IMAGES_DIR = "./user_data/lower_third"
 
     # The channels

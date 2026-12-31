@@ -4,7 +4,8 @@ The lower thirds shown from HyperDrive's Lower Third tab: an announcement,
 what's up next, a guest's name and role, a sponsor. One can be on screen in
 each channel (`lower_third.active.<channel>`), each sliding in when it's
 shown, and out when it's hidden or its duration is up. Those of different
-channels in the same position stack.
+channels in the same position stack, and slide to make room for one that's
+shown and to close the gap one leaves.
 
 Each has a title and a subtitle, and optionally:
 

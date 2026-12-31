@@ -774,6 +774,9 @@ class LowerThird(StateModel):
     active: dict[str, LowerThirdCard | None] | None = F(
         "The one on screen in each channel, by the channel's name, `null` without one"
     )
+    images: list[str] | None = F(
+        "The picture library: the pictures to pick from, as paths from HyperDrive's folder"
+    )
     channels: list[LowerThirdChannel] | None = F(
         "The channels, `main` first, as set in Settings > Lower Third Channels"
     )

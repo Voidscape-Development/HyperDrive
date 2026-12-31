@@ -427,8 +427,8 @@ t.set(".card", HD.img(HD.customFile(t.player, "card")));
 ## `lower_third`
 
 The lower third the Lower Third window shows in each channel, `null` where
-there's none, whether its playlist is on, its list and its channels (for the
-Stream Deck and the web dashboard: layouts only need `active`, which the
+there's none, whether its playlist is on, its list, its channels and its
+picture library (for the Stream Deck and the web dashboard: layouts only need `active`, which the
 playlist changes like anything else):
 
 ```json
@@ -448,7 +448,8 @@ playlist changes like anything else):
   "channels": [
     {"name": "main", "position": "left", "style": "default", "color": "", "seconds": 0},
     {"name": "sponsors", "position": "right", "style": "solid", "color": "#e5484d", "seconds": 8}
-  ]
+  ],
+  "images": ["user_data/lower_third/sponsor.png"]
 }
 ```
 

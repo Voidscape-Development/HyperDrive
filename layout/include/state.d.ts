@@ -890,6 +890,8 @@ declare namespace HDState {
   interface LowerThird {
     /** The one on screen in each channel, by the channel's name, `null` without one */
     active?: Record<string, LowerThirdCard | null> | null;
+    /** The picture library: the pictures to pick from, as paths from HyperDrive's folder */
+    images?: string[] | null;
     /** The channels, `main` first, as set in Settings > Lower Third Channels */
     channels?: LowerThirdChannel[] | null;
     /** The playlist is on: the ones in it take turns */

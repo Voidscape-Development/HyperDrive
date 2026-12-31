@@ -316,17 +316,18 @@ class DashboardActions:
         return widget.State()
 
     @gui_thread_sync
-    def lower_third_image(self, preset, name, data):
-        """Gives a lower third a picture sent by a browser"""
-        from .LowerThirdWidget import IMAGE_TYPES, LowerThirdWidget
+    def lower_third_image(self, name, data=None):
+        """Adds a picture sent by a browser to the lower thirds' library,
+        or without data removes the one with that name"""
+        from .LowerThirdWidget import IMAGE_TYPES, IMAGES_DIR, LowerThirdWidget
 
         widget = LowerThirdWidget.instance
+        if data is None:
+            path = f"{IMAGES_DIR.removeprefix('./')}/{name}"
+            return widget.State() if widget.DeleteImage(path) else ("NOT_DONE", 404)
         if not name.lower().endswith(IMAGE_TYPES) or not data:
             return "BAD_VALUE", 400
-        if widget.Find(preset) is None:
-            return "NOT_DONE", 404
-        widget.Edit(preset, {"image": widget.SaveImage(name, data)})
-        return widget.State()
+        return {"image": widget.SaveImage(name, data), **widget.State()}
 
     # Stream queue
     def _Queue(self):
@@ -976,14 +977,19 @@ async def lower_third_channels(request: Request):
     return await call(actions.lower_third_channels, (await body(request)).get("channels"))
 
 
-# The picture's file as the request's body
-@router.post("/lower-third/presets/{preset}/image")
-async def lower_third_image(preset: str, request: Request, name: str = ""):
+# The picture library. A picture's file is the request's body
+@router.post("/lower-third/images")
+async def lower_third_add_image(request: Request, name: str = ""):
     from .LowerThirdWidget import MAX_IMAGE_BYTES
 
     if int(request.headers.get("content-length") or 0) > MAX_IMAGE_BYTES:
         return respond(("TOO_BIG", 413))
-    return await call(actions.lower_third_image, preset, name, await request.body())
+    return await call(actions.lower_third_image, name, await request.body())
+
+
+@router.delete("/lower-third/images/{name}")
+async def lower_third_delete_image(name: str):
+    return await call(actions.lower_third_image, name)
 
 
 @router.delete("/lower-third/presets/{preset}")

@@ -219,9 +219,10 @@ export const dashboard = {
         remove: (id: string) => del(d(`/lower-third/presets/${seg(id)}`)),
         // All of them, main first
         setChannels: (channels: LowerThirdChannel[]) => post(d("/lower-third/channels"), {channels}),
-        // The picture's file as the request's body
-        setImage: (id: string, file: File) =>
-            track(request<string>(d(`/lower-third/presets/${seg(id)}/image?name=${seg(file.name)}`), {method: "POST", body: file})),
+        // The picture library: a picture's file is the request's body. Answers with its path, in image
+        addImage: (file: File) =>
+            track(request<{image: string}>(d(`/lower-third/images?name=${seg(file.name)}`), {method: "POST", body: file})),
+        removeImage: (path: string) => del(d(`/lower-third/images/${seg(path.split("/").pop() ?? "")}`)),
     },
 
     streamQueue: {

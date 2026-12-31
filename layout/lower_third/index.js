@@ -2,7 +2,8 @@
 // each channel (lower_third.active.<channel>), each with its text, picture,
 // position, style and color. One slides in when it's shown and out when
 // it's hidden; one shown over another of its channel takes its place, and
-// those of other channels in the same position stack. ?channel=<name> shows
+// those of other channels in the same position stack, sliding to make room
+// and to close the gap one leaves. ?channel=<name> shows
 // only that channel's. Tokens in the
 // text ({p1}, {phase}...) are filled in from the state, and follow it.
 
@@ -36,20 +37,37 @@ const fill = (text, s) =>
 // A path from HyperDrive's folder, or a URL
 const picture = (image) => (/^(https?:|data:)/.test(image) ? image : HD.asset(image));
 
-// A channel's card, made the first time it shows something
-const cards = {};
-const cardOf = (channel) =>
-  (cards[channel] ||= $(
-    '<div class="card"><div class="image"></div>' +
-      '<div class="info"><div class="title"></div><div class="subtitle"></div></div></div>',
+// A channel's cell, made the first time it shows something: it holds the
+// card, and takes no room while the card is hidden
+const cells = {};
+const cellOf = (channel) =>
+  (cells[channel] ||= $(
+    '<div class="cell"><div class="card"><div class="image"></div>' +
+      '<div class="info"><div class="title"></div><div class="subtitle"></div></div></div></div>',
   ));
+
+// Does what moves cells (showing one, hiding one, putting one elsewhere),
+// then slides the others of the stack from where they were to their new place
+const sliding = (move) => {
+  // Not the hidden ones: they have no place to slide from
+  const all = $(".cell:visible").toArray();
+  const tops = all.map((cell) => cell.getBoundingClientRect().top);
+  move();
+  all.forEach((cell, i) => {
+    const moved = tops[i] - cell.getBoundingClientRect().top;
+    if (!moved || !cell.offsetHeight) return;
+    const from = Number(gsap.getProperty(cell, "y")) + moved;
+    gsap.fromTo(cell, { y: from }, { y: 0, duration: 0.4, ease: "power2.inOut", overwrite: true });
+  });
+};
 
 // Puts a lower third in its channel's card, in its position. options: HD.set()'s
 const setCard = (channel, card, s, options) => {
-  const $card = cardOf(channel);
+  const $cell = cellOf(channel);
+  const $card = $cell.children();
   const [title, subtitle] = [fill(card.title, s), fill(card.subtitle, s)];
   const slot = `.slot_${POSITIONS.includes(card.position) ? card.position : "left"}`;
-  if (!$card.parent().is(slot)) $card.appendTo(slot);
+  if (!$cell.parent().is(slot)) sliding(() => $cell.appendTo(slot));
   $card
     .attr("class", `card style_${card.style || "default"}`)
     .toggleClass("no_title", !title)
@@ -88,7 +106,7 @@ HD.layout({
     const only = String(s.settings.channel || "all");
     const active = _.get(s.data, "lower_third.active") || {};
     // Also those that are gone, to take their card away
-    for (const channel of _.union(Object.keys(active), Object.keys(cards))) {
+    for (const channel of _.union(Object.keys(active), Object.keys(cells))) {
       if (only !== "all" && channel !== only) continue;
       const path = ["lower_third", "active", channel];
       const card = active[channel];
@@ -100,17 +118,21 @@ HD.layout({
       }
       if (timelines[channel]) timelines[channel].kill();
       const tl = (timelines[channel] = gsap.timeline());
-      const el = cardOf(channel)[0];
+      const $cell = cellOf(channel);
+      const el = $cell.children()[0];
       if (Number(gsap.getProperty(el, "opacity"))) {
         tl.to(el, { autoAlpha: 0, y: 30, duration: 0.3, ease: "power2.in" });
       }
-      // Out of the way of the others of its position while it's hidden
-      tl.set(el, { display: "none" });
+      // Out of the others' way while it's hidden: they slide into its place
+      tl.call(() => sliding(() => $cell.hide()));
       if (!card) continue;
-      // No fade: the card is hidden
-      tl.call(() => setCard(channel, card, s, { duration: 0 }))
-        .set(el, { display: "flex" })
-        .fromTo(el, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out" });
+      // No fade: the card is hidden. The others make room, then it comes in
+      tl.call(() =>
+        sliding(() => {
+          setCard(channel, card, s, { duration: 0 });
+          $cell.show();
+        }),
+      ).fromTo(el, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", delay: 0.15 });
     }
   },
 });
