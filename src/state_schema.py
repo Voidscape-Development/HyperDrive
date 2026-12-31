@@ -747,12 +747,14 @@ class LowerThirdCard(StateModel):
 class LowerThirdPreset(LowerThirdCard):
     name: str | None = F("The title and subtitle, which links and the Stream Deck pick it by")
     seconds: int | None = F("How long it's shown, `0` until it's hidden")
+    loop: bool | None = F("In the playlist")
 
 
 class LowerThird(StateModel):
     """The Lower Third window."""
 
     active: LowerThirdCard | None = F("The one on screen, `null` when there's none")
+    playing: bool | None = F("The playlist is on: the presets in it take turns")
     presets: list[LowerThirdPreset] | None = F("The ones saved, in the window's order")
 
 

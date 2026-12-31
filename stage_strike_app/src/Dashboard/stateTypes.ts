@@ -12,6 +12,12 @@ export interface DisplayState {
     groups: Record<string, boolean>;
 }
 
+export interface LowerThirdState {
+    active?: {title: string; subtitle: string} | null;
+    playing?: boolean;
+    presets?: {name: string; title: string; subtitle: string; seconds: number; loop: boolean}[];
+}
+
 export interface QueueSet {
     id?: number | string;
     queueKey: string;
@@ -99,6 +105,7 @@ export interface TeamBattleState {
 export interface DashboardState extends HDState {
     game?: HDState["game"] & {has_modded_content?: boolean; mods_active?: boolean};
     display?: DisplayState;
+    lower_third?: LowerThirdState;
     stream_queue?: StreamQueueState;
     completed_sets?: Record<string, CompletedSet>;
     commentary?: Record<string, HDPlayerInfo>;

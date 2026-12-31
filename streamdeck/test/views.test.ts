@@ -81,6 +81,8 @@ describe("views", () => {
 		expect(views.lowerThirdKey(t, {}, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "on", bottom: "What's typed" });
 		expect(views.lowerThirdKey(t, {}, up(null)).state).toBe("off");
 		expect(views.lowerThirdKey(t, { what: "hide" }, up(null))).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: true } })).toMatchObject({ icon: "play", bottom: "Playlist", state: "on" });
+		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: false } }).state).toBe("off");
 		// A HyperDrive without lower thirds
 		expect(views.lowerThirdKey(t, { what: "preset:Break" }, state).state).toBeUndefined();
 	});

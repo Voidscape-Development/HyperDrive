@@ -1,6 +1,7 @@
 # Checks the Lower Third tab: showing and hiding a lower third
 # (lower_third.active), hiding it by itself when its duration is up, its
-# presets, its web actions and the menu that inserts tokens.
+# presets, the playlist, its web and dashboard actions and the menu that
+# inserts tokens.
 # Run from the repository root: python test/test_lower_third.py
 import os
 import sys
@@ -13,6 +14,7 @@ package = types.ModuleType("src")
 package.__path__ = [os.path.abspath("src")]
 sys.modules["src"] = package
 
+from qtpy.QtCore import Qt
 from qtpy.QtWidgets import QApplication, QToolButton
 
 from src.SettingsManager import SettingsManager
@@ -89,8 +91,8 @@ def TestPresets():
     widget.SavePreset()
     saved = SettingsManager.Get("lower_third.presets")
     assert saved == [
-        {"title": "{p1} vs {p2}", "subtitle": "{phase}", "seconds": 12},
-        {"title": "Break", "subtitle": "", "seconds": 0},
+        {"title": "{p1} vs {p2}", "subtitle": "{phase}", "seconds": 12, "loop": True},
+        {"title": "Break", "subtitle": "", "seconds": 0, "loop": True},
     ], saved
     assert [widget.presets.item(i).text() for i in range(2)] == ["{p1} vs {p2} — {phase}", "Break"]
 
@@ -128,16 +130,18 @@ def TestWebActions():
     )
     widget = LowerThirdWidget()
     actions = WebServerActions.__new__(WebServerActions)
+    # Presets from before the playlist are in it
     named = [
-        {"title": "Break", "subtitle": "", "seconds": 0, "name": "Break"},
+        {"title": "Break", "subtitle": "", "seconds": 0, "loop": True, "name": "Break"},
         {
             "title": "{p1} vs {p2}",
             "subtitle": "{phase}",
             "seconds": 12,
+            "loop": True,
             "name": "{p1} vs {p2} — {phase}",
         },
     ]
-    assert actions.lower_third() == {"active": None, "presets": named}
+    assert actions.lower_third() == {"active": None, "playing": False, "presets": named}
     assert StateManager.state["lower_third.presets"] == named
 
     # A preset by number or by name, with its own duration
@@ -174,6 +178,100 @@ def TestWebActions():
     widget.Hide()
 
 
+def TestPlaylist():
+    SettingsManager.Set(
+        "lower_third.presets",
+        [
+            {"title": "A", "subtitle": "", "seconds": 5, "loop": True},
+            {"title": "B", "subtitle": "", "seconds": 0, "loop": False},
+            {"title": "C", "subtitle": "", "seconds": 0, "loop": True},
+        ],
+    )
+    widget = LowerThirdWidget()
+    assert [widget.presets.item(i).checkState() == Qt.CheckState.Checked for i in range(3)] == [
+        True,
+        False,
+        True,
+    ]
+
+    def Title():
+        return Active() and Active()["title"]
+
+    # The checked ones take turns: each for its duration, or the tab's
+    widget.seconds.setValue(3)
+    widget.playBt.click()
+    assert widget.playing and StateManager.state["lower_third.playing"] is True
+    assert (Title(), widget.timer.interval()) == ("A", 5000)
+    widget.timer.timeout.emit()
+    assert (Title(), widget.timer.interval()) == ("C", 3000)
+    widget.timer.timeout.emit()
+    assert Title() == "A"
+    # Without a duration anywhere, a default one
+    widget.seconds.setValue(0)
+    widget.timer.timeout.emit()
+    assert (Title(), widget.timer.interval()) == ("C", 8000)
+
+    # Unchecking takes a preset out, checking puts it in
+    widget.presets.item(0).setCheckState(Qt.CheckState.Unchecked)
+    widget.presets.item(1).setCheckState(Qt.CheckState.Checked)
+    assert [p["loop"] for p in SettingsManager.Get("lower_third.presets")] == [False, True, True]
+    widget.timer.timeout.emit()
+    assert Title() in ("B", "C") and widget.playing
+
+    # Showing one by hand stops it, and that one hides when its time is up
+    widget.title.setText("By hand")
+    widget.seconds.setValue(4)
+    widget.Show()
+    assert not widget.playing and not widget.playBt.isChecked()
+    assert StateManager.state["lower_third.playing"] is False
+    widget.timer.timeout.emit()
+    assert Active() is None
+
+    # So does hiding
+    widget.Play()
+    widget.playBt.click()
+    assert not widget.playing and Active() is None
+
+    # From a link
+    from src.WebServerActions import WebServerActions
+
+    actions = WebServerActions.__new__(WebServerActions)
+    assert actions.lower_third("playlist")["playing"] is True and Title() == "B"
+    assert actions.lower_third("playlist-on")["active"]["title"] == "B"
+    assert actions.lower_third("playlist")["playing"] is False and Active() is None
+    # Stopping it when it isn't on leaves what's shown
+    widget.Show()
+    assert actions.lower_third("playlist-off")["active"]["title"] == "By hand"
+    widget.Hide()
+
+    # Nothing in it
+    for row in range(3):
+        widget.SetLoop(row, False)
+    assert actions.lower_third("playlist-on") == ("NOTHING_TO_SHOW", 400)
+    assert not widget.playing and not widget.playBt.isChecked()
+
+
+def TestDashboard():
+    from src.WebDashboard import DashboardActions
+
+    SettingsManager.Set("lower_third.presets", [])
+    widget = LowerThirdWidget()
+    # Without its hop to the GUI thread: this is it
+    dashboard = types.SimpleNamespace(
+        lower_third_presets=lambda *args: DashboardActions.lower_third_presets.__wrapped__(
+            None, *args
+        )
+    )
+    card = {"title": "Break", "subtitle": "", "seconds": 0}
+    assert dashboard.lower_third_presets("add", card)["presets"][0]["name"] == "Break"
+    assert dashboard.lower_third_presets("add", card) == ("NOT_DONE", 400)
+    assert dashboard.lower_third_presets("loop", 0, False)["presets"][0]["loop"] is False
+    assert dashboard.lower_third_presets("loop", 3, False) == ("NOT_DONE", 400)
+    assert dashboard.lower_third_presets("delete", 1) == ("NOT_DONE", 400)
+    assert dashboard.lower_third_presets("delete", 0)["presets"] == []
+    assert widget.presets.count() == 0
+
+
 def TestTokenMenu():
     widget = LowerThirdWidget()
     menu = widget.findChild(QToolButton).menu()
@@ -182,6 +280,14 @@ def TestTokenMenu():
     assert widget.title.text() == "Winner: {p1}", widget.title.text()
 
 
-for test in (TestShowAndHide, TestDuration, TestPresets, TestWebActions, TestTokenMenu):
+for test in (
+    TestShowAndHide,
+    TestDuration,
+    TestPresets,
+    TestWebActions,
+    TestPlaylist,
+    TestDashboard,
+    TestTokenMenu,
+):
     test()
     print(f"{test.__name__} OK")

@@ -30,7 +30,7 @@ The sidebar on the left has:
 - **Overview**: the set on stream with its score, what's up next, which layouts are shown,
   the latest results, the commentators and the tournament.
 - A section for each of HyperDrive's tabs: Scoreboard, Stage strike, Character select,
-  Commentary, Display Controls, Crew/Team Battle, Stream Queue, Bracket, Bracket focus, Player
+  Commentary, Display Controls, Lower Third, Crew/Team Battle, Stream Queue, Bracket, Bracket focus, Player
   List and Tournament Info.
 - **Start.GG reporting**: Reporting, Approval and Player reporting (see
   [Web reporting](web-reporting.md)).

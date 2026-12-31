@@ -33,7 +33,7 @@ SDPIComponents.i18n.locales = {
 		hide: "Hide",
 		displayHint: "Layout folders, and groups set with ?display= in a layout's URL",
 		lowerThird: "Lower third",
-		lowerThirdHint: "A preset saved in HyperDrive's Lower Third tab, or what's typed there. Press it again to hide it.",
+		lowerThirdHint: "A preset saved in HyperDrive's Lower Third tab, or what's typed there. Press it again to hide it. The playlist shows the checked presets one after the other.",
 		layoutTheme: "Theme",
 		nextTheme: "Next theme",
 		previousTheme: "Previous theme",

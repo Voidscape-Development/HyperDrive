@@ -738,7 +738,8 @@ ACTIONS: tuple[Action, ...] = (
         socket="lower_third",
         doc="The lower third on screen and the presets, after action (show, hide or toggle) "
         "if there's one: ?preset=<number or name>, else ?title=&subtitle=&seconds=, else "
-        "what's typed in the Lower Third tab",
+        "what's typed in the Lower Third tab. playlist, playlist-on and playlist-off "
+        "toggle, start and stop the playlist",
     ),
     # =====================================================
     # LAYOUT THEMES

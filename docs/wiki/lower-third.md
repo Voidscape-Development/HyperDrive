@@ -11,9 +11,20 @@ guest's name and role.
 
 ## Presets
 
-**Save as Preset** keeps the title, subtitle and duration typed in the list on the right.
+**Save as Preset** keeps the title, subtitle and duration typed in the list on the right
+(its checkbox is for the [playlist](#playlist)).
 Click a preset to put it back in the fields, double-click it to show it right away, and
 **Delete Preset** removes the selected one.
+
+## Playlist
+
+**Play Presets** shows the checked presets one after the other, in the list's order and
+over and over: sponsor reads, announcements, the schedule. Each stays for its own duration;
+one saved as **Until hidden** stays for the tab's duration instead, or 8 seconds when that
+is **Until hidden** too. Uncheck a preset to leave it out.
+
+The playlist stops when you click **Play Presets** again, **Hide**, or show a lower third
+yourself (from the tab, a link or a Stream Deck key).
 
 ## Tokens
 
@@ -38,6 +49,11 @@ set from scoreboard 2. Layout makers can use any path of the
 
 The [Stream Deck plugin](stream-deck.md) has a Lower Third action: a key shows a preset or
 what's typed in the tab, is lit while it's on screen, and hides it when pressed again.
+A key can also hide whichever is up, or start and stop the playlist.
+
+The [web dashboard](web-pages.md#the-dashboard) has a Lower Third section that does what
+the tab does, from a browser: its text is typed there, the presets and the playlist are
+HyperDrive's.
 
 For other tools (Stream Deck's *Website* action, Bitfocus Companion…), right-click a preset
 and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links are:
@@ -48,8 +64,9 @@ and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links ar
 | `/lower-third/show?title=<text>&subtitle=<text>&seconds=<n>` | Shows any text, tokens included. Without `seconds`, for the tab's duration |
 | `/lower-third/show` | Shows what's typed in the tab |
 | `/lower-third/toggle` | The same three, but hides it if it's the one on screen. Without a preset or text, hides whichever is up |
-| `/lower-third/hide` | Hides the one on screen |
-| `/lower-third` | What's on screen and the presets: `{"active": {"title", "subtitle"} or null, "presets": [{"name", "title", "subtitle", "seconds"}]}` |
+| `/lower-third/hide` | Hides the one on screen, and stops the playlist |
+| `/lower-third/playlist` | Starts the playlist, or stops it. `/lower-third/playlist-on` and `/lower-third/playlist-off` do one or the other |
+| `/lower-third` | What's on screen and the presets: `{"active": {"title", "subtitle"} or null, "playing", "presets": [{"name", "title", "subtitle", "seconds", "loop"}]}` |
 
 Each answers like `/lower-third`, or with an error and nothing changed: `404` for a preset
 that doesn't exist, `400` when there's nothing to show. Over socket.io, emit `lower_third`

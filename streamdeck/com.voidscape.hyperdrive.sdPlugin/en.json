@@ -28,7 +28,7 @@
 	},
 	"com.voidscape.hyperdrive.lower-third": {
 		"Name": "Lower Third",
-		"Tooltip": "Shows a lower third: a preset, or what's typed in HyperDrive. Lit while it's on screen; press again to hide it."
+		"Tooltip": "Shows a lower third: a preset, or what's typed in HyperDrive. Lit while it's on screen; press again to hide it. Or starts and stops the playlist."
 	},
 	"com.voidscape.hyperdrive.layout-theme": {
 		"Name": "Layout Theme",
@@ -109,6 +109,7 @@
 		"lowerThird": "Lower third",
 		"lowerThirdTyped": "What's typed",
 		"lowerThirdHide": "Hide the one shown",
+		"lowerThirdPlaylist": "Playlist",
 		"presets": "Presets",
 		"layoutTheme": "Theme",
 		"nextTheme": "Next theme",

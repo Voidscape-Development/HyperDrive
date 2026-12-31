@@ -76,8 +76,8 @@ export const setTournament = (url: string): Request => ({ path: `/set-tournament
 /** A layout theme by its id or name, or "next" / "previous" */
 export const layoutTheme = (theme: string): Request => ({ path: `/layout-theme/${enc(theme)}` });
 
-/** preset: its name, or what's typed in HyperDrive (or, for "hide" and "toggle", whichever is up) without one */
-export const lowerThird = (action: "show" | "hide" | "toggle", preset?: string): Request => ({
+/** preset: its name, or what's typed in HyperDrive (or, for "hide" and "toggle", whichever is up) without one. "playlist" starts or stops the playlist */
+export const lowerThird = (action: "show" | "hide" | "toggle" | "playlist", preset?: string): Request => ({
 	path: `/lower-third/${action}${preset === undefined ? "" : `?preset=${enc(preset)}`}`,
 });
 

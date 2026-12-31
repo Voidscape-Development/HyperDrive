@@ -10,7 +10,7 @@ import { HyperDriveAction, type Item } from "./base.ts";
 /**
  * Shows a lower third, a preset or what's typed in HyperDrive's Lower Third
  * tab, lit while it's on screen: pressing it again hides it. Or hides
- * whichever is up.
+ * whichever is up, or starts and stops the playlist, lit while it's on.
  */
 @action({ UUID: "com.voidscape.hyperdrive.lower-third" })
 export class LowerThirdAction extends HyperDriveAction<LowerThirdSettings> {
@@ -19,7 +19,7 @@ export class LowerThirdAction extends HyperDriveAction<LowerThirdSettings> {
 	}
 
 	protected async press(s: LowerThirdSettings, _held: boolean, key: KeyAction<LowerThirdSettings>): Promise<void> {
-		await this.run(key, lowerThird(s.what === "hide" ? "hide" : "toggle", lowerThirdPreset(s)));
+		await this.run(key, lowerThird(s.what === "hide" || s.what === "playlist" ? s.what : "toggle", lowerThirdPreset(s)));
 	}
 
 	protected override items(name: string, s: LowerThirdSettings): Item[] | undefined {
@@ -35,6 +35,7 @@ export class LowerThirdAction extends HyperDriveAction<LowerThirdSettings> {
 		return [
 			{ label: t("lowerThirdTyped"), value: "typed" },
 			{ label: t("lowerThirdHide"), value: "hide" },
+			{ label: t("lowerThirdPlaylist"), value: "playlist" },
 			{ label: t("presets"), children: presets.map((x) => ({ label: x, value: `preset:${x}` })) },
 		];
 	}

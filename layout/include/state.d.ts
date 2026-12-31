@@ -864,6 +864,8 @@ declare namespace HDState {
     name?: string | null;
     /** How long it's shown, `0` until it's hidden */
     seconds?: number | null;
+    /** In the playlist */
+    loop?: boolean | null;
     [key: string]: any;
   }
 
@@ -871,6 +873,8 @@ declare namespace HDState {
   interface LowerThird {
     /** The one on screen, `null` when there's none */
     active?: LowerThirdCard | null;
+    /** The playlist is on: the presets in it take turns */
+    playing?: boolean | null;
     /** The ones saved, in the window's order */
     presets?: LowerThirdPreset[] | null;
     [key: string]: any;

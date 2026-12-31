@@ -268,6 +268,9 @@ export function lowerThirdPresets(state: State): LowerThirdPreset[] {
 export const lowerThirdActive = (state: State): LowerThird | null | undefined =>
 	get<State>(state, "lower_third") && (get<LowerThird>(state, "lower_third.active") ?? null);
 
+/** The playlist is on, or undefined if HyperDrive doesn't say. */
+export const lowerThirdPlaying = (state: State): boolean | undefined => get<boolean>(state, "lower_third.playing");
+
 // ---------------------------------------------------------------------------
 // Layout themes
 

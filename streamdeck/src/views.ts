@@ -30,7 +30,7 @@ export type LoadPlayerSettings = { scoreboard?: string; who?: "player" | "commen
 export type GameSettings = { game?: string; mods?: boolean };
 export type TournamentSettings = { url?: string };
 export type DisplaySettings = { target?: string; action?: "toggle" | "show" | "hide" };
-/** what: "typed" (what's typed in HyperDrive), "hide", or "preset:<name>" */
+/** what: "typed" (what's typed in HyperDrive), "hide", "playlist", or "preset:<name>" */
 export type LowerThirdSettings = { what?: string };
 /** theme: a theme's id, or "next" / "previous" */
 export type LayoutThemeSettings = { theme?: string };
@@ -273,6 +273,10 @@ export function lowerThirdKey(t: Translate, s: LowerThirdSettings, state: State)
 	const top = t("lowerThird");
 	if (s.what === "hide") {
 		return { icon: "eyeOff", top, bottom: t("hide") };
+	}
+	if (s.what === "playlist") {
+		const playing = hd.lowerThirdPlaying(state);
+		return { icon: "play", top, bottom: t("lowerThirdPlaylist"), state: playing === undefined ? undefined : playing ? "on" : "off" };
 	}
 	const name = lowerThirdPreset(s);
 	const preset = hd.lowerThirdPresets(state).find((x) => x.name === name);

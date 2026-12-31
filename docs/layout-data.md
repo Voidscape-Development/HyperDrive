@@ -426,13 +426,17 @@ t.set(".card", HD.img(HD.customFile(t.player, "card")));
 
 ## `lower_third`
 
-What the Lower Third window shows, `null` while there's none, and its
-presets (for the Stream Deck and the like: layouts only need `active`):
+What the Lower Third window shows, `null` while there's none, whether its
+playlist is on, and its presets (for the Stream Deck and the web dashboard:
+layouts only need `active`, which the playlist changes like anything else):
 
 ```json
 {
   "active": {"title": "Up next: Grand Finals", "subtitle": "Best of 5"},
-  "presets": [{"name": "Break — Back in 5", "title": "Break", "subtitle": "Back in 5", "seconds": 0}]
+  "playing": false,
+  "presets": [
+    {"name": "Break — Back in 5", "title": "Break", "subtitle": "Back in 5", "seconds": 0, "loop": true}
+  ]
 }
 ```
 

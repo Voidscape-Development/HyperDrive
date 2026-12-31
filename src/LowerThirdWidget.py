@@ -8,6 +8,9 @@ from .SettingsManager import SettingsManager
 from .StateManager import StateManager
 
 PRESETS_KEY = "lower_third.presets"
+# For a preset that stays until it's hidden, in the playlist, when the tab's
+# duration is that too
+PLAYLIST_SECONDS = 8
 
 
 def Tokens():
@@ -31,8 +34,10 @@ def Tokens():
 class LowerThirdWidget(QDockWidget):
     """A title and subtitle that the lower_third layout shows (lower_third.active)
     until it's hidden, or for a number of seconds, and the ones saved as
-    presets. The layout fills in the tokens in them. Links, the Stream Deck
-    and socket.io clients show and hide them through Run()."""
+    presets. The layout fills in the tokens in them. The playlist shows the
+    presets in the loop one after the other, until something else is shown
+    or hidden. Links, the Stream Deck and socket.io clients go through Run(),
+    and the web dashboard also saves and deletes presets."""
 
     instance: "LowerThirdWidget" = None
 
@@ -96,14 +101,15 @@ class LowerThirdWidget(QDockWidget):
         # show it again
         self.timer = QTimer(self)
         self.timer.setSingleShot(True)
-        self.timer.timeout.connect(self.Hide)
+        self.timer.timeout.connect(lambda: self.Next() if self.playing else self.Hide())
 
         self.showBt.clicked.connect(lambda: self.Show())
         self.hideBt.clicked.connect(self.Hide)
         self.title.returnPressed.connect(self.Show)
         self.subtitle.returnPressed.connect(self.Show)
 
-        # The presets: click one to load it, double-click to show it
+        # The presets: click one to load it, double-click to show it. The
+        # checked ones are in the playlist
         presets = QVBoxLayout()
         columns.addLayout(presets, 1)
         self.presets = QListWidget()
@@ -111,17 +117,35 @@ class LowerThirdWidget(QDockWidget):
         self.presets.itemDoubleClicked.connect(lambda item: self.Show())
         self.presets.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         self.presets.customContextMenuRequested.connect(self.LinksMenu)
+        self.presets.itemChanged.connect(
+            lambda item: self.SetLoop(
+                self.presets.row(item), item.checkState() == Qt.CheckState.Checked
+            )
+        )
         presets.addWidget(self.presets)
         saveBt = QPushButton(QApplication.translate("app", "Save as Preset"))
-        saveBt.clicked.connect(self.SavePreset)
+        saveBt.clicked.connect(lambda: self.SavePreset())
         deleteBt = QPushButton(QApplication.translate("app", "Delete Preset"))
-        deleteBt.clicked.connect(self.DeletePreset)
+        deleteBt.clicked.connect(lambda: self.DeletePreset())
+        self.playBt = QPushButton(QApplication.translate("app", "Play Presets"))
+        self.playBt.setCheckable(True)
+        self.playBt.setToolTip(
+            QApplication.translate(
+                "app",
+                "Shows the checked presets one after the other, each for its duration, "
+                "until one is shown or hidden by hand",
+            )
+        )
+        self.playBt.clicked.connect(lambda on: self.Play() if on else self.Hide())
         row = QHBoxLayout()
         row.addWidget(saveBt)
         row.addWidget(deleteBt)
+        row.addWidget(self.playBt)
         row.addStretch()
         presets.addLayout(row)
-        self.SetPresets(SettingsManager.Get(PRESETS_KEY, []))
+        self.SetPresets(
+            [{**p, "loop": p.get("loop", True)} for p in SettingsManager.Get(PRESETS_KEY, [])]
+        )
 
         # None is left on screen from the last time HyperDrive ran
         self.Hide()
@@ -135,36 +159,79 @@ class LowerThirdWidget(QDockWidget):
         }
 
     def Show(self, card=None):
-        """Shows a preset, or what's typed. False when it has no text."""
+        """Shows a preset, or what's typed, instead of the playlist. False
+        when it has no text."""
         card = card or self.Typed()
         if not (card["title"] or card["subtitle"]):
             return False
+        self.SetPlaying(False)
+        self._Show(card)
+        return True
+
+    def _Show(self, card):
         self.active = {"title": card["title"], "subtitle": card["subtitle"]}
         StateManager.Set("lower_third.active", self.active)
         self.hideBt.setEnabled(True)
         self.timer.stop()
         if card["seconds"]:
             self.timer.start(card["seconds"] * 1000)
-        return True
 
     def Hide(self):
+        """Hides the one on screen, and stops the playlist"""
+        self.SetPlaying(False)
         self.timer.stop()
         self.active = None
         StateManager.Set("lower_third.active", None)
         self.hideBt.setEnabled(False)
 
     # =====================================================
+    # PLAYLIST
+    # =====================================================
+    def SetPlaying(self, playing):
+        self.playing = playing
+        self.playBt.setChecked(playing)
+        StateManager.Set("lower_third.playing", playing)
+
+    def Play(self):
+        """Starts the playlist from its first preset. False without any."""
+        self.SetPlaying(any(p["loop"] for p in self.presetList))
+        self.position = -1
+        if self.playing:
+            self.Next()
+        return self.playing
+
+    def Next(self):
+        """Shows the playlist's next preset, for its duration, the tab's
+        when it has none, or PLAYLIST_SECONDS"""
+        looped = [p for p in self.presetList if p["loop"]]
+        if not looped:
+            return self.Hide()
+        self.position = (self.position + 1) % len(looped)
+        card = looped[self.position]
+        seconds = card["seconds"] or self.seconds.value() or PLAYLIST_SECONDS
+        self._Show({**card, "seconds": seconds})
+
+    # =====================================================
     # WEB ACTIONS
     # =====================================================
     def State(self):
-        return {"active": self.active, "presets": self.Named()}
+        return {"active": self.active, "playing": self.playing, "presets": self.Named()}
 
     def Run(self, action, preset=None, title=None, subtitle=None, seconds=None):
         """show, hide or toggle, for a web action. What: a preset (its
         number from 1, or its name), else the title and subtitle given (for
         seconds, or the duration set here), else what's typed. toggle hides
         it if it's the one on screen (any, without a preset or text) and
-        shows it otherwise. Returns an error and its HTTP status, or None."""
+        shows it otherwise. playlist-on and playlist-off start and stop the
+        playlist, and playlist does the one that applies. Returns an error
+        and its HTTP status, or None."""
+        if action in ("playlist", "playlist-on", "playlist-off"):
+            on = not self.playing if action == "playlist" else action == "playlist-on"
+            if on == self.playing:
+                return None
+            if not on:
+                return self.Hide()
+            return None if self.Play() else ("NOTHING_TO_SHOW", 400)
         card = None
         if preset is not None:
             card = self.Find(preset)
@@ -224,23 +291,47 @@ class LowerThirdWidget(QDockWidget):
         ]
 
     def SetPresets(self, presets):
-        """Lists the presets ({"title", "subtitle", "seconds"}) and saves them"""
+        """Lists the presets ({"title", "subtitle", "seconds", "loop"}) and
+        saves them"""
         self.presetList = presets
+        self.presets.blockSignals(True)
         self.presets.clear()
-        self.presets.addItems([p["name"] for p in self.Named()])
+        for preset in self.Named():
+            item = QListWidgetItem(preset["name"], self.presets)
+            item.setFlags(item.flags() | Qt.ItemFlag.ItemIsUserCheckable)
+            item.setCheckState(Qt.CheckState.Checked if preset["loop"] else Qt.CheckState.Unchecked)
+            item.setToolTip(QApplication.translate("app", "Checked: in the playlist"))
+        self.presets.blockSignals(False)
         StateManager.Set("lower_third.presets", self.Named())
         if SettingsManager.Get(PRESETS_KEY, []) != presets:
             SettingsManager.Set(PRESETS_KEY, presets)
 
-    def SavePreset(self):
-        preset = self.Typed()
-        if (preset["title"] or preset["subtitle"]) and preset not in self.presetList:
-            self.SetPresets([*self.presetList, preset])
+    def SavePreset(self, card=None):
+        """Saves what's typed, or the title, subtitle and seconds given, as
+        a preset. False when it has no text or is already one."""
+        card = card or self.Typed()
+        same = [p for p in self.presetList if all(p[k] == card[k] for k in card)]
+        if same or not (card["title"] or card["subtitle"]):
+            return False
+        self.SetPresets([*self.presetList, {**card, "loop": True}])
+        return True
 
-    def DeletePreset(self):
-        row = self.presets.currentRow()
-        if row >= 0:
-            self.SetPresets(self.presetList[:row] + self.presetList[row + 1 :])
+    def DeletePreset(self, row=None):
+        """Deletes the selected preset, or the one at row. False without one."""
+        row = self.presets.currentRow() if row is None else row
+        if not 0 <= row < len(self.presetList):
+            return False
+        self.SetPresets(self.presetList[:row] + self.presetList[row + 1 :])
+        return True
+
+    def SetLoop(self, row, loop):
+        """Puts the preset at row in the playlist, or takes it out"""
+        if not 0 <= row < len(self.presetList):
+            return False
+        presets = list(self.presetList)
+        presets[row] = {**presets[row], "loop": bool(loop)}
+        self.SetPresets(presets)
+        return True
 
     def Load(self, row):
         preset = self.presetList[row]
