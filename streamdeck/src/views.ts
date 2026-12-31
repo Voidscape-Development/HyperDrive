@@ -265,8 +265,11 @@ export function stepDisplayTarget(state: State, current: string | undefined, tic
 // Lower third
 
 /** The name of the preset a key shows, if it shows one */
-export const lowerThirdPreset = (s: LowerThirdSettings): string | undefined =>
-	s.what?.startsWith("preset:") ? s.what.slice("preset:".length) : undefined;
+/** The name after "preset:" or "channel:" in what the key does */
+const lowerThirdWhat = (s: LowerThirdSettings, kind: string): string | undefined => (s.what?.startsWith(`${kind}:`) ? s.what.slice(kind.length + 1) : undefined);
+export const lowerThirdPreset = (s: LowerThirdSettings): string | undefined => lowerThirdWhat(s, "preset");
+/** The channel a key hides the lower third of */
+export const lowerThirdChannel = (s: LowerThirdSettings): string | undefined => lowerThirdWhat(s, "channel");
 
 export function lowerThirdKey(t: Translate, s: LowerThirdSettings, state: State): Look {
 	const active = hd.lowerThirdActive(state);
@@ -275,13 +278,21 @@ export function lowerThirdKey(t: Translate, s: LowerThirdSettings, state: State)
 		const playing = hd.lowerThirdPlaying(state);
 		return { icon: "play", top, bottom: t("lowerThirdPlaylist"), state: playing === undefined ? undefined : playing ? "on" : "off" };
 	}
+	const channel = lowerThirdChannel(s);
+	if (channel !== undefined) {
+		// Lit while the channel shows one, named under it
+		const shown = active?.find((x) => x.channel === channel);
+		return { icon: "eyeOff", top: channel, bottom: shown?.title || shown?.subtitle || t("hide"), state: active === undefined ? undefined : shown ? "on" : "off" };
+	}
 	const name = lowerThirdPreset(s);
 	if (name === undefined) {
 		return { icon: "eyeOff", top, bottom: t("hide") };
 	}
 	const preset = hd.lowerThirdPresets(state).find((x) => x.name === name);
 	const up = !!preset && !!active?.some((x) => x.id === preset.id);
-	return { icon: "lowerThird", top, bottom: name, state: active === undefined ? undefined : up ? "on" : "off" };
+	// With several channels, the one it's shown in
+	const several = hd.lowerThirdChannels(state).length > 1;
+	return { icon: "lowerThird", top: (several && preset?.channel) || top, bottom: name, state: active === undefined ? undefined : up ? "on" : "off" };
 }
 
 // ---------------------------------------------------------------------------

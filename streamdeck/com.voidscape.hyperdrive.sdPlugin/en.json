@@ -28,7 +28,7 @@
 	},
 	"com.voidscape.hyperdrive.lower-third": {
 		"Name": "Lower Third",
-		"Tooltip": "Shows one of HyperDrive's lower thirds. Lit while it's on screen; press again to hide it. Or hides them all, or starts and stops the playlist."
+		"Tooltip": "Shows one of HyperDrive's lower thirds. Lit while it's on screen; press again to hide it. Or hides them all or one channel's, or starts and stops the playlist."
 	},
 	"com.voidscape.hyperdrive.layout-theme": {
 		"Name": "Layout Theme",
@@ -108,6 +108,7 @@
 		"hide": "Hide",
 		"lowerThird": "Lower third",
 		"lowerThirdHide": "Hide all",
+		"lowerThirdHideChannel": "Hide a channel's",
 		"lowerThirdPlaylist": "Playlist",
 		"presets": "Presets",
 		"layoutTheme": "Theme",

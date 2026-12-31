@@ -81,6 +81,12 @@ describe("views", () => {
 		expect(views.lowerThirdKey(t, { what: "preset:Gone" }, up("b"))).toMatchObject({ state: "off", bottom: "Gone" });
 		expect(views.lowerThirdKey(t, { what: "hide" }, up())).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
 		expect(views.lowerThirdKey(t, {}, up("a"))).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		// A channel's: lit while it shows one, which it names
+		const channels = (active: object): State => ({ lower_third: { active, presets: [{ id: "a", name: "Break", channel: "ads" }], channels: [{ name: "main" }, { name: "ads" }] } });
+		expect(views.lowerThirdKey(t, { what: "channel:ads" }, channels({ main: { channel: "main", title: "A" }, ads: { channel: "ads", title: "Sponsor" } }))).toEqual({ icon: "eyeOff", top: "ads", bottom: "Sponsor", state: "on" });
+		expect(views.lowerThirdKey(t, { what: "channel:ads" }, channels({ main: { channel: "main", title: "A" }, ads: null }))).toEqual({ icon: "eyeOff", top: "ads", bottom: "Hide", state: "off" });
+		// With several channels, a lower third's key says which it's in
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, channels({}))).toMatchObject({ top: "ads", bottom: "Break", state: "off" });
 		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: true } })).toMatchObject({ icon: "play", bottom: "Playlist", state: "on" });
 		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: false } }).state).toBe("off");
 		// A HyperDrive without lower thirds

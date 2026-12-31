@@ -79,8 +79,9 @@ set from scoreboard 2. Layout makers can use any path of the
 ## Links and the Stream Deck
 
 The [Stream Deck plugin](stream-deck.md) has a Lower Third action: a key shows one of the
-list, is lit while it's on screen, and hides it when pressed again. A key can also hide
-them all, or start and stop the playlist.
+list, is lit while it's on screen, and hides it when pressed again; with several channels
+it shows which one the lower third is in. A key can also hide them all, hide one channel's
+(lit while that channel shows something, which it names), or start and stop the playlist.
 
 The [web dashboard](web-pages.md#the-dashboard) has a Lower Third section with the same
 list, edited and shown from a browser. Clicking a lower third's picture there sends one

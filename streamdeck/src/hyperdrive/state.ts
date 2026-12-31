@@ -256,7 +256,7 @@ export function displayShown(state: State, target: DisplayTarget): boolean | und
 // ---------------------------------------------------------------------------
 // Lower third
 
-export type LowerThird = { id?: string; title?: string; subtitle?: string };
+export type LowerThird = { id?: string; title?: string; subtitle?: string; channel?: string };
 export type LowerThirdPreset = LowerThird & { name: string };
 
 /** The Lower Third tab's list. */
@@ -264,7 +264,10 @@ export function lowerThirdPresets(state: State): LowerThirdPreset[] {
 	return get<LowerThirdPreset[]>(state, "lower_third.presets") ?? [];
 }
 
-/** The lower thirds on screen (one per position), or undefined if HyperDrive doesn't say. */
+/** The channels' names, main first. */
+export const lowerThirdChannels = (state: State): string[] => (get<{ name: string }[]>(state, "lower_third.channels") ?? []).map((x) => x.name);
+
+/** The lower thirds on screen (one per channel), or undefined if HyperDrive doesn't say. */
 export const lowerThirdActive = (state: State): LowerThird[] | undefined =>
 	get<State>(state, "lower_third") && Object.values(get<Record<string, LowerThird | null>>(state, "lower_third.active") ?? {}).filter((x) => !!x);
 

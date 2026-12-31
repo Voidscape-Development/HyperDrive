@@ -155,7 +155,7 @@
 			"Name": "Lower Third",
 			"UUID": "com.voidscape.hyperdrive.lower-third",
 			"Icon": "imgs/actions/lower-third",
-			"Tooltip": "Shows one of HyperDrive's lower thirds. Lit while it's on screen; press again to hide it. Or hides them all, or starts and stops the playlist.",
+			"Tooltip": "Shows one of HyperDrive's lower thirds. Lit while it's on screen; press again to hide it. Or hides them all or one channel's, or starts and stops the playlist.",
 			"PropertyInspectorPath": "ui/lower-third.html",
 			"Controllers": [
 				"Keypad"
