@@ -303,6 +303,19 @@ class DashboardActions:
         return widget.State() if done else ("NOT_DONE", 404)
 
     @gui_thread_sync
+    def lower_third_channels(self, channels):
+        """Sets the lower third channels: all of them, as
+        [{"name", "position", "style", "color", "seconds"}]"""
+        from .LowerThirdWidget import LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        try:
+            widget.SetChannels([dict(channel) for channel in channels])
+        except (TypeError, ValueError):
+            return "BAD_VALUE", 400
+        return widget.State()
+
+    @gui_thread_sync
     def lower_third_image(self, preset, name, data):
         """Gives a lower third a picture sent by a browser"""
         from .LowerThirdWidget import IMAGE_TYPES, LowerThirdWidget
@@ -956,6 +969,11 @@ async def lower_third_add_preset(request: Request):
 @router.post("/lower-third/presets/{preset}")
 async def lower_third_edit_preset(preset: str, request: Request):
     return await call(actions.lower_third_presets, "edit", preset, await body(request))
+
+
+@router.post("/lower-third/channels")
+async def lower_third_channels(request: Request):
+    return await call(actions.lower_third_channels, (await body(request)).get("channels"))
 
 
 # The picture's file as the request's body

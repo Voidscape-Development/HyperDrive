@@ -171,6 +171,18 @@ def TestChannels():
     name.editingFinished.emit()
     rows[1].findChildren(module.QComboBox)[0].setCurrentIndex(2)
     assert widget.channels[1]["name"] == "Sponsors" and widget.channels[1]["position"] == "right"
+    # Renamed: its lower thirds follow
+    moved = widget.Add({"title": "Moved"}, "Sponsors")
+    widget.SetChannels(
+        [widget.channels[0], {**widget.channels[1], "name": "Ads"}, widget.channels[2]]
+    )
+    assert (
+        widget.Find(moved["id"])["channel"] == "Ads" and widget.channels[1]["position"] == "right"
+    )
+    widget.SetChannels(
+        [widget.channels[0], {**widget.channels[1], "name": "Sponsors"}, widget.channels[2]]
+    )
+    assert widget.Find(moved["id"])["channel"] == "Sponsors"
     # A name taken: the row shows what it is
     name = editor.rows.itemAt(2).widget().findChildren(module.QLineEdit)[0]
     name.setText("Sponsors")
@@ -417,6 +429,24 @@ def TestDashboard():
         assert Image("nope", "logo.png", b"png") == ("NOT_DONE", 404)
         assert os.listdir(module.IMAGES_DIR) == [os.path.basename(path)]
     module.IMAGES_DIR = "./user_data/lower_third"
+
+    # The channels
+    def Channels(channels):
+        return DashboardActions.lower_third_channels.__wrapped__(None, channels)
+
+    state = Channels([*widget.channels, {"name": "alerts", "position": "right", "seconds": "4"}])
+    assert [c["name"] for c in state["channels"]] == ["main", "side", "alerts"]
+    assert state["channels"][2]["position"] == "right" and state["channels"][2]["seconds"] == 4
+    assert SettingsManager.Get("lower_third.channels") == state["channels"]
+    assert Channels([{"name": "x", "seconds": "soon"}]) == ("BAD_VALUE", 400)
+    assert Channels(None) == ("BAD_VALUE", 400)
+    assert Channels("nope") == ("BAD_VALUE", 400)
+    assert len(widget.channels) == 3
+    # Deleted: its lower third moves to main
+    assert (
+        Channels([c for c in widget.channels if c["name"] != "side"])["presets"][0]["channel"]
+        == "main"
+    )
 
     assert Presets("delete", "nope") == ("NOT_DONE", 404)
     assert Presets("delete", "1")["presets"] == [] and widget.list.count() == 0

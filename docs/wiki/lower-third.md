@@ -39,10 +39,13 @@ which then stack, and one channel's lower thirds can be in different positions.
 where channels are added, renamed and deleted. Each has the position, style, color and
 duration that lower thirds added to it start with: with more than one channel, **Add**
 asks which one. The channels are kept in the settings, so they're there, set up the same,
-every time HyperDrive starts. Deleting a channel moves its lower thirds to `main`.
+every time HyperDrive starts. Renaming a channel keeps its lower thirds on it; deleting
+one moves them to `main`.
 
 A page of the layout shows every channel, or only one with `?channel=<name>` in its URL:
 a scene can get only the sponsors', or two scenes different lower thirds in the same spot.
+The link button next to a channel in the settings copies that channel's page link, to add
+to OBS as its own browser source.
 
 ## Playlist
 
@@ -81,7 +84,8 @@ them all, or start and stop the playlist.
 
 The [web dashboard](web-pages.md#the-dashboard) has a Lower Third section with the same
 list, edited and shown from a browser. Clicking a lower third's picture there sends one
-from that device (10 MB at most). Channels are set up in HyperDrive.
+from that device (10 MB at most). Its Channels panel adds, renames and deletes channels
+like the settings do, hides a channel's lower third, and copies each channel's page link.
 
 For other tools (Stream Deck's *Website* action, Bitfocus Companion…), right-click a row
 and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links are:

@@ -67,18 +67,22 @@ const seg = (value: string) => encodeURIComponent(value);
 // =====================================================
 // TYPES
 // =====================================================
-export interface LowerThirdCard {
-    id: string;
+// What lower thirds added to the channel start with, apart from its name
+export interface LowerThirdChannel {
     name: string;
-    title: string;
-    subtitle: string;
-    channel: string;
     // 0: until it's hidden
     seconds: number;
     position: "left" | "center" | "right";
     style: "default" | "solid" | "minimal";
     // "": the layout theme's accent color
     color: string;
+}
+
+export interface LowerThirdCard extends LowerThirdChannel {
+    id: string;
+    title: string;
+    subtitle: string;
+    channel: string;
     image: string;
     loop: boolean;
 }
@@ -213,6 +217,8 @@ export const dashboard = {
         add: (card: Partial<LowerThirdCard> = {}) => post(d("/lower-third/presets"), card),
         edit: (id: string, changes: Partial<LowerThirdCard>) => post(d(`/lower-third/presets/${seg(id)}`), changes),
         remove: (id: string) => del(d(`/lower-third/presets/${seg(id)}`)),
+        // All of them, main first
+        setChannels: (channels: LowerThirdChannel[]) => post(d("/lower-third/channels"), {channels}),
         // The picture's file as the request's body
         setImage: (id: string, file: File) =>
             track(request<string>(d(`/lower-third/presets/${seg(id)}/image?name=${seg(file.name)}`), {method: "POST", body: file})),

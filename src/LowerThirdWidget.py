@@ -386,7 +386,9 @@ class LowerThirdWidget(QDockWidget):
 
     def SetChannels(self, channels):
         """The channels, main first and always there. The lower thirds of
-        one that's gone move to main, and the one it showed is hidden."""
+        one that was renamed follow it, those of one that's gone move to
+        main, and the one either showed is hidden."""
+        old = [channel["name"] for channel in self.channels]
         named = {}
         for channel in [{"name": MAIN_CHANNEL}, *channels]:
             channel = Channel(channel)
@@ -394,6 +396,11 @@ class LowerThirdWidget(QDockWidget):
                 # main as saved, rather than the one made up for it
                 named[channel["name"]] = channel
         self.channels = list(named.values())
+        # The same ones, some with another name: renamed
+        renamed = dict(zip(old, named)) if len(old) == len(named) else {}
+        self.cues = [
+            {**cue, "channel": renamed.get(cue["channel"], cue["channel"])} for cue in self.cues
+        ]
         if SettingsManager.Get(CHANNELS_KEY, []) != self.channels:
             SettingsManager.Set(CHANNELS_KEY, [dict(channel) for channel in self.channels])
         StateManager.Set("lower_third.channels", self.channels)
@@ -808,6 +815,20 @@ class ChannelsEditor(QWidget):
             seconds.setToolTip(labels["seconds"])
             seconds.valueChanged.connect(lambda value, Edit=Edit: Edit("seconds", value))
             row.addWidget(seconds)
+            link = QToolButton()
+            link.setIcon(ThemedIcon("assets/icons/link.svg"))
+            link.setToolTip(
+                QApplication.translate(
+                    "app", "Copy the link of the page that shows only this channel, for OBS"
+                )
+            )
+            LevelButton(link)
+            link.clicked.connect(
+                lambda _=False, name=channel["name"]: QApplication.clipboard().setText(
+                    DisplayURL("/layout/lower_third/index.html") + f"?channel={quote(name)}"
+                )
+            )
+            row.addWidget(link)
             delete = QToolButton()
             delete.setIcon(ThemedIcon("assets/icons/cancel.svg"))
             delete.setToolTip(QApplication.translate("app", "Delete"))

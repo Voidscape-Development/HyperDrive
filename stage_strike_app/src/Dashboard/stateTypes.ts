@@ -1,4 +1,4 @@
-import type {LowerThirdCard} from "./api";
+import type {LowerThirdCard, LowerThirdChannel} from "./api";
 import {useSelector} from "react-redux";
 import type {ReduxState} from "../redux/store";
 import type {HDCharacterSelections, HDPlayerInfo, HDState} from "../backendDataTypes";
@@ -16,7 +16,7 @@ export interface DisplayState {
 export interface LowerThirdState {
     // The one on screen in each channel
     active?: Record<string, LowerThirdCard | null>;
-    channels?: {name: string}[];
+    channels?: LowerThirdChannel[];
     playing?: boolean;
     presets?: LowerThirdCard[];
 }
