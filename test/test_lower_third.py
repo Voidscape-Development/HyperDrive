@@ -1,5 +1,6 @@
 # Checks the Lower Third tab: showing and hiding a lower third
-# (lower_third.active), and hiding it by itself when its duration is up.
+# (lower_third.active), hiding it by itself when its duration is up, its
+# presets and the menu that inserts tokens.
 # Run from the repository root: python test/test_lower_third.py
 import os
 import sys
@@ -12,7 +13,7 @@ package = types.ModuleType("src")
 package.__path__ = [os.path.abspath("src")]
 sys.modules["src"] = package
 
-from qtpy.QtWidgets import QApplication
+from qtpy.QtWidgets import QApplication, QToolButton
 
 from src.SettingsManager import SettingsManager
 
@@ -69,6 +70,60 @@ def TestDuration():
     assert not widget.timer.isActive()
 
 
-for test in (TestShowAndHide, TestDuration):
+def TestPresets():
+    SettingsManager.Set("lower_third.presets", [])
+    widget = LowerThirdWidget()
+    # Nothing to save
+    widget.SavePreset()
+    assert widget.presets.count() == 0
+
+    widget.title.setText("{p1} vs {p2}")
+    widget.subtitle.setText("{phase}")
+    widget.seconds.setValue(12)
+    widget.SavePreset()
+    # The same one isn't saved twice
+    widget.SavePreset()
+    widget.title.setText("Break")
+    widget.subtitle.setText("")
+    widget.seconds.setValue(0)
+    widget.SavePreset()
+    saved = SettingsManager.Get("lower_third.presets")
+    assert saved == [
+        {"title": "{p1} vs {p2}", "subtitle": "{phase}", "seconds": 12},
+        {"title": "Break", "subtitle": "", "seconds": 0},
+    ], saved
+    assert [widget.presets.item(i).text() for i in range(2)] == ["{p1} vs {p2} — {phase}", "Break"]
+
+    # Kept for the next time HyperDrive runs
+    widget = LowerThirdWidget()
+    assert widget.presets.count() == 2
+
+    # Clicked: in the fields; double-clicked: shown too, tokens as typed
+    # (the layout fills them in)
+    widget.presets.itemClicked.emit(widget.presets.item(0))
+    assert (widget.title.text(), widget.subtitle.text(), widget.seconds.value()) == (
+        "{p1} vs {p2}",
+        "{phase}",
+        12,
+    )
+    widget.presets.itemDoubleClicked.emit(widget.presets.item(0))
+    assert Active() == {"title": "{p1} vs {p2}", "subtitle": "{phase}"}
+    widget.Hide()
+
+    widget.presets.setCurrentRow(0)
+    widget.DeletePreset()
+    assert [p["title"] for p in SettingsManager.Get("lower_third.presets")] == ["Break"]
+    assert widget.presets.count() == 1
+
+
+def TestTokenMenu():
+    widget = LowerThirdWidget()
+    menu = widget.findChild(QToolButton).menu()
+    widget.title.setText("Winner: ")
+    menu.actions()[0].trigger()
+    assert widget.title.text() == "Winner: {p1}", widget.title.text()
+
+
+for test in (TestShowAndHide, TestDuration, TestPresets, TestTokenMenu):
     test()
     print(f"{test.__name__} OK")

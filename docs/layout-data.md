@@ -432,8 +432,10 @@ What the Lower Third window shows, `null` while there's none:
 {"active": {"title": "Up next: Grand Finals", "subtitle": "Best of 5"}}
 ```
 
-HyperDrive sets `active` back to `null` when its duration is up, so layouts
-only follow it: `layout/lower_third` animates in and out as it changes.
+The text is as typed, tokens included (`{p1} vs {p2}`): the layout fills
+them in (see `layout/lower_third/README.md`). HyperDrive sets `active` back
+to `null` when its duration is up, so layouts only follow it:
+`layout/lower_third` animates in and out as it changes.
 
 ## `layout_theme`
 
