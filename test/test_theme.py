@@ -189,9 +189,11 @@ def TestColorsFromBase():
             for background in ("window", "surface", "raised"):
                 assert Contrast(colors["text"], colors[background]) >= 7, (base, light)
                 assert Contrast(colors["muted"], colors[background]) >= 4.5, (base, light)
-            assert Contrast(colors["accent"], colors["window"]) >= 3, (base, light)
-    # A color that already shows is the accent as picked
+            assert Contrast(colors["accent"], colors["window"]) >= 1.5, (base, light)
+    # A color that shows at all is the accent as picked, however bright
     assert ColorsFromBase("#2dd4bf")["accent"] == "#2dd4bf"
+    assert ColorsFromBase("#0000ff")["accent"] == "#0000ff"
+    assert ColorsFromBase("#ff7a00", True)["accent"] == "#ff7a00"
 
 
 def TestPresets():
