@@ -332,7 +332,7 @@ CASES = {
         (
             "GET",
             "/lower-third/toggle?preset=Break&title=T&subtitle=S&seconds=5"
-            "&position=right&style=solid&color=ff0000&image=a.png",
+            "&position=right&style=solid&color=ff0000&image=a.png&channel=sponsors",
         ),
         {
             "action": "toggle",
@@ -344,8 +344,9 @@ CASES = {
             "style": "solid",
             "color": "ff0000",
             "image": "a.png",
+            "channel": "sponsors",
         },
-        ("toggle", "Break", "T", "S", 5, "right", "solid", "ff0000", "a.png"),
+        ("toggle", "Break", "T", "S", 5, "right", "solid", "ff0000", "a.png", "sponsors"),
     ),
     "display_register": (None, {"groups": ["main"]}, (["main"],)),
     "layout_themes": (("GET", "/layout-themes"), None, ()),

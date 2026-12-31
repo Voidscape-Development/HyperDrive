@@ -72,6 +72,7 @@ export interface LowerThirdCard {
     name: string;
     title: string;
     subtitle: string;
+    channel: string;
     // 0: until it's hidden
     seconds: number;
     position: "left" | "center" | "right";
@@ -212,6 +213,9 @@ export const dashboard = {
         add: (card: Partial<LowerThirdCard> = {}) => post(d("/lower-third/presets"), card),
         edit: (id: string, changes: Partial<LowerThirdCard>) => post(d(`/lower-third/presets/${seg(id)}`), changes),
         remove: (id: string) => del(d(`/lower-third/presets/${seg(id)}`)),
+        // The picture's file as the request's body
+        setImage: (id: string, file: File) =>
+            track(request<string>(d(`/lower-third/presets/${seg(id)}/image?name=${seg(file.name)}`), {method: "POST", body: file})),
     },
 
     streamQueue: {

@@ -14,8 +14,9 @@ export interface DisplayState {
 }
 
 export interface LowerThirdState {
-    // The one on screen in each position
+    // The one on screen in each channel
     active?: Record<string, LowerThirdCard | null>;
+    channels?: {name: string}[];
     playing?: boolean;
     presets?: LowerThirdCard[];
 }

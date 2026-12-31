@@ -1,7 +1,7 @@
 # Checks the Lower Third tab: its list (adding, editing, deleting and
-# reordering lower thirds), showing and hiding one in each position
-# (lower_third.active), their durations, the playlist, its web and dashboard
-# actions and the menu that inserts tokens.
+# reordering lower thirds), its channels, showing and hiding one in each
+# channel (lower_third.active), their durations, the playlist, its web and
+# dashboard actions and the menu that inserts tokens.
 # Run from the repository root: python test/test_lower_third.py
 import os
 import sys
@@ -24,6 +24,7 @@ SettingsManager.SaveSettings = lambda: None
 from src.StateManager import StateManager
 
 StateManager.Set = lambda key, value: StateManager.state.__setitem__(key, value)
+StateManager.Unset = lambda key: StateManager.state.pop(key, None)
 
 import src.LowerThirdWidget as module
 from src.LowerThirdWidget import LowerThirdWidget
@@ -31,19 +32,25 @@ from src.LowerThirdWidget import LowerThirdWidget
 app = QApplication.instance() or QApplication([])
 
 
-def Up(position="left"):
-    """The title of the lower third on screen in a position, or None"""
-    card = StateManager.state[f"lower_third.active.{position}"]
+def Up(channel="main"):
+    """The title of the lower third on screen in a channel, or None"""
+    card = StateManager.state[f"lower_third.active.{channel}"]
     return card and card["title"]
 
 
-def Widget(*cues):
+def Widget(*cues, channels=()):
     SettingsManager.Set("lower_third.presets", [dict(cue) for cue in cues])
+    SettingsManager.Set("lower_third.channels", [{"name": name} for name in channels])
     return LowerThirdWidget()
 
 
 def Titles(widget):
     return [cue["title"] for cue in widget.cues]
+
+
+def Combo(row, index):
+    """A row's channel (0), position (1) or style (2)"""
+    return row.findChildren(module.QComboBox)[index]
 
 
 def TestList():
@@ -58,8 +65,8 @@ def TestList():
     row.texts["subtitle"].setText("{phase}")
     row.texts["subtitle"].editingFinished.emit()
     row.findChildren(module.QSpinBox)[0].setValue(12)
-    row.findChildren(module.QComboBox)[0].setCurrentIndex(2)
-    row.findChildren(module.QComboBox)[1].setCurrentIndex(1)
+    Combo(row, 1).setCurrentIndex(2)
+    Combo(row, 2).setCurrentIndex(1)
     row.findChildren(module.QCheckBox)[0].setChecked(True)
     row.findChildren(module.ColorButton)[0].setColor("#ff0000")
     saved = SettingsManager.Get("lower_third.presets")
@@ -67,6 +74,7 @@ def TestList():
         {
             "title": "{p1} vs {p2}",
             "subtitle": "{phase}",
+            "channel": "main",
             "seconds": 12,
             "position": "right",
             "style": "solid",
@@ -86,7 +94,7 @@ def TestList():
     # Ones saved without every field get the rest
     old = Widget({"title": "Old", "subtitle": "", "seconds": 3})
     assert old.cues[0]["position"] == "left" and old.cues[0]["style"] == "default"
-    assert len(old.cues[0]["id"]) == 8
+    assert old.cues[0]["channel"] == "main" and len(old.cues[0]["id"]) == 8
 
     # Deleted with its button
     widget = Widget({"title": "A"}, {"title": "B"}, {"title": "C"})
@@ -102,67 +110,141 @@ def TestList():
     assert [cue["title"] for cue in SettingsManager.Get("lower_third.presets")] == ["C", "A", "B"]
 
 
+def TestChannels():
+    # main is always there, and first
+    widget = Widget()
+    assert [c["name"] for c in widget.channels] == ["main"]
+    assert StateManager.state["lower_third.active.main"] is None
+    assert widget.addBt.menu() is None
+
+    # Kept in the settings, with what their lower thirds start with
+    widget.SetChannels(
+        [
+            {"name": " Sponsors. ", "position": "right", "style": "solid", "seconds": 6},
+            {"name": "main", "position": "center"},
+            {"name": ""},
+        ]
+    )
+    saved = SettingsManager.Get("lower_third.channels")
+    assert saved == [
+        {"name": "main", "position": "center", "style": "default", "color": "", "seconds": 0},
+        {"name": "Sponsors", "position": "right", "style": "solid", "color": "", "seconds": 6},
+    ], saved
+    assert StateManager.state["lower_third.channels"] == saved
+    assert StateManager.state["lower_third.active.Sponsors"] is None
+    # There the next time HyperDrive runs
+    assert LowerThirdWidget().channels == saved
+
+    # Add: to a channel, from the button's menu
+    assert [a.text() for a in widget.addBt.menu().actions()] == ["main", "Sponsors"]
+    widget.addBt.menu().actions()[1].trigger()
+    cue = widget.cues[0]
+    assert (cue["channel"], cue["position"], cue["style"], cue["seconds"]) == (
+        "Sponsors",
+        "right",
+        "solid",
+        6,
+    )
+    assert widget.Add({"title": "Hi"})["position"] == "center"
+    assert widget.Add({"title": "Hi", "channel": "nope", "position": "left"})["channel"] == "main"
+    assert [Combo(widget.Rows()[0], 0).itemText(i) for i in range(2)] == ["main", "Sponsors"]
+
+    # A channel that's gone: its lower thirds move to main, its own leaves
+    widget.Edit(cue["id"], {"title": "Sponsor"})
+    widget.Rows()[0].showBt.click()
+    assert Up("Sponsors") == "Sponsor"
+    widget.SetChannels([{"name": "main"}])
+    assert "lower_third.active.Sponsors" not in StateManager.state
+    assert widget.cues[0]["channel"] == "main" and "Sponsors" not in widget.active
+    assert widget.addBt.menu() is None
+
+    # The settings' page
+    LowerThirdWidget.instance = widget
+    editor = module.ChannelsEditor()
+    editor.Add()
+    editor.Add()
+    assert [c["name"] for c in widget.channels] == ["main", "channel 2", "channel 3"]
+    rows = [editor.rows.itemAt(i).widget() for i in range(3)]
+    assert not rows[0].findChildren(module.QLineEdit)[0].isEnabled()
+    name = rows[1].findChildren(module.QLineEdit)[0]
+    name.setText("Sponsors")
+    name.editingFinished.emit()
+    rows[1].findChildren(module.QComboBox)[0].setCurrentIndex(2)
+    assert widget.channels[1]["name"] == "Sponsors" and widget.channels[1]["position"] == "right"
+    # A name taken: the row shows what it is
+    name = editor.rows.itemAt(2).widget().findChildren(module.QLineEdit)[0]
+    name.setText("Sponsors")
+    name.editingFinished.emit()
+    assert [c["name"] for c in widget.channels] == ["main", "Sponsors"]
+    assert editor.rows.count() == 2
+    editor.rows.itemAt(1).widget().findChildren(QToolButton)[-1].click()
+    assert [c["name"] for c in widget.channels] == ["main"]
+
+
 def TestShowAndHide():
     widget = Widget(
-        {"title": "Left", "seconds": 5},
-        {"title": "Right", "position": "right"},
-        {"title": "Left 2"},
+        {"title": "Main", "seconds": 5},
+        {"title": "Side", "channel": "side"},
+        {"title": "Main 2", "position": "right"},
         {"title": ""},
+        channels=["side"],
     )
-    left, right, left2, empty = widget.Rows()
-    assert (Up("left"), Up("center"), Up("right")) == (None, None, None)
+    main, side, main2, empty = widget.Rows()
+    assert (Up("main"), Up("side")) == (None, None)
 
-    # One in each position, each with its own time
-    left.showBt.click()
-    right.showBt.click()
-    assert (Up("left"), Up("right")) == ("Left", "Right")
-    assert left.showBt.isChecked() and left.showBt.text() == "Hide"
-    assert widget.timers["left"].interval() == 5000 and not widget.timers["right"].isActive()
-    assert "Left" in widget.status.text() and "Right" in widget.status.text()
-    key = StateManager.state["lower_third.active.left"]["key"]
+    # One in each channel, each with its own time
+    main.showBt.click()
+    side.showBt.click()
+    assert (Up("main"), Up("side")) == ("Main", "Side")
+    assert main.showBt.isChecked() and main.showBt.text() == "Hide"
+    assert widget.timers["main"].interval() == 5000 and not widget.timers["side"].isActive()
+    assert "main: Main" in widget.status.text() and "side: Side" in widget.status.text()
+    key = StateManager.state["lower_third.active.main"]["key"]
 
-    # Another in the same position takes its place
-    left2.showBt.click()
-    assert Up("left") == "Left 2" and Up("right") == "Right"
-    assert not left.showBt.isChecked() and left2.showBt.isChecked()
-    assert not widget.timers["left"].isActive()
-    assert StateManager.state["lower_third.active.left"]["key"] != key
+    # Another in the same channel takes its place, wherever it is on screen
+    main2.showBt.click()
+    assert Up("main") == "Main 2" and Up("side") == "Side"
+    assert not main.showBt.isChecked() and main2.showBt.isChecked()
+    assert not widget.timers["main"].isActive()
+    assert StateManager.state["lower_third.active.main"]["key"] != key
 
     # Nothing to show
     empty.showBt.click()
-    assert not empty.showBt.isChecked() and Up("left") == "Left 2"
+    assert not empty.showBt.isChecked() and Up("main") == "Main 2"
 
     # Its button hides it
-    left2.showBt.click()
-    assert Up("left") is None and Up("right") == "Right" and left2.showBt.text() == "Show"
+    main2.showBt.click()
+    assert Up("main") is None and Up("side") == "Side" and main2.showBt.text() == "Show"
 
     # Time's up
-    left.showBt.click()
-    widget.timers["left"].timeout.emit()
-    assert Up("left") is None and Up("right") == "Right"
+    main.showBt.click()
+    widget.timers["main"].timeout.emit()
+    assert Up("main") is None and Up("side") == "Side"
 
     widget.hideBt.click()
-    assert Up("right") is None and not widget.hideBt.isEnabled()
+    assert Up("side") is None and not widget.hideBt.isEnabled()
     assert "Nothing" in widget.status.text()
 
 
 def TestEditingTheOneOnScreen():
-    widget = Widget({"title": "Before", "seconds": 5})
+    widget = Widget({"title": "Before", "seconds": 5}, channels=["side"])
     row = widget.Rows()[0]
     row.showBt.click()
-    key = StateManager.state["lower_third.active.left"]["key"]
+    key = StateManager.state["lower_third.active.main"]["key"]
 
-    # Its text and look follow, without it being shown again
+    # Its text, look and position follow, without it being shown again
     row.texts["title"].setText("After")
     row.texts["title"].editingFinished.emit()
-    row.findChildren(module.QComboBox)[1].setCurrentIndex(2)
-    card = StateManager.state["lower_third.active.left"]
-    assert (card["title"], card["style"], card["key"]) == ("After", "minimal", key)
-    assert widget.timers["left"].isActive()
+    Combo(row, 2).setCurrentIndex(2)
+    Combo(row, 1).setCurrentIndex(1)
+    card = StateManager.state["lower_third.active.main"]
+    assert (card["title"], card["style"], card["position"]) == ("After", "minimal", "center")
+    assert card["key"] == key and widget.timers["main"].isActive()
 
-    # Moved to another position, it leaves
-    row.findChildren(module.QComboBox)[0].setCurrentIndex(1)
-    assert Up("left") is None and Up("center") is None
+    # Moved to another channel, it leaves
+    Combo(row, 0).setCurrentIndex(1)
+    assert widget.cues[0]["channel"] == "side"
+    assert Up("main") is None and Up("side") is None
 
 
 def TestImage():
@@ -186,31 +268,32 @@ def TestPlaylist():
     widget = Widget(
         {"title": "A", "seconds": 5, "loop": True},
         {"title": "B"},
-        {"title": "C", "loop": True, "position": "right"},
+        {"title": "C", "loop": True, "channel": "side"},
         {"title": "", "loop": True},
+        channels=["side", "third"],
     )
     widget.playBt.click()
     assert widget.playing and StateManager.state["lower_third.playing"] is True
-    assert (Up("left"), widget.timers["left"].interval()) == ("A", 5000)
+    assert (Up("main"), widget.timers["main"].interval()) == ("A", 5000)
 
-    # The next one is in another position: the last one leaves. Without a
+    # The next one is in another channel: the last one leaves. Without a
     # duration, a default one
-    widget.timers["left"].timeout.emit()
-    assert (Up("left"), Up("right")) == (None, "C")
-    assert widget.timers["right"].interval() == 8000
-    widget.timers["right"].timeout.emit()
-    assert (Up("left"), Up("right")) == ("A", None)
+    widget.timers["main"].timeout.emit()
+    assert (Up("main"), Up("side")) == (None, "C")
+    assert widget.timers["side"].interval() == 8000
+    widget.timers["side"].timeout.emit()
+    assert (Up("main"), Up("side")) == ("A", None)
 
-    # One shown by hand elsewhere stays out of it
-    widget.Rows()[1].findChildren(module.QComboBox)[0].setCurrentIndex(1)
+    # One shown by hand in another channel stays out of it
+    Combo(widget.Rows()[1], 0).setCurrentIndex(2)
     widget.Rows()[1].showBt.click()
-    assert widget.playing and Up("center") == "B"
-    widget.timers["left"].timeout.emit()
-    assert (Up("center"), Up("right")) == ("B", "C") and widget.playing
+    assert widget.playing and Up("third") == "B"
+    widget.timers["main"].timeout.emit()
+    assert (Up("third"), Up("side")) == ("B", "C") and widget.playing
 
     # One shown or hidden by hand where the playlist's is stops it
-    widget.Show({**widget.cues[1], "position": "right"})
-    assert not widget.playing and not widget.playBt.isChecked() and Up("right") == "B"
+    widget.Show({**widget.cues[1], "channel": "side"})
+    assert not widget.playing and not widget.playBt.isChecked() and Up("side") == "B"
     assert StateManager.state["lower_third.playing"] is False
     widget.Hide()
 
@@ -218,16 +301,16 @@ def TestPlaylist():
     widget.Rows()[1].showBt.click()
     widget.playBt.click()
     widget.playBt.click()
-    assert not widget.playing and (Up("left"), Up("center")) == (None, "B")
+    assert not widget.playing and (Up("main"), Up("third")) == (None, "B")
     widget.Hide()
 
     # The only one in it stays up rather than leave and come back
     widget.Edit(3, {"loop": False})
     widget.Play()
-    key = StateManager.state["lower_third.active.left"]["key"]
-    widget.timers["left"].timeout.emit()
-    assert StateManager.state["lower_third.active.left"]["key"] == key
-    assert widget.timers["left"].isActive()
+    key = StateManager.state["lower_third.active.main"]["key"]
+    widget.timers["main"].timeout.emit()
+    assert StateManager.state["lower_third.active.main"]["key"] == key
+    assert widget.timers["main"].isActive()
     widget.Hide()
 
     # Nothing in it
@@ -240,56 +323,59 @@ def TestWebActions():
     from src.WebServerActions import WebServerActions
 
     widget = Widget(
-        {"title": "Break", "position": "center"},
+        {"title": "Break", "channel": "side"},
         {"title": "{p1} vs {p2}", "subtitle": "{phase}", "seconds": 12, "loop": True},
+        channels=["side"],
     )
     actions = WebServerActions.__new__(WebServerActions)
     state = actions.lower_third()
-    assert state["active"] == {"left": None, "center": None, "right": None}
+    assert state["active"] == {"main": None, "side": None}
     assert state["playing"] is False
+    assert [c["name"] for c in state["channels"]] == ["main", "side"]
     assert [p["name"] for p in state["presets"]] == ["Break", "{p1} vs {p2} — {phase}"]
     ids = [p["id"] for p in state["presets"]]
 
     # One of the list by number, name or id, with its own duration
-    assert actions.lower_third("show", "2")["active"]["left"]["id"] == ids[1]
-    assert widget.timers["left"].interval() == 12000
-    assert actions.lower_third("show", "break")["active"]["center"]["title"] == "Break"
-    assert actions.lower_third("hide", ids[0])["active"]["center"] is None
-    assert Up("left") == "{p1} vs {p2}"
+    assert actions.lower_third("show", "2")["active"]["main"]["id"] == ids[1]
+    assert widget.timers["main"].interval() == 12000
+    assert actions.lower_third("show", "break")["active"]["side"]["title"] == "Break"
+    assert actions.lower_third("hide", ids[0])["active"]["side"] is None
+    assert Up("main") == "{p1} vs {p2}"
     assert actions.lower_third("show", "nope") == ("UNKNOWN_PRESET", 404)
     assert actions.lower_third("nope") == ("UNKNOWN_ACTION", 400)
 
     # toggle hides the one that's up, and shows it otherwise
-    assert actions.lower_third("toggle", ids[1])["active"]["left"] is None
-    assert actions.lower_third("toggle", ids[1])["active"]["left"]["id"] == ids[1]
+    assert actions.lower_third("toggle", ids[1])["active"]["main"] is None
+    assert actions.lower_third("toggle", ids[1])["active"]["main"]["id"] == ids[1]
     assert widget.Rows()[1].showBt.isChecked()
 
-    # Text given, with how it looks
-    shown = actions.lower_third("show", None, " Hello ", None, 7, "right", "solid", "ff0000")
-    card = shown["active"]["right"]
+    # Text given, with how it looks and its channel
+    text = (" Hello ", None, 7, "right", "solid", "ff0000", None, "side")
+    card = actions.lower_third("show", None, *text)["active"]["side"]
     assert (card["title"], card["style"], card["color"]) == ("Hello", "solid", "#ff0000")
-    assert widget.timers["right"].interval() == 7000
+    assert card["position"] == "right" and widget.timers["side"].interval() == 7000
     # The same text again toggles it
-    assert actions.lower_third("toggle", None, "Hello", None, 7, "right")["active"]["right"] is None
-    assert (
-        actions.lower_third("show", None, "Hello", None, None, "nowhere")["active"]["left"]["title"]
-        == "Hello"
-    )
+    assert actions.lower_third("toggle", None, *text)["active"]["side"] is None
+    assert actions.lower_third("show", None, "Hello")["active"]["main"]["title"] == "Hello"
+    # A channel that isn't there
+    nowhere = ("Hello", None, None, None, None, None, None, "nope")
+    assert actions.lower_third("show", None, *nowhere) == ("NOTHING_TO_SHOW", 400)
 
-    # hide: a position's, or all of them
+    # hide: a channel's, or all of them
     actions.lower_third("show", "Break")
-    assert actions.lower_third("hide", None, None, None, None, "left")["active"]["left"] is None
-    assert Up("center") == "Break"
-    assert actions.lower_third("toggle")["active"]["center"] is None
+    only = (None, None, None, None, None, None, None)
+    assert actions.lower_third("hide", None, *only, "main")["active"]["main"] is None
+    assert Up("side") == "Break"
+    assert actions.lower_third("toggle")["active"]["side"] is None
     assert actions.lower_third("toggle") == ("NOTHING_TO_SHOW", 400)
     assert actions.lower_third("show") == ("NOTHING_TO_SHOW", 400)
 
     # The playlist
-    assert actions.lower_third("playlist")["playing"] is True and Up("left") == "{p1} vs {p2}"
+    assert actions.lower_third("playlist")["playing"] is True and Up("main") == "{p1} vs {p2}"
     assert actions.lower_third("playlist-on")["playing"] is True
-    assert actions.lower_third("playlist")["playing"] is False and Up("left") is None
+    assert actions.lower_third("playlist")["playing"] is False and Up("main") is None
     actions.lower_third("show", "Break")
-    assert actions.lower_third("playlist-off")["active"]["center"]["title"] == "Break"
+    assert actions.lower_third("playlist-off")["active"]["side"]["title"] == "Break"
     widget.Edit(2, {"loop": False})
     assert actions.lower_third("playlist-on") == ("NOTHING_TO_SHOW", 400)
 
@@ -297,15 +383,18 @@ def TestWebActions():
 def TestDashboard():
     from src.WebDashboard import DashboardActions
 
-    widget = Widget()
+    widget = Widget(channels=["side"])
 
     # Without its hop to the GUI thread: this is it
     def Presets(*args):
         return DashboardActions.lower_third_presets.__wrapped__(None, *args)
 
-    added = Presets("add", {"title": "Break", "position": "center", "seconds": "5"})
+    def Image(*args):
+        return DashboardActions.lower_third_image.__wrapped__(None, *args)
+
+    added = Presets("add", {"title": "Break", "channel": "side", "seconds": "5"})
     cue = added["presets"][0]
-    assert (cue["name"], cue["position"], cue["seconds"]) == ("Break", "center", 5)
+    assert (cue["name"], cue["channel"], cue["seconds"]) == ("Break", "side", 5)
     assert widget.list.count() == 1
 
     edited = Presets("edit", cue["id"], {"loop": True, "title": "Short break", "nope": 1})
@@ -313,7 +402,22 @@ def TestDashboard():
     # The row shows it
     assert widget.Rows()[0].texts["title"].text() == "Short break"
     assert Presets("edit", cue["id"], {"seconds": "soon"}) == ("BAD_VALUE", 400)
+    assert Presets("edit", cue["id"], {"channel": "nope"})["presets"][0]["channel"] == "side"
     assert Presets("edit", "nope", {"loop": True}) == ("NOT_DONE", 404)
+
+    # A picture sent by the browser, kept under its own name only
+    with tempfile.TemporaryDirectory() as folder:
+        module.IMAGES_DIR = f"{folder}/lower_third"
+        path = Image(cue["id"], "../../logo.PNG", b"png")["presets"][0]["image"]
+        assert os.path.dirname(path) == module.IMAGES_DIR and path.endswith("_logo.PNG")
+        with open(path, "rb") as file:
+            assert file.read() == b"png"
+        assert Image(cue["id"], "run.exe", b"x") == ("BAD_VALUE", 400)
+        assert Image(cue["id"], "empty.png", b"") == ("BAD_VALUE", 400)
+        assert Image("nope", "logo.png", b"png") == ("NOT_DONE", 404)
+        assert os.listdir(module.IMAGES_DIR) == [os.path.basename(path)]
+    module.IMAGES_DIR = "./user_data/lower_third"
+
     assert Presets("delete", "nope") == ("NOT_DONE", 404)
     assert Presets("delete", "1")["presets"] == [] and widget.list.count() == 0
 
@@ -330,6 +434,7 @@ def TestTokenMenu():
 
 for test in (
     TestList,
+    TestChannels,
     TestShowAndHide,
     TestEditingTheOneOnScreen,
     TestImage,

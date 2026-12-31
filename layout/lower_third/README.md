@@ -2,12 +2,13 @@
 
 The lower thirds shown from HyperDrive's Lower Third tab: an announcement,
 what's up next, a guest's name and role, a sponsor. One can be on screen in
-each position, `left`, `center` and `right` (`lower_third.active.<position>`),
-each sliding in when it's shown, and out when it's hidden or its duration is
-up.
+each channel (`lower_third.active.<channel>`), each sliding in when it's
+shown, and out when it's hidden or its duration is up. Those of different
+channels in the same position stack.
 
 Each has a title and a subtitle, and optionally:
 
+- a position: `left`, `center` or `right`
 - a picture (`image`), on its left
 - a style: `default` (a card), `solid` (filled with its color) or `minimal`
   (only the text)
@@ -26,8 +27,8 @@ lower thirds: it's empty while none is shown.
 ## Settings
 
 Set them in this folder's `settings.json`, or in the page's URL
-(`index.html?position=left`).
+(`index.html?channel=sponsors`).
 
 | Setting | Default | |
 | - | - | - |
-| `position` | `"all"` | `"all"`, or only the lower thirds of `"left"`, `"center"` or `"right"`, e.g. for a scene where the others would cover something |
+| `channel` | `"all"` | `"all"`, or the name of the only channel to show, e.g. `sponsors` for a scene that should only get the sponsors' |

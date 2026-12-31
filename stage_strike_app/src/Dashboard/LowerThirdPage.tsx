@@ -1,8 +1,9 @@
 import React from "react";
-import {Play, Plus, Square, Trash2} from "lucide-react";
+import {ImagePlus, Play, Plus, Square, Trash2} from "lucide-react";
 import {toast} from "sonner";
 import {dashboard, type LowerThirdCard} from "./api";
 import {useHd} from "./stateTypes";
+import {BASE_URL} from "../env";
 import {EmptyState, PageBody, PageHeader, Panel} from "./ui";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
@@ -47,6 +48,45 @@ function Text({cue, field, onFocus}: {cue: LowerThirdCard; field: "title" | "sub
     );
 }
 
+/** A lower third's picture: click to send one from this device, right-click for none */
+function Picture({cue}: {cue: LowerThirdCard}) {
+    const input = React.useRef<HTMLInputElement>(null);
+    const src = /^(https?:|data:)/.test(cue.image) ? cue.image : `${BASE_URL}/${cue.image}`;
+    return (
+        <>
+            <input
+                ref={input}
+                type="file"
+                accept="image/*"
+                className="hidden"
+                onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) {
+                        dashboard.lowerThird.setImage(cue.id, file).catch(() => toast.error("Couldn't use that picture (10 MB at most)."));
+                    }
+                }}
+            />
+            <Button
+                variant="outline"
+                size="icon-sm"
+                className="overflow-hidden p-0 text-muted-foreground"
+                aria-label={`Picture of ${cue.name}`}
+                title="A picture on it: a logo, an avatar (right-click: none)"
+                onClick={() => input.current?.click()}
+                onContextMenu={(e) => {
+                    e.preventDefault();
+                    if (cue.image) {
+                        dashboard.lowerThird.edit(cue.id, {image: ""}).catch(failed);
+                    }
+                }}
+            >
+                {cue.image ? <img src={src} alt="" className="size-full object-contain"/> : <ImagePlus/>}
+            </Button>
+        </>
+    );
+}
+
 function Pick<T extends string>({label, value, names, onPick}: {label: string; value: T; names: Record<T, string>; onPick: (value: T) => void}) {
     return (
         <Select value={value} onValueChange={(v) => onPick(v as T)}>
@@ -58,12 +98,14 @@ function Pick<T extends string>({label, value, names, onPick}: {label: string; v
     );
 }
 
-function Row({cue, up, onFocus}: {cue: LowerThirdCard; up: boolean; onFocus: (input: HTMLInputElement) => void}) {
+function Row({cue, up, channels, onFocus}: {cue: LowerThirdCard; up: boolean; channels: Record<string, string>; onFocus: (input: HTMLInputElement) => void}) {
     const edit = (changes: Partial<LowerThirdCard>) => dashboard.lowerThird.edit(cue.id, changes).catch(failed);
     return (
         <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 last:border-0">
             <Text cue={cue} field="title" onFocus={onFocus}/>
             <Text cue={cue} field="subtitle" onFocus={onFocus}/>
+            <Picture cue={cue}/>
+            {Object.keys(channels).length > 1 && <Pick label="Channel" value={cue.channel} names={channels} onPick={(channel) => edit({channel})}/>}
             <Pick label="Position" value={cue.position} names={POSITIONS} onPick={(position) => edit({position})}/>
             <Pick label="Style" value={cue.style} names={STYLES} onPick={(style) => edit({style})}/>
             <input
@@ -93,13 +135,15 @@ function Row({cue, up, onFocus}: {cue: LowerThirdCard; up: boolean; onFocus: (in
 
 /**
  * Lower Third: the list of lower thirds the lower_third layout shows, each
- * edited in place and shown by its own button, one per position, and the
- * loop that shows them one after the other. Pictures are picked in HyperDrive.
+ * edited in place and shown by its own button, one per channel, and the
+ * loop that shows them one after the other. The channels are set in
+ * HyperDrive's settings.
  */
 export default function LowerThirdPage() {
     const lowerThird = useHd((s) => s.lower_third);
     const cues = lowerThird?.presets ?? [];
     const playing = lowerThird?.playing ?? false;
+    const channels = Object.fromEntries((lowerThird?.channels ?? []).map((c) => [c.name, c.name]));
     const up = Object.values(lowerThird?.active ?? {}).filter((card) => !!card);
     // Where a token goes: the text last typed in
     const text = React.useRef<HTMLInputElement | null>(null);
@@ -118,7 +162,7 @@ export default function LowerThirdPage() {
 
     return (
         <PageBody>
-            <PageHeader title="Lower Third" description="Titles on stream, through the lower_third layout. One can be up in each position.">
+            <PageHeader title="Lower Third" description="Titles on stream, through the lower_third layout. One can be up in each channel.">
                 <span className={up.length ? "text-[13px] font-semibold text-live" : "text-[13px] text-muted-foreground"}>
                     {up.length ? `On screen: ${up.map((card) => [card.title, card.subtitle].filter(Boolean).join(" — ")).join(" · ")}` : "Nothing on screen"}
                 </span>
@@ -143,7 +187,7 @@ export default function LowerThirdPage() {
                 </div>
                 {cues.length === 0
                     ? <div className="p-4"><EmptyState>No lower thirds yet. Add one, then type its title.</EmptyState></div>
-                    : cues.map((cue) => <Row key={cue.id} cue={cue} up={up.some((card) => card.id === cue.id)} onFocus={(input) => (text.current = input)}/>)}
+                    : cues.map((cue) => <Row key={cue.id} cue={cue} up={up.some((card) => card.id === cue.id)} channels={channels} onFocus={(input) => (text.current = input)}/>)}
             </Panel>
         </PageBody>
     );

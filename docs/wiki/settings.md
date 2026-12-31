@@ -72,6 +72,12 @@ Whether the character grid shows the player's mains and recent picks on top.
 The starting stocks (Stock Pool) and games to win a matchup (First To) of new
 [crew battles](team-battle.md).
 
+### [Lower third channels](hyperdrive://open/settings/lower-third)
+
+The [lower third](lower-third.md#channels) channels, and the position, style, color and
+duration that lower thirds added to each start with. They're there every time HyperDrive
+starts.
+
 ### [Match & phase names](hyperdrive://open/settings/match-names)
 
 Rename the match and phase names in the scoreboard's dropdowns and in sets loaded from

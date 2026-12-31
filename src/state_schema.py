@@ -741,6 +741,7 @@ class TeamBattle(StateModel):
 
 class LowerThirdCard(StateModel):
     id: str | None = F("Of the one in the list it is, or of its text when it's none of them")
+    channel: str | None = F("The channel it's shown in")
     title: str | None = F("As typed, tokens included (`{p1}`): the layout fills them in")
     subtitle: str | None = None
     seconds: int | None = F("How long it's shown, `0` until it's hidden")
@@ -757,11 +758,24 @@ class LowerThirdCard(StateModel):
     name: str | None = F("In `presets`: the title and subtitle")
 
 
+class LowerThirdChannel(StateModel):
+    """What lower thirds added to the channel start with, apart from its name."""
+
+    name: str | None = None
+    position: Literal["left", "center", "right"] | None = None
+    style: Literal["default", "solid", "minimal"] | None = None
+    color: str | None = None
+    seconds: int | None = None
+
+
 class LowerThird(StateModel):
     """The Lower Third window."""
 
     active: dict[str, LowerThirdCard | None] | None = F(
-        "The one on screen in each position (`left`, `center`, `right`), `null` without one"
+        "The one on screen in each channel, by the channel's name, `null` without one"
+    )
+    channels: list[LowerThirdChannel] | None = F(
+        "The channels, `main` first, as set in Settings > Lower Third Channels"
     )
     playing: bool | None = F("The playlist is on: the ones in it take turns")
     presets: list[LowerThirdCard] | None = F("The list, in the window's order")

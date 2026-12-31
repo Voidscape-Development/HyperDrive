@@ -302,6 +302,19 @@ class DashboardActions:
             return "BAD_VALUE", 400
         return widget.State() if done else ("NOT_DONE", 404)
 
+    @gui_thread_sync
+    def lower_third_image(self, preset, name, data):
+        """Gives a lower third a picture sent by a browser"""
+        from .LowerThirdWidget import IMAGE_TYPES, LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        if not name.lower().endswith(IMAGE_TYPES) or not data:
+            return "BAD_VALUE", 400
+        if widget.Find(preset) is None:
+            return "NOT_DONE", 404
+        widget.Edit(preset, {"image": widget.SaveImage(name, data)})
+        return widget.State()
+
     # Stream queue
     def _Queue(self):
         from .StreamQueueWidget import StreamQueueWidget
@@ -943,6 +956,16 @@ async def lower_third_add_preset(request: Request):
 @router.post("/lower-third/presets/{preset}")
 async def lower_third_edit_preset(preset: str, request: Request):
     return await call(actions.lower_third_presets, "edit", preset, await body(request))
+
+
+# The picture's file as the request's body
+@router.post("/lower-third/presets/{preset}/image")
+async def lower_third_image(preset: str, request: Request, name: str = ""):
+    from .LowerThirdWidget import MAX_IMAGE_BYTES
+
+    if int(request.headers.get("content-length") or 0) > MAX_IMAGE_BYTES:
+        return respond(("TOO_BIG", 413))
+    return await call(actions.lower_third_image, preset, name, await request.body())
 
 
 @router.delete("/lower-third/presets/{preset}")

@@ -854,6 +854,8 @@ declare namespace HDState {
   interface LowerThirdCard {
     /** Of the one in the list it is, or of its text when it's none of them */
     id?: string | null;
+    /** The channel it's shown in */
+    channel?: string | null;
     /** As typed, tokens included (`{p1}`): the layout fills them in */
     title?: string | null;
     subtitle?: string | null;
@@ -874,10 +876,22 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  /** What lower thirds added to the channel start with, apart from its name. */
+  interface LowerThirdChannel {
+    name?: string | null;
+    position?: "left" | "center" | "right" | null;
+    style?: "default" | "solid" | "minimal" | null;
+    color?: string | null;
+    seconds?: number | null;
+    [key: string]: any;
+  }
+
   /** The Lower Third window. */
   interface LowerThird {
-    /** The one on screen in each position (`left`, `center`, `right`), `null` without one */
+    /** The one on screen in each channel, by the channel's name, `null` without one */
     active?: Record<string, LowerThirdCard | null> | null;
+    /** The channels, `main` first, as set in Settings > Lower Third Channels */
+    channels?: LowerThirdChannel[] | null;
     /** The playlist is on: the ones in it take turns */
     playing?: boolean | null;
     /** The list, in the window's order */

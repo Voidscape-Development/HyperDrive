@@ -10203,8 +10203,8 @@
   },
   "lower_third": {
     "active": {
-      "center": null,
-      "left": {
+      "main": {
+        "channel": "main",
         "color": "",
         "id": "sample01",
         "image": "",
@@ -10215,9 +10215,17 @@
         "style": "default",
         "subtitle": "Top 8 starts at 7 PM",
         "title": "Welcome to HyperDrive Open"
-      },
-      "right": null
+      }
     },
+    "channels": [
+      {
+        "color": "",
+        "name": "main",
+        "position": "left",
+        "seconds": 0,
+        "style": "default"
+      }
+    ],
     "playing": false,
     "presets": []
   },

@@ -1,5 +1,4 @@
 import os
-import shutil
 import uuid
 from urllib.parse import quote
 
@@ -14,15 +13,21 @@ from .StateManager import StateManager
 from .Theme import LevelButton, ThemedIcon
 
 PRESETS_KEY = "lower_third.presets"
+CHANNELS_KEY = "lower_third.channels"
+# The channel that's always there
+MAIN_CHANNEL = "main"
+# The pictures a browser may send, and how big
+IMAGE_TYPES = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg")
+MAX_IMAGE_BYTES = 10 * 1024 * 1024
 # Where the pictures picked for lower thirds are copied, so layouts can load them
 IMAGES_DIR = "./user_data/lower_third"
-# One lower third can be on screen in each
 POSITIONS = ("left", "center", "right")
 STYLES = ("default", "solid", "minimal")
 # What a lower third has, with what it is without it
 FIELDS = {
     "title": "",
     "subtitle": "",
+    "channel": MAIN_CHANNEL,
     "seconds": 0,
     "position": "left",
     "style": "default",
@@ -32,8 +37,10 @@ FIELDS = {
 }
 # For a lower third that stays until it's hidden, in the playlist
 PLAYLIST_SECONDS = 8
+# What a channel gives the lower thirds added to it
+CHANNEL_DEFAULTS = ("position", "style", "color", "seconds")
 # Width of the columns after the title and subtitle, which share the rest
-WIDTHS = {"position": 90, "style": 90, "seconds": 110, "loop": 44, "show": 72}
+WIDTHS = {"channel": 100, "position": 90, "style": 90, "seconds": 110, "loop": 44, "show": 72}
 
 
 def Tokens():
@@ -64,6 +71,7 @@ def Labels():
         "default": tr("app", "Card"),
         "solid": tr("app", "Solid"),
         "minimal": tr("app", "Text Only"),
+        "channel": tr("app", "Channel"),
         "title": tr("app", "Title"),
         "subtitle": tr("app", "Subtitle"),
         "position": tr("app", "Position"),
@@ -73,10 +81,24 @@ def Labels():
     }
 
 
+def ChannelName(name):
+    """A channel's name as it's kept: no dots (it's a key of the state) or
+    extra spaces, like the bracket's channels"""
+    return " ".join(str(name or "").replace(".", " ").split())
+
+
+def Channel(values):
+    """A channel from what the settings gave: its name, and what lower
+    thirds added to it start with"""
+    card = Card(values)
+    return {"name": ChannelName(values.get("name")), **{k: card[k] for k in CHANNEL_DEFAULTS}}
+
+
 def Card(values):
     """A lower third from what a client or the settings gave: every field,
     of the right kind"""
     card = {key: type(default)(values.get(key) or default) for key, default in FIELDS.items()}
+    card["channel"] = ChannelName(card["channel"]) or MAIN_CHANNEL
     card["title"], card["subtitle"] = card["title"].strip(), card["subtitle"].strip()
     card["seconds"] = max(card["seconds"], 0)
     if card["position"] not in POSITIONS:
@@ -131,10 +153,11 @@ class CueRow(QWidget):
         self.SetImage(cue["image"])
         row.addWidget(self.imageBt)
 
-        for key, values in (("position", POSITIONS), ("style", STYLES)):
+        channels = [channel["name"] for channel in owner.channels]
+        for key, values in (("channel", channels), ("position", POSITIONS), ("style", STYLES)):
             combo = QComboBox()
             for value in values:
-                combo.addItem(labels[value], value)
+                combo.addItem(labels.get(value, value), value)
             combo.setCurrentIndex(values.index(cue[key]))
             combo.setToolTip(labels[key])
             combo.setFixedWidth(WIDTHS[key])
@@ -212,10 +235,12 @@ class CueRow(QWidget):
 
 class LowerThirdWidget(QDockWidget):
     """The lower thirds the lower_third layout shows: a list where each has
-    its text, picture, position, style and duration, and is shown and hidden
-    by its own button. One can be on screen in each position
-    (lower_third.active.<position>), until it's hidden or its time is up. The
-    layout fills in the tokens in the text. The playlist shows the ones in
+    its text, picture, channel, position, style and duration, and is shown
+    and hidden by its own button. One can be on screen in each channel
+    (lower_third.active.<channel>), until it's hidden or its time is up:
+    a page of the layout shows every channel, or the one in its ?channel=.
+    The channels are kept in the settings (Settings > Lower Third Channels).
+    The layout fills in the tokens in the text. The playlist shows the ones in
     the loop one after the other. Links, the Stream Deck and socket.io
     clients go through Run(), and the web dashboard also edits the list."""
 
@@ -261,6 +286,7 @@ class LowerThirdWidget(QDockWidget):
             ("title", 0),
             ("subtitle", 0),
             ("", side),
+            ("channel", WIDTHS["channel"]),
             ("position", WIDTHS["position"]),
             ("style", WIDTHS["style"]),
             ("", side),
@@ -293,6 +319,9 @@ class LowerThirdWidget(QDockWidget):
         addBt.setIcon(ThemedIcon("assets/icons/plus.svg"))
         addBt.clicked.connect(lambda: self.Add())
         bottom.addWidget(addBt)
+        # Added to a channel, with what the channel gives
+        self.addMenu = QMenu(addBt)
+        self.addBt = addBt
 
         # Adds a token to the text being typed, or last typed in
         self.lastText = None
@@ -313,27 +342,80 @@ class LowerThirdWidget(QDockWidget):
             )
         bottom.addWidget(tokenBt)
         bottom.addStretch()
+        channelsBt = QPushButton(QApplication.translate("app", "Channels..."))
+        channelsBt.setToolTip(
+            QApplication.translate(
+                "app",
+                "A lower third can be on screen in each channel, and a page of the layout "
+                "can show only one (?channel=)",
+            )
+        )
+        channelsBt.clicked.connect(self.OpenChannels)
+        bottom.addWidget(channelsBt)
 
-        # Hides a position's when its time is up, or shows the playlist's
-        # next. Here rather than in the layout, so every page showing it
-        # hides together and one loaded later doesn't show it again
+        # Each channel's timer hides its lower third when its time is up, or
+        # shows the playlist's next. Here rather than in the layout, so every
+        # page showing it hides together and one loaded later doesn't show
+        # it again
         self.timers = {}
-        for position in POSITIONS:
-            timer = self.timers[position] = QTimer(self)
-            timer.setSingleShot(True)
-            timer.timeout.connect(lambda position=position: self.TimeUp(position))
-
         self.shown = 0
         self.playing = False
-        # The position the playlist's lower third is in
-        self.playPosition = None
-        self.active = dict.fromkeys(POSITIONS)
+        # The channel the playlist's lower third is in
+        self.playChannel = None
+        self.active = {}
+        self.channels = []
         self.cues = [Card(p) for p in SettingsManager.Get(PRESETS_KEY, [])]
-        self.Rebuild()
-        self.Save()
         # None is left on screen from the last time HyperDrive ran
         StateManager.Set("lower_third.active", {})
-        self.Hide()
+        self.SetChannels(SettingsManager.Get(CHANNELS_KEY, []))
+
+    # =====================================================
+    # CHANNELS
+    # =====================================================
+    def OpenChannels(self):
+        from .WikiWindow import WikiWindow
+
+        WikiWindow.APP_LINKS["settings"]("lower-third")
+
+    def Timer(self, channel):
+        if channel not in self.timers:
+            timer = self.timers[channel] = QTimer(self)
+            timer.setSingleShot(True)
+            timer.timeout.connect(lambda: self.TimeUp(channel))
+        return self.timers[channel]
+
+    def SetChannels(self, channels):
+        """The channels, main first and always there. The lower thirds of
+        one that's gone move to main, and the one it showed is hidden."""
+        named = {}
+        for channel in [{"name": MAIN_CHANNEL}, *channels]:
+            channel = Channel(channel)
+            if channel["name"]:
+                # main as saved, rather than the one made up for it
+                named[channel["name"]] = channel
+        self.channels = list(named.values())
+        if SettingsManager.Get(CHANNELS_KEY, []) != self.channels:
+            SettingsManager.Set(CHANNELS_KEY, [dict(channel) for channel in self.channels])
+        StateManager.Set("lower_third.channels", self.channels)
+        for channel in [c for c in self.active if c not in named]:
+            self.HideChannel(channel)
+            StateManager.Unset(f"lower_third.active.{channel}")
+            del self.active[channel]
+        for channel in named:
+            if channel not in self.active:
+                self.SetActive(channel, None)
+        self.cues = [
+            cue if cue["channel"] in named else {**cue, "channel": MAIN_CHANNEL}
+            for cue in self.cues
+        ]
+        self.addMenu.clear()
+        for name in named:
+            self.addMenu.addAction(name).triggered.connect(
+                lambda _=False, name=name: self.Add(channel=name)
+            )
+        self.addBt.setMenu(self.addMenu if len(named) > 1 else None)
+        self.Rebuild()
+        self.Save()
 
     # =====================================================
     # THE LIST
@@ -359,8 +441,8 @@ class LowerThirdWidget(QDockWidget):
         live = {card["id"] for card in self.active.values() if card}
         for row in self.Rows():
             row.SetLive(row.id in live)
-        labels = Labels()
-        shown = [f"{labels[p]}: {Name(c)}" for p, c in self.active.items() if c]
+        several = len(self.channels) > 1
+        shown = [f"{p}: {Name(c)}" if several else Name(c) for p, c in self.active.items() if c]
         self.status.setText(
             QApplication.translate("app", "On screen: {0}").format("  ·  ".join(shown))
             if shown
@@ -389,9 +471,13 @@ class LowerThirdWidget(QDockWidget):
             )
         return self.cues[int(preset) - 1]
 
-    def Add(self, values=None):
-        """Adds a lower third, and returns it"""
-        cue = Card({**(values or {}), "id": None})
+    def Add(self, values=None, channel=None):
+        """Adds a lower third, and returns it. It starts with what its
+        channel gives (its position, style...) where values don't say."""
+        channel = ChannelName(channel or (values or {}).get("channel")) or MAIN_CHANNEL
+        defaults = next((c for c in self.channels if c["name"] == channel), self.channels[0])
+        defaults = {**defaults, "channel": defaults["name"]}
+        cue = Card({**defaults, **(values or {}), "channel": defaults["channel"], "id": None})
         self.cues.append(cue)
         self.Rebuild()
         self.Save()
@@ -401,22 +487,24 @@ class LowerThirdWidget(QDockWidget):
 
     def Edit(self, preset, changes, row=None):
         """Changes fields of one of the list. If it's on screen, that one
-        follows, or leaves when its position changed. row is the row it was
+        follows, or leaves when its channel changed. row is the row it was
         changed in, which already shows it. False without it."""
         cue = self.Find(preset)
         if cue is None:
             return False
         new = Card({**cue, **{k: v for k, v in changes.items() if k in FIELDS}})
+        if new["channel"] not in self.active:
+            new["channel"] = cue["channel"]
         if new == cue:
             return True
         self.cues[self.cues.index(cue)] = new
         self.Save()
-        for position, card in self.active.items():
+        for channel, card in self.active.items():
             if card and card["id"] == new["id"]:
-                if position == new["position"]:
-                    self.SetActive(position, {**new, "key": card["key"]})
+                if channel == new["channel"]:
+                    self.SetActive(channel, {**new, "key": card["key"]})
                 else:
-                    self.HidePosition(position)
+                    self.HideChannel(channel)
         if row is None:
             self.Rebuild()
         elif "image" in changes:
@@ -445,9 +533,16 @@ class LowerThirdWidget(QDockWidget):
     def ImportImage(self, path):
         """Copies a picture where layouts can load it, and returns its path
         from HyperDrive's folder"""
+        with open(path, "rb") as file:
+            return self.SaveImage(os.path.basename(path), file.read())
+
+    def SaveImage(self, name, data):
+        """Saves a picture (its file's name and bytes) where layouts can
+        load it, and returns its path from HyperDrive's folder"""
         os.makedirs(IMAGES_DIR, exist_ok=True)
-        name = f"{uuid.uuid4().hex[:8]}_{os.path.basename(path)}"
-        shutil.copyfile(path, f"{IMAGES_DIR}/{name}")
+        name = f"{uuid.uuid4().hex[:8]}_{os.path.basename(name)}"
+        with open(f"{IMAGES_DIR}/{name}", "wb") as file:
+            file.write(data)
         return f"{IMAGES_DIR.removeprefix('./')}/{name}"
 
     # =====================================================
@@ -465,18 +560,18 @@ class LowerThirdWidget(QDockWidget):
     # =====================================================
     # SHOWING AND HIDING
     # =====================================================
-    def SetActive(self, position, card):
-        self.active[position] = card
-        StateManager.Set(f"lower_third.active.{position}", card)
+    def SetActive(self, channel, card):
+        self.active[channel] = card
+        StateManager.Set(f"lower_third.active.{channel}", card)
         self.Refresh()
 
     def Show(self, card):
-        """Shows a lower third in its position, instead of the one there.
+        """Shows a lower third in its channel, instead of the one there.
         By hand: the playlist stops if that's where its own is. False when
         it has no text."""
-        if not (card["title"] or card["subtitle"]):
+        if not (card["title"] or card["subtitle"]) or card["channel"] not in self.active:
             return False
-        if self.playing and card["position"] == self.playPosition:
+        if self.playing and card["channel"] == self.playChannel:
             self.SetPlaying(False)
         self._Show(card)
         return True
@@ -485,39 +580,39 @@ class LowerThirdWidget(QDockWidget):
         # A new key each time, which the layout animates it in for: changes
         # to the one on screen keep theirs
         self.shown += 1
-        position = card["position"]
-        self.timers[position].stop()
+        channel = card["channel"]
+        self.Timer(channel).stop()
         if card["seconds"]:
-            self.timers[position].start(card["seconds"] * 1000)
-        self.SetActive(position, {**card, "key": self.shown})
+            self.Timer(channel).start(card["seconds"] * 1000)
+        self.SetActive(channel, {**card, "key": self.shown})
 
     def IsUp(self, card):
-        active = self.active[card["position"]]
+        active = self.active.get(card["channel"])
         return active is not None and active["id"] == card["id"]
 
     def Toggle(self, card):
-        return self.HidePosition(card["position"]) if self.IsUp(card) else self.Show(card)
+        return self.HideChannel(card["channel"]) if self.IsUp(card) else self.Show(card)
 
-    def HidePosition(self, position):
-        """Hides the lower third in a position, and stops the playlist if
+    def HideChannel(self, channel):
+        """Hides the lower third in a channel, and stops the playlist if
         it's its own"""
-        if self.playing and position == self.playPosition:
+        if self.playing and channel == self.playChannel:
             self.SetPlaying(False)
-        self.timers[position].stop()
-        self.SetActive(position, None)
+        self.Timer(channel).stop()
+        self.SetActive(channel, None)
         return True
 
     def Hide(self):
         """Hides them all, and stops the playlist"""
         self.SetPlaying(False)
-        for position in POSITIONS:
-            self.HidePosition(position)
+        for channel in self.active:
+            self.HideChannel(channel)
 
-    def TimeUp(self, position):
-        if self.playing and position == self.playPosition:
+    def TimeUp(self, channel):
+        if self.playing and channel == self.playChannel:
             self.Next()
         else:
-            self.HidePosition(position)
+            self.HideChannel(channel)
 
     # =====================================================
     # PLAYLIST
@@ -525,7 +620,7 @@ class LowerThirdWidget(QDockWidget):
     def SetPlaying(self, playing):
         self.playing = playing
         if not playing:
-            self.playPosition = None
+            self.playChannel = None
         StateManager.Set("lower_third.playing", playing)
         self.Refresh()
 
@@ -539,17 +634,17 @@ class LowerThirdWidget(QDockWidget):
 
     def StopPlaying(self):
         """Stops the playlist and hides its lower third"""
-        position = self.playPosition
+        channel = self.playChannel
         self.SetPlaying(False)
-        if position:
-            self.HidePosition(position)
+        if channel:
+            self.HideChannel(channel)
 
     def Looped(self):
         """The playlist: the ones with Loop checked that have text"""
         return [cue for cue in self.cues if cue["loop"] and (cue["title"] or cue["subtitle"])]
 
     def Next(self):
-        """Shows the playlist's next lower third in its position, for its
+        """Shows the playlist's next lower third in its channel, for its
         duration or PLAYLIST_SECONDS, and hides the last one if it was in
         another"""
         looped = self.Looped()
@@ -560,10 +655,10 @@ class LowerThirdWidget(QDockWidget):
         seconds = cue["seconds"] or PLAYLIST_SECONDS
         if len(looped) == 1 and self.IsUp(cue):
             # The only one stays, rather than leave and come back
-            return self.timers[cue["position"]].start(seconds * 1000)
-        last, self.playPosition = self.playPosition, cue["position"]
-        if last and last != self.playPosition:
-            self.timers[last].stop()
+            return self.Timer(cue["channel"]).start(seconds * 1000)
+        last, self.playChannel = self.playChannel, cue["channel"]
+        if last and last != self.playChannel:
+            self.Timer(last).stop()
             self.SetActive(last, None)
         self._Show({**cue, "seconds": seconds})
 
@@ -571,14 +666,19 @@ class LowerThirdWidget(QDockWidget):
     # WEB ACTIONS
     # =====================================================
     def State(self):
-        return {"active": self.active, "playing": self.playing, "presets": self.Named()}
+        return {
+            "active": self.active,
+            "playing": self.playing,
+            "presets": self.Named(),
+            "channels": self.channels,
+        }
 
     def Run(self, action, preset=None, values=None):
         """show, hide or toggle, for a web action. What: one of the list
         (preset: its id, its number from 1 or its name), else the lower
         third in values, when it has text. toggle hides it if it's on
         screen and shows it otherwise. hide without either hides
-        values["position"]'s, or all of them. playlist-on and playlist-off
+        values["channel"]'s, or all of them. playlist-on and playlist-off
         start and stop the playlist, and playlist does the one that applies.
         Returns an error and its HTTP status, or None."""
         values = {k: v for k, v in (values or {}).items() if v is not None}
@@ -603,13 +703,13 @@ class LowerThirdWidget(QDockWidget):
         if card is None:
             if action == "show" or (action == "toggle" and not any(self.active.values())):
                 return "NOTHING_TO_SHOW", 400
-            if values.get("position") in POSITIONS:
-                self.HidePosition(values["position"])
+            if ChannelName(values.get("channel")) in self.active:
+                self.HideChannel(ChannelName(values["channel"]))
             else:
                 self.Hide()
         elif action == "hide" or (action == "toggle" and self.IsUp(card)):
             if self.IsUp(card):
-                self.HidePosition(card["position"])
+                self.HideChannel(card["channel"])
         elif not self.Show(card):
             return "NOTHING_TO_SHOW", 400
 
@@ -630,3 +730,93 @@ class LowerThirdWidget(QDockWidget):
         Copy(QApplication.translate("app", "Copy Hide All Link"), "/lower-third/hide")
         Copy(QApplication.translate("app", "Copy Play Loop Link"), "/lower-third/playlist")
         menu.exec(event.globalPos())
+
+
+class ChannelsEditor(QWidget):
+    """The settings' page of the lower third channels: their names, and the
+    position, style, color and duration lower thirds added to each start
+    with. Saved as they're edited, and there the next time HyperDrive runs."""
+
+    def __init__(self):
+        super().__init__()
+        layout = QVBoxLayout(self)
+        self.rows = QVBoxLayout()
+        layout.addLayout(self.rows)
+        addBt = QPushButton(QApplication.translate("app", "Add a Channel"))
+        addBt.setIcon(ThemedIcon("assets/icons/plus.svg"))
+        addBt.clicked.connect(self.Add)
+        layout.addWidget(addBt, 0, Qt.AlignmentFlag.AlignLeft)
+        layout.addStretch()
+        self.Fill()
+
+    def Channels(self):
+        return [dict(channel) for channel in LowerThirdWidget.instance.channels]
+
+    def showEvent(self, event):
+        self.Fill()
+        super().showEvent(event)
+
+    def Set(self, channels, refill=True):
+        LowerThirdWidget.instance.SetChannels(channels)
+        if refill or self.Channels() != channels:
+            self.Fill()
+
+    def Add(self):
+        names = {channel["name"] for channel in self.Channels()}
+        number = next(n for n in range(2, len(names) + 3) if f"channel {n}" not in names)
+        self.Set([*self.Channels(), {"name": f"channel {number}"}])
+
+    def Fill(self):
+        while self.rows.count():
+            self.rows.takeAt(0).widget().deleteLater()
+        labels = Labels()
+        for index, channel in enumerate(self.Channels()):
+
+            def Edit(key, value, index=index):
+                channels = self.Channels()
+                channels[index][key] = value
+                self.Set(channels, refill=False)
+
+            widget = QWidget()
+            row = QHBoxLayout(widget)
+            row.setContentsMargins(0, 0, 0, 0)
+            name = QLineEdit(channel["name"])
+            # main is the one layouts and links use when they name none
+            name.setEnabled(index > 0)
+            name.editingFinished.connect(lambda name=name, Edit=Edit: Edit("name", name.text()))
+            row.addWidget(name, 1)
+            for key, values in (("position", POSITIONS), ("style", STYLES)):
+                combo = QComboBox()
+                for value in values:
+                    combo.addItem(labels[value], value)
+                combo.setCurrentIndex(values.index(channel[key]))
+                combo.setToolTip(labels[key])
+                combo.currentIndexChanged.connect(
+                    lambda _, key=key, combo=combo, Edit=Edit: Edit(key, combo.currentData())
+                )
+                row.addWidget(combo)
+            color = ColorButton(color=None)
+            LevelButton(color)
+            color.setColor(channel["color"] or None)
+            color.colorChanged.connect(lambda value, Edit=Edit: Edit("color", value or ""))
+            row.addWidget(color)
+            seconds = QSpinBox()
+            seconds.setRange(0, 600)
+            seconds.setSuffix(" s")
+            seconds.setSpecialValueText(QApplication.translate("app", "Until hidden"))
+            seconds.setValue(channel["seconds"])
+            seconds.setToolTip(labels["seconds"])
+            seconds.valueChanged.connect(lambda value, Edit=Edit: Edit("seconds", value))
+            row.addWidget(seconds)
+            delete = QToolButton()
+            delete.setIcon(ThemedIcon("assets/icons/cancel.svg"))
+            delete.setToolTip(QApplication.translate("app", "Delete"))
+            LevelButton(delete)
+            delete.setEnabled(index > 0)
+            delete.clicked.connect(
+                lambda _=False, index=index: self.Set(
+                    [c for i, c in enumerate(self.Channels()) if i != index]
+                )
+            )
+            row.addWidget(delete)
+            self.rows.addWidget(widget)

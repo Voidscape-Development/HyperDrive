@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    LOWER THIRD — index.css
    The lower thirds shown from HyperDrive's Lower Third tab: a
-   card in each position (left, center, right), with a picture,
-   a title and a subtitle, in its style and color.
+   card per channel, in its position (left, center, right), with
+   a picture, a title and a subtitle, in its style and color.
    Fonts and design tokens come from ../main.css (loaded first).
    ═══════════════════════════════════════════════════════════ */
 
@@ -22,21 +22,24 @@ body {
   right: 60px;
   bottom: 60px;
   display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 16px;
   pointer-events: none;
 }
 
 .slot_center {
-  justify-content: center;
+  align-items: center;
 }
 
 .slot_right {
-  justify-content: flex-end;
+  align-items: flex-end;
 }
 
 /* Hidden until one is shown. --color is the lower third's own */
 .card {
   --accent: var(--color, var(--accent-color));
-  display: flex;
+  display: none;
   min-width: 360px;
   height: 124px;
   box-sizing: border-box;

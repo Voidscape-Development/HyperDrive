@@ -11,6 +11,7 @@ is edited in its row, and saved as you go:
 | - | - |
 | **Title**, **Subtitle** | Its text. Either can be left empty |
 | Picture | Click to pick a logo or an avatar shown on its left, right-click to remove it |
+| **Channel** | The [channel](#channels) it's shown in |
 | **Position** | Left, center or right of the bottom of the screen |
 | **Style** | **Card**, **Solid** (filled with its color) or **Text Only** |
 | Color | Its own color, instead of the [layout theme](layout-themes.md)'s accent color. Right-click to go back to the theme's |
@@ -21,20 +22,37 @@ is edited in its row, and saved as you go:
 
 Drag a row by its grip to reorder the list.
 
-One lower third can be up in each position at the same time: showing another in the same
-position replaces the one there, and leaves the other positions alone. The top of the tab
-says what's on screen, and **Hide All** clears it. Editing a lower third while it's up
-changes it on stream.
+The top of the tab says what's on screen, and **Hide All** clears it. Editing a lower
+third while it's up changes it on stream.
+
+## Channels
+
+One lower third can be up in each channel at the same time: showing another of the same
+channel replaces the one there, and leaves the other channels alone. With only the `main`
+channel, that's one lower third at a time.
+
+Add channels to show several at once, e.g. `sponsors` and `alerts` next to `main`. A
+channel isn't a place on screen: two channels can both show a lower third on the left,
+which then stack, and one channel's lower thirds can be in different positions.
+
+**Channels...** opens [Settings › Lower Third Channels](hyperdrive://open/settings/lower-third),
+where channels are added, renamed and deleted. Each has the position, style, color and
+duration that lower thirds added to it start with: with more than one channel, **Add**
+asks which one. The channels are kept in the settings, so they're there, set up the same,
+every time HyperDrive starts. Deleting a channel moves its lower thirds to `main`.
+
+A page of the layout shows every channel, or only one with `?channel=<name>` in its URL:
+a scene can get only the sponsors', or two scenes different lower thirds in the same spot.
 
 ## Playlist
 
 **Play Loop** shows the lower thirds with **Loop** checked one after the other, in the
 list's order and over and over: sponsor reads, announcements, the schedule. Each is shown
-in its own position, for its own duration (8 seconds for one set to **Until hidden**).
+in its own channel, for its own duration (8 seconds for one set to **Until hidden**).
 
 The playlist stops when you click **Play Loop** again or **Hide All**, or show or hide a
-lower third yourself in the position its current one is in. Lower thirds in the other
-positions can be shown and hidden while it plays.
+lower third yourself in the channel its current one is in. Lower thirds in the other
+channels can be shown and hidden while it plays.
 
 ## Tokens
 
@@ -62,7 +80,8 @@ list, is lit while it's on screen, and hides it when pressed again. A key can al
 them all, or start and stop the playlist.
 
 The [web dashboard](web-pages.md#the-dashboard) has a Lower Third section with the same
-list, edited and shown from a browser. Pictures are picked in HyperDrive.
+list, edited and shown from a browser. Clicking a lower third's picture there sends one
+from that device (10 MB at most). Channels are set up in HyperDrive.
 
 For other tools (Stream Deck's *Website* action, Bitfocus Companion…), right-click a row
 and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links are:
@@ -70,11 +89,11 @@ and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links ar
 | Link | |
 | - | - |
 | `/lower-third/show?preset=<which>` | Shows one of the list, by its id (what the copied links use), its number in the list (from 1) or its title and subtitle as `Title — Subtitle` |
-| `/lower-third/show?title=<text>&subtitle=<text>` | Shows any text, tokens included. Optional: `seconds=<n>`, `position=left\|center\|right`, `style=default\|solid\|minimal`, `color=<rrggbb>`, `image=<URL or path from HyperDrive's folder>` |
+| `/lower-third/show?title=<text>&subtitle=<text>` | Shows any text, tokens included. Optional: `channel=<name>` (`main` without it), `seconds=<n>`, `position=left\|center\|right`, `style=default\|solid\|minimal`, `color=<rrggbb>`, `image=<URL or path from HyperDrive's folder>` |
 | `/lower-third/toggle?...` | The same two, but hides it if it's the one on screen |
-| `/lower-third/hide?...` | Hides that one if it's on screen. With only `position=`, whichever is there; with nothing, all of them, and stops the playlist |
+| `/lower-third/hide?...` | Hides that one if it's on screen. With only `channel=`, whichever is there; with nothing, all of them, and stops the playlist |
 | `/lower-third/playlist` | Starts the playlist, or stops it. `/lower-third/playlist-on` and `/lower-third/playlist-off` do one or the other |
-| `/lower-third` | What's on screen and the list: `{"active": {"left", "center", "right"}, "playing", "presets": [...]}`, each lower third as `{"id", "name", "title", "subtitle", "seconds", "position", "style", "color", "image", "loop"}` or `null` |
+| `/lower-third` | What's on screen and the list: `{"active": {"<channel>": ...}, "playing", "presets": [...], "channels": [...]}`, each lower third as `{"id", "name", "title", "subtitle", "channel", "seconds", "position", "style", "color", "image", "loop"}` or `null` |
 
 Each answers like `/lower-third`, or with an error and nothing changed: `404` for one that
 isn't in the list, `400` when there's nothing to show. Over socket.io, emit `lower_third`
@@ -83,7 +102,7 @@ with `{"action": "show", "preset": 1}`. See [Remote control](remote-control.md).
 ## In OBS
 
 Add `layout/lower_third/index.html` to OBS once (see [OBS setup](obs-setup.md)): it's
-empty while no lower third is shown. `?position=left`, `center` or `right` in its URL
-shows only that position's, for a scene where the others would cover something.
+empty while no lower third is shown. `?channel=<name>` in its URL shows only that
+[channel](#channels)'s.
 
 For a player's or the commentators' names and socials, use the `socials` layouts instead.
