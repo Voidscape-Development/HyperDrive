@@ -1042,16 +1042,17 @@ class WebServerActions(QObject):
     # =====================================================
     # LOWER THIRD
     # =====================================================
-    # action is "show", "hide", "toggle" or None to only answer what's on
-    # screen and the presets (see LowerThirdWidget.Run)
-    def lower_third(self, action=None, preset=None, title=None, subtitle=None, seconds=None):
+    # action is "show", "hide", "toggle", "playlist"... or None to only
+    # answer what's on screen and the list (see LowerThirdWidget.Run)
+    def lower_third(self, action=None, preset=None, *values):
         from .LowerThirdWidget import LowerThirdWidget
 
         widget = LowerThirdWidget.instance
         if widget is None:
             return "NO_LOWER_THIRD", 503
         if action is not None:
-            error = widget.Run(action, preset, title, subtitle, seconds)
+            fields = ("title", "subtitle", "seconds", "position", "style", "color", "image")
+            error = widget.Run(action, preset, dict(zip(fields, values)))
             if error:
                 return error
         return widget.State()

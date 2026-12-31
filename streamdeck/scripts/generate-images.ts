@@ -31,7 +31,7 @@ const actions: Record<string, { icon: IconName; key: Look }> = {
 	"team-color": { icon: "color", key: { swatch: "#e54c4c", bottom: "Team 1" } },
 	"load-set": { icon: "queue", key: { icon: "queue", bottom: "Load next" } },
 	display: { icon: "eye", key: { icon: "eye", bottom: "Display" } },
-	"lower-third": { icon: "lowerThird", key: { icon: "lowerThird", top: "Lower third", bottom: "What's typed" } },
+	"lower-third": { icon: "lowerThird", key: { icon: "lowerThird", top: "Lower third", bottom: "Welcome" } },
 	"layout-theme": { icon: "palette", key: { icon: "palette", top: "Theme", main: "Default" } },
 	"battle-score": { icon: "stocks", key: { icon: "plus", top: "Team 1", main: "—" } },
 	"battle-player": { icon: "next", key: { icon: "next", bottom: "Next player" } },

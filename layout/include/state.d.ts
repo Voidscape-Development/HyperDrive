@@ -852,31 +852,36 @@ declare namespace HDState {
   }
 
   interface LowerThirdCard {
+    /** Of the one in the list it is, or of its text when it's none of them */
+    id?: string | null;
+    /** As typed, tokens included (`{p1}`): the layout fills them in */
     title?: string | null;
     subtitle?: string | null;
-    [key: string]: any;
-  }
-
-  interface LowerThirdPreset {
-    title?: string | null;
-    subtitle?: string | null;
-    /** The title and subtitle, which links and the Stream Deck pick it by */
-    name?: string | null;
     /** How long it's shown, `0` until it's hidden */
     seconds?: number | null;
+    position?: "left" | "center" | "right" | null;
+    style?: "default" | "solid" | "minimal" | null;
+    /** `"#rrggbb"`, or `""` for the accent color of the layout theme */
+    color?: string | null;
+    /** A picture: a path from the folder of HyperDrive or a URL, `""` without one */
+    image?: string | null;
     /** In the playlist */
     loop?: boolean | null;
+    /** In `active`: changes each time one is shown, not when the one on screen is edited */
+    key?: number | null;
+    /** In `presets`: the title and subtitle */
+    name?: string | null;
     [key: string]: any;
   }
 
   /** The Lower Third window. */
   interface LowerThird {
-    /** The one on screen, `null` when there's none */
-    active?: LowerThirdCard | null;
-    /** The playlist is on: the presets in it take turns */
+    /** The one on screen in each position (`left`, `center`, `right`), `null` without one */
+    active?: Record<string, LowerThirdCard | null> | null;
+    /** The playlist is on: the ones in it take turns */
     playing?: boolean | null;
-    /** The ones saved, in the window's order */
-    presets?: LowerThirdPreset[] | null;
+    /** The list, in the window's order */
+    presets?: LowerThirdCard[] | null;
     [key: string]: any;
   }
 

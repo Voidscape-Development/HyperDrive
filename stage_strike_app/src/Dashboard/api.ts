@@ -68,10 +68,18 @@ const seg = (value: string) => encodeURIComponent(value);
 // TYPES
 // =====================================================
 export interface LowerThirdCard {
+    id: string;
+    name: string;
     title: string;
     subtitle: string;
     // 0: until it's hidden
     seconds: number;
+    position: "left" | "center" | "right";
+    style: "default" | "solid" | "minimal";
+    // "": the layout theme's accent color
+    color: string;
+    image: string;
+    loop: boolean;
 }
 
 export interface JobStatus {
@@ -198,12 +206,12 @@ export const dashboard = {
     },
 
     lowerThird: {
-        // What: a preset's number (from 1), a card, or what's typed in HyperDrive
-        run: (action: "show" | "hide" | "toggle" | "playlist", what: Partial<LowerThirdCard> & {preset?: number} = {}) =>
+        // What: one of the list (preset: its id), else a card; hide without either hides them all
+        run: (action: "show" | "hide" | "toggle" | "playlist", what: Partial<LowerThirdCard> & {preset?: string} = {}) =>
             getAction(`/lower-third/${action}?${new URLSearchParams(Object.entries(what).map(([k, v]) => [k, String(v)]))}`),
-        savePreset: (card: LowerThirdCard) => post(d("/lower-third/presets"), card),
-        deletePreset: (number: number) => del(d(`/lower-third/presets/${number}`)),
-        setLoop: (number: number, loop: boolean) => post(d(`/lower-third/presets/${number}/loop`), {loop}),
+        add: (card: Partial<LowerThirdCard> = {}) => post(d("/lower-third/presets"), card),
+        edit: (id: string, changes: Partial<LowerThirdCard>) => post(d(`/lower-third/presets/${seg(id)}`), changes),
+        remove: (id: string) => del(d(`/lower-third/presets/${seg(id)}`)),
     },
 
     streamQueue: {

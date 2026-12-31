@@ -271,18 +271,17 @@ export const lowerThirdPreset = (s: LowerThirdSettings): string | undefined =>
 export function lowerThirdKey(t: Translate, s: LowerThirdSettings, state: State): Look {
 	const active = hd.lowerThirdActive(state);
 	const top = t("lowerThird");
-	if (s.what === "hide") {
-		return { icon: "eyeOff", top, bottom: t("hide") };
-	}
 	if (s.what === "playlist") {
 		const playing = hd.lowerThirdPlaying(state);
 		return { icon: "play", top, bottom: t("lowerThirdPlaylist"), state: playing === undefined ? undefined : playing ? "on" : "off" };
 	}
 	const name = lowerThirdPreset(s);
+	if (name === undefined) {
+		return { icon: "eyeOff", top, bottom: t("hide") };
+	}
 	const preset = hd.lowerThirdPresets(state).find((x) => x.name === name);
-	// What's typed is lit while any is up: pressing it hides that one
-	const up = name === undefined ? !!active : !!active && active.title === preset?.title && active.subtitle === preset?.subtitle;
-	return { icon: "lowerThird", top, bottom: name ?? t("lowerThirdTyped"), state: active === undefined ? undefined : up ? "on" : "off" };
+	const up = !!preset && !!active?.some((x) => x.id === preset.id);
+	return { icon: "lowerThird", top, bottom: name, state: active === undefined ? undefined : up ? "on" : "off" };
 }
 
 // ---------------------------------------------------------------------------

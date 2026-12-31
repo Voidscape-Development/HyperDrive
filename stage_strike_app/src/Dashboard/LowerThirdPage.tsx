@@ -1,40 +1,90 @@
 import React from "react";
-import {Play, Square, Trash2} from "lucide-react";
+import {Play, Plus, Square, Trash2} from "lucide-react";
 import {toast} from "sonner";
 import {dashboard, type LowerThirdCard} from "./api";
 import {useHd} from "./stateTypes";
-import {EmptyState, PageBody, PageHeader, Panel, useOptimistic} from "./ui";
+import {EmptyState, PageBody, PageHeader, Panel} from "./ui";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
-import {Label} from "@/components/ui/label";
+import {Select, SelectContent, SelectItem, SelectTrigger, SelectValue} from "@/components/ui/select";
 import {Switch} from "@/components/ui/switch";
 
 const TOKENS = ["p1", "p2", "score1", "score2", "phase", "match", "best_of", "tournament", "event", "c1", "c2"];
+const POSITIONS = {left: "Left", center: "Center", right: "Right"};
+const STYLES = {default: "Card", solid: "Solid", minimal: "Text Only"};
+// A lower third's own color is "" until one is picked: the picker needs one
+const NO_COLOR = "#888888";
 
 const failed = () => toast.error("Couldn't do it.");
 
-function PresetRow({number, preset, up}: {number: number; preset: LowerThirdCard & {name: string; loop: boolean}; up: boolean}) {
-    const [loop, setLoop] = useOptimistic(preset.loop);
+/** A text of a lower third, saved when it's done being typed */
+function Text({cue, field, onFocus}: {cue: LowerThirdCard; field: "title" | "subtitle" | "seconds"; onFocus?: (input: HTMLInputElement) => void}) {
+    // Not on every state update: that would undo what's being typed
+    const saved = String(cue[field]);
+    const [value, setValue] = React.useState(saved);
+    React.useEffect(() => setValue(saved), [saved]);
+    const seconds = field === "seconds";
     return (
-        <div className="flex min-h-13 items-center gap-3 border-b px-4 last:border-0">
-            <Switch
-                aria-label={`${preset.name} in the playlist`}
-                title="In the playlist"
-                checked={loop}
-                onCheckedChange={(on) => {
-                    setLoop(on);
-                    dashboard.lowerThird.setLoop(number, on).catch(failed);
+        <Input
+            aria-label={seconds ? "Seconds (0: until hidden)" : field === "title" ? "Title" : "Subtitle"}
+            title={seconds ? "Seconds on screen (0: until hidden)" : undefined}
+            placeholder={seconds ? undefined : field === "title" ? "Title" : "Subtitle"}
+            type={seconds ? "number" : "text"}
+            min={0}
+            max={600}
+            className={seconds ? "w-20" : "min-w-32 flex-1"}
+            value={value}
+            onFocus={(e) => onFocus?.(e.target)}
+            onChange={(e) => setValue(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && e.currentTarget.blur()}
+            onBlur={() => {
+                const next = seconds ? Math.max(0, Math.floor(Number(value)) || 0) : value.trim();
+                if (next !== cue[field]) {
+                    dashboard.lowerThird.edit(cue.id, {[field]: next}).catch(failed);
+                }
+            }}
+        />
+    );
+}
+
+function Pick<T extends string>({label, value, names, onPick}: {label: string; value: T; names: Record<T, string>; onPick: (value: T) => void}) {
+    return (
+        <Select value={value} onValueChange={(v) => onPick(v as T)}>
+            <SelectTrigger aria-label={label} title={label} className="w-28"><SelectValue/></SelectTrigger>
+            <SelectContent>
+                {Object.entries<string>(names).map(([key, name]) => <SelectItem key={key} value={key}>{name}</SelectItem>)}
+            </SelectContent>
+        </Select>
+    );
+}
+
+function Row({cue, up, onFocus}: {cue: LowerThirdCard; up: boolean; onFocus: (input: HTMLInputElement) => void}) {
+    const edit = (changes: Partial<LowerThirdCard>) => dashboard.lowerThird.edit(cue.id, changes).catch(failed);
+    return (
+        <div className="flex flex-wrap items-center gap-2 border-b px-4 py-2 last:border-0">
+            <Text cue={cue} field="title" onFocus={onFocus}/>
+            <Text cue={cue} field="subtitle" onFocus={onFocus}/>
+            <Pick label="Position" value={cue.position} names={POSITIONS} onPick={(position) => edit({position})}/>
+            <Pick label="Style" value={cue.style} names={STYLES} onPick={(style) => edit({style})}/>
+            <input
+                type="color"
+                aria-label="Color"
+                title="Its color (right-click: the layout theme's accent)"
+                className="size-8 cursor-pointer rounded border bg-transparent"
+                style={{opacity: cue.color ? 1 : 0.4}}
+                value={cue.color || NO_COLOR}
+                onChange={(e) => e.target.value !== (cue.color || NO_COLOR) && edit({color: e.target.value})}
+                onContextMenu={(e) => {
+                    e.preventDefault();
+                    edit({color: ""});
                 }}
             />
-            <span className="flex min-w-0 flex-1 flex-col leading-snug">
-                <span className="truncate text-[13px] font-semibold">{preset.title || preset.subtitle}</span>
-                {preset.title && preset.subtitle && <span className="truncate text-xs text-muted-foreground">{preset.subtitle}</span>}
-            </span>
-            <span className="text-xs text-muted-foreground">{preset.seconds ? `${preset.seconds} s` : "Until hidden"}</span>
-            <Button variant={up ? "default" : "secondary"} size="sm" className="w-16" onClick={() => dashboard.lowerThird.run("toggle", {preset: number}).catch(failed)}>
+            <Text cue={cue} field="seconds"/>
+            <Switch aria-label={`${cue.name} in the loop`} title="In the loop" checked={cue.loop} onCheckedChange={(loop) => edit({loop})}/>
+            <Button variant={up ? "default" : "secondary"} size="sm" className="w-16" onClick={() => dashboard.lowerThird.run("toggle", {preset: cue.id}).catch(failed)}>
                 {up ? "Hide" : "Show"}
             </Button>
-            <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={`Delete ${preset.name}`} title="Delete Preset" onClick={() => dashboard.lowerThird.deletePreset(number).catch(failed)}>
+            <Button variant="ghost" size="icon-sm" className="text-muted-foreground" aria-label={`Delete ${cue.name}`} title="Delete" onClick={() => dashboard.lowerThird.remove(cue.id).catch(failed)}>
                 <Trash2/>
             </Button>
         </div>
@@ -42,87 +92,59 @@ function PresetRow({number, preset, up}: {number: number; preset: LowerThirdCard
 }
 
 /**
- * Lower Third: a title and subtitle shown by the lower_third layout, the
- * presets, and the playlist that shows them one after the other.
+ * Lower Third: the list of lower thirds the lower_third layout shows, each
+ * edited in place and shown by its own button, one per position, and the
+ * loop that shows them one after the other. Pictures are picked in HyperDrive.
  */
 export default function LowerThirdPage() {
     const lowerThird = useHd((s) => s.lower_third);
-    const active = lowerThird?.active ?? null;
-    const presets = lowerThird?.presets ?? [];
+    const cues = lowerThird?.presets ?? [];
     const playing = lowerThird?.playing ?? false;
-    const [card, setCard] = React.useState<LowerThirdCard>({title: "", subtitle: "", seconds: 8});
-    const [field, setField] = React.useState<"title" | "subtitle">("title");
-    const empty = !card.title.trim() && !card.subtitle.trim();
+    const up = Object.values(lowerThird?.active ?? {}).filter((card) => !!card);
+    // Where a token goes: the text last typed in
+    const text = React.useRef<HTMLInputElement | null>(null);
 
-    const show = (e: React.FormEvent) => {
-        e.preventDefault();
-        if (!empty) {
-            dashboard.lowerThird.run("show", card).catch(failed);
+    const insert = (token: string) => {
+        const input = text.current;
+        if (!input?.isConnected) {
+            toast.info("Click a title or a subtitle first.");
+            return;
         }
+        // Through the input's own setter, so React sees the change, then saved on blur
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, `${input.value}{${token}}`);
+        input.dispatchEvent(new Event("input", {bubbles: true}));
+        input.focus();
     };
 
     return (
         <PageBody>
-            <PageHeader title="Lower Third" description="A title and subtitle on stream, through the lower_third layout.">
-                <span className={active ? "text-[13px] font-semibold text-live" : "text-[13px] text-muted-foreground"}>
-                    {active ? `On screen: ${[active.title, active.subtitle].filter(Boolean).join(" — ")}` : "Nothing on screen"}
+            <PageHeader title="Lower Third" description="Titles on stream, through the lower_third layout. One can be up in each position.">
+                <span className={up.length ? "text-[13px] font-semibold text-live" : "text-[13px] text-muted-foreground"}>
+                    {up.length ? `On screen: ${up.map((card) => [card.title, card.subtitle].filter(Boolean).join(" — ")).join(" · ")}` : "Nothing on screen"}
                 </span>
-                <Button variant="secondary" disabled={!active} onClick={() => dashboard.lowerThird.run("hide").catch(failed)}>Hide</Button>
+                <Button variant={playing ? "default" : "outline"} disabled={!playing && !cues.some((cue) => cue.loop)} onClick={() => dashboard.lowerThird.run("playlist").catch(failed)}>
+                    {playing ? <><Square/>Stop Loop</> : <><Play/>Play Loop</>}
+                </Button>
+                <Button variant="secondary" disabled={!up.length} onClick={() => dashboard.lowerThird.run("hide").catch(failed)}>Hide All</Button>
             </PageHeader>
 
-            <div className="grid grid-cols-1 items-start gap-4 xl:grid-cols-2">
-                <Panel title="Show a Lower Third">
-                    <form onSubmit={show} className="flex flex-col gap-3">
-                        {(["title", "subtitle"] as const).map((key) => (
-                            <div key={key} className="flex flex-col gap-1.5">
-                                <Label htmlFor={`lower-third-${key}`}>{key === "title" ? "Title" : "Subtitle"}</Label>
-                                <Input id={`lower-third-${key}`} value={card[key]} onFocus={() => setField(key)} onChange={(e) => setCard({...card, [key]: e.target.value})}/>
-                            </div>
-                        ))}
-                        <div className="flex flex-wrap gap-1.5">
-                            {TOKENS.map((token) => (
-                                <Button key={token} type="button" variant="outline" size="xs" className="font-mono" title="Filled in by the layout, and follows the scoreboard" onClick={() => setCard({...card, [field]: `${card[field]}{${token}}`})}>
-                                    {`{${token}}`}
-                                </Button>
-                            ))}
-                        </div>
-                        <div className="flex flex-wrap items-end gap-2">
-                            <div className="flex flex-col gap-1.5">
-                                <Label htmlFor="lower-third-seconds">Seconds (0: until hidden)</Label>
-                                <Input id="lower-third-seconds" type="number" min={0} max={600} className="w-32" value={card.seconds} onChange={(e) => setCard({...card, seconds: Math.max(0, Math.floor(Number(e.target.value)) || 0)})}/>
-                            </div>
-                            <Button type="submit" disabled={empty}>Show</Button>
-                            <Button type="button" variant="secondary" disabled={empty} onClick={() => dashboard.lowerThird.savePreset(card).catch(() => toast.error("Couldn't save it: it may already be a preset."))}>
-                                Save as Preset
-                            </Button>
-                        </div>
-                    </form>
-                </Panel>
-
-                <Panel
-                    title="Presets"
-                    bodyClassName="p-0"
-                    action={
-                        <Button variant={playing ? "default" : "outline"} size="sm" disabled={!playing && !presets.some((p) => p.loop)} onClick={() => dashboard.lowerThird.run("playlist").catch(failed)}>
-                            {playing ? <><Square/>Stop Playlist</> : <><Play/>Play Presets</>}
+            <Panel
+                title="Lower Thirds"
+                bodyClassName="p-0"
+                action={<Button size="sm" onClick={() => dashboard.lowerThird.add().catch(failed)}><Plus/>Add</Button>}
+            >
+                <div className="flex flex-wrap items-center gap-1.5 border-b px-4 py-3">
+                    <span className="mr-1 text-xs text-muted-foreground">Follows the scoreboard:</span>
+                    {TOKENS.map((token) => (
+                        <Button key={token} variant="outline" size="xs" className="font-mono" onMouseDown={(e) => e.preventDefault()} onClick={() => insert(token)}>
+                            {`{${token}}`}
                         </Button>
-                    }
-                >
-                    <p className="border-b px-4 py-3 text-xs text-muted-foreground">
-                        The playlist shows the switched-on presets one after the other, each for its duration, until one is shown or hidden by hand.
-                    </p>
-                    {presets.length === 0
-                        ? <div className="p-4"><EmptyState>No presets yet.</EmptyState></div>
-                        : presets.map((preset, i) => (
-                            <PresetRow
-                                key={`${i}-${preset.name}`}
-                                number={i + 1}
-                                preset={preset}
-                                up={!!active && active.title === preset.title && active.subtitle === preset.subtitle}
-                            />
-                        ))}
-                </Panel>
-            </div>
+                    ))}
+                </div>
+                {cues.length === 0
+                    ? <div className="p-4"><EmptyState>No lower thirds yet. Add one, then type its title.</EmptyState></div>
+                    : cues.map((cue) => <Row key={cue.id} cue={cue} up={up.some((card) => card.id === cue.id)} onFocus={(input) => (text.current = input)}/>)}
+            </Panel>
         </PageBody>
     );
 }

@@ -732,14 +732,19 @@ ACTIONS: tuple[Action, ...] = (
             InQuery("title"),
             InQuery("subtitle"),
             InQuery("seconds", parse=WholeNumber),
+            InQuery("position"),
+            InQuery("style"),
+            InQuery("color"),
+            InQuery("image"),
         ),
         gui=True,
         http=(GET("/lower-third"), LINK("/lower-third/{action}")),
         socket="lower_third",
-        doc="The lower third on screen and the presets, after action (show, hide or toggle) "
-        "if there's one: ?preset=<number or name>, else ?title=&subtitle=&seconds=, else "
-        "what's typed in the Lower Third tab. playlist, playlist-on and playlist-off "
-        "toggle, start and stop the playlist",
+        doc="The lower thirds on screen and the list, after action (show, hide or toggle) "
+        "if there's one: ?preset=<id, number or name> for one of the list, else "
+        "?title=&subtitle=&seconds=&position=&style=&color=&image=. hide without either "
+        "hides ?position='s, or all of them. playlist, playlist-on and playlist-off toggle, "
+        "start and stop the playlist",
     ),
     # =====================================================
     # LAYOUT THEMES

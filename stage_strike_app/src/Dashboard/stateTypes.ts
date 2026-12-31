@@ -1,3 +1,4 @@
+import type {LowerThirdCard} from "./api";
 import {useSelector} from "react-redux";
 import type {ReduxState} from "../redux/store";
 import type {HDCharacterSelections, HDPlayerInfo, HDState} from "../backendDataTypes";
@@ -13,9 +14,10 @@ export interface DisplayState {
 }
 
 export interface LowerThirdState {
-    active?: {title: string; subtitle: string} | null;
+    // The one on screen in each position
+    active?: Record<string, LowerThirdCard | null>;
     playing?: boolean;
-    presets?: {name: string; title: string; subtitle: string; seconds: number; loop: boolean}[];
+    presets?: LowerThirdCard[];
 }
 
 export interface QueueSet {

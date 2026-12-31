@@ -291,15 +291,16 @@ class DashboardActions:
     # Lower third (showing and hiding is /lower-third/..., as for a Stream Deck)
     @gui_thread_sync
     def lower_third_presets(self, change, *args):
-        """Saves a preset (add), deletes the one at a position from 1
-        (delete), or puts it in or out of the playlist (loop)"""
+        """Adds a lower third to the list (add), deletes one (delete) or
+        changes its fields (edit). Which: its id, or its number from 1"""
         from .LowerThirdWidget import LowerThirdWidget
 
         widget = LowerThirdWidget.instance
-        done = {"add": widget.SavePreset, "delete": widget.DeletePreset, "loop": widget.SetLoop}[
-            change
-        ](*args)
-        return widget.State() if done else ("NOT_DONE", 400)
+        try:
+            done = {"add": widget.Add, "delete": widget.Delete, "edit": widget.Edit}[change](*args)
+        except (TypeError, ValueError):
+            return "BAD_VALUE", 400
+        return widget.State() if done else ("NOT_DONE", 404)
 
     # Stream queue
     def _Queue(self):
@@ -936,28 +937,17 @@ async def display_refresh_folders():
 # Lower third
 @router.post("/lower-third/presets")
 async def lower_third_add_preset(request: Request):
-    data = await body(request)
-    try:
-        card = {
-            "title": str(data.get("title") or "").strip(),
-            "subtitle": str(data.get("subtitle") or "").strip(),
-            "seconds": max(int(data.get("seconds") or 0), 0),
-        }
-    except (TypeError, ValueError):
-        raise HTTPException(status_code=400, detail="BAD_SECONDS")
-    return await call(actions.lower_third_presets, "add", card)
+    return await call(actions.lower_third_presets, "add", await body(request))
 
 
-@router.delete("/lower-third/presets/{number}")
-async def lower_third_delete_preset(number: int):
-    return await call(actions.lower_third_presets, "delete", number - 1)
+@router.post("/lower-third/presets/{preset}")
+async def lower_third_edit_preset(preset: str, request: Request):
+    return await call(actions.lower_third_presets, "edit", preset, await body(request))
 
 
-@router.post("/lower-third/presets/{number}/loop")
-async def lower_third_loop_preset(number: int, request: Request):
-    return await call(
-        actions.lower_third_presets, "loop", number - 1, (await body(request)).get("loop") is True
-    )
+@router.delete("/lower-third/presets/{preset}")
+async def lower_third_delete_preset(preset: str):
+    return await call(actions.lower_third_presets, "delete", preset)
 
 
 # Stream queue

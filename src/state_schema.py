@@ -740,22 +740,31 @@ class TeamBattle(StateModel):
 
 
 class LowerThirdCard(StateModel):
-    title: str | None = None
+    id: str | None = F("Of the one in the list it is, or of its text when it's none of them")
+    title: str | None = F("As typed, tokens included (`{p1}`): the layout fills them in")
     subtitle: str | None = None
-
-
-class LowerThirdPreset(LowerThirdCard):
-    name: str | None = F("The title and subtitle, which links and the Stream Deck pick it by")
     seconds: int | None = F("How long it's shown, `0` until it's hidden")
+    position: Literal["left", "center", "right"] | None = None
+    style: Literal["default", "solid", "minimal"] | None = None
+    color: str | None = F('`"#rrggbb"`, or `""` for the accent color of the layout theme')
+    image: str | None = F(
+        'A picture: a path from the folder of HyperDrive or a URL, `""` without one'
+    )
     loop: bool | None = F("In the playlist")
+    key: int | None = F(
+        "In `active`: changes each time one is shown, not when the one on screen is edited"
+    )
+    name: str | None = F("In `presets`: the title and subtitle")
 
 
 class LowerThird(StateModel):
     """The Lower Third window."""
 
-    active: LowerThirdCard | None = F("The one on screen, `null` when there's none")
-    playing: bool | None = F("The playlist is on: the presets in it take turns")
-    presets: list[LowerThirdPreset] | None = F("The ones saved, in the window's order")
+    active: dict[str, LowerThirdCard | None] | None = F(
+        "The one on screen in each position (`left`, `center`, `right`), `null` without one"
+    )
+    playing: bool | None = F("The playlist is on: the ones in it take turns")
+    presets: list[LowerThirdCard] | None = F("The list, in the window's order")
 
 
 class LayoutTheme(StateModel):

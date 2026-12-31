@@ -72,15 +72,15 @@ describe("views", () => {
 	});
 
 	it("lights the lower third on screen", () => {
-		const presets = [{ name: "Break", title: "Break", subtitle: "" }, { name: "A — B", title: "A", subtitle: "B" }];
-		const up = (active: unknown): State => ({ lower_third: { active, presets } });
-		expect(views.lowerThirdKey(t, { what: "preset:A — B" }, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "on", bottom: "A — B" });
-		expect(views.lowerThirdKey(t, { what: "preset:Break" }, up({ title: "A", subtitle: "B" })).state).toBe("off");
-		expect(views.lowerThirdKey(t, { what: "preset:Gone" }, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "off", bottom: "Gone" });
-		// What's typed: lit while any is up
-		expect(views.lowerThirdKey(t, {}, up({ title: "A", subtitle: "B" }))).toMatchObject({ state: "on", bottom: "What's typed" });
-		expect(views.lowerThirdKey(t, {}, up(null)).state).toBe("off");
-		expect(views.lowerThirdKey(t, { what: "hide" }, up(null))).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		const presets = [{ id: "a", name: "Break", title: "Break", subtitle: "" }, { id: "b", name: "A — B", title: "A", subtitle: "B" }];
+		const up = (...ids: string[]): State => ({ lower_third: { active: { left: ids[0] ? { id: ids[0] } : null, right: ids[1] ? { id: ids[1] } : null }, presets } });
+		expect(views.lowerThirdKey(t, { what: "preset:A — B" }, up("b"))).toMatchObject({ state: "on", bottom: "A — B" });
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, up("b")).state).toBe("off");
+		// One in each position
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, up("b", "a")).state).toBe("on");
+		expect(views.lowerThirdKey(t, { what: "preset:Gone" }, up("b"))).toMatchObject({ state: "off", bottom: "Gone" });
+		expect(views.lowerThirdKey(t, { what: "hide" }, up())).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		expect(views.lowerThirdKey(t, {}, up("a"))).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
 		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: true } })).toMatchObject({ icon: "play", bottom: "Playlist", state: "on" });
 		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: false } }).state).toBe("off");
 		// A HyperDrive without lower thirds

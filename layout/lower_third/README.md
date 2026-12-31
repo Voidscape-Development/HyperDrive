@@ -1,9 +1,17 @@
 # Lower third
 
-A card with the title and subtitle typed in HyperDrive's Lower Third tab
-(`lower_third.active`): an announcement, what's up next, a guest's name and
-role. It slides in when **Show** is clicked, and out on **Hide** or when its
-duration is up.
+The lower thirds shown from HyperDrive's Lower Third tab: an announcement,
+what's up next, a guest's name and role, a sponsor. One can be on screen in
+each position, `left`, `center` and `right` (`lower_third.active.<position>`),
+each sliding in when it's shown, and out when it's hidden or its duration is
+up.
+
+Each has a title and a subtitle, and optionally:
+
+- a picture (`image`), on its left
+- a style: `default` (a card), `solid` (filled with its color) or `minimal`
+  (only the text)
+- a color of its own (`color`), instead of the layout theme's accent color
 
 Tokens in the text are filled in from the state, and follow it: `{p1}`,
 `{p2}`, `{score1}`, `{score2}`, `{phase}`, `{match}`, `{best_of}`,
@@ -18,8 +26,8 @@ lower thirds: it's empty while none is shown.
 ## Settings
 
 Set them in this folder's `settings.json`, or in the page's URL
-(`index.html?position=center`).
+(`index.html?position=left`).
 
 | Setting | Default | |
 | - | - | - |
-| `position` | `"left"` | `"left"`, `"center"` or `"right"`, along the bottom |
+| `position` | `"all"` | `"all"`, or only the lower thirds of `"left"`, `"center"` or `"right"`, e.g. for a scene where the others would cover something |

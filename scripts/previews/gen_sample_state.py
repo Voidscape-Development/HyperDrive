@@ -137,10 +137,9 @@ def set_commentary():
 
 def set_lower_third(window):
     lowerThird = window.findChildren(LowerThirdWidget)[0]
-    lowerThird.title.setText("Welcome to HyperDrive Open")
-    lowerThird.subtitle.setText("Top 8 starts at 7 PM")
-    lowerThird.seconds.setValue(0)
-    lowerThird.Show()
+    lowerThird.Run(
+        "show", None, {"title": "Welcome to HyperDrive Open", "subtitle": "Top 8 starts at 7 PM"}
+    )
 
 
 def set_player_list(window):

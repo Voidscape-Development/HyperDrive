@@ -10203,8 +10203,20 @@
   },
   "lower_third": {
     "active": {
-      "subtitle": "Top 8 starts at 7 PM",
-      "title": "Welcome to HyperDrive Open"
+      "center": null,
+      "left": {
+        "color": "",
+        "id": "sample01",
+        "image": "",
+        "key": 1,
+        "loop": false,
+        "position": "left",
+        "seconds": 0,
+        "style": "default",
+        "subtitle": "Top 8 starts at 7 PM",
+        "title": "Welcome to HyperDrive Open"
+      },
+      "right": null
     },
     "playing": false,
     "presets": []
