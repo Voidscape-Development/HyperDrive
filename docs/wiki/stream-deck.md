@@ -53,9 +53,14 @@ what's picked in HyperDrive while they're lit. A team's color is a bar along the
 
 Long names (a layout's, a lower third's, a game's) are shown whole on up to three lines,
 as big as fits, and only cut with … when that isn't enough. For a shorter name, type one
-in the key's **Label** setting, which every action has: `SB Tide` instead of
-`scoreboard - StationSquare Tide`. The label replaces the key's name and nothing else: a
-score key still shows its score under it.
+as the key's **Title** in Stream Deck: `SB Tide` instead of
+`scoreboard - StationSquare Tide`. It's drawn in the key's image in place of its name and
+nothing else: a score key still shows its score under it. Leave the title empty for the
+name HyperDrive gives. Keep Stream Deck's **Show Title** off (as it is at first), or it
+draws the title over the key as well.
+
+A dial has no title: type its name in the action's **Label** setting instead, which a
+key uses too when it has no title.
 
 ## Other controllers
 

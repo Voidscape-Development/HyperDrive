@@ -9,6 +9,7 @@ import streamDeck, {
 	type PropertyInspectorDidAppearEvent,
 	type SendToPluginEvent,
 	SingletonAction,
+	type TitleParametersDidChangeEvent,
 	type TouchTapEvent,
 	type WillAppearEvent,
 	type WillDisappearEvent,
@@ -27,7 +28,8 @@ export const HOLD_MS = 600;
 /** Items of a property inspector's select (sdpi-components' datasource) */
 export type Item = { label: string; value: string } | { label: string; children: Item[] };
 
-type Instance<T extends JsonObject> = { action: KeyAction<T> | DialAction<T>; settings: T; image?: string };
+/** title: the key's title, typed in Stream Deck */
+type Instance<T extends JsonObject> = { action: KeyAction<T> | DialAction<T>; settings: T; title?: string; image?: string };
 
 /** Every HyperDrive action, redrawn when HyperDrive's state changes */
 const registered = new Set<HyperDriveAction<JsonObject>>();
@@ -122,8 +124,8 @@ export abstract class HyperDriveAction<T extends JsonObject> extends SingletonAc
 			return;
 		}
 		const offline = hyperdrive.status !== "connected";
-		// The key's own label, typed in its settings, instead of its name
-		const label = String(instance.settings.label ?? "").trim();
+		// The key's own label instead of its name: its title in Stream Deck, or the one typed in its settings
+		const label = instance.title?.trim() || String(instance.settings.label ?? "").trim();
 		const named = <L extends Look>(look: L): L => (label ? { ...look, [look.name ?? (look.main ? "top" : "bottom")]: label } : look);
 		try {
 			if (instance.action.isDial()) {
@@ -149,7 +151,7 @@ export abstract class HyperDriveAction<T extends JsonObject> extends SingletonAc
 	// Stream Deck events
 
 	override async onWillAppear(ev: WillAppearEvent<T>): Promise<void> {
-		this.#instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings });
+		this.#instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings, title: this.#instances.get(ev.action.id)?.title });
 		await this.#draw(ev.action.id);
 	}
 
@@ -161,7 +163,18 @@ export abstract class HyperDriveAction<T extends JsonObject> extends SingletonAc
 	}
 
 	override async onDidReceiveSettings(ev: DidReceiveSettingsEvent<T>): Promise<void> {
-		this.#instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings });
+		this.#instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings, title: this.#instances.get(ev.action.id)?.title });
+		await this.#draw(ev.action.id);
+	}
+
+	/** The title was typed in Stream Deck, which doesn't draw it (ShowTitle is off): the key's image has it */
+	override async onTitleParametersDidChange(ev: TitleParametersDidChangeEvent<T>): Promise<void> {
+		const instance = this.#instances.get(ev.action.id);
+		if (instance) {
+			instance.title = ev.payload.title;
+		} else {
+			this.#instances.set(ev.action.id, { action: ev.action, settings: ev.payload.settings, title: ev.payload.title });
+		}
 		await this.#draw(ev.action.id);
 	}
 
