@@ -34,8 +34,6 @@ SETTINGS_KEY = "display_controls"
 # eye and its name
 # The window's section for the folders of added layout folders
 SECTION_ADDED = "added"
-TILE_COLUMNS = 2
-TILE_WIDTH = 170
 TILE_PADDING = 8
 TILE_GAP = 6
 
@@ -211,6 +209,11 @@ class _TileButton(QToolButton):
     def Room(self):
         return self.width() - 2 * TILE_PADDING - self.iconSize().width() - TILE_GAP
 
+    def Wanted(self):
+        """The width its whole name fits in"""
+        self.ensurePolished()
+        return self.width() - self.Room() + self.fontMetrics().horizontalAdvance(self.name) + 1
+
     def resizeEvent(self, event):
         super().resizeEvent(event)
         fits = self.fontMetrics().horizontalAdvance(self.name) <= self.Room()
@@ -263,6 +266,9 @@ class DisplayTile(QFrame):
         self.links.setPopupMode(QToolButton.ToolButtonPopupMode.InstantPopup)
         self.links.setMenu(LinksMenu(self.links, kind, name))
         layout.addWidget(self.links)
+
+    def Wanted(self):
+        return self.toggle.Wanted() + self.links.sizeHint().width()
 
     def SetShown(self, shown):
         self.toggle.setChecked(shown)
@@ -328,7 +334,7 @@ def _Style(colors, r):
 
 class DisplayControlsWidget(QDockWidget):
     # Tiles in a row, for the width it has
-    columns = TILE_COLUMNS
+    columns = 1
 
     def __init__(self, *args):
         super().__init__(*args)
@@ -452,8 +458,14 @@ class DisplayControlsWidget(QDockWidget):
         if self.Columns() != self.columns:
             self.ApplyFilter()
 
+    def TileWidth(self):
+        """As wide as the longest name needs, so that every one can be read"""
+        tiles = [tile for *_, tiles in self.sections.values() for tile in tiles.values()]
+        return max((tile.Wanted() for tile in tiles), default=1)
+
     def Columns(self):
-        return max(TILE_COLUMNS, self.widget().width() // TILE_WIDTH)
+        spacing = self.sections[KIND_FOLDER][2].spacing()
+        return max(1, (self.widget().width() + spacing) // (self.TileWidth() + spacing))
 
     def showEvent(self, event):
         # The theme may have changed while this was closed
@@ -507,12 +519,14 @@ class DisplayControlsWidget(QDockWidget):
         """Lays out the tiles the filter leaves, by name"""
         text = self.filter.text().strip().lower()
         self.columns = self.Columns()
+        width = min(self.TileWidth(), self.widget().width())
         for _heading, _title, grid, tiles in self.sections.values():
             while grid.count():
                 grid.takeAt(0)
-            # Columns of the same width, and none for the ones no longer used
-            for column in range(max(self.columns, grid.columnCount())):
-                grid.setColumnStretch(column, int(column < self.columns))
+            # Columns as wide as the longest name, and what's left after them
+            for column in range(max(self.columns, grid.columnCount()) + 1):
+                grid.setColumnMinimumWidth(column, width if column < self.columns else 0)
+                grid.setColumnStretch(column, int(column == self.columns))
             index = 0
             for name in sorted(tiles, key=str.lower):
                 tiles[name].setVisible(text in name.lower())
