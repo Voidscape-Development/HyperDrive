@@ -198,6 +198,22 @@ def TestStyles():
     next(b for b in widget.panel.findChildren(module.QPushButton) if b.text() == "Edit...").click()
     assert widget.view == "styles" and widget.styleName.text() == "Sponsor"
 
+    # A built-in one edited from a lower third: the lower third gets the copy
+    widget.views.buttons["cues"].click()
+    widget.list.setCurrentRow(1)
+    cue, before = widget.Picked(), len(module.STYLES)
+    style = lambda: widget.Find(cue["id"])["style"]  # noqa: E731
+    assert module.FindStyle(cue["style"])["builtin"]
+    next(b for b in widget.panel.findChildren(module.QPushButton) if b.text() == "Edit...").click()
+    widget.styleChoices["corners"].buttons["pill"].click()
+    assert len(module.STYLES) == before + 1 and style() == module.STYLES[-1]["id"]
+    # Picked from the grid instead, it's left alone
+    widget.styleGrid.setCurrentRow(0)
+    widget.styleChoices["corners"].buttons["pill"].click()
+    assert len(module.STYLES) == before + 2 and style() == module.STYLES[-2]["id"]
+    for style in module.STYLES[-2:]:
+        widget.DeleteStyle(style["id"])
+
     # New and Duplicate
     widget.newBt.click()
     assert module.STYLES[4]["name"] == "New Style" and widget.pickedStyle == module.STYLES[4]["id"]

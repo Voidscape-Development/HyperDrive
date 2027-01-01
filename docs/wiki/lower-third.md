@@ -48,8 +48,8 @@ A style is a look lower thirds share: change it, and every lower third using it 
 | **Animation** | How it comes in and leaves: slide, fade, wipe or pop |
 
 **Card**, **Solid** and **Text Only** come with HyperDrive and stay as they are: change
-any option of one and HyperDrive makes your own copy (**My Card**), for lower thirds to
-pick. **New Style** starts one from scratch and **Duplicate** from another.
+any option of one and HyperDrive makes your own copy (**My Card**). Opened with a lower
+third's **Edit...**, that lower third switches to the copy. **New Style** starts one from scratch and **Duplicate** from another.
 Deleting a style puts the lower thirds that used it back on **Card**. Your styles are
 kept in the settings.
 

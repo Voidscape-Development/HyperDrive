@@ -376,12 +376,15 @@ export default function LowerThirdPage() {
     const [picked, setPicked] = React.useState("");
     const [pickedStyle, setPickedStyle] = React.useState("default");
     const [quick, setQuick] = React.useState("");
+    // The lower third the style picked was opened from: it gets the copy of a built-in one that's changed
+    const [styleFor, setStyleFor] = React.useState("");
     const cue = cues.find((each) => each.id === picked) ?? cues[0];
     const style = styles.find((each) => each.id === pickedStyle) ?? styles[0];
     const channel = channels.find((each) => each.name === filter) ?? channels[0];
     const styleOf = (each: LowerThirdCard) => styles.find((s) => s.id === each.style);
-    const show = (id: string, to: "cues" | "styles" = view) => {
+    const show = (id: string, to: "cues" | "styles" = view, from = "") => {
         (to === "cues" ? setPicked : setPickedStyle)(id);
+        setStyleFor(from);
         setView(to);
         setOpen(true);
     };
@@ -411,7 +414,7 @@ export default function LowerThirdPage() {
                 <Panel
                     className="min-w-0 flex-[999_1_26rem]"
                     bodyClassName="p-0"
-                    title={<Choice label="View" value={view} names={{cues: "Lower Thirds", styles: "Styles"}} onPick={(to) => (setView(to), setOpen(true))}/>}
+                    title={<Choice label="View" value={view} names={{cues: "Lower Thirds", styles: "Styles"}} onPick={(to) => show(to === "cues" ? picked : pickedStyle, to)}/>}
                     action={
                         <div className="flex gap-2">
                             <Popover>
@@ -479,8 +482,11 @@ export default function LowerThirdPage() {
                         }
                     >
                         {view === "cues"
-                            ? <CueEditor key={cue.id} cue={cue} styles={styles} channels={names} images={images} onStyle={(id) => show(id, "styles")}/>
-                            : <StyleEditor key={style.id} style={style} used={cues.filter((each) => each.style === style.id).length} onCopy={setPickedStyle}/>}
+                            ? <CueEditor key={cue.id} cue={cue} styles={styles} channels={names} images={images} onStyle={(id) => show(id, "styles", cue.id)}/>
+                            : <StyleEditor key={style.id} style={style} used={cues.filter((each) => each.style === style.id).length} onCopy={(id) => {
+                                if (id !== style.id && styleFor) dashboard.lowerThird.edit(styleFor, {style: id}).catch(failed);
+                                setPickedStyle(id);
+                            }}/>}
                         <div className="flex flex-wrap gap-2">
                             {view === "cues" ? (
                                 <>

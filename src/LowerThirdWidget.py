@@ -726,7 +726,9 @@ class LowerThirdWidget(QDockWidget):
         self.styleBox.activated.connect(lambda: self.Changed("style", self.styleBox.currentData()))
         editStyle = QPushButton(tr("app", "Edit..."))
         editStyle.setToolTip(tr("app", "Opens this style in the Styles view"))
-        editStyle.clicked.connect(lambda: self.SetView("styles", self.styleBox.currentData()))
+        editStyle.clicked.connect(
+            lambda: self.SetView("styles", self.styleBox.currentData(), self.picked)
+        )
         row = QHBoxLayout()
         row.addWidget(self.styleBox, 1)
         row.addWidget(editStyle)
@@ -848,9 +850,11 @@ class LowerThirdWidget(QDockWidget):
     # =====================================================
     # THE TAB
     # =====================================================
-    def SetView(self, view, style=None):
-        """Shows the list ("cues") or the styles, there with one picked"""
-        self.view, self.open = view, True
+    def SetView(self, view, style=None, cue=None):
+        """Shows the list ("cues") or the styles, there with one picked: for
+        the lower third with the id cue, which gets the copy if that's a
+        built-in one and it's changed"""
+        self.view, self.open, self.styleFor = view, True, cue
         self.pickedStyle = style or self.pickedStyle
         self.views.Set(view)
         self.pages.setCurrentIndex(view == "styles")
@@ -865,7 +869,7 @@ class LowerThirdWidget(QDockWidget):
         """A row or a style was picked: it's the one its panel has"""
         if not self.building and item is not None:
             setattr(self, which, item.data(Qt.ItemDataRole.UserRole))
-            self.open = True
+            self.open, self.styleFor = True, None
             self.FillPanel()
 
     def Picked(self):
@@ -924,6 +928,8 @@ class LowerThirdWidget(QDockWidget):
         if not self.filling:
             style = self.EditStyle(self.pickedStyle, {key: value})
             if style and style["id"] != self.pickedStyle:
+                if self.styleFor:
+                    self.Edit(self.styleFor, {"style": style["id"]})
                 self.SetView("styles", style["id"])
 
     def PickImage(self):
