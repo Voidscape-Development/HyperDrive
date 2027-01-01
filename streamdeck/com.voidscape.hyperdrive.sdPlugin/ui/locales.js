@@ -4,6 +4,8 @@
 SDPIComponents.i18n.locales = {
 	en: {
 		connection: "HyperDrive",
+		label: "Label",
+		labelHint: "Its name, unless you type a shorter one",
 		address: "Address",
 		addressHint: "localhost, or the IP of the PC running HyperDrive",
 		port: "Port",

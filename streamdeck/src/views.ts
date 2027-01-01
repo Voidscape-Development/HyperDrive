@@ -185,11 +185,11 @@ export function refreshKey(t: Translate, s: RefreshSettings): Look {
 export function loadPlayerKey(t: Translate, s: LoadPlayerSettings, state: State): Look {
 	const number = num(s.player, 1);
 	if (s.who === "commentator") {
-		return { icon: "user", top: t("commentator", { commentator: number }), main: s.tag, bottom: s.tag ? "" : t("pickTag") };
+		return { icon: "user", top: t("commentator", { commentator: number }), main: s.tag, name: "main", bottom: s.tag ? "" : t("pickTag") };
 	}
 	const team = teamOf(s.team);
 	const info = hd.scoreboardTeam(state, num(s.scoreboard, 1), team);
-	return { color: info?.color, icon: "user", top: `${t("team", { team })} · ${t("player", { player: number })}`, main: s.tag, bottom: s.tag ? "" : t("pickTag") };
+	return { color: info?.color, icon: "user", top: `${t("team", { team })} · ${t("player", { player: number })}`, main: s.tag, name: "main", bottom: s.tag ? "" : t("pickTag") };
 }
 
 /** name: the game's, once the action got it */
@@ -199,6 +199,7 @@ export function gameKey(t: Translate, s: GameSettings, state: State, name?: stri
 		icon: "gamepad",
 		top: t("game"),
 		main: s.game ? name || s.game : undefined,
+		name: "main",
 		bottom: s.game ? "" : t("pickGame"),
 		state: s.game && current === s.game ? "on" : undefined,
 	};
@@ -207,7 +208,7 @@ export function gameKey(t: Translate, s: GameSettings, state: State, name?: stri
 export function tournamentKey(t: Translate, s: TournamentSettings): Look {
 	// start.gg/tournament/<tournament>/event/<event>
 	const [, tournament, event] = /tournament\/([^/?#]+)(?:\/event\/([^/?#]+))?/.exec(s.url ?? "") ?? [];
-	return { icon: "trophy", top: tournament ?? t("tournament"), main: event, bottom: s.url ? t("loadEvent") : t("pickEvent") };
+	return { icon: "trophy", top: tournament ?? t("tournament"), main: event, name: "main", bottom: s.url ? t("loadEvent") : t("pickEvent") };
 }
 
 // ---------------------------------------------------------------------------
@@ -234,7 +235,8 @@ export function displayKey(t: Translate, s: DisplaySettings, state: State): Look
 	const action = s.action ?? "toggle";
 	return {
 		icon: action === "toggle" ? d.icon : action === "show" ? "eye" : "eyeOff",
-		top: displayName(t, target),
+		main: displayName(t, target),
+		name: "main",
 		bottom: action === "toggle" ? d.label : `${t(action)} · ${d.label}`,
 		state: d.look,
 	};
@@ -247,6 +249,7 @@ export function displayStrip(t: Translate, s: DisplaySettings, state: State): St
 		icon: d.icon,
 		top: t("displayControls"),
 		main: displayName(t, target),
+		name: "main",
 		bottom: d.label,
 		state: d.look,
 	};
@@ -292,7 +295,7 @@ export function lowerThirdKey(t: Translate, s: LowerThirdSettings, state: State)
 	const up = !!preset && !!active?.some((x) => x.id === preset.id);
 	// With several channels, the one it's shown in
 	const several = hd.lowerThirdChannels(state).length > 1;
-	return { icon: "lowerThird", top: (several && preset?.channel) || top, bottom: name, state: active === undefined ? undefined : up ? "on" : "off" };
+	return { icon: "lowerThird", top: (several && preset?.channel) || top, main: name, name: "main", state: active === undefined ? undefined : up ? "on" : "off" };
 }
 
 // ---------------------------------------------------------------------------
@@ -305,7 +308,7 @@ export function layoutThemeKey(t: Translate, s: LayoutThemeSettings, state: Stat
 	if (theme === "next" || theme === "previous") {
 		return { icon: theme === "next" ? "right" : "left", top: t("layoutTheme"), main: name(active) ?? "", bottom: t(`${theme}Theme`) };
 	}
-	return { icon: "palette", top: t("layoutTheme"), main: name(theme) ?? theme, state: active === undefined ? undefined : active === theme ? "on" : "off" };
+	return { icon: "palette", top: t("layoutTheme"), main: name(theme) ?? theme, name: "main", state: active === undefined ? undefined : active === theme ? "on" : "off" };
 }
 
 export function layoutThemeStrip(t: Translate, state: State): StripLook {

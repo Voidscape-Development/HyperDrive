@@ -46,6 +46,17 @@ an alert, as does an action HyperDrive refuses (e.g. nothing to undo).
 The actions with scoreboards have a scoreboard setting, so one profile can run several
 streams.
 
+## What keys show
+
+Keys look like HyperDrive: dark tiles with light text, and the amber border and fill of
+what's picked in HyperDrive while they're lit. A team's color is a bar along the bottom.
+
+Long names (a layout's, a lower third's, a game's) are shown whole on up to three lines,
+as big as fits, and only cut with … when that isn't enough. For a shorter name, type one
+in the key's **Label** setting, which every action has: `SB Tide` instead of
+`scoreboard - StationSquare Tide`. The label replaces the key's name and nothing else: a
+score key still shows its score under it.
+
 ## Other controllers
 
 Bitfocus Companion, Stream Deck's *Website* action and similar tools can call HyperDrive's

@@ -122,16 +122,19 @@ export abstract class HyperDriveAction<T extends JsonObject> extends SingletonAc
 			return;
 		}
 		const offline = hyperdrive.status !== "connected";
+		// The key's own label, typed in its settings, instead of its name
+		const label = String(instance.settings.label ?? "").trim();
+		const named = <L extends Look>(look: L): L => (label ? { ...look, [look.name ?? (look.main ? "top" : "bottom")]: label } : look);
 		try {
 			if (instance.action.isDial()) {
-				const look = this.strip(instance.settings, hyperdrive.state, t) ?? this.key(instance.settings, hyperdrive.state, t);
+				const look = named(this.strip(instance.settings, hyperdrive.state, t) ?? this.key(instance.settings, hyperdrive.state, t));
 				const image = stripImage({ ...look, offline });
 				if (image !== instance.image) {
 					instance.image = image;
 					await instance.action.setFeedback({ canvas: image });
 				}
 			} else {
-				const image = keyImage({ ...this.key(instance.settings, hyperdrive.state, t), offline });
+				const image = keyImage({ ...named(this.key(instance.settings, hyperdrive.state, t)), offline });
 				if (image !== instance.image) {
 					instance.image = image;
 					await instance.action.setImage(image);

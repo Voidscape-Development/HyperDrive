@@ -19,6 +19,16 @@
 		document.body.appendChild(section);
 	}
 
+	// The key's own text, instead of the name HyperDrive gives it
+	function addLabel() {
+		const item = document.createElement("div");
+		item.innerHTML = `
+			<sdpi-item label="__MSG_label__">
+				<sdpi-textfield setting="label" placeholder="${SDPIComponents.i18n.getMessage("labelHint")}"></sdpi-textfield>
+			</sdpi-item>`;
+		document.body.prepend(item);
+	}
+
 	function showStatus(payload) {
 		const el = document.querySelector(".hd-status");
 		if (el && payload && payload.event === "status") {
@@ -56,6 +66,7 @@
 		for (const el of document.querySelectorAll("[data-msg]")) {
 			el.textContent = SDPIComponents.i18n.getMessage(el.dataset.msg) || el.textContent;
 		}
+		addLabel();
 		addConnection();
 		showWhen();
 		client.send("sendToPlugin", { event: "status" });
