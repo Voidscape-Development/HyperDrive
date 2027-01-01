@@ -46,7 +46,7 @@ STYLE_CHOICES = {
     "fill": ("background", "accent", "none"),
     "bar": ("left", "bottom", "none"),
     "corners": ("theme", "square", "round", "pill"),
-    "picture": ("square", "circle"),
+    "picture": ("square", "squircle", "circle"),
     "motion": ("slide", "fade", "wipe", "pop"),
 }
 # Every style to pick from: the built-in ones, then the user's. The widget
@@ -105,6 +105,7 @@ def Labels():
         "square": tr("app", "Square"),
         "round": tr("app", "Rounded"),
         "pill": tr("app", "Pill"),
+        "squircle": tr("app", "Squircle"),
         "circle": tr("app", "Circle"),
         "slide": tr("app", "Slide"),
         "fade": tr("app", "Fade"),
@@ -280,10 +281,11 @@ def DrawCaption(painter, rect, style, card=None, big=True):
     if side:
         square = QRectF(x, box.center().y() - side / 2, side, side)
         painter.save()
-        if style["picture"] == "circle":
-            circle = QPainterPath()
-            circle.addEllipse(square)
-            painter.setClipPath(circle)
+        if style["picture"] != "square":
+            shape = QPainterPath()
+            radius = square.width() * (0.5 if style["picture"] == "circle" else 0.3)
+            shape.addRoundedRect(square, radius, radius)
+            painter.setClipPath(shape)
         scaled = picture.scaled(
             square.size().toSize(),
             Qt.AspectRatioMode.KeepAspectRatio,

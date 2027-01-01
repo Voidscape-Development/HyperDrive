@@ -897,7 +897,7 @@ declare namespace HDState {
     corners?: "theme" | "square" | "round" | "pill" | null;
     /** A family, or `""` for the font of the layout */
     font?: string | null;
-    picture?: "square" | "circle" | null;
+    picture?: "square" | "squircle" | "circle" | null;
     /** How it comes in and leaves */
     motion?: "slide" | "fade" | "wipe" | "pop" | null;
     [key: string]: any;

@@ -93,7 +93,7 @@ export interface LowerThirdStyle {
     corners: "theme" | "square" | "round" | "pill";
     // A family; "": the layout's
     font: string;
-    picture: "square" | "circle";
+    picture: "square" | "squircle" | "circle";
     motion: "slide" | "fade" | "wipe" | "pop";
 }
 

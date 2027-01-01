@@ -772,7 +772,7 @@ class LowerThirdStyle(StateModel):
     bar: Literal["left", "bottom", "none"] | None = F("Where its accent bar is")
     corners: Literal["theme", "square", "round", "pill"] | None = None
     font: str | None = F('A family, or `""` for the font of the layout')
-    picture: Literal["square", "circle"] | None = None
+    picture: Literal["square", "squircle", "circle"] | None = None
     motion: Literal["slide", "fade", "wipe", "pop"] | None = F("How it comes in and leaves")
 
 

@@ -44,7 +44,7 @@ A style is a look lower thirds share: change it, and every lower third using it 
 | **Accent Bar** | On the left, under the text, or none |
 | **Corners** | The layout theme's, square, rounded or a pill |
 | **Font** | One installed on the computer OBS runs on, or the layout's |
-| **Picture** | Shown as it is, or cropped to a circle |
+| **Picture** | Shown as it is, or cropped to a squircle (a square with rounded corners) or a circle |
 | **Animation** | How it comes in and leaves: slide, fade, wipe or pop |
 
 **Card**, **Solid** and **Text Only** come with HyperDrive and stay as they are: change

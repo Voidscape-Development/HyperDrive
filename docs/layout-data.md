@@ -474,8 +474,8 @@ and out as it changes.
 
 A style's `fill` is `background`, `accent` or `none`; `bar` is `left`,
 `bottom` or `none`; `corners` is `theme`, `square`, `round` or `pill`;
-`picture` is `square` or `circle`; `motion` is `slide`, `fade`, `wipe` or
-`pop`. `background`, `accent` and `text` are `#rrggbb`, or `""` for the layout
+`picture` is `square`, `squircle` or `circle`; `motion` is `slide`, `fade`,
+`wipe` or `pop`. `background`, `accent` and `text` are `#rrggbb`, or `""` for the layout
 theme's, and `font` a family, or `""` for the layout's. `default`, `solid` and
 `minimal` are always there.
 

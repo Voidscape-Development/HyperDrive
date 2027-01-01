@@ -22,7 +22,7 @@ const CHOICES = {
     fill: {background: "Background", accent: "Accent", none: "None"},
     bar: {left: "Left", bottom: "Underline", none: "None"},
     corners: {theme: "Theme", square: "Square", round: "Rounded", pill: "Pill"},
-    picture: {square: "Square", circle: "Circle"},
+    picture: {square: "Square", squircle: "Squircle", circle: "Circle"},
     motion: {slide: "Slide", fade: "Fade", wipe: "Wipe", pop: "Pop"},
 };
 const CHOICE_NAMES = {fill: "Filled with", bar: "Accent bar", corners: "Corners", picture: "Picture", motion: "Animation"};
@@ -225,7 +225,7 @@ function Caption({style, cue, small}: {style?: LowerThirdStyle; cue?: LowerThird
                     fontFamily: style?.font || undefined,
                 }}
             >
-                {!small && cue?.image && <img src={pictureUrl(cue.image)} alt="" className={`size-7 ${style?.picture === "circle" ? "rounded-full object-cover" : "object-contain"}`}/>}
+                {!small && cue?.image && <img src={pictureUrl(cue.image)} alt="" className={`size-7 ${style?.picture === "circle" ? "rounded-full object-cover" : style?.picture === "squircle" ? "rounded-[30%] object-cover" : "object-contain"}`}/>}
                 <div className="min-w-0">
                     <div className={`truncate ${small ? "text-[11px]" : "text-lg leading-tight"}`}>{title}</div>
                     {!small && subtitle && <div className="truncate text-xs" style={{color: solid ? text : accent}}>{subtitle}</div>}

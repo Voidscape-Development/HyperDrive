@@ -157,12 +157,18 @@ body {
   padding: 0 18px;
 }
 
-.picture_circle .image {
+.picture_circle .image,
+.picture_squircle .image {
   box-sizing: border-box;
   padding: 14px;
 }
 
-.picture_circle .image img {
+.picture_circle .image img,
+.picture_squircle .image img {
   border-radius: 50%;
   object-fit: cover;
+}
+
+.picture_squircle .image img {
+  border-radius: 30%;
 }
