@@ -328,6 +328,26 @@ CASES = {
         None,
         ("folder", "scoreboard", "toggle"),
     ),
+    "lower_third": (
+        (
+            "GET",
+            "/lower-third/toggle?preset=Break&title=T&subtitle=S&seconds=5"
+            "&position=right&style=solid&color=ff0000&image=a.png&channel=sponsors",
+        ),
+        {
+            "action": "toggle",
+            "preset": "Break",
+            "title": "T",
+            "subtitle": "S",
+            "seconds": 5,
+            "position": "right",
+            "style": "solid",
+            "color": "ff0000",
+            "image": "a.png",
+            "channel": "sponsors",
+        },
+        ("toggle", "Break", "T", "S", 5, "right", "solid", "ff0000", "a.png", "sponsors"),
+    ),
     "display_register": (None, {"groups": ["main"]}, (["main"],)),
     "layout_themes": (("GET", "/layout-themes"), None, ()),
     "set_layout_theme": (("GET", "/layout-theme/next"), {"name": "next"}, ("next",)),

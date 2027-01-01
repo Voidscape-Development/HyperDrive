@@ -4,6 +4,7 @@ import { redrawAll, sendStatus } from "./actions/base.ts";
 import { BracketFocusAction, StageStrikeAction } from "./actions/bracket.ts";
 import { DisplayAction } from "./actions/display.ts";
 import { LayoutThemeAction } from "./actions/layout-theme.ts";
+import { LowerThirdAction } from "./actions/lower-third.ts";
 import { GameAction, LoadPlayerAction, RefreshAction, SetInfoAction, TournamentAction } from "./actions/event.ts";
 import { LoadSetAction, ResetAction, ScoreAction, StageAction, SwapTeamsAction, TeamColorAction } from "./actions/scoreboard.ts";
 import { BattlePlayerAction, BattleResetAction, BattleScoreAction } from "./actions/team-battle.ts";
@@ -20,6 +21,7 @@ for (const action of [
 	new LoadSetAction(),
 	new DisplayAction(),
 	new LayoutThemeAction(),
+	new LowerThirdAction(),
 	new BattleScoreAction(),
 	new BattlePlayerAction(),
 	new BattleResetAction(),

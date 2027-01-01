@@ -561,6 +561,28 @@ class SettingsWindow(QDialog):
             "match-names", _tr("settings", "Match & Phase Names"), "assets/icons/list.svg", page
         )
 
+        from ..LowerThirdWidget import ChannelsEditor, LowerThirdWidget
+
+        if LowerThirdWidget.instance is not None:
+            page = SettingsPage(
+                _tr("settings", "Lower Third Channels"),
+                _tr(
+                    "settings",
+                    "A lower third can be on screen in each channel at the same time. A page "
+                    "of the lower_third layout shows every channel, or only the one in its "
+                    "address (?channel=name). Each channel has the position, style, color and "
+                    "duration that lower thirds added to it start with. The channels are "
+                    "kept, and there every time HyperDrive starts.",
+                ),
+            )
+            page.AddWidget(Embedded(ChannelsEditor()), 1)
+            self.AddPage(
+                "lower-third",
+                _tr("settings", "Lower Third Channels"),
+                "assets/icons/tabs/lower_third.svg",
+                page,
+            )
+
         page = SettingsPage(_tr("settings", "Pronouns"))
         page.AddWidget(Embedded(PronounSettings()), 1)
         self.AddPage("pronouns", _tr("settings", "Pronouns"), "assets/icons/chat.svg", page)

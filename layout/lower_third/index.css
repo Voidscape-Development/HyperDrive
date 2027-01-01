@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════════════════════
+   LOWER THIRD — index.css
+   The lower thirds shown from HyperDrive's Lower Third tab: a
+   card per channel, in its position (left, center, right), with
+   a picture, a title and a subtitle, in its style and color: a
+   style is its look, made in the tab (lower_third.styles).
+   Fonts and design tokens come from ../main.css (loaded first).
+   ═══════════════════════════════════════════════════════════ */
+
+body {
+  font-family: var(--font);
+  font-weight: 700;
+  overflow: hidden;
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  color: var(--text-color);
+}
+
+.slot {
+  position: absolute;
+  left: 60px;
+  right: 60px;
+  bottom: 60px;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 16px;
+  pointer-events: none;
+}
+
+.slot_center {
+  align-items: center;
+}
+
+.slot_right {
+  align-items: flex-end;
+}
+
+/* A channel's place in the stack, taking no room until it shows one */
+.cell {
+  display: none;
+}
+
+/* Hidden until one is shown. --color is its accent, --card-bg and
+   --card-text its style's colors: the layout theme's without them */
+.card {
+  --accent: var(--color, var(--accent-color));
+  --bar-color: var(--accent);
+  --bar: inset 6px 0 0 var(--bar-color);
+  --drop: 0 4px 14px rgba(0, 0, 0, 0.45);
+  display: flex;
+  min-width: 360px;
+  height: 124px;
+  box-sizing: border-box;
+  border-radius: var(--border-radius);
+  background: var(--card-bg, var(--bg-fill, var(--bg-color)));
+  color: var(--card-text, var(--text-color));
+  box-shadow: var(--bar), var(--drop);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.image {
+  width: 124px;
+  height: 124px;
+  flex-shrink: 0;
+  margin-left: 6px;
+}
+
+.image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 34px 0 30px;
+}
+
+.title {
+  height: 52px;
+  max-width: 1000px;
+  font-size: 48px;
+}
+
+.subtitle {
+  height: 36px;
+  max-width: 1000px;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.title .text,
+.subtitle .text {
+  justify-content: flex-start;
+}
+
+.no_title .title,
+.no_subtitle .subtitle,
+.no_image .image {
+  display: none;
+}
+
+/* ── Styles: what a card is filled with, its bar, corners and picture ── */
+
+/* Filled with its accent color */
+.fill_accent {
+  --bar-color: currentColor;
+  background: var(--accent);
+  color: var(--card-text, var(--bg-color));
+}
+
+.fill_accent .subtitle {
+  color: inherit;
+  opacity: 0.8;
+}
+
+/* Only the text, over the stream */
+.fill_none {
+  --drop: 0 0 0 transparent;
+  background: none;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.9),
+    0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.bar_bottom {
+  --bar: inset 0 -6px 0 var(--bar-color);
+}
+
+.bar_none {
+  --bar: 0 0 0 transparent;
+}
+
+.bar_bottom .image,
+.bar_none .image {
+  margin-left: 0;
+}
+
+.corners_square {
+  border-radius: 0;
+}
+
+.corners_round {
+  border-radius: 18px;
+}
+
+.corners_pill {
+  border-radius: 62px;
+  padding: 0 18px;
+}
+
+.picture_circle .image,
+.picture_squircle .image {
+  box-sizing: border-box;
+  padding: 14px;
+}
+
+.picture_circle .image img,
+.picture_squircle .image img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.picture_squircle .image img {
+  border-radius: 30%;
+}

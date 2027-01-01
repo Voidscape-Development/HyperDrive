@@ -18,6 +18,7 @@ import {PinGate} from "./Dashboard/PinGate";
 import BracketPage from "./Dashboard/BracketPage";
 import CommentaryPage from "./Dashboard/CommentaryPage";
 import DisplayControlsPage from "./Dashboard/DisplayControlsPage";
+import LowerThirdPage from "./Dashboard/LowerThirdPage";
 import PlayerListPage from "./Dashboard/PlayerListPage";
 import StreamQueuePage from "./Dashboard/StreamQueuePage";
 import TeamBattlePage from "./Dashboard/TeamBattlePage";
@@ -40,6 +41,7 @@ root.render(
               <Route path="/dashboard/bracket-focus" element={<BracketFocusPage />} />
               <Route path="/dashboard/commentary" element={<CommentaryPage />} />
               <Route path="/dashboard/display-controls" element={<DisplayControlsPage />} />
+              <Route path="/dashboard/lower-third" element={<LowerThirdPage />} />
               <Route path="/dashboard/team-battle" element={<TeamBattlePage />} />
               <Route path="/dashboard/stream-queue" element={<StreamQueuePage />} />
               <Route path="/dashboard/bracket" element={<BracketPage />} />

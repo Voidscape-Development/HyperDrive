@@ -722,6 +722,32 @@ ACTIONS: tuple[Action, ...] = (
         doc="Layouts send the groups in their ?display= so they're listed",
     ),
     # =====================================================
+    # LOWER THIRD
+    # =====================================================
+    Action(
+        "lower_third",
+        (
+            InPath("action"),
+            InQuery("preset"),
+            InQuery("title"),
+            InQuery("subtitle"),
+            InQuery("seconds", parse=WholeNumber),
+            InQuery("position"),
+            InQuery("style"),
+            InQuery("color"),
+            InQuery("image"),
+            InQuery("channel"),
+        ),
+        gui=True,
+        http=(GET("/lower-third"), LINK("/lower-third/{action}")),
+        socket="lower_third",
+        doc="The lower thirds on screen and the list, after action (show, hide or toggle) "
+        "if there's one: ?preset=<id, number or name> for one of the list, else "
+        "?title=&subtitle=&seconds=&position=&style=&color=&image=&channel=. hide without "
+        "either hides ?channel='s, or all of them. playlist, playlist-on and playlist-off toggle, "
+        "start and stop the playlist",
+    ),
+    # =====================================================
     # LAYOUT THEMES
     # =====================================================
     Action(

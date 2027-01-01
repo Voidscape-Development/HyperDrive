@@ -851,6 +851,85 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  interface LowerThirdCard {
+    /** Of the one in the list it is, or of its text when it's none of them */
+    id?: string | null;
+    /** The channel it's shown in */
+    channel?: string | null;
+    /** As typed, tokens included (`{p1}`): the layout fills them in */
+    title?: string | null;
+    subtitle?: string | null;
+    /** How long it's shown, `0` until it's hidden */
+    seconds?: number | null;
+    position?: "left" | "center" | "right" | null;
+    /** The id of its style, one of `styles` */
+    style?: string | null;
+    /** Its own accent color: `"#rrggbb"`, or `""` for the one of its style */
+    color?: string | null;
+    /** A picture: a path from the folder of HyperDrive or a URL, `""` without one */
+    image?: string | null;
+    /** In the playlist */
+    loop?: boolean | null;
+    /** In `active`: changes each time one is shown, not when the one on screen is edited */
+    key?: number | null;
+    /** In `presets`: the title and subtitle */
+    name?: string | null;
+    [key: string]: any;
+  }
+
+  /**
+   * A look for lower thirds. A color is `"#rrggbb"`, or `""` for the one of the
+   * layout theme.
+   */
+  interface LowerThirdStyle {
+    /** `default`, `solid` and `minimal` are the built-in ones */
+    id?: string | null;
+    name?: string | null;
+    /** One of HyperDrive, which stays as it is */
+    builtin?: boolean | null;
+    /** What the card is filled with */
+    fill?: "background" | "accent" | "none" | null;
+    background?: string | null;
+    accent?: string | null;
+    text?: string | null;
+    /** Where its accent bar is */
+    bar?: "left" | "bottom" | "none" | null;
+    corners?: "theme" | "square" | "round" | "pill" | null;
+    /** A family, or `""` for the font of the layout */
+    font?: string | null;
+    picture?: "square" | "squircle" | "circle" | null;
+    /** How it comes in and leaves */
+    motion?: "slide" | "fade" | "wipe" | "pop" | null;
+    [key: string]: any;
+  }
+
+  /** What lower thirds added to the channel start with, apart from its name. */
+  interface LowerThirdChannel {
+    name?: string | null;
+    position?: "left" | "center" | "right" | null;
+    style?: string | null;
+    color?: string | null;
+    seconds?: number | null;
+    [key: string]: any;
+  }
+
+  /** The Lower Third window. */
+  interface LowerThird {
+    /** The one on screen in each channel, by the channel's name, `null` without one */
+    active?: Record<string, LowerThirdCard | null> | null;
+    /** The picture library: the pictures to pick from, as paths from HyperDrive's folder */
+    images?: string[] | null;
+    /** The channels, `main` first, as set in Settings > Lower Third Channels */
+    channels?: LowerThirdChannel[] | null;
+    /** The styles to pick from: the built-in ones, then the ones made in the window */
+    styles?: LowerThirdStyle[] | null;
+    /** The playlist is on: the ones in it take turns */
+    playing?: boolean | null;
+    /** The list, in the window's order */
+    presets?: LowerThirdCard[] | null;
+    [key: string]: any;
+  }
+
   /** The theme picked in Layout themes. globals.js applies it. */
   interface LayoutTheme {
     name?: string | null;
@@ -895,6 +974,7 @@ declare namespace HDState {
     /** The event's last completed sets, most recent first */
     completed_sets?: Record<string, CompletedSet> | null;
     team_battle?: TeamBattle | null;
+    lower_third?: LowerThird | null;
     layout_theme?: LayoutTheme | null;
     display?: Display | null;
     /** In out/program_state.json only: when it was written. Not sent over the socket */
@@ -903,5 +983,5 @@ declare namespace HDState {
   }
 
   /** The state's top-level keys */
-  type Section = "score" | "tournamentInfo" | "game" | "provider_videogame" | "commentary" | "bracket" | "player_list" | "player_lists" | "stream_queue" | "completed_sets" | "team_battle" | "layout_theme" | "display" | "timestamp";
+  type Section = "score" | "tournamentInfo" | "game" | "provider_videogame" | "commentary" | "bracket" | "player_list" | "player_lists" | "stream_queue" | "completed_sets" | "team_battle" | "lower_third" | "layout_theme" | "display" | "timestamp";
 }

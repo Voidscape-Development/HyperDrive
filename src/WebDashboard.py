@@ -288,6 +288,65 @@ class DashboardActions:
         DisplayControls.instance.RefreshFolders()
         return "OK"
 
+    # Lower third (showing and hiding is /lower-third/..., as for a Stream Deck)
+    @gui_thread_sync
+    def lower_third_presets(self, change, *args):
+        """Adds a lower third to the list (add), deletes one (delete) or
+        changes its fields (edit). Which: its id, or its number from 1"""
+        from .LowerThirdWidget import LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        try:
+            done = {"add": widget.Add, "delete": widget.Delete, "edit": widget.Edit}[change](*args)
+        except (TypeError, ValueError):
+            return "BAD_VALUE", 400
+        return widget.State() if done else ("NOT_DONE", 404)
+
+    @gui_thread_sync
+    def lower_third_styles(self, change, *args):
+        """Adds a style for lower thirds (add), deletes one of the user's
+        (delete) or changes its fields (edit): a built-in one is copied
+        instead. "style" is the id of the one added or changed."""
+        from .LowerThirdWidget import LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        try:
+            done = {"add": widget.AddStyle, "delete": widget.DeleteStyle, "edit": widget.EditStyle}[
+                change
+            ](*args)
+        except (TypeError, ValueError, AttributeError):
+            return "BAD_VALUE", 400
+        if not done:
+            return "NOT_DONE", 404
+        return {**({"style": done["id"]} if change != "delete" else {}), **widget.State()}
+
+    @gui_thread_sync
+    def lower_third_channels(self, channels):
+        """Sets the lower third channels: all of them, as
+        [{"name", "position", "style", "color", "seconds"}]"""
+        from .LowerThirdWidget import LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        try:
+            widget.SetChannels([dict(channel) for channel in channels])
+        except (TypeError, ValueError):
+            return "BAD_VALUE", 400
+        return widget.State()
+
+    @gui_thread_sync
+    def lower_third_image(self, name, data=None):
+        """Adds a picture sent by a browser to the lower thirds' library,
+        or without data removes the one with that name"""
+        from .LowerThirdWidget import IMAGE_TYPES, IMAGES_DIR, LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        if data is None:
+            path = f"{IMAGES_DIR.removeprefix('./')}/{name}"
+            return widget.State() if widget.DeleteImage(path) else ("NOT_DONE", 404)
+        if not name.lower().endswith(IMAGE_TYPES) or not data:
+            return "BAD_VALUE", 400
+        return {"image": widget.SaveImage(name, data), **widget.State()}
+
     # Stream queue
     def _Queue(self):
         from .StreamQueueWidget import StreamQueueWidget
@@ -918,6 +977,57 @@ async def display_remove_group(name: str):
 @router.post("/display/refresh-folders")
 async def display_refresh_folders():
     return await call(actions.display_refresh_folders)
+
+
+# Lower third
+@router.post("/lower-third/presets")
+async def lower_third_add_preset(request: Request):
+    return await call(actions.lower_third_presets, "add", await body(request))
+
+
+@router.post("/lower-third/presets/{preset}")
+async def lower_third_edit_preset(preset: str, request: Request):
+    return await call(actions.lower_third_presets, "edit", preset, await body(request))
+
+
+@router.post("/lower-third/styles")
+async def lower_third_add_style(request: Request):
+    return await call(actions.lower_third_styles, "add", await body(request))
+
+
+@router.post("/lower-third/styles/{style}")
+async def lower_third_edit_style(style: str, request: Request):
+    return await call(actions.lower_third_styles, "edit", style, await body(request))
+
+
+@router.delete("/lower-third/styles/{style}")
+async def lower_third_delete_style(style: str):
+    return await call(actions.lower_third_styles, "delete", style)
+
+
+@router.post("/lower-third/channels")
+async def lower_third_channels(request: Request):
+    return await call(actions.lower_third_channels, (await body(request)).get("channels"))
+
+
+# The picture library. A picture's file is the request's body
+@router.post("/lower-third/images")
+async def lower_third_add_image(request: Request, name: str = ""):
+    from .LowerThirdWidget import MAX_IMAGE_BYTES
+
+    if int(request.headers.get("content-length") or 0) > MAX_IMAGE_BYTES:
+        return respond(("TOO_BIG", 413))
+    return await call(actions.lower_third_image, name, await request.body())
+
+
+@router.delete("/lower-third/images/{name}")
+async def lower_third_delete_image(name: str):
+    return await call(actions.lower_third_image, name)
+
+
+@router.delete("/lower-third/presets/{preset}")
+async def lower_third_delete_preset(preset: str):
+    return await call(actions.lower_third_presets, "delete", preset)
 
 
 # Stream queue

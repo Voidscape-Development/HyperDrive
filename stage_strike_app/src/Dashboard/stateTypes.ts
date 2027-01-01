@@ -1,3 +1,4 @@
+import type {LowerThirdCard, LowerThirdChannel, LowerThirdStyle} from "./api";
 import {useSelector} from "react-redux";
 import type {ReduxState} from "../redux/store";
 import type {HDCharacterSelections, HDPlayerInfo, HDState} from "../backendDataTypes";
@@ -10,6 +11,18 @@ import type {HDCharacterSelections, HDPlayerInfo, HDState} from "../backendDataT
 export interface DisplayState {
     folders: Record<string, boolean>;
     groups: Record<string, boolean>;
+}
+
+export interface LowerThirdState {
+    // The one on screen in each channel
+    active?: Record<string, LowerThirdCard | null>;
+    channels?: LowerThirdChannel[];
+    // The picture library: paths from HyperDrive's folder
+    images?: string[];
+    playing?: boolean;
+    presets?: LowerThirdCard[];
+    // The built-in ones, then the user's
+    styles?: LowerThirdStyle[];
 }
 
 export interface QueueSet {
@@ -99,6 +112,7 @@ export interface TeamBattleState {
 export interface DashboardState extends HDState {
     game?: HDState["game"] & {has_modded_content?: boolean; mods_active?: boolean};
     display?: DisplayState;
+    lower_third?: LowerThirdState;
     stream_queue?: StreamQueueState;
     completed_sets?: Record<string, CompletedSet>;
     commentary?: Record<string, HDPlayerInfo>;

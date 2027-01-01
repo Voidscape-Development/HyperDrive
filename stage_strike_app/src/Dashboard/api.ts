@@ -67,6 +67,45 @@ const seg = (value: string) => encodeURIComponent(value);
 // =====================================================
 // TYPES
 // =====================================================
+// What lower thirds added to the channel start with, apart from its name
+export interface LowerThirdChannel {
+    name: string;
+    // 0: until it's hidden
+    seconds: number;
+    position: "left" | "center" | "right";
+    // The id of one of the styles
+    style: string;
+    // Its own accent color; "": its style's
+    color: string;
+}
+
+// A look for lower thirds. A color is "#rrggbb", or "" for the layout theme's
+export interface LowerThirdStyle {
+    id: string;
+    name: string;
+    // One of HyperDrive's: changing it makes a copy
+    builtin: boolean;
+    fill: "background" | "accent" | "none";
+    background: string;
+    accent: string;
+    text: string;
+    bar: "left" | "bottom" | "none";
+    corners: "theme" | "square" | "round" | "pill";
+    // A family; "": the layout's
+    font: string;
+    picture: "square" | "squircle" | "circle";
+    motion: "slide" | "fade" | "wipe" | "pop";
+}
+
+export interface LowerThirdCard extends LowerThirdChannel {
+    id: string;
+    title: string;
+    subtitle: string;
+    channel: string;
+    image: string;
+    loop: boolean;
+}
+
 export interface JobStatus {
     enabled: boolean;
     running: boolean;
@@ -188,6 +227,26 @@ export const dashboard = {
         addGroup: (name: string) => post(d("/display/groups"), {name}),
         removeGroup: (name: string) => del(d(`/display/groups/${seg(name)}`)),
         refreshFolders: () => post(d("/display/refresh-folders")),
+    },
+
+    lowerThird: {
+        // What: one of the list (preset: its id), else a card; hide without either hides them all
+        run: (action: "show" | "hide" | "toggle" | "playlist", what: Partial<LowerThirdCard> & {preset?: string} = {}) =>
+            getAction(`/lower-third/${action}?${new URLSearchParams(Object.entries(what).map(([k, v]) => [k, String(v)]))}`),
+        // Answers with the list: the one added is its last
+        add: (card: Partial<LowerThirdCard> = {}) => post<{presets: LowerThirdCard[]}>(d("/lower-third/presets"), card),
+        edit: (id: string, changes: Partial<LowerThirdCard>) => post(d(`/lower-third/presets/${seg(id)}`), changes),
+        remove: (id: string) => del(d(`/lower-third/presets/${seg(id)}`)),
+        // The styles. Answers with the id of the one added or changed, in style: a copy's for a built-in one
+        addStyle: (style: Partial<LowerThirdStyle> = {}) => post<{style: string}>(d("/lower-third/styles"), style),
+        editStyle: (id: string, changes: Partial<LowerThirdStyle>) => post<{style: string}>(d(`/lower-third/styles/${seg(id)}`), changes),
+        removeStyle: (id: string) => del(d(`/lower-third/styles/${seg(id)}`)),
+        // All of them, main first
+        setChannels: (channels: LowerThirdChannel[]) => post(d("/lower-third/channels"), {channels}),
+        // The picture library: a picture's file is the request's body. Answers with its path, in image
+        addImage: (file: File) =>
+            track(request<{image: string}>(d(`/lower-third/images?name=${seg(file.name)}`), {method: "POST", body: file})),
+        removeImage: (path: string) => del(d(`/lower-third/images/${seg(path.split("/").pop() ?? "")}`)),
     },
 
     streamQueue: {

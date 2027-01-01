@@ -153,6 +153,7 @@ from .GameAssetManager import GameAssetManager
 from .Helpers.CountryHelper import CountryHelper
 from .LayoutOptions.LayoutThemes import LayoutThemes
 from .LayoutOptions.LayoutThemeWindow import LayoutThemeWindow
+from .LowerThirdWidget import LowerThirdWidget
 from .PlayerDB import PlayerDB
 from .PlayerDBWindow import PlayerDBWindow
 from .PlayerListWidget import PlayerListWidget
@@ -458,6 +459,12 @@ class Window(QMainWindow):
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, commentary)
         self.dockWidgets.append(commentary)
 
+        lowerThird = LowerThirdWidget()
+        lowerThird.setWindowIcon(TabIcon("lower_third"))
+        lowerThird.setObjectName(QApplication.translate("app", "Lower Third"))
+        self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, lowerThird)
+        self.dockWidgets.append(lowerThird)
+
         DisplayControls()
         displayControls = DisplayControlsWidget()
         displayControls.setWindowIcon(TabIcon("display_controls"))
@@ -490,6 +497,7 @@ class Window(QMainWindow):
         self.tabifyDockWidget(self.scoreboard, playerList)
         self.tabifyDockWidget(self.scoreboard, bracket)
         self.tabifyDockWidget(self.scoreboard, streamQueue)
+        self.tabifyDockWidget(self.scoreboard, lowerThird)
         self.tabifyDockWidget(self.scoreboard, displayControls)
         self.scoreboard.raise_()
 
@@ -915,6 +923,7 @@ class Window(QMainWindow):
                 "player-list": playerList,
                 "bracket": bracket,
                 "stream-queue": streamQueue,
+                "lower-third": lowerThird,
                 "display-controls": displayControls,
             }
         )

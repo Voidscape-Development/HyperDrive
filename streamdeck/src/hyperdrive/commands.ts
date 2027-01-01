@@ -76,6 +76,14 @@ export const setTournament = (url: string): Request => ({ path: `/set-tournament
 /** A layout theme by its id or name, or "next" / "previous" */
 export const layoutTheme = (theme: string): Request => ({ path: `/layout-theme/${enc(theme)}` });
 
+/** what: one of the list by its name (preset), or for "hide" a channel's; "hide" without either hides them all. "playlist" starts or stops the playlist */
+export const lowerThird = (action: "show" | "hide" | "toggle" | "playlist", what: { preset?: string; channel?: string } = {}): Request => ({
+	path: `/lower-third/${action}${Object.entries(what)
+		.filter(([, value]) => value !== undefined)
+		.map(([key, value], i) => `${i ? "&" : "?"}${key}=${enc(value)}`)
+		.join("")}`,
+});
+
 export const display = {
 	set: (target: DisplayTarget, action: "show" | "hide" | "toggle"): Request => ({
 		path:

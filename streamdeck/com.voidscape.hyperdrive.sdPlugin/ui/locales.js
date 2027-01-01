@@ -4,6 +4,8 @@
 SDPIComponents.i18n.locales = {
 	en: {
 		connection: "HyperDrive",
+		label: "Label",
+		labelHint: "Its name, or the key's title if it has one",
 		address: "Address",
 		addressHint: "localhost, or the IP of the PC running HyperDrive",
 		port: "Port",
@@ -32,6 +34,8 @@ SDPIComponents.i18n.locales = {
 		show: "Show",
 		hide: "Hide",
 		displayHint: "Layout folders, and groups set with ?display= in a layout's URL",
+		lowerThird: "Lower third",
+		lowerThirdHint: "One of the lower thirds of HyperDrive's Lower Third tab. Press it again to hide it. A channel's key hides what that channel shows, and is lit while it shows one. The playlist shows the ones with Loop checked one after the other.",
 		layoutTheme: "Theme",
 		nextTheme: "Next theme",
 		previousTheme: "Previous theme",

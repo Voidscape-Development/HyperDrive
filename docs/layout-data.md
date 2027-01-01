@@ -424,6 +424,61 @@ t.set(".card", HD.img(HD.customFile(t.player, "card")));
 
 `player_presentation` shows `bio` under the player's name.
 
+## `lower_third`
+
+The lower third the Lower Third window shows in each channel, `null` where
+there's none, whether its playlist is on, its list, its channels, its
+picture library and its styles (for the Stream Deck and the web dashboard: layouts only need `active`, which the
+playlist changes like anything else):
+
+```json
+{
+  "active": {
+    "main": {
+      "id": "3f9a1c02", "key": 4, "title": "Up next: Grand Finals", "subtitle": "Best of 5",
+      "channel": "main", "seconds": 0, "position": "left", "style": "default", "color": "",
+      "image": "", "loop": false
+    },
+    "sponsors": null
+  },
+  "playing": false,
+  "presets": [
+    {"id": "3f9a1c02", "name": "Up next: Grand Finals — Best of 5", "title": "Up next: Grand Finals", "...": "..."}
+  ],
+  "channels": [
+    {"name": "main", "position": "left", "style": "default", "color": "", "seconds": 0},
+    {"name": "sponsors", "position": "right", "style": "solid", "color": "#e5484d", "seconds": 8}
+  ],
+  "images": ["user_data/lower_third/sponsor.png"],
+  "styles": [
+    {
+      "id": "default", "name": "Card", "builtin": true, "fill": "background", "background": "",
+      "accent": "", "text": "", "bar": "left", "corners": "theme", "font": "", "picture": "square",
+      "motion": "slide"
+    }
+  ]
+}
+```
+
+The channels are the ones of Settings > Lower Third Channels, `main` always
+among them. A channel shows one lower third at a time, wherever it is on
+screen: its `position` is `left`, `center` or `right`, whatever its channel.
+The text is as typed, tokens included (`{p1} vs {p2}`): the layout fills
+them in (see `layout/lower_third/README.md`). `style` is the `id` of one of
+`styles`, `color` its own accent color or `""` for its style's, and `image` a
+path from HyperDrive's folder (for `HD.asset()`) or a URL. `key` changes each
+time one is shown and stays the same while the one on screen is edited, so
+it says when to animate. HyperDrive sets a channel back to `null` when its
+duration is up, so layouts only follow it: `layout/lower_third` animates in
+and out as it changes.
+
+A style's `fill` is `background`, `accent` or `none`; `bar` is `left`,
+`bottom` or `none`; `corners` is `theme`, `square`, `round` or `pill`;
+`picture` is `square`, `squircle` or `circle`; `motion` is `slide`, `fade`,
+`wipe` or `pop`. `background`, `accent` and `text` are `#rrggbb`, or `""` for the layout
+theme's, and `font` a family, or `""` for the layout's. `default`, `solid` and
+`minimal` are always there.
+
 ## `layout_theme`
 
 The theme picked in Layout themes:

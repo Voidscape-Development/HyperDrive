@@ -29,6 +29,7 @@ an alert, as does an action HyperDrive refuses (e.g. nothing to undo).
 | Team Color | Sets a team's color, lit while the team has it | |
 | Load Set | The next set of the stream queue (shown on the key), the set on stream, or the set selector | |
 | Display Controls | Toggles, shows or hides a layout folder, a group or everything. Lit while shown | Turn: pick the layout. Push or touch: show/hide it |
+| Lower Third | Shows a [lower third](lower-third.md): one of the Lower Third tab's list. Lit while it's on screen: press it again to hide it. Or hides them all or one [channel](lower-third.md#channels)'s (lit while it shows one), or starts and stops the playlist (lit while it's on) | |
 | Layout Theme | Switches the layouts' theme: a given one (lit while in use), or the next or previous one | Turn: switch themes. Push or touch: next theme |
 | Team Battle Score | A team scores (Stock Pool: the other team loses a stock), or undoes a point. Shows the active player, *Pick a player* while the team has to pick who plays, or *Team out* | Turn: score or undo. Push or touch: next player |
 | Team Battle Player | Makes the next player, or a given one, active. A given player's key shows their stocks or wins, *Out*, and when only some of the players play, *On deck* or *Didn't play* | |
@@ -44,6 +45,22 @@ an alert, as does an action HyperDrive refuses (e.g. nothing to undo).
 
 The actions with scoreboards have a scoreboard setting, so one profile can run several
 streams.
+
+## What keys show
+
+Keys look like HyperDrive: dark tiles with light text, and the amber border and fill of
+what's picked in HyperDrive while they're lit. A team's color is a bar along the bottom.
+
+Long names (a layout's, a lower third's, a game's) are shown whole on up to three lines,
+as big as fits, and only cut with … when that isn't enough. For a shorter name, type one
+as the key's **Title** in Stream Deck: `SB Tide` instead of
+`scoreboard - StationSquare Tide`. It's drawn in the key's image in place of its name and
+nothing else: a score key still shows its score under it. Leave the title empty for the
+name HyperDrive gives. Keep Stream Deck's **Show Title** off (as it is at first), or it
+draws the title over the key as well.
+
+A dial has no title: type its name in the action's **Label** setting instead, which a
+key uses too when it has no title.
 
 ## Other controllers
 

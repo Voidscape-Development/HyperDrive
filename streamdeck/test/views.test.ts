@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 
 import type { State } from "../src/hyperdrive/state.ts";
 import { renderKey, renderStrip } from "../src/render/key.ts";
-import { fitText } from "../src/render/svg.ts";
+import { fitLines } from "../src/render/svg.ts";
 import * as views from "../src/views.ts";
 
 const locale = JSON.parse(readFileSync(new URL("../com.voidscape.hyperdrive.sdPlugin/en.json", import.meta.url), "utf8"));
@@ -53,7 +53,7 @@ describe("views", () => {
 	it("shows whether a layout is shown", () => {
 		expect(views.displayKey(t, { target: "folder:scoreboard" }, state)).toMatchObject({ state: "off", bottom: "Hidden", icon: "eyeOff" });
 		expect(views.displayKey(t, { target: "group:nope" }, state)).toMatchObject({ state: undefined, bottom: "Unknown" });
-		expect(views.displayKey(t, {}, state).top).toBe("Pick a layout");
+		expect(views.displayKey(t, {}, state).main).toBe("Pick a layout");
 	});
 
 	it("shows a stage's picture, lit while it's the game's stage", () => {
@@ -69,6 +69,28 @@ describe("views", () => {
 		expect(views.stageKey(t, { stage: "nope" }, withStages, "data:x").image).toBeUndefined();
 		expect(views.stageKey(t, { stage: "nope" }, state).bottom).toBe("Not in this game");
 		expect(views.stageKey(t, {}, state).bottom).toBe("Pick a stage");
+	});
+
+	it("lights the lower third on screen", () => {
+		const presets = [{ id: "a", name: "Break", title: "Break", subtitle: "" }, { id: "b", name: "A — B", title: "A", subtitle: "B" }];
+		const up = (...ids: string[]): State => ({ lower_third: { active: { left: ids[0] ? { id: ids[0] } : null, right: ids[1] ? { id: ids[1] } : null }, presets } });
+		expect(views.lowerThirdKey(t, { what: "preset:A — B" }, up("b"))).toMatchObject({ state: "on", main: "A — B" });
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, up("b")).state).toBe("off");
+		// One in each position
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, up("b", "a")).state).toBe("on");
+		expect(views.lowerThirdKey(t, { what: "preset:Gone" }, up("b"))).toMatchObject({ state: "off", main: "Gone" });
+		expect(views.lowerThirdKey(t, { what: "hide" }, up())).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		expect(views.lowerThirdKey(t, {}, up("a"))).toEqual({ icon: "eyeOff", top: "Lower third", bottom: "Hide" });
+		// A channel's: lit while it shows one, which it names
+		const channels = (active: object): State => ({ lower_third: { active, presets: [{ id: "a", name: "Break", channel: "ads" }], channels: [{ name: "main" }, { name: "ads" }] } });
+		expect(views.lowerThirdKey(t, { what: "channel:ads" }, channels({ main: { channel: "main", title: "A" }, ads: { channel: "ads", title: "Sponsor" } }))).toEqual({ icon: "eyeOff", top: "ads", bottom: "Sponsor", state: "on" });
+		expect(views.lowerThirdKey(t, { what: "channel:ads" }, channels({ main: { channel: "main", title: "A" }, ads: null }))).toEqual({ icon: "eyeOff", top: "ads", bottom: "Hide", state: "off" });
+		// With several channels, a lower third's key says which it's in
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, channels({}))).toMatchObject({ top: "ads", main: "Break", state: "off" });
+		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: true } })).toMatchObject({ icon: "play", bottom: "Playlist", state: "on" });
+		expect(views.lowerThirdKey(t, { what: "playlist" }, { lower_third: { playing: false } }).state).toBe("off");
+		// A HyperDrive without lower thirds
+		expect(views.lowerThirdKey(t, { what: "preset:Break" }, state).state).toBeUndefined();
 	});
 
 	it("lights the layout theme in use", () => {
@@ -203,11 +225,16 @@ describe("views", () => {
 });
 
 describe("rendering", () => {
-	it("shrinks long text, then cuts it", () => {
-		expect(fitText("12", 132, 68, 18).size).toBe(68);
-		const long = fitText("A very long player name indeed", 128, 22, 13);
+	it("shrinks long text, wraps it, then cuts it", () => {
+		const box = { width: 124, height: 94, lines: 3 };
+		expect(fitLines("12", box, 60, 15)).toEqual({ lines: ["12"], size: 60 });
+		// A layout's name: whole, on lines broken at its spaces and after _ and -
+		expect(fitLines("scoreboard - StationSquare Tide", box, 60, 15).lines).toEqual(["scoreboard -", "StationSquare", "Tide"]);
+		expect(fitLines("player_presentation_clean", box, 60, 15).lines.join("")).toBe("player_presentation_clean");
+		const long = fitLines("A very long player name indeed", { width: 124, height: 20, lines: 1 }, 22, 13);
 		expect(long.size).toBe(13);
-		expect(long.text.endsWith("…")).toBe(true);
+		expect(long.lines).toHaveLength(1);
+		expect(long.lines[0]!.endsWith("…")).toBe(true);
 	});
 
 	it("escapes names in the SVG", () => {
@@ -221,11 +248,12 @@ describe("rendering", () => {
 		expect(renderStrip({ main: "1" })).toMatch(/^<svg[^>]+width="200" height="100"/);
 	});
 
-	it("draws black and gold keys, with the team color as a bar", () => {
+	it("draws keys as HyperDrive's tiles, with the team color as a bar", () => {
 		const svg = renderKey({ color: "#e54c4c", main: "2" });
-		expect(svg).toContain('fill="#0a0a0a"');
-		expect(svg).toContain('fill="#d4af37"');
-		expect(svg).toContain('<rect x="0" y="138" width="144" height="6" fill="#e54c4c"/>');
-		expect(renderKey({ swatch: "#2e89ff", bottom: "Team 2" })).toContain('<circle cx="72" cy="60" r="24" fill="#2e89ff"');
+		expect(svg).toContain('fill="#1c1e26" stroke="#353a4a"');
+		expect(svg).toContain('<rect x="24" y="130" width="96" height="6" rx="3" fill="#e54c4c"/>');
+		// Lit: the amber border and soft fill of what's picked in HyperDrive
+		expect(renderKey({ main: "A", state: "on" })).toContain('fill="#3a2e0c" stroke="#ffb800" stroke-width="4"');
+		expect(renderKey({ swatch: "#2e89ff", bottom: "Team 2" })).toContain('<circle cx="72" cy="46" r="21" fill="#2e89ff"');
 	});
 });
