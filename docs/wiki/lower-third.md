@@ -4,33 +4,61 @@ The [Lower Third](hyperdrive://open/lower-third) tab puts cards with a title and
 on stream, through the `lower_third` layout: an announcement, what's up next, a guest's
 name and role, a sponsor.
 
-The tab is a list of lower thirds. **Add** makes a new row; everything about a lower third
-is edited in its row, and saved as you go:
+The tab is a list of lower thirds, each with a preview and its own **Show** / **Hide**
+button. **New** makes one, and clicking one opens it in the panel on the right, where
+everything about it is edited and saved as you go. On a narrow window the panel drops
+under the list; its ✕ closes it until you pick one again.
 
 | | |
 | - | - |
 | **Title**, **Subtitle** | Its text. Either can be left empty |
-| Picture | Click to pick a logo or an avatar from the [picture library](#picture-library), shown on its left. Right-click for none |
+| **Insert Live Data** | Adds a [token](#tokens) to the text you last typed in |
+| **Picture** | Click to pick a logo or an avatar from the [picture library](#picture-library), shown on its left. Right-click for none |
+| **Style** | Its look: one of the [styles](#styles). **Edit...** opens that style |
 | **Channel** | The [channel](#channels) it's shown in |
 | **Position** | Left, center or right of the bottom of the screen |
-| **Style** | **Card**, **Solid** (filled with its color) or **Text Only** |
-| Color | Its own color, instead of the [layout theme](layout-themes.md)'s accent color. Right-click to go back to the theme's |
-| **Duration** | How many seconds it stays up. At 0 (**Until hidden**) it stays until you hide it |
-| **Loop** | Whether it's in the [playlist](#playlist) |
-| **Show** / **Hide** | Puts it on stream, or takes it off. Lit while it's up |
-| ✕ | Deletes it |
+| **Color** | Its own accent color, instead of its style's. Right-click to go back to the style's |
+| **On Screen** | How many seconds it stays up. At 0 (**Until hidden**) it stays until you hide it |
+| **In the Loop** | Whether it's in the [playlist](#playlist) |
+| **Delete**, **Duplicate**, **Show** / **Hide** | At the bottom of the panel |
 
-Drag a row by its grip to reorder the list.
+Drag a lower third by its grip to reorder the list. The chips above it are the
+[channels](#channels), each with how many lower thirds it has and a dot that's lit while
+it shows one: click one to see only its lower thirds, **All** for every one.
 
-The top of the tab says what's on screen, and **Hide All** clears it. Editing a lower
-third while it's up changes it on stream.
+**Quick text** next to them shows a text once, without adding it to the list: type it and
+press Enter. It goes to the channel picked (`main` with **All**), with that channel's look.
+
+The top of the tab says what's on air, and **Hide All** clears it. Editing a lower third
+while it's up changes it on stream.
+
+## Styles
+
+A style is a look lower thirds share: change it, and every lower third using it changes.
+**Styles** at the top of the tab shows them with a preview each; click one to edit it.
+
+| | |
+| - | - |
+| **Filled With** | The background color, the accent color, or nothing (only the text) |
+| **Background**, **Accent**, **Text** | Its colors. Right-click one to take it from the [layout theme](layout-themes.md) again |
+| **Accent Bar** | On the left, under the text, or none |
+| **Corners** | The layout theme's, square, rounded or a pill |
+| **Font** | One installed on the computer OBS runs on, or the layout's |
+| **Picture** | Shown as it is, or cropped to a circle |
+| **Animation** | How it comes in and leaves: slide, fade, wipe or pop |
+
+**Card**, **Solid** and **Text Only** come with HyperDrive and stay as they are: change
+any option of one and HyperDrive makes your own copy (**My Card**), for lower thirds to
+pick. **New Style** starts one from scratch and **Duplicate** from another.
+Deleting a style puts the lower thirds that used it back on **Card**. Your styles are
+kept in the settings.
 
 ## Picture library
 
 The pictures lower thirds can show are kept in a library, so the logos and avatars of an
-event can be added ahead of time and then picked in one click. **Pictures...** at the
-bottom of the tab opens it, as does a lower third's picture button: a grid of the
-pictures, where clicking one picks it for that lower third.
+event can be added ahead of time and then picked in one click. A lower third's
+**Picture** button opens it: a grid of the pictures, where clicking one picks it for that
+lower third.
 
 **Add Pictures...** adds one or several image files (PNG, JPEG, WebP, GIF or SVG).
 Right-click a picture to remove it from the library: lower thirds that had it lose it.
@@ -48,10 +76,10 @@ Add channels to show several at once, e.g. `sponsors` and `alerts` next to `main
 channel isn't a place on screen: two channels can both show a lower third on the left,
 which then stack, and one channel's lower thirds can be in different positions.
 
-**Channels...** opens [Settings › Lower Third Channels](hyperdrive://open/settings/lower-third),
+The gear next to the channel chips opens [Settings › Lower Third Channels](hyperdrive://open/settings/lower-third),
 where channels are added, renamed and deleted. Each has the position, style, color and
-duration that lower thirds added to it start with: with more than one channel, **Add**
-asks which one. The channels are kept in the settings, so they're there, set up the same,
+duration that lower thirds added to it start with: **New** adds to the channel whose chip
+is picked. The channels are kept in the settings, so they're there, set up the same,
 every time HyperDrive starts. Renaming a channel keeps its lower thirds on it; deleting
 one moves them to `main`.
 
@@ -74,7 +102,7 @@ channels can be shown and hidden while it plays.
 
 Text in braces is filled in by the layout from what HyperDrive knows, and follows it while
 the lower third is up: `{p1} vs {p2}` with `{phase} · {match}` under it always shows the set
-on the scoreboard. The **{ }** button inserts one in the text you last typed in.
+on the scoreboard. **Insert Live Data** adds one to the text you last typed in.
 
 | Token | |
 | - | - |
@@ -97,22 +125,22 @@ it shows which one the lower third is in. A key can also hide them all, hide one
 (lit while that channel shows something, which it names), or start and stop the playlist.
 
 The [web dashboard](web-pages.md#the-dashboard) has a Lower Third section with the same
-list, edited and shown from a browser. Its **Pictures** button and each lower third's
+list, panel, quick text and [styles](#styles), edited and shown from a browser. Its **Pictures** button and each lower third's
 picture button open the [picture library](#picture-library), where pictures are also
 added from that device (10 MB at most each) and removed. Its Channels panel adds, renames and deletes channels
 like the settings do, hides a channel's lower third, and copies each channel's page link.
 
-For other tools (Stream Deck's *Website* action, Bitfocus Companion…), right-click a row
+For other tools (Stream Deck's *Website* action, Bitfocus Companion…), right-click a lower third
 and **Copy Toggle Link**, **Copy Show Link** or **Copy Hide Link**. The links are:
 
 | Link | |
 | - | - |
 | `/lower-third/show?preset=<which>` | Shows one of the list, by its id (what the copied links use), its number in the list (from 1) or its title and subtitle as `Title — Subtitle` |
-| `/lower-third/show?title=<text>&subtitle=<text>` | Shows any text, tokens included. Optional: `channel=<name>` (`main` without it), `seconds=<n>`, `position=left\|center\|right`, `style=default\|solid\|minimal`, `color=<rrggbb>`, `image=<URL or path from HyperDrive's folder>` |
+| `/lower-third/show?title=<text>&subtitle=<text>` | Shows any text, tokens included. Optional: `channel=<name>` (`main` without it), `seconds=<n>`, `position=left\|center\|right`, `style=<a style's name or id>`, `color=<rrggbb>`, `image=<URL or path from HyperDrive's folder>` |
 | `/lower-third/toggle?...` | The same two, but hides it if it's the one on screen |
 | `/lower-third/hide?...` | Hides that one if it's on screen. With only `channel=`, whichever is there; with nothing, all of them, and stops the playlist |
 | `/lower-third/playlist` | Starts the playlist, or stops it. `/lower-third/playlist-on` and `/lower-third/playlist-off` do one or the other |
-| `/lower-third` | What's on screen and the list: `{"active": {"<channel>": ...}, "playing", "presets": [...], "channels": [...], "images": [...]}`, each lower third as `{"id", "name", "title", "subtitle", "channel", "seconds", "position", "style", "color", "image", "loop"}` or `null` |
+| `/lower-third` | What's on screen and the list: `{"active": {"<channel>": ...}, "playing", "presets": [...], "channels": [...], "images": [...], "styles": [...]}`, each lower third as `{"id", "name", "title", "subtitle", "channel", "seconds", "position", "style", "color", "image", "loop"}` or `null` |
 
 Each answers like `/lower-third`, or with an error and nothing changed: `404` for one that
 isn't in the list, `400` when there's nothing to show. Over socket.io, emit `lower_third`

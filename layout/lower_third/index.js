@@ -1,6 +1,8 @@
 // Lower thirds: the ones shown from HyperDrive's Lower Third tab, one in
 // each channel (lower_third.active.<channel>), each with its text, picture,
-// position, style and color. One slides in when it's shown and out when
+// position, style and color. A style (lower_third.styles, by its id) is its
+// look: what it's filled with, its colors, accent bar, corners, font and the
+// way it comes in. One comes in when it's shown and leaves when
 // it's hidden; one shown over another of its channel takes its place, and
 // those of other channels in the same position stack, sliding to make room
 // and to close the gap one leaves. ?channel=<name> shows
@@ -33,6 +35,23 @@ const fill = (text, s) =>
       return value == null || typeof value === "object" ? "" : value;
     })
     .trim();
+
+// How a card comes in, by its style's motion; it leaves the other way round
+const MOTIONS = {
+  slide: { from: { autoAlpha: 0, y: 30 }, to: { autoAlpha: 1, y: 0 } },
+  fade: { from: { autoAlpha: 0 }, to: { autoAlpha: 1 } },
+  wipe: { from: { autoAlpha: 1, clipPath: "inset(0% 100% 0% 0%)" }, to: { clipPath: "inset(0% 0% 0% 0%)" } },
+  pop: { from: { autoAlpha: 0, scale: 0.8 }, to: { autoAlpha: 1, scale: 1, ease: "back.out(1.7)" } },
+};
+// A card as none of them left it
+const RESTING = { y: 0, scale: 1, clipPath: "none" };
+
+// A lower third's style: the first one's for one that isn't there
+const styleOf = (card, s) => {
+  const styles = _.get(s.data, "lower_third.styles") || [];
+  return _.find(styles, { id: _.get(card, "style") }) || styles[0] || {};
+};
+const motionOf = (card, s) => MOTIONS[styleOf(card, s).motion] || MOTIONS.slide;
 
 // A path from HyperDrive's folder, or a URL
 const picture = (image) => (/^(https?:|data:)/.test(image) ? image : HD.asset(image));
@@ -68,12 +87,19 @@ const setCard = (channel, card, s, options) => {
   const [title, subtitle] = [fill(card.title, s), fill(card.subtitle, s)];
   const slot = `.slot_${POSITIONS.includes(card.position) ? card.position : "left"}`;
   if (!$cell.parent().is(slot)) sliding(() => $cell.appendTo(slot));
+  const style = styleOf(card, s);
+  const part = (key, value) => `${key}_${style[key] || value}`;
   $card
-    .attr("class", `card style_${card.style || "default"}`)
+    .attr("class", `card ${part("fill", "background")} ${part("bar", "left")}`)
+    .addClass(`${part("corners", "theme")} ${part("picture", "square")}`)
     .toggleClass("no_title", !title)
     .toggleClass("no_subtitle", !subtitle)
     .toggleClass("no_image", !card.image)
-    .css("--color", card.color || "");
+    // Without one, the layout theme's
+    .css("--color", card.color || style.accent || "")
+    .css("--card-bg", style.background || "")
+    .css("--card-text", style.text || "")
+    .css("font-family", style.font ? `"${style.font}", var(--font)` : "");
   HD.set($card.find(".image"), HD.img(card.image && picture(card.image)), options);
   HD.set($card.find(".title"), title, options);
   HD.set($card.find(".subtitle"), subtitle, options);
@@ -121,7 +147,8 @@ HD.layout({
       const $cell = cellOf(channel);
       const el = $cell.children()[0];
       if (Number(gsap.getProperty(el, "opacity"))) {
-        tl.to(el, { autoAlpha: 0, y: 30, duration: 0.3, ease: "power2.in" });
+        const out = motionOf(_.get(s.old, path), s).from;
+        tl.to(el, { ...out, duration: 0.3, ease: "power2.in" }).set(el, { autoAlpha: 0 });
       }
       // Out of the others' way while it's hidden: they slide into its place
       tl.call(() => sliding(() => $cell.hide()));
@@ -132,7 +159,11 @@ HD.layout({
           setCard(channel, card, s, { duration: 0 });
           $cell.show();
         }),
-      ).fromTo(el, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", delay: 0.15 });
+      ).fromTo(
+        el,
+        { ...RESTING, ...motionOf(card, s).from },
+        { duration: 0.45, ease: "power3.out", delay: 0.15, ...motionOf(card, s).to },
+      );
     }
   },
 });

@@ -10228,7 +10228,51 @@
     ],
     "images": [],
     "playing": false,
-    "presets": []
+    "presets": [],
+    "styles": [
+      {
+        "name": "Card",
+        "fill": "background",
+        "background": "",
+        "accent": "",
+        "text": "",
+        "bar": "left",
+        "corners": "theme",
+        "font": "",
+        "picture": "square",
+        "motion": "slide",
+        "id": "default",
+        "builtin": true
+      },
+      {
+        "name": "Solid",
+        "fill": "accent",
+        "background": "",
+        "accent": "",
+        "text": "",
+        "bar": "none",
+        "corners": "theme",
+        "font": "",
+        "picture": "square",
+        "motion": "slide",
+        "id": "solid",
+        "builtin": true
+      },
+      {
+        "name": "Text Only",
+        "fill": "none",
+        "background": "",
+        "accent": "",
+        "text": "",
+        "bar": "left",
+        "corners": "theme",
+        "font": "",
+        "picture": "square",
+        "motion": "slide",
+        "id": "minimal",
+        "builtin": true
+      }
+    ]
   },
   "player_list": {
     "slot": {

@@ -862,8 +862,9 @@ declare namespace HDState {
     /** How long it's shown, `0` until it's hidden */
     seconds?: number | null;
     position?: "left" | "center" | "right" | null;
-    style?: "default" | "solid" | "minimal" | null;
-    /** `"#rrggbb"`, or `""` for the accent color of the layout theme */
+    /** The id of its style, one of `styles` */
+    style?: string | null;
+    /** Its own accent color: `"#rrggbb"`, or `""` for the one of its style */
     color?: string | null;
     /** A picture: a path from the folder of HyperDrive or a URL, `""` without one */
     image?: string | null;
@@ -876,11 +877,37 @@ declare namespace HDState {
     [key: string]: any;
   }
 
+  /**
+   * A look for lower thirds. A color is `"#rrggbb"`, or `""` for the one of the
+   * layout theme.
+   */
+  interface LowerThirdStyle {
+    /** `default`, `solid` and `minimal` are the built-in ones */
+    id?: string | null;
+    name?: string | null;
+    /** One of HyperDrive, which stays as it is */
+    builtin?: boolean | null;
+    /** What the card is filled with */
+    fill?: "background" | "accent" | "none" | null;
+    background?: string | null;
+    accent?: string | null;
+    text?: string | null;
+    /** Where its accent bar is */
+    bar?: "left" | "bottom" | "none" | null;
+    corners?: "theme" | "square" | "round" | "pill" | null;
+    /** A family, or `""` for the font of the layout */
+    font?: string | null;
+    picture?: "square" | "circle" | null;
+    /** How it comes in and leaves */
+    motion?: "slide" | "fade" | "wipe" | "pop" | null;
+    [key: string]: any;
+  }
+
   /** What lower thirds added to the channel start with, apart from its name. */
   interface LowerThirdChannel {
     name?: string | null;
     position?: "left" | "center" | "right" | null;
-    style?: "default" | "solid" | "minimal" | null;
+    style?: string | null;
     color?: string | null;
     seconds?: number | null;
     [key: string]: any;
@@ -894,6 +921,8 @@ declare namespace HDState {
     images?: string[] | null;
     /** The channels, `main` first, as set in Settings > Lower Third Channels */
     channels?: LowerThirdChannel[] | null;
+    /** The styles to pick from: the built-in ones, then the ones made in the window */
+    styles?: LowerThirdStyle[] | null;
     /** The playlist is on: the ones in it take turns */
     playing?: boolean | null;
     /** The list, in the window's order */

@@ -746,8 +746,8 @@ class LowerThirdCard(StateModel):
     subtitle: str | None = None
     seconds: int | None = F("How long it's shown, `0` until it's hidden")
     position: Literal["left", "center", "right"] | None = None
-    style: Literal["default", "solid", "minimal"] | None = None
-    color: str | None = F('`"#rrggbb"`, or `""` for the accent color of the layout theme')
+    style: str | None = F("The id of its style, one of `styles`")
+    color: str | None = F('Its own accent color: `"#rrggbb"`, or `""` for the one of its style')
     image: str | None = F(
         'A picture: a path from the folder of HyperDrive or a URL, `""` without one'
     )
@@ -758,12 +758,30 @@ class LowerThirdCard(StateModel):
     name: str | None = F("In `presets`: the title and subtitle")
 
 
+class LowerThirdStyle(StateModel):
+    """A look for lower thirds. A color is `"#rrggbb"`, or `""` for the one of the
+    layout theme."""
+
+    id: str | None = F("`default`, `solid` and `minimal` are the built-in ones")
+    name: str | None = None
+    builtin: bool | None = F("One of HyperDrive, which stays as it is")
+    fill: Literal["background", "accent", "none"] | None = F("What the card is filled with")
+    background: str | None = None
+    accent: str | None = None
+    text: str | None = None
+    bar: Literal["left", "bottom", "none"] | None = F("Where its accent bar is")
+    corners: Literal["theme", "square", "round", "pill"] | None = None
+    font: str | None = F('A family, or `""` for the font of the layout')
+    picture: Literal["square", "circle"] | None = None
+    motion: Literal["slide", "fade", "wipe", "pop"] | None = F("How it comes in and leaves")
+
+
 class LowerThirdChannel(StateModel):
     """What lower thirds added to the channel start with, apart from its name."""
 
     name: str | None = None
     position: Literal["left", "center", "right"] | None = None
-    style: Literal["default", "solid", "minimal"] | None = None
+    style: str | None = None
     color: str | None = None
     seconds: int | None = None
 
@@ -779,6 +797,9 @@ class LowerThird(StateModel):
     )
     channels: list[LowerThirdChannel] | None = F(
         "The channels, `main` first, as set in Settings > Lower Third Channels"
+    )
+    styles: list[LowerThirdStyle] | None = F(
+        "The styles to pick from: the built-in ones, then the ones made in the window"
     )
     playing: bool | None = F("The playlist is on: the ones in it take turns")
     presets: list[LowerThirdCard] | None = F("The list, in the window's order")

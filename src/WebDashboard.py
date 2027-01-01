@@ -303,6 +303,24 @@ class DashboardActions:
         return widget.State() if done else ("NOT_DONE", 404)
 
     @gui_thread_sync
+    def lower_third_styles(self, change, *args):
+        """Adds a style for lower thirds (add), deletes one of the user's
+        (delete) or changes its fields (edit): a built-in one is copied
+        instead. "style" is the id of the one added or changed."""
+        from .LowerThirdWidget import LowerThirdWidget
+
+        widget = LowerThirdWidget.instance
+        try:
+            done = {"add": widget.AddStyle, "delete": widget.DeleteStyle, "edit": widget.EditStyle}[
+                change
+            ](*args)
+        except (TypeError, ValueError, AttributeError):
+            return "BAD_VALUE", 400
+        if not done:
+            return "NOT_DONE", 404
+        return {**({"style": done["id"]} if change != "delete" else {}), **widget.State()}
+
+    @gui_thread_sync
     def lower_third_channels(self, channels):
         """Sets the lower third channels: all of them, as
         [{"name", "position", "style", "color", "seconds"}]"""
@@ -970,6 +988,21 @@ async def lower_third_add_preset(request: Request):
 @router.post("/lower-third/presets/{preset}")
 async def lower_third_edit_preset(preset: str, request: Request):
     return await call(actions.lower_third_presets, "edit", preset, await body(request))
+
+
+@router.post("/lower-third/styles")
+async def lower_third_add_style(request: Request):
+    return await call(actions.lower_third_styles, "add", await body(request))
+
+
+@router.post("/lower-third/styles/{style}")
+async def lower_third_edit_style(style: str, request: Request):
+    return await call(actions.lower_third_styles, "edit", style, await body(request))
+
+
+@router.delete("/lower-third/styles/{style}")
+async def lower_third_delete_style(style: str):
+    return await call(actions.lower_third_styles, "delete", style)
 
 
 @router.post("/lower-third/channels")

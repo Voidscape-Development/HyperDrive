@@ -2,7 +2,8 @@
    LOWER THIRD — index.css
    The lower thirds shown from HyperDrive's Lower Third tab: a
    card per channel, in its position (left, center, right), with
-   a picture, a title and a subtitle, in its style and color.
+   a picture, a title and a subtitle, in its style and color: a
+   style is its look, made in the tab (lower_third.styles).
    Fonts and design tokens come from ../main.css (loaded first).
    ═══════════════════════════════════════════════════════════ */
 
@@ -41,18 +42,21 @@ body {
   display: none;
 }
 
-/* Hidden until one is shown. --color is the lower third's own */
+/* Hidden until one is shown. --color is its accent, --card-bg and
+   --card-text its style's colors: the layout theme's without them */
 .card {
   --accent: var(--color, var(--accent-color));
+  --bar-color: var(--accent);
+  --bar: inset 6px 0 0 var(--bar-color);
+  --drop: 0 4px 14px rgba(0, 0, 0, 0.45);
   display: flex;
   min-width: 360px;
   height: 124px;
   box-sizing: border-box;
   border-radius: var(--border-radius);
-  background: var(--bg-fill, var(--bg-color));
-  box-shadow:
-    inset 6px 0 0 var(--accent),
-    0 4px 14px rgba(0, 0, 0, 0.45);
+  background: var(--card-bg, var(--bg-fill, var(--bg-color)));
+  color: var(--card-text, var(--text-color));
+  box-shadow: var(--bar), var(--drop);
   overflow: hidden;
   opacity: 0;
   visibility: hidden;
@@ -104,30 +108,61 @@ body {
   display: none;
 }
 
-/* ── Styles ──────────────────────────────────────────────── */
+/* ── Styles: what a card is filled with, its bar, corners and picture ── */
 
-/* Filled with its color */
-.style_solid {
+/* Filled with its accent color */
+.fill_accent {
+  --bar-color: currentColor;
   background: var(--accent);
-  color: var(--bg-color);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  color: var(--card-text, var(--bg-color));
 }
 
-.style_solid .subtitle {
+.fill_accent .subtitle {
   color: inherit;
   opacity: 0.8;
 }
 
-.style_solid .image {
-  margin-left: 0;
-}
-
 /* Only the text, over the stream */
-.style_minimal {
+.fill_none {
+  --drop: 0 0 0 transparent;
   background: none;
-  box-shadow: inset 6px 0 0 var(--accent);
-  border-radius: 0;
   text-shadow:
     0 2px 6px rgba(0, 0, 0, 0.9),
     0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.bar_bottom {
+  --bar: inset 0 -6px 0 var(--bar-color);
+}
+
+.bar_none {
+  --bar: 0 0 0 transparent;
+}
+
+.bar_bottom .image,
+.bar_none .image {
+  margin-left: 0;
+}
+
+.corners_square {
+  border-radius: 0;
+}
+
+.corners_round {
+  border-radius: 18px;
+}
+
+.corners_pill {
+  border-radius: 62px;
+  padding: 0 18px;
+}
+
+.picture_circle .image {
+  box-sizing: border-box;
+  padding: 14px;
+}
+
+.picture_circle .image img {
+  border-radius: 50%;
+  object-fit: cover;
 }

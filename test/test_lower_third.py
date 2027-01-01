@@ -1,5 +1,5 @@
 # Checks the Lower Third tab: its list (adding, editing, deleting and
-# reordering lower thirds), its channels, showing and hiding one in each
+# reordering lower thirds), its styles, its channels, showing and hiding one in each
 # channel (lower_third.active), their durations, the playlist, its web and
 # dashboard actions and the menu that inserts tokens.
 # Run from the repository root: python test/test_lower_third.py
@@ -38,9 +38,10 @@ def Up(channel="main"):
     return card and card["title"]
 
 
-def Widget(*cues, channels=()):
+def Widget(*cues, channels=(), styles=()):
     SettingsManager.Set("lower_third.presets", [dict(cue) for cue in cues])
     SettingsManager.Set("lower_third.channels", [{"name": name} for name in channels])
+    SettingsManager.Set("lower_third.styles", [dict(style) for style in styles])
     return LowerThirdWidget()
 
 
@@ -48,27 +49,34 @@ def Titles(widget):
     return [cue["title"] for cue in widget.cues]
 
 
-def Combo(row, index):
-    """A row's channel (0), position (1) or style (2)"""
-    return row.findChildren(module.QComboBox)[index]
+def Type(widget, key, text):
+    """Types the title or the subtitle of the lower third picked"""
+    widget.texts[key].setText(text)
+    widget.texts[key].editingFinished.emit()
+
+
+def Choose(combo, index):
+    """Picks an entry of the panel's style or channel list"""
+    combo.setCurrentIndex(index)
+    combo.activated.emit(index)
 
 
 def TestList():
     widget = Widget()
     assert widget.list.count() == 0 and not widget.hideBt.isEnabled()
+    # Nothing to edit: no panel
+    assert widget.panel.isHidden()
 
-    # Add: an empty row, to type in
-    widget.Add()
-    row = widget.Rows()[0]
-    row.texts["title"].setText(" {p1} vs {p2} ")
-    row.texts["title"].editingFinished.emit()
-    row.texts["subtitle"].setText("{phase}")
-    row.texts["subtitle"].editingFinished.emit()
-    row.findChildren(module.QSpinBox)[0].setValue(12)
-    Combo(row, 1).setCurrentIndex(2)
-    Combo(row, 2).setCurrentIndex(1)
-    row.findChildren(module.QCheckBox)[0].setChecked(True)
-    row.findChildren(module.ColorButton)[0].setColor("#ff0000")
+    # New: an empty one, picked to fill in its panel
+    widget.newBt.click()
+    assert not widget.panel.isHidden() and widget.picked == widget.cues[0]["id"]
+    Type(widget, "title", " {p1} vs {p2} ")
+    Type(widget, "subtitle", "{phase}")
+    widget.seconds.setValue(12)
+    widget.positions.buttons["right"].click()
+    Choose(widget.styleBox, 1)
+    widget.loop.setChecked(True)
+    widget.colorBt.setColor("#ff0000")
     saved = SettingsManager.Get("lower_third.presets")
     assert saved == [
         {
@@ -84,8 +92,17 @@ def TestList():
             "id": widget.cues[0]["id"],
         }
     ], saved
-    # Typing in a row keeps the row: it's where the focus is
-    assert widget.Rows()[0] is row
+    # Its row shows what it is, tokens as their names
+    row = widget.Rows()[0]
+    assert row.name.text() == "Player 1 vs Player 2 — Phase", row.name.text()
+    assert row.meta.text() == "main  ·  Solid  ·  12 s  ·  Loop", row.meta.text()
+    assert widget.panelName.text() == row.name.text() and widget.badge.text() == "OFF AIR"
+    # Closed, the panel comes back with the next one picked
+    widget.open = False
+    widget.FillPanel()
+    assert widget.panel.isHidden()
+    widget.Pick(widget.list.item(0), "picked")
+    assert not widget.panel.isHidden()
     assert StateManager.state["lower_third.presets"][0]["name"] == "{p1} vs {p2} — {phase}"
 
     # Kept for the next time HyperDrive runs, with the same ids
@@ -96,18 +113,117 @@ def TestList():
     assert old.cues[0]["position"] == "left" and old.cues[0]["style"] == "default"
     assert old.cues[0]["channel"] == "main" and len(old.cues[0]["id"]) == 8
 
-    # Deleted with its button
-    widget = Widget({"title": "A"}, {"title": "B"}, {"title": "C"})
-    widget.Rows()[1].findChildren(QToolButton)[-1].click()
+    # The one picked: copied and deleted with the panel's buttons
+    widget = Widget({"title": "A"}, {"title": "B", "seconds": 4}, {"title": "C"})
+    assert widget.picked == widget.cues[0]["id"]
+    widget.list.setCurrentRow(1)
+    assert widget.texts["title"].text() == "B" and widget.seconds.value() == 4
+    widget.deleteBt.click()
     assert Titles(widget) == ["A", "C"] and widget.list.count() == 2
+    widget.list.setCurrentRow(1)
+    next(
+        b for b in widget.panel.findChildren(module.QPushButton) if b.text() == "Duplicate"
+    ).click()
+    assert Titles(widget) == ["A", "C", "C"] and widget.picked == widget.cues[2]["id"]
+    assert widget.cues[2]["id"] != widget.cues[1]["id"]
 
     # Dragged: the list takes the rows' order
     widget = Widget({"title": "A"}, {"title": "B"}, {"title": "C"})
     widget.list.insertItem(0, widget.list.takeItem(2))
     app.processEvents()
     assert Titles(widget) == ["C", "A", "B"]
-    assert [row.texts["title"].text() for row in widget.Rows()] == ["C", "A", "B"]
+    assert [row.name.text() for row in widget.Rows()] == ["C", "A", "B"]
     assert [cue["title"] for cue in SettingsManager.Get("lower_third.presets")] == ["C", "A", "B"]
+
+
+def TestStyles():
+    widget = Widget({"title": "A", "style": "solid"}, {"title": "B", "style": "Text only"})
+    # The built-in ones are always there, and found by their name too
+    assert [s["id"] for s in module.STYLES] == ["default", "solid", "minimal"]
+    assert [cue["style"] for cue in widget.cues] == ["solid", "minimal"]
+    assert StateManager.state["lower_third.styles"] == module.STYLES
+    assert SettingsManager.Get("lower_third.styles") == []
+
+    # The Styles view: one tile each, and a panel for the one picked
+    widget.views.buttons["styles"].click()
+    assert widget.pages.currentIndex() == 1 and widget.styleGrid.count() == 3
+    assert widget.newBt.text() == "New Style" and widget.showBt.isHidden()
+    widget.styleGrid.setCurrentRow(1)
+    assert widget.styleName.text() == "Solid" and widget.badge.text() == "BUILT-IN"
+    assert widget.styleChoices["fill"].Value() == "accent" and not widget.deleteBt.isEnabled()
+    assert "1 lower third" in widget.usedBy.text() and not widget.builtinNote.isHidden()
+
+    # A built-in one stays as it is: changing it makes a copy, which is picked
+    widget.styleChoices["corners"].buttons["pill"].click()
+    assert len(module.STYLES) == 4 and module.STYLES[1]["corners"] == "theme"
+    mine = module.STYLES[3]
+    assert (mine["name"], mine["corners"], mine["fill"], mine["builtin"]) == (
+        "My Solid",
+        "pill",
+        "accent",
+        False,
+    )
+    assert widget.pickedStyle == mine["id"] and widget.badge.text() == "YOURS"
+    assert widget.builtinNote.isHidden() and widget.deleteBt.isEnabled()
+    # The user's own is changed in place, and kept for the next time
+    widget.styleColors["background"].setColor("#101010")
+    widget.styleChoices["motion"].buttons["wipe"].click()
+    widget.styleName.setText("Sponsor")
+    widget.styleName.editingFinished.emit()
+    saved = SettingsManager.Get("lower_third.styles")
+    assert len(saved) == 1 and "builtin" not in saved[0], saved
+    assert (saved[0]["name"], saved[0]["background"], saved[0]["motion"], saved[0]["id"]) == (
+        "Sponsor",
+        "#101010",
+        "wipe",
+        mine["id"],
+    )
+    assert LowerThirdWidget().State()["styles"][3]["name"] == "Sponsor"
+    LowerThirdWidget.instance = widget
+    module.STYLES[:] = widget.State()["styles"]
+
+    # Picked for a lower third, by its id or its name; one on screen follows
+    widget.Edit(widget.cues[0]["id"], {"style": "sponsor"})
+    assert widget.cues[0]["style"] == mine["id"]
+    widget.Show(widget.cues[0])
+    assert StateManager.state["lower_third.active.main"]["style"] == mine["id"]
+    assert (
+        widget.Edit(widget.cues[1]["id"], {"style": "nope"})
+        and widget.cues[1]["style"] == "default"
+    )
+    # The panel's Edit opens the lower third's style
+    widget.views.buttons["cues"].click()
+    widget.list.setCurrentRow(0)
+    assert widget.styleBox.currentData() == mine["id"] and widget.styleBox.count() == 4
+    next(b for b in widget.panel.findChildren(module.QPushButton) if b.text() == "Edit...").click()
+    assert widget.view == "styles" and widget.styleName.text() == "Sponsor"
+
+    # New and Duplicate
+    widget.newBt.click()
+    assert module.STYLES[4]["name"] == "New Style" and widget.pickedStyle == module.STYLES[4]["id"]
+    next(
+        b for b in widget.panel.findChildren(module.QPushButton) if b.text() == "Duplicate"
+    ).click()
+    assert module.STYLES[5]["name"] == "New Style Copy" and widget.styleGrid.count() == 6
+
+    # Deleted: its lower thirds, and the one on screen, get the first one
+    assert not widget.DeleteStyle("default") and not widget.DeleteStyle("nope")
+    widget.styleGrid.setCurrentRow(3)
+    widget.deleteBt.click()
+    assert [s["name"] for s in module.STYLES[3:]] == ["New Style", "New Style Copy"]
+    assert widget.cues[0]["style"] == "default" and widget.pickedStyle == "default"
+    assert StateManager.state["lower_third.active.main"]["style"] == "default"
+    # Bad values are what a style is without them
+    odd = widget.AddStyle({"fill": "nope", "accent": "ff0000", "name": " Odd "})
+    assert (odd["fill"], odd["accent"], odd["name"]) == ("background", "#ff0000", "Odd")
+    # A narrow tab has the panel under the list
+    widget.show()
+    widget.resize(600, 500)
+    app.processEvents()
+    assert widget.splitter.orientation() == module.Qt.Orientation.Vertical
+    widget.resize(1200, 500)
+    app.processEvents()
+    assert widget.splitter.orientation() == module.Qt.Orientation.Horizontal
 
 
 def TestChannels():
@@ -115,7 +231,7 @@ def TestChannels():
     widget = Widget()
     assert [c["name"] for c in widget.channels] == ["main"]
     assert StateManager.state["lower_third.active.main"] is None
-    assert widget.addBt.menu() is None
+    assert list(widget.chipBts) == [None, "main"]
 
     # Kept in the settings, with what their lower thirds start with
     widget.SetChannels(
@@ -135,9 +251,10 @@ def TestChannels():
     # There the next time HyperDrive runs
     assert LowerThirdWidget().channels == saved
 
-    # Add: to a channel, from the button's menu
-    assert [a.text() for a in widget.addBt.menu().actions()] == ["main", "Sponsors"]
-    widget.addBt.menu().actions()[1].trigger()
+    # New: in the channel the list is narrowed to
+    assert [b.text() for b in widget.chipBts.values()] == ["All  0", "main  0", "Sponsors  0"]
+    widget.chipBts["Sponsors"].click()
+    widget.newBt.click()
     cue = widget.cues[0]
     assert (cue["channel"], cue["position"], cue["style"], cue["seconds"]) == (
         "Sponsors",
@@ -147,16 +264,20 @@ def TestChannels():
     )
     assert widget.Add({"title": "Hi"})["position"] == "center"
     assert widget.Add({"title": "Hi", "channel": "nope", "position": "left"})["channel"] == "main"
-    assert [Combo(widget.Rows()[0], 0).itemText(i) for i in range(2)] == ["main", "Sponsors"]
+    assert [widget.channelBox.itemText(i) for i in range(2)] == ["main", "Sponsors"]
+    # Only the channel's are listed
+    assert [widget.list.item(i).isHidden() for i in range(3)] == [False, True, True]
+    assert widget.chipBts["Sponsors"].isChecked() and widget.chipBts[None].text() == "All  3"
 
     # A channel that's gone: its lower thirds move to main, its own leaves
     widget.Edit(cue["id"], {"title": "Sponsor"})
     widget.Rows()[0].showBt.click()
-    assert Up("Sponsors") == "Sponsor"
+    assert Up("Sponsors") == "Sponsor" and widget.chipBts["Sponsors"].text() == "● Sponsors  1"
     widget.SetChannels([{"name": "main"}])
     assert "lower_third.active.Sponsors" not in StateManager.state
     assert widget.cues[0]["channel"] == "main" and "Sponsors" not in widget.active
-    assert widget.addBt.menu() is None
+    assert list(widget.chipBts) == [None, "main"] and widget.filter is None
+    assert not any(widget.list.item(i).isHidden() for i in range(3))
 
     # The settings' page
     LowerThirdWidget.instance = widget
@@ -240,21 +361,21 @@ def TestShowAndHide():
 
 def TestEditingTheOneOnScreen():
     widget = Widget({"title": "Before", "seconds": 5}, channels=["side"])
-    row = widget.Rows()[0]
-    row.showBt.click()
+    widget.showBt.click()
+    assert widget.badge.text() == "ON AIR" and widget.showBt.text() == "Hide"
+    assert widget.Rows()[0].showBt.isChecked() and "On air" in widget.Rows()[0].meta.text()
     key = StateManager.state["lower_third.active.main"]["key"]
 
     # Its text, look and position follow, without it being shown again
-    row.texts["title"].setText("After")
-    row.texts["title"].editingFinished.emit()
-    Combo(row, 2).setCurrentIndex(2)
-    Combo(row, 1).setCurrentIndex(1)
+    Type(widget, "title", "After")
+    Choose(widget.styleBox, 2)
+    widget.positions.buttons["center"].click()
     card = StateManager.state["lower_third.active.main"]
     assert (card["title"], card["style"], card["position"]) == ("After", "minimal", "center")
     assert card["key"] == key and widget.timers["main"].isActive()
 
     # Moved to another channel, it leaves
-    Combo(row, 0).setCurrentIndex(1)
+    Choose(widget.channelBox, 1)
     assert widget.cues[0]["channel"] == "side"
     assert Up("main") is None and Up("side") is None
 
@@ -283,7 +404,7 @@ def TestImage():
 
         # The grid: none, then the library's, the lower third's selected
         row = widget.Rows()[0]
-        widget.Edit(row.id, {"image": other}, row)
+        widget.Edit(row.id, {"image": other})
         picker = module.PicturePicker(widget, other, lambda p: widget.Edit(row.id, {"image": p}))
         tiles = [picker.grid.item(i) for i in range(picker.grid.count())]
         assert [tile.text() for tile in tiles] == ["None", "logo 2.png", "logo.png"]
@@ -296,8 +417,8 @@ def TestImage():
         manage.Pick(manage.grid.item(1))
         assert widget.cues[0]["image"] == path
 
-        # Right-click on the row's button: none
-        widget.Rows()[0].imageBt.customContextMenuRequested.emit(module.QPoint())
+        # Right-click on the panel's button: none
+        widget.imageBt.customContextMenuRequested.emit(module.QPoint())
         assert widget.cues[0]["image"] == ""
 
         # Removed from the library, and from the lower thirds that had it
@@ -333,7 +454,8 @@ def TestPlaylist():
     assert (Up("main"), Up("side")) == ("A", None)
 
     # One shown by hand in another channel stays out of it
-    Combo(widget.Rows()[1], 0).setCurrentIndex(2)
+    widget.list.setCurrentRow(1)
+    Choose(widget.channelBox, 2)
     widget.Rows()[1].showBt.click()
     assert widget.playing and Up("third") == "B"
     widget.timers["main"].timeout.emit()
@@ -448,7 +570,7 @@ def TestDashboard():
     edited = Presets("edit", cue["id"], {"loop": True, "title": "Short break", "nope": 1})
     assert edited["presets"][0]["loop"] is True and edited["presets"][0]["id"] == cue["id"]
     # The row shows it
-    assert widget.Rows()[0].texts["title"].text() == "Short break"
+    assert widget.Rows()[0].name.text() == "Short break"
     assert Presets("edit", cue["id"], {"seconds": "soon"}) == ("BAD_VALUE", 400)
     assert Presets("edit", cue["id"], {"channel": "nope"})["presets"][0]["channel"] == "side"
     assert Presets("edit", "nope", {"loop": True}) == ("NOT_DONE", 404)
@@ -472,6 +594,23 @@ def TestDashboard():
         assert removed["images"] == [] and removed["presets"][0]["image"] == ""
         assert os.listdir(module.IMAGES_DIR) == []
     module.IMAGES_DIR = "./user_data/lower_third"
+
+    # The styles: a built-in one is copied, the user's own changed and deleted
+    def Styles(*args):
+        return DashboardActions.lower_third_styles.__wrapped__(None, *args)
+
+    added = Styles("add", {"name": "News", "bar": "bottom", "nope": 1})
+    assert [s["name"] for s in added["styles"]] == ["Card", "Solid", "Text Only", "News"]
+    assert added["styles"][3]["id"] == added["style"] and added["styles"][3]["bar"] == "bottom"
+    edited = Styles("edit", added["style"], {"corners": "pill"})
+    assert edited["style"] == added["style"] and edited["styles"][3]["corners"] == "pill"
+    copied = Styles("edit", "solid", {"motion": "fade"})
+    assert copied["style"] not in ("solid", added["style"]) and len(copied["styles"]) == 5
+    assert copied["styles"][1]["motion"] == "slide" and copied["styles"][4]["motion"] == "fade"
+    assert Styles("edit", "nope", {"motion": "fade"}) == ("NOT_DONE", 404)
+    assert Styles("add", "nope") == ("BAD_VALUE", 400)
+    assert Styles("delete", "solid") == ("NOT_DONE", 404)
+    assert len(Styles("delete", copied["style"])["styles"]) == 4
 
     # The channels
     def Channels(channels):
@@ -497,16 +636,23 @@ def TestDashboard():
 
 def TestTokenMenu():
     widget = Widget({"title": "Winner: "}, {"title": "Other"})
-    menu = next(b for b in widget.findChildren(QToolButton) if b.text() == "{ }").menu()
-    # Where the text is being typed
-    widget.FocusChanged(None, widget.Rows()[0].texts["title"])
+    menu = widget.tokenBt.menu()
+    # In the title, until the subtitle is typed in
     menu.actions()[0].trigger()
     assert widget.cues[0]["title"] == "Winner:{p1}", widget.cues[0]
-    assert widget.cues[1]["title"] == "Other"
+    widget.FocusChanged(None, widget.texts["subtitle"])
+    menu.actions()[4].trigger()
+    assert widget.cues[0]["subtitle"] == "{phase}" and widget.cues[1]["title"] == "Other"
+    # A text shown once, in the channel the list is narrowed to
+    widget.quick.setText(" Be right back ")
+    widget.quick.returnPressed.emit()
+    assert Up("main") == "Be right back" and widget.quick.text() == ""
+    assert Titles(widget) == ["Winner:{p1}", "Other"]
 
 
 for test in (
     TestList,
+    TestStyles,
     TestChannels,
     TestShowAndHide,
     TestEditingTheOneOnScreen,

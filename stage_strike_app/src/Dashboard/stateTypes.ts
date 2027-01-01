@@ -1,4 +1,4 @@
-import type {LowerThirdCard, LowerThirdChannel} from "./api";
+import type {LowerThirdCard, LowerThirdChannel, LowerThirdStyle} from "./api";
 import {useSelector} from "react-redux";
 import type {ReduxState} from "../redux/store";
 import type {HDCharacterSelections, HDPlayerInfo, HDState} from "../backendDataTypes";
@@ -21,6 +21,8 @@ export interface LowerThirdState {
     images?: string[];
     playing?: boolean;
     presets?: LowerThirdCard[];
+    // The built-in ones, then the user's
+    styles?: LowerThirdStyle[];
 }
 
 export interface QueueSet {
