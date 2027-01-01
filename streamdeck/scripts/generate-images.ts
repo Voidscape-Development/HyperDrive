@@ -11,17 +11,14 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
-import { ICONS, type IconName } from "../src/render/icons.ts";
+import { shape, type IconName } from "../src/render/icons.ts";
 import { renderKey, type Look } from "../src/render/key.ts";
 
 const root = path.join(import.meta.dirname, "..", "com.voidscape.hyperdrive.sdPlugin", "imgs");
 
-/** The action list's icons: white lines, as Stream Deck wants them */
+/** The action list's icons: white, as Stream Deck wants them */
 function listIcon(name: IconName): string {
-	return (
-		`<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" ` +
-		`stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>\n`
-	);
+	return `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24">${shape(name, "#ffffff")}</svg>\n`;
 }
 
 const actions: Record<string, { icon: IconName; key: Look }> = {
