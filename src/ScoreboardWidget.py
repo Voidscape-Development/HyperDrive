@@ -1597,8 +1597,7 @@ class ScoreboardWidget(QWidget):
         shown = SettingsManager.Get("general.best_of_buttons", True)
         for button in self.bestOfButtons:
             button.setVisible(shown)
-        # Shown, they're one segmented control with the box as its last
-        # segment, and the title goes to its left
+        # Shown, they're one segmented control with the box as its last segment
         bestOf = self.scoreColumn.best_of
         bestOf.setProperty("segment", "last" if shown else None)
         bestOf.setButtonSymbols(
@@ -1610,9 +1609,6 @@ class ScoreboardWidget(QWidget):
         bestOf.style().unpolish(bestOf)
         bestOf.style().polish(bestOf)
         self.scoreColumn.bestOfRow.setStretchFactor(bestOf, 1)
-        self.scoreColumn.bestOfTitled.setDirection(
-            QBoxLayout.Direction.LeftToRight if shown else QBoxLayout.Direction.TopToBottom
-        )
 
     def ExportBestOf(self, value):
         with StateManager.SaveBlock():

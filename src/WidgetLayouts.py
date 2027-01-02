@@ -291,8 +291,9 @@ def BuildScoreboardScore():
 
     layout.addLayout(_Titled(translate("Form", "PHASE"), column.phase))
     layout.addLayout(_Titled(translate("Form", "MATCH"), column.match))
-    column.bestOfTitled = _Titled(translate("Form", "BEST OF"), column.bestOfRow)
-    layout.addLayout(column.bestOfTitled)
+    bestOfTitled = _Titled(translate("Form", "BEST OF"), column.bestOfRow)
+    bestOfTitled.setDirection(QBoxLayout.Direction.LeftToRight)  # the title to its left
+    layout.addLayout(bestOfTitled)
     layout.addLayout(column.scoresRow)
     layout.addWidget(column.btResetScore)
     layout.addLayout(column.actionsRow)
