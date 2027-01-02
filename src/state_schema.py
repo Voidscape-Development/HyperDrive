@@ -198,7 +198,9 @@ class Team(StateModel):
     losers: bool | None = F("In the losers side of a grand final")
     losersIndicator: str | None = F('`"[L]"` or `""`')
     color: str | None = F("`#rrggbb`")
-    logo: str | None = F("Path of the team's logo in user_data/team_logo/, or `null`")
+    logo: str | None = F(
+        "Path of the team's logo in user_data/team_logo/, else the URL of its image on the provider, or `null`"
+    )
     player: dict[str, Player] | None = F("The players, by number")
 
 

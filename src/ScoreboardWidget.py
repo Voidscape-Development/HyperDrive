@@ -554,6 +554,8 @@ class ScoreboardWidget(QWidget):
         MediaHelper.signals.changed.connect(self.RefreshTeamLogos)
 
         self.teamsSwapped = False
+        # Team images from the provider, {team name: URL}
+        self.onlineTeamLogos = {}
 
         btReset = self.scoreColumn.btResetScore
         btReset.clicked.connect(
@@ -1293,6 +1295,10 @@ class ScoreboardWidget(QWidget):
             if data.get("team2losers") is not None:
                 losersContainers[1].setChecked(data.get("team2losers"))
 
+            for n in ("p1", "p2"):
+                if data.get(f"{n}_name") and data.get(f"{n}_logo"):
+                    self.onlineTeamLogos[data[f"{n}_name"]] = data[f"{n}_logo"]
+
             if data.get("entrants"):
                 self.playerNumber.setValue(len(max(data.get("entrants"), key=lambda x: len(x))))
 
@@ -1634,7 +1640,8 @@ class ScoreboardWidget(QWidget):
         logo = MediaHelper.TeamLogoPath(value)
         StateManager.Set(
             f"score.{self.scoreboardNumber}.team.{team}.logo",
-            logo if os.path.exists(logo) else None,
+            # A logo of the user's own, else the team's image on the provider
+            logo if os.path.exists(logo) else self.onlineTeamLogos.get(value),
         )
 
     def RefreshTeamLogos(self):

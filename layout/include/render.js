@@ -214,8 +214,8 @@
   // -------------------------------------------------------------------
   // The state's shapes
 
-  // A path from the state (an image, a flag...) as the layout's src
-  HD.asset = (path) => (path ? `../../${path}` : "");
+  // A path from the state (an image, a flag...) as the layout's src; URLs as they are
+  HD.asset = (path) => (path ? (/^https?:/.test(path) ? path : `../../${path}`) : "");
 
   // A team's players, in order, without empty slots
   HD.players = (team) => Object.values((team && team.player) || {}).filter(Boolean);

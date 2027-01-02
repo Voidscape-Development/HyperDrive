@@ -19,6 +19,12 @@ query SetQuery($id: ID!, $profile: Boolean = true) {
 				id
 				name
 				initialSeedNum
+				team {
+					images(type: "profile") {
+						type
+						url
+					}
+				}
 				standing {
 					setRecordWithoutByes
 				}

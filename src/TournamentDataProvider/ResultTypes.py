@@ -230,6 +230,9 @@ class _SetBase(TypedDict):
     state: int
     p1_name: str
     p2_name: str
+    # URL of the team's image on the provider, "" without one
+    p1_logo: str
+    p2_logo: str
     team1score: int
     team2score: int
     entrant_ids: list

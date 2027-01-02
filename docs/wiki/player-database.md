@@ -55,7 +55,7 @@ layout side is described in `docs/layout-data.md`, under *Custom player data*.
 - **Sponsor Logos**: a player gets the logo of the sponsor typed for them, e.g. `HD`. With
   more than one sponsor (`HD | GG`), the logo of all of them if there is one, otherwise each
   one's.
-- **Team Logos**: a team on the scoreboard gets the logo named after its team name.
+- **Team Logos**: a team on the scoreboard gets the logo named after its team name. Without one, a team from a start.gg team event gets the image it uploaded on start.gg.
 
 Drop images on either page (or **Add...**) to add them; **Rename...**, **Delete** and
 **Open Folder** manage the rest.

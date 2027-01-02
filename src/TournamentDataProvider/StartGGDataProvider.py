@@ -845,6 +845,9 @@ class StartGGDataProvider(TournamentDataProvider):
                 "p2_seed": p2.get("entrant", {}).get("initialSeedNum", None)
                 if p2 and p2.get("entrant")
                 else None,
+                # The image the team uploaded on start.gg, "" without one
+                "p1_logo": StartGGConvert.ImageUrl(deep_get(p1, "entrant.team.images"), "profile"),
+                "p2_logo": StartGGConvert.ImageUrl(deep_get(p2, "entrant.team.images"), "profile"),
                 "stream": streamUrl,
                 "stream_name": streamName,
                 "station": _set.get("station", {}).get("number", "")
