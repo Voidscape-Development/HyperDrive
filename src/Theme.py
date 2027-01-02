@@ -1276,6 +1276,20 @@ class Theme:
         QPushButton:checked, QToolButton:checked {{
             background: {c["accentSoft"]}; border-color: {c["accent"]};
         }}
+        /* A segmented control: buttons that touch, then a box (the best of) */
+        QPushButton[segment="first"], QPushButton[segment="mid"], QAbstractSpinBox[segment="last"] {{
+            border-radius: 0px; padding-left: 0px; padding-right: 0px;
+        }}
+        QPushButton[segment="first"] {{
+            border-top-left-radius: {r}px; border-bottom-left-radius: {r}px;
+        }}
+        QPushButton[segment="mid"], QAbstractSpinBox[segment="last"] {{ border-left: none; }}
+        QAbstractSpinBox[segment="last"] {{
+            border-top-right-radius: {r}px; border-bottom-right-radius: {r}px;
+        }}
+        QPushButton[segment="first"]:checked, QPushButton[segment="mid"]:checked {{
+            background: {c["accent"]}; color: {c["onAccent"]};
+        }}
         QPushButton:default {{
             background: {c["accent"]}; color: {c["onAccent"]}; border-color: {c["accent"]};
         }}

@@ -279,7 +279,7 @@ def BuildScoreboardScore():
     column.match = _Round("match", translate("Form", "Winners Finals, Losers Semis, etc"))
     column.best_of = _Named(QSpinBox(), "best_of", 10)
     column.bestOfRow = _Row("bestOfRow", column.best_of)
-    column.bestOfRow.setSpacing(4)
+    column.bestOfRow.setSpacing(0)  # the preset buttons and the box are one control
     column.score_left, column.score_right = _Score("score_left"), _Score("score_right")
     column.scoresRow = _Row("scoresRow", column.score_left, column.score_right)
     column.btResetScore = _Named(
@@ -291,7 +291,9 @@ def BuildScoreboardScore():
 
     layout.addLayout(_Titled(translate("Form", "PHASE"), column.phase))
     layout.addLayout(_Titled(translate("Form", "MATCH"), column.match))
-    layout.addLayout(_Titled(translate("Form", "BEST OF"), column.bestOfRow))
+    bestOfTitled = _Titled(translate("Form", "BEST OF"), column.bestOfRow)
+    bestOfTitled.setDirection(QBoxLayout.Direction.LeftToRight)  # the title to its left
+    layout.addLayout(bestOfTitled)
     layout.addLayout(column.scoresRow)
     layout.addWidget(column.btResetScore)
     layout.addLayout(column.actionsRow)

@@ -505,11 +505,12 @@ class ScoreboardWidget(QWidget):
         for i, games in enumerate((3, 5, 7, 9)):
             button = QPushButton(str(games))
             button.setCheckable(True)
-            button.setFixedWidth(32)  # the column stays as wide as it was
+            button.setProperty("segment", "mid" if i else "first")
+            button.setMinimumWidth(28)
             button.setToolTip(LocaleHelper.matchNames.get("best_of").format(games))
             button.clicked.connect(lambda checked, g=games: bestOf.setValue(g if checked else 0))
             bestOf.valueChanged.connect(lambda value, b=button, g=games: b.setChecked(value == g))
-            bestOfRow.insertWidget(i, button)
+            bestOfRow.insertWidget(i, button, 1)
             self.bestOfButtons.append(button)
         self.UpdateBestOfButtons()
         bestOf.valueChanged.emit(0)
@@ -1596,6 +1597,18 @@ class ScoreboardWidget(QWidget):
         shown = SettingsManager.Get("general.best_of_buttons", True)
         for button in self.bestOfButtons:
             button.setVisible(shown)
+        # Shown, they're one segmented control with the box as its last segment
+        bestOf = self.scoreColumn.best_of
+        bestOf.setProperty("segment", "last" if shown else None)
+        bestOf.setButtonSymbols(
+            QAbstractSpinBox.ButtonSymbols.NoButtons
+            if shown
+            else QAbstractSpinBox.ButtonSymbols.UpDownArrows
+        )
+        bestOf.setAlignment(Qt.AlignmentFlag.AlignCenter if shown else Qt.AlignmentFlag.AlignLeft)
+        bestOf.style().unpolish(bestOf)
+        bestOf.style().polish(bestOf)
+        self.scoreColumn.bestOfRow.setStretchFactor(bestOf, 1)
 
     def ExportBestOf(self, value):
         with StateManager.SaveBlock():
