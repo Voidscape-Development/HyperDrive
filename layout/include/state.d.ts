@@ -188,7 +188,7 @@ declare namespace HDState {
     losersIndicator?: string | null;
     /** `#rrggbb` */
     color?: string | null;
-    /** Path of the team's logo in user_data/team_logo/, or `null` */
+    /** Path of the team's logo in user_data/team_logo/, else the URL of its image on the provider, or `null` */
     logo?: string | null;
     /** The players, by number */
     player?: Record<string, Player> | null;

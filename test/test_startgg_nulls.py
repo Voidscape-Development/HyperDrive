@@ -104,12 +104,16 @@ def TestSet():
                         "name": "Pell",
                         "participants": [None, {"player": None, "user": None}],
                         "standing": {"setRecordWithoutByes": None},
+                        "team": {
+                            "images": [None, {"type": "profile", "url": "https://x/logo.png"}]
+                        },
                     }
                 },
             ],
         }
     )
     assert s["id"] == 1 and s["p1_name"] == "" and s["p2_name"] == "Pell", s
+    assert s["p1_logo"] == "" and s["p2_logo"] == "https://x/logo.png", s
     assert s["station"] == "" and s["stream"] == "" and s["stream_name"] == ""
     assert s["entrants"][0] == [] and len(s["entrants"][1]) == 1
     assert s["entrants"][1][0]["id"] == [None, 0]
